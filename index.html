@@ -316,7 +316,7 @@ svg { display: block; }
 .st-score .big > b { font: 800 clamp(3.5rem, 12vw, 5rem)/0.9 var(--font-display); letter-spacing: -0.03em; color: var(--color-ice-2); }
 .st-score .big > span { display: grid; gap: var(--space-2xs); }
 .st-score .of { font: 700 var(--text-lg)/1 var(--font-display); color: var(--color-on-navy-2); }
-.st-score .lbl { font-size: var(--text-sm); color: var(--color-on-navy); max-width: 12ch; line-height: 1.25; }
+.st-score .lbl { font-size: var(--text-sm); color: var(--color-on-navy); max-width: 22ch; line-height: 1.25; }
 .say-list { margin-top: var(--space-lg); display: grid; gap: var(--space-xs); max-width: 52ch; }
 .say-list p { font-size: var(--text-lg); line-height: 1.45; }
 .say-when { font-size: var(--text-sm); color: var(--color-on-navy-2); }
@@ -1057,8 +1057,13 @@ function renderStation(){
   if (EXTRA?.noticiasFecha) $('newsNote').textContent = `Titulares de medios y de las propias estaciones, recopilados el ${EXTRA.noticiasFecha}. Cada uno enlaza a la noticia original.`;
   $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
-  $('stScore').hidden = !(sr && sr.total != null) || !ESTADO[s.id]; /* cerrada: no se puede esquiar, así que no se da nota */
-  if (sr && sr.total != null) $('stScore').innerHTML = `<b>${f1(sr.total)}</b><span><span class="of">sobre 10</span><span class="lbl">Nota para esquiar ${WHEN_TXT[sw]}</span></span>`;
+  /* en vez de una nota, el dato que más importa: kilómetros abiertos según el parte oficial */
+  const px = PARTE[s.id], showKm = ESTADO[s.id] && px && px.km != null;
+  $('stScore').hidden = !showKm;
+  if (showKm){
+    const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');
+    $('stScore').innerHTML = `<b>${fmt(px.km)}</b><span><span class="of">km abiertos</span><span class="lbl">${sub}</span></span>`;
+  }
   const nk = nowKey();
   $('stack').innerHTML = COTAS.map(([k,l]) => {
     const v = S ? sumSnow(S[k], nk, 72) : null;
