@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cota Pirineo</title>
-<meta name="description" content="Previsión de nieve a 15 días por cotas para Astún, Candanchú, Formigal, Panticosa y Cerler, con el tiempo de mañana, tarde y noche.">
+<meta name="description" content="Previsión de nieve a 15 días por cotas para Astún, Candanchú, Formigal, Panticosa y Cerler, con el parte oficial, carreteras y peligro de aludes.">
+<meta name="theme-color" content="#0c2140">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cota Pirineo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cota Pirineo">
+<meta property="og:title" content="Cota Pirineo · Nieve y tiempo por cotas en el Pirineo aragonés">
+<meta property="og:description" content="Dónde esquiar hoy y mañana en Astún, Candanchú, Formigal, Panticosa y Cerler: previsión a 15 días por cotas, parte oficial, carreteras y aludes.">
+<meta property="og:url" content="https://cotapirineo.pages.dev/">
+<meta property="og:image" content="https://cotapirineo.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1131,6 +1148,7 @@ window.addEventListener('resize', pagerState);
 window.addEventListener('hashchange', route);
 route();
 loadLive().then(() => render()).catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 Promise.allSettled(ST.map(load)).then(res => {
   const bad = res.filter(r => r.status === 'rejected').length, now = new Date();
   $('upd').textContent = bad === ST.length

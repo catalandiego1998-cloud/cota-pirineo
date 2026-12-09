@@ -2,4 +2,14 @@
 
 Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés: Astún, Candanchú, Formigal, Panticosa y Cerler.
 
+Web: https://cotapirineo.pages.dev
+
+## Cómo está hecha
+
+- `index.html`: toda la web en un solo archivo. La previsión se pide en directo a Open-Meteo (mediana de cinco modelos para la precipitación).
+- `functions/api/parte.js`: función de Cloudflare que lee los partes oficiales de 100K (Astún y Candanchú) y Aramón (Formigal-Panticosa y Cerler). Caché de 15 minutos.
+- `functions/api/carreteras.js`: función de Cloudflare que lee las incidencias de la DGT (DATEX II, datos abiertos) en los accesos. Caché de 10 minutos.
+- `datos.json`: lo actualiza una tarea programada dos veces al día. Guarda el boletín de aludes de AEMET, las noticias y un estado de respaldo por si los partes no se pueden leer. `forzar` permite corregir a mano el estado de una estación (por ejemplo, Panticosa cuando el parte conjunto no la distingue).
+- `manifest.webmanifest`, `sw.js` e iconos: para instalarla en el móvil.
+
 Datos meteorológicos: Open-Meteo (CC BY 4.0). Fotos: Wikimedia Commons, con autor y licencia indicados en cada una.
