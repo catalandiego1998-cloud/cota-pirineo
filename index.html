@@ -30,6 +30,7 @@
   --color-snow: oklch(52% 0.16 250); --color-rain: oklch(53% 0.08 200); --color-sun: oklch(80% 0.14 78); --color-warn: oklch(55% 0.17 42);
   --color-focus: oklch(55% 0.17 250);
   --color-open: oklch(45% 0.12 155); --color-open-bg: oklch(94% 0.05 155); --color-shut: oklch(52% 0.19 27); --color-shut-bg: oklch(94% 0.04 27);
+  --alud-1: oklch(80% 0.15 140); --alud-2: oklch(90% 0.16 100); --alud-3: oklch(78% 0.16 60); --alud-4: oklch(58% 0.21 28); --alud-5: oklch(30% 0.05 20);
   --color-veil: oklch(25% 0.065 258 / 0.82); --color-veil-2: oklch(25% 0.065 258 / 0.35);
   --color-navy-3: oklch(40% 0.08 256); --color-navy-4: oklch(44% 0.08 256); --color-on-navy-line: oklch(100% 0 0 / 0.12);
   --font-display: "Rethink Sans", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
@@ -128,7 +129,7 @@ svg { display: block; }
 .pick-score span { font-size: var(--text-sm); color: var(--color-on-navy-2); }
 .pick-why { font-size: var(--text-xl); line-height: 1.4; max-width: 34ch; }
 .pick-alt { font-size: var(--text-sm); color: var(--color-on-navy-2); margin-top: var(--space-xs); }
-.bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); max-width: 40rem; margin: 0; }
+.bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); max-width: 40rem; margin: 0; }
 .bars div { display: grid; gap: var(--space-2xs); }
 .bars dt { font-size: var(--text-xs); color: var(--color-on-navy-2); }
 .bars dd { margin: 0; height: 6px; border-radius: 999px; background: var(--color-on-navy-line); overflow: hidden; }
@@ -240,9 +241,9 @@ svg { display: block; }
     <details class="how">
       <summary>Cómo se calcula la nota</summary>
       <div>
-        <p>Cada estación recibe una nota de 0 a 10 para las horas de esquí, de 7 a 19 h, a partir de cinco factores calculados con la previsión de sus cotas. La nieve nueva pesa un 30 %: cuenta la de la noche anterior y la del día, en cota alta y zona media, y 20 cm o más dan la máxima puntuación. El viento pesa un 20 %, con la racha máxima en cota alta: hasta 30 km/h no resta y a partir de 80 km/h puntúa cero. La visibilidad pesa otro 20 %, con la nubosidad y las horas de niebla en zona media.</p>
-        <p>La lluvia pesa un 15 %: cada milímetro en zona media resta, y la de la base cuenta la mitad. La temperatura pesa el 15 % restante, con la sensación térmica en zona media: lo ideal está entre −12 y −2 °C. Si falta algún dato, ese factor se deja fuera y los demás se reparten su peso, sin premiar ni castigar a la estación. Para los próximos tres días se hace la media de las tres notas.</p>
-        <p>Es una nota orientativa basada solo en la previsión meteorológica: no conoce el estado de las pistas, los remontes abiertos ni el espesor de nieve real.</p>
+        <p>Cada estación recibe una nota de 0 a 10 para las horas de esquí, de 7 a 19 h, a partir de seis factores: cinco salen de la previsión de sus cotas y uno del parte oficial de la estación. La nieve nueva pesa un 25 %: cuenta la de la noche anterior y la del día, en cota alta y zona media, y 20 cm o más dan la máxima puntuación. Las pistas abiertas pesan un 20 %, con los kilómetros esquiables del parte: 40 km o más dan la máxima puntuación. El viento pesa un 15 %, con la racha máxima en cota alta: hasta 30 km/h no resta y a partir de 80 km/h puntúa cero. La visibilidad pesa otro 15 %, con la nubosidad y las horas de niebla en zona media.</p>
+        <p>La lluvia pesa un 15 %: cada milímetro en zona media resta, y la de la base cuenta la mitad. La temperatura pesa el 10 % restante, con la sensación térmica en zona media: lo ideal está entre −12 y −2 °C. Si falta algún dato, ese factor se deja fuera y los demás se reparten su peso, sin premiar ni castigar a la estación. Para los próximos tres días se hace la media de las tres notas.</p>
+        <p>Es una nota orientativa. Las estaciones cerradas según su parte no reciben nota en su ficha ni entran en la recomendación. El parte se lee de las webs oficiales de cada estación cada pocos minutos; si no se puede leer, el factor de pistas se deja fuera.</p>
       </div>
     </details>
   </div>
@@ -359,6 +360,52 @@ svg { display: block; }
       <div class="facts" id="facts"></div>
     </section>
 <style>
+.pt { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 var(--space-md); }
+.pt div { padding: var(--space-sm) 0; border-top: 1px solid var(--color-line); }
+.pt b { display: block; font: 700 var(--text-xl)/1.15 var(--font-display); }
+.pt b small { font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-muted); }
+.pt span { font-size: var(--text-sm); color: var(--color-muted); }
+.pt-note { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-sm); max-width: 70ch; }
+.pt-note a, .vias a, .alud a { color: var(--color-navy-2); }
+.pt-aviso { margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-warn); border-radius: var(--radius-s); background: var(--color-surface); font-size: var(--text-sm); max-width: 70ch; }
+.two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-xl); }
+.two h2 { font-size: var(--text-2xl); margin-bottom: var(--space-sm); }
+.vias { list-style: none; padding: 0; margin: 0; }
+.vias li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid var(--color-line); font-size: var(--text-sm); }
+.vias li b { font: 700 var(--text-md)/1.3 var(--font-display); }
+.vias li span { display: block; color: var(--color-muted); }
+.vias li.grave b, .vias li.grave em { color: var(--color-shut); }
+.vias em { font-style: normal; font-weight: 600; }
+.vias li.ok { grid-template-columns: minmax(0, 1fr); color: var(--color-open); font-weight: 600; }
+.alud { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-top: var(--space-sm); border-top: 1px solid var(--color-line); }
+.alud .lv { width: 64px; height: 64px; display: grid; place-items: center; border-radius: var(--radius-s); font: 800 var(--text-3xl)/1 var(--font-display); color: var(--color-navy); }
+.alud .lv.l1 { background: var(--alud-1); } .alud .lv.l2 { background: var(--alud-2); } .alud .lv.l3 { background: var(--alud-3); }
+.alud .lv.l4 { background: var(--alud-4); color: var(--color-surface); } .alud .lv.l5 { background: var(--alud-5); color: var(--color-surface); }
+.alud .lv.l0 { background: var(--color-ice); color: var(--color-muted); font-size: var(--text-lg); }
+.alud b { font: 700 var(--text-lg)/1.2 var(--font-display); }
+.alud p { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+@media (max-width: 52rem) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+@media (max-width: 40rem) { .pt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+    <section class="sec" aria-labelledby="parteH">
+      <div class="sec-h"><h2 id="parteH">Parte de la estación</h2><p id="parteWhen"></p></div>
+      <div class="pt" id="parte"></div>
+      <div class="pt-aviso" id="parteAviso" hidden></div>
+      <p class="pt-note" id="parteNote"></p>
+    </section>
+    <section class="sec two">
+      <div>
+        <h2 id="viasH">Carreteras</h2>
+        <ul class="vias" id="vias" aria-labelledby="viasH"></ul>
+        <p class="pt-note" id="viasNote"></p>
+      </div>
+      <div>
+        <h2 id="aludH">Peligro de aludes</h2>
+        <div class="alud" id="alud" aria-labelledby="aludH"></div>
+        <p class="pt-note" id="aludNote"></p>
+      </div>
+    </section>
+<style>
 .cams { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 32%); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
 .cams figure { margin: 0; scroll-snap-align: start; }
 .cams .ph { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-s); overflow: hidden; background: var(--color-ice); }
@@ -460,7 +507,7 @@ svg { display: block; }
     <section class="sec" aria-labelledby="newsH">
       <div class="sec-h"><h2 id="newsH">Noticias</h2><p id="newsSub"></p></div>
       <ul class="news" id="news"></ul>
-      <p class="news-note">Titulares de medios y de las propias estaciones, recopilados a mano el 9 de diciembre de 2026. Cada uno enlaza a la noticia original.</p>
+      <p class="news-note" id="newsNote">Titulares de medios y de las propias estaciones, recopilados el 9 de diciembre de 2026. Cada uno enlaza a la noticia original.</p>
     </section>
   </main>
 </div>
@@ -487,10 +534,9 @@ footer a:hover { text-decoration-thickness: 2px; }
 <script>
 {
 /* Estado de apertura: comprobar en los partes oficiales y actualizar aquí (o automatizar al publicar) */
-const ESTADO_FECHA = '9 de diciembre';
-const ESTADO = {astun: false, candanchu: true, formigal: false, panticosa: false, cerler: false};
-const PARTE = {astun: 'https://astun.com/', candanchu: 'https://candanchu.com/', formigal: 'https://www.aramon.com/formigal-panticosa/partes/parteNieve?prevision=0', panticosa: 'https://www.aramon.com/formigal-panticosa/partes/parteNieve?prevision=0', cerler: 'https://www.aramon.com/'};
-const NOTICIAS = {
+let ESTADO_FECHA = '9 de diciembre';
+let ESTADO = {astun: false, candanchu: true, formigal: false, panticosa: false, cerler: true};
+let NOTICIAS = {
   astun: [
     ['2026-12-03', 'Astún para sus remontes unos días para preparar las pistas de cara al fin de semana', 'Nevasport', 'https://nevasport.com/noticias'],
     ['2026-11-25', 'La gran novedad de la temporada: el telesilla Balsas desde Prado Blanco y el Sarrios Winter Lounge con actuaciones', 'I Love Ski', 'https://www.iloveski.org/es/2026/11/25/astun-novedades-2026-2027-telesilla-balsas/'],
@@ -734,7 +780,7 @@ function interpret(id, D){
 /* ---- recomendación: nota de 0 a 10 por estación, con datos reales y factores transparentes ---- */
 const WIN = [['hoy','Hoy',[0]],['man','Mañana',[1]],['pas','Pasado mañana',[2]],['tres','Próximos 3 días',[0,1,2]]];
 const WHEN_TXT = {hoy:'hoy', man:'mañana', pas:'pasado mañana', tres:'los próximos tres días'};
-const FACT = [['nieve','Nieve nueva',.30],['viento','Viento',.20],['vis','Visibilidad',.20],['lluvia','Lluvia',.15],['temp','Temperatura',.15]];
+const FACT = [['nieve','Nieve nueva',.25],['pistas','Pistas abiertas',.20],['viento','Viento',.15],['vis','Visibilidad',.15],['lluvia','Lluvia',.15],['temp','Temperatura',.10]];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function dayScore(id, D){
   const S = DATA[id]; if (!S) return null;
@@ -761,16 +807,21 @@ function score(id, w){
   const days = WIN.find(x => x[0] === w)[2].map(i => dayScore(id, addDays(dkey(new Date()), i))).filter(Boolean);
   if (!days.length) return null;
   const f = {}, missing = [];
+  /* pistas abiertas: kilómetros esquiables del parte oficial; 40 km o más dan la máxima puntuación */
+  const km = PARTE[id]?.abierta ? PARTE[id].km : null;
+  days.forEach(d => { d.f.pistas = km == null ? null : clamp(km / 4, 0, 10); });
   FACT.forEach(([k, l]) => { const v = days.map(d => d.f[k]).filter(x => x != null); f[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; if (f[k] == null) missing.push(l.toLowerCase()); });
   const used = FACT.filter(([k]) => f[k] != null), wsum = used.reduce((a, [, , wt]) => a + wt, 0);
   const total = wsum ? used.reduce((a, [k, , wt]) => a + f[k] * wt, 0) / wsum : null;
   const avg = k => { const v = days.map(d => d.raw[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const raw = {fresh: days.reduce((a, d) => a + d.raw.fresh, 0), rain: days.reduce((a, d) => a + d.raw.rain, 0), g: Math.max(...days.map(d => d.raw.g ?? -1)), ch: avg('ch'), cl: avg('cl'), fogH: days.reduce((a, d) => a + d.raw.fogH, 0)};
   if (raw.g < 0) raw.g = null;
+  raw.km = km;
   return {id, total, f, raw, missing};
 }
 function reasons(r){
   const pos = [], neg = [];
+  if (r.raw.km != null){ if (r.raw.km >= 30) pos.push(`${fmt(r.raw.km)} km abiertos`); else if (r.raw.km < 12) neg.push(`solo ${fmt(r.raw.km)} km abiertos`); }
   if (r.raw.fresh >= 5) pos.push(`${fmt(r.raw.fresh)} cm de nieve nueva`); else if (r.raw.fresh >= 1) pos.push('algo de nieve nueva');
   if (r.raw.g != null){ if (r.raw.g < 30) pos.push('viento flojo'); else if (r.raw.g >= 55) neg.push(`rachas de ${fmt(r.raw.g)} km/h arriba`); }
   if (r.f.vis != null){ if (r.f.vis >= 7) pos.push('buena visibilidad'); else if (r.f.vis <= 3.5) neg.push(r.raw.fogH >= 3 ? 'niebla en buena parte del día' : 'cielos muy cubiertos'); }
@@ -796,6 +847,85 @@ function setPhoto(img, box, credit, s){
 }
 let when = new Date().getHours() < 12 ? 'hoy' : 'man';
 
+/* ---- datos en directo: parte oficial, carreteras (DGT) y datos que actualiza la tarea diaria (aludes, noticias) ---- */
+let PARTE = {}, EXTRA = null, VIAS = null;
+const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+async function loadLive(){
+  const [d, p, c] = await Promise.allSettled([getJSON('datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras')]);
+  if (d.status === 'fulfilled' && d.value){
+    EXTRA = d.value;
+    if (EXTRA.estadoFecha) ESTADO_FECHA = EXTRA.estadoFecha;
+    if (EXTRA.estado) ESTADO = {...ESTADO, ...EXTRA.estado};
+    if (EXTRA.noticias) NOTICIAS = EXTRA.noticias;
+  }
+  if (p.status === 'fulfilled' && p.value && p.value.estaciones){
+    PARTE = p.value.estaciones;
+    Object.entries(PARTE).forEach(([id, x]) => { if (x && typeof x.abierta === 'boolean') ESTADO[id] = x.abierta; });
+  }
+  /* corrección a mano cuando el parte conjunto no distingue (p. ej. Panticosa dentro de Formigal-Panticosa) */
+  if (EXTRA && EXTRA.forzar) Object.entries(EXTRA.forzar).forEach(([id, v]) => { if (typeof v === 'boolean') ESTADO[id] = v; });
+  if (c.status === 'fulfilled' && c.value && !c.value.error) VIAS = c.value;
+}
+const PARTE_URL = {astun:'https://tienda.astuncandanchu.com/partenieve/partenieve', candanchu:'https://tienda.astuncandanchu.com/partenieve/partenieve', formigal:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', panticosa:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', cerler:'https://www.aramon.com/cerler/partes/parteNieve'};
+const ACCESOS = {astun:['N-330','A-23'], candanchu:['N-330','A-23'], formigal:['A-136','N-260','A-23'], panticosa:['A-136','A-2606','N-260','A-23'], cerler:['A-139','N-260','N-123']};
+const ALUD = ['', 'Débil', 'Limitado', 'Notable', 'Fuerte', 'Muy fuerte'];
+function renderParte(s){
+  const x = PARTE[s.id];
+  const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  const src = `<a href="${PARTE_URL[s.id]}" target="_blank" rel="noopener">parte oficial de ${s.id === 'panticosa' || s.id === 'formigal' ? 'Formigal-Panticosa' : s.n}</a>`;
+  if (!x){
+    $('parteWhen').textContent = '';
+    $('parte').innerHTML = '';
+    $('parteAviso').hidden = true;
+    $('parteNote').innerHTML = `No se ha podido leer el parte ahora mismo. Puedes consultarlo en el ${src}.`;
+  } else {
+    const of = (a, t) => a == null ? '–' : t ? `${fmt(a)} <small>de ${fmt(t)}</small>` : fmt(a);
+    const esp = x.espMin == null ? '–' : x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`;
+    $('parte').innerHTML = [
+      cell(x.km == null ? '–' : `${fmt(x.km)} km`, 'Kilómetros esquiables'),
+      cell(of(x.pistas, x.pistasTot), 'Pistas abiertas'),
+      cell(of(x.remontes, x.remontesTot), 'Remontes abiertos'),
+      cell(esp, 'Espesor de nieve'),
+      x.nieve24 != null ? cell(`${fmt(x.nieve24)} cm`, 'Nieve nueva en 24 h') : '',
+      x.temp != null ? cell(`${fmt(x.temp)}°`, 'Temperatura en la estación') : '',
+      x.accesos ? cell(esc(x.accesos), 'Accesos') : ''
+    ].join('');
+    $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${/\d/.test(x.prevision) ? 'el ' + x.prevision : x.prevision}` : 'Parte del día') + (x.emitido ? ` · emitido ${x.emitido.replace(/^a las /, 'a las ')}` : '');
+    const av = [x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso) : '', x.aviso && /^Comunicado/.test(x.aviso) ? `La estación ha publicado un <a href="${esc(x.aviso.replace(/^Comunicado oficial: /, ''))}" target="_blank" rel="noopener">comunicado oficial</a>.` : ''].filter(Boolean).join(' ');
+    $('parteAviso').hidden = !av; $('parteAviso').innerHTML = av;
+    $('parteNote').innerHTML = (x.conjunto ? 'Formigal y Panticosa publican un parte conjunto: las cifras son del dominio completo. ' : '') + `Datos leídos del ${src} hace unos minutos.`;
+  }
+  /* carreteras */
+  const roads = (VIAS?.accesos?.[s.id]) || ACCESOS[s.id];
+  const dgt = '<a href="https://etraffic.dgt.es/etrafficWEB/" target="_blank" rel="noopener">mapa de la DGT</a>';
+  if (!VIAS){
+    $('vias').innerHTML = '';
+    $('viasNote').innerHTML = `No se ha podido consultar la DGT ahora mismo. Antes de salir, mira el ${dgt}.`;
+  } else {
+    const list = VIAS.incidencias.filter(i => roads.includes(i.via));
+    const shown = list.slice(0, 6);
+    $('vias').innerHTML = list.length
+      ? shown.map(i => `<li class="${i.grave ? 'grave' : ''}"><b>${esc(i.via)}</b><div><em>${esc(i.tipo)}</em>${i.detalle ? ': ' + esc(i.detalle) : ''}<span>${[i.pk, i.municipio].filter(Boolean).map(esc).join(', ')}</span></div></li>`).join('') + (list.length > shown.length ? `<li class="ok" style="color:var(--color-muted);font-weight:400">Y ${list.length - shown.length} incidencias más.</li>` : '')
+      : `<li class="ok">Sin incidencias en ${joinY(roads)}.</li>`;
+    const t = new Date(VIAS.leido);
+    $('viasNote').innerHTML = `Tramos de la provincia de Huesca en las vías de acceso. Datos abiertos de la DGT, consultados a las ${p2(t.getHours())}:${p2(t.getMinutes())}. Antes de salir, mira también el ${dgt}.`;
+  }
+  /* aludes */
+  const A = EXTRA?.aludes;
+  const own = x?.riesgo ? toNumLvl(x.riesgo) : null;
+  const lv = A?.nivel ?? own;
+  if (lv){
+    $('alud').innerHTML = `<div class="lv l${lv}" aria-hidden="true">${lv}</div><div><b>${lv} · ${ALUD[lv]}</b><p>${A?.resumen ? esc(A.resumen) : 'Nivel indicado en el parte de la estación.'}</p></div>`;
+    $('aludNote').innerHTML = A ? `Boletín de AEMET para el Pirineo aragonés${A.emitido ? ', emitido ' + esc(A.emitido) : ''}. <a href="${esc(A.url)}" target="_blank" rel="noopener">Ver el boletín completo</a>.` : `Según el ${src}.`;
+  } else {
+    $('alud').innerHTML = `<div class="lv l0" aria-hidden="true">–</div><div><b>Sin boletín</b><p>AEMET no ha publicado boletín de aludes para estos días.</p></div>`;
+    $('aludNote').innerHTML = '<a href="https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes" target="_blank" rel="noopener">Boletines de aludes de AEMET</a>.';
+  }
+}
+const toNumLvl = t => { const m = String(t).match(/[1-5]/); return m ? +m[0] : null; };
+/* cuándo se comprobó el estado de una estación */
+const estadoCuando = id => PARTE[id]?.emitido ? `Parte oficial: ${PARTE[id].emitido.replace(/^a las /, '')}` : `Estado del ${ESTADO_FECHA}`;
+
 /* ---- vistas ---- */
 const icon = (k, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#w-${k}"/></svg>`;
 const tdeg = v => v == null ? '–' : `${fmt(v)}°`;
@@ -811,7 +941,7 @@ function rankRows(list){
 }
 function shutRows(list){
   if (!list.length) return '';
-  return `<li class="rank-sub">Cerradas el ${ESTADO_FECHA}: su nota es solo meteorológica y no entran en la recomendación.</li>` + list.map(x => `<li class="closed"><a href="#${x.id}"><span class="n">·</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">Nota solo por el tiempo previsto.</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`).join('');
+  return `<li class="rank-sub">Cerradas según los partes oficiales: su nota es solo meteorológica y no entran en la recomendación.</li>` + list.map(x => `<li class="closed"><a href="#${x.id}"><span class="n">·</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">Nota solo por el tiempo previsto.</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`).join('');
 }
 function renderHome(){
   const SHORT = {hoy:'Hoy', man:'Mañana', pas:'Pasado', tres:'3 días'};
@@ -826,7 +956,7 @@ function renderHome(){
     const failed = Object.keys(FAIL).length === ST.length, loaded = all.length > 0;
     $('pickName').textContent = failed ? 'Sin datos' : loaded ? 'Ninguna abierta' : 'Calculando…'; $('pickName').href = '#inicio';
     ['pickScore','pickAlt','pickBars','rank','high'].forEach(i => $(i).innerHTML = '');
-    $('pickWhy').textContent = loaded ? `Según el estado del ${ESTADO_FECHA}, ninguna estación del Pirineo aragonés está abierta. Abajo tienes la nota meteorológica de cada una.` : '';
+    $('pickWhy').textContent = loaded ? `Según los partes oficiales, ninguna estación del Pirineo aragonés está abierta. Abajo tienes la nota meteorológica de cada una.` : '';
     $('pickGo').hidden = true;
     if (loaded) $('rank').innerHTML = shutRows(shut);
   } else {
@@ -839,7 +969,7 @@ function renderHome(){
     why += r.pos.length ? `: ${joinY(r.pos)}` : '';
     why += r.neg.length ? `${r.pos.length ? ', aunque con' : ', aunque con'} ${joinY(r.neg)}.` : '.';
     $('pickWhy').textContent = why;
-    $('pickAlt').textContent = [rs.length === 1 ? `Es la única estación abierta según el estado del ${ESTADO_FECHA}.` : '', second && best.total - second.total < 0.3 ? `Muy igualada con ${st(second.id).n} (${f1(second.total)}).` : '', best.missing.length ? `Sin dato de ${joinY(best.missing)}: no cuenta en la nota.` : ''].filter(Boolean).join(' ');
+    $('pickAlt').textContent = [rs.length === 1 ? 'Es la única estación abierta según los partes oficiales.' : '', second && best.total - second.total < 0.3 ? `Muy igualada con ${st(second.id).n} (${f1(second.total)}).` : '', best.missing.length ? `Sin dato de ${joinY(best.missing)}: no cuenta en la nota.` : ''].filter(Boolean).join(' ');
     $('pickBars').innerHTML = FACT.map(([k, l]) => `<div><dt>${l}</dt>${best.f[k] == null ? '<dd class="na">sin dato</dd>' : `<dd title="${f1(best.f[k])} de 10"><i style="width:${best.f[k] * 10}%"></i></dd>`}</div>`).join('');
     $('pickGo').hidden = false; $('pickGo').href = '#' + s.id; $('pickGo').textContent = `Ver la previsión de ${s.n}`;
     $('rank').innerHTML = rankRows(rs) + shutRows(shut);
@@ -873,9 +1003,11 @@ function renderStation(){
   if (s.logo){ if (lg.dataset.src !== s.logo){ lg.dataset.src = s.logo; lg.onerror = () => { lg.hidden = true; }; lg.src = s.logo; } lg.alt = `Logotipo de ${s.n}`; lg.classList.toggle('tile', !!s.tile); lg.hidden = false; } else { lg.hidden = true; lg.dataset.src = ''; }
   renderCams(s);
   $('stState').className = 'state-b big ' + (ESTADO[s.id] ? 'on' : 'off');
-  $('stState').innerHTML = (ESTADO[s.id] ? 'Abierta' : 'Cerrada') + `<small>Estado del ${ESTADO_FECHA}</small>`;
+  $('stState').innerHTML = (ESTADO[s.id] ? 'Abierta' : 'Cerrada') + `<small>${esc(estadoCuando(s.id))}</small>`;
+  renderParte(s);
   const nw = NOTICIAS[s.id] || [];
   $('newsSub').textContent = nw.length ? `${nw.length} titulares recientes` : '';
+  if (EXTRA?.noticiasFecha) $('newsNote').textContent = `Titulares de medios y de las propias estaciones, recopilados el ${EXTRA.noticiasFecha}. Cada uno enlaza a la noticia original.`;
   $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   $('stScore').hidden = !(sr && sr.total != null) || !ESTADO[s.id]; /* cerrada: no se puede esquiar, así que no se da nota */
@@ -998,6 +1130,7 @@ $('fcScroll').addEventListener('scroll', pagerState, {passive: true});
 window.addEventListener('resize', pagerState);
 window.addEventListener('hashchange', route);
 route();
+loadLive().then(() => render()).catch(() => {});
 Promise.allSettled(ST.map(load)).then(res => {
   const bad = res.filter(r => r.status === 'rejected').length, now = new Date();
   $('upd').textContent = bad === ST.length
