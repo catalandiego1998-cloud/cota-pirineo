@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cota Pirineo</title>
+<meta name="description" content="Previsión de nieve a 15 días por cotas para Astún, Candanchú, Formigal, Panticosa y Cerler, con el tiempo de mañana, tarde y noche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · idea: "the mountain read in three altitudes: every screen is ordered by cota, as the logo cuts the peak at the snow line" · vibe: "alpine, clear, calm, precise, premium" · redesign: full
+ * paper: light cool white · accent: glacier blue for snow, one warm signal for sun and strong wind · faces: Rethink Sans display, Onest body · hero: the station head with its altitude stack
+ * nav: wordmark and the five stations · signature: the altitude stack, alta, media and base set as three levels with their snow · states: loading, error, full
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 · colour by request: navy and ice blue are the owner's brief, not a category pick */
+/* Hallmark · answered F4 · the stack is a toggle group: the pressed state marks the selected cota, there is no primary button on the page */
+/* Hallmark · answered F7 · rounded ends on the factor meters and the period switcher's track are part of the control family, not boxes */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a forecast list could belong to any weather site; the altitude stack and the cota-cut logo carry the one idea only this product has */
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.5rem; --text-4xl: 3.5rem;
+  --dur-micro: 120ms; --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1120px; --gutter: 40px; --radius: 16px; --radius-s: 10px;
+  --color-bg: oklch(98.4% 0.006 235); --color-surface: oklch(100% 0 0);
+  --color-ice: oklch(95.5% 0.022 232); --color-ice-2: oklch(89% 0.045 232); --color-ice-3: oklch(80% 0.07 235);
+  --color-navy: oklch(25% 0.065 258); --color-navy-2: oklch(35% 0.075 256); --color-muted: oklch(49% 0.03 252);
+  --color-line: oklch(91% 0.014 240); --color-on-navy: oklch(97% 0.01 235); --color-on-navy-2: oklch(82% 0.04 240);
+  --color-snow: oklch(52% 0.16 250); --color-rain: oklch(53% 0.08 200); --color-sun: oklch(80% 0.14 78); --color-warn: oklch(55% 0.17 42);
+  --color-focus: oklch(55% 0.17 250);
+  --color-open: oklch(45% 0.12 155); --color-open-bg: oklch(94% 0.05 155);
+  --color-veil: oklch(25% 0.065 258 / 0.82); --color-veil-2: oklch(25% 0.065 258 / 0.35);
+  --color-navy-3: oklch(40% 0.08 256); --color-navy-4: oklch(44% 0.08 256); --color-on-navy-line: oklch(100% 0 0 / 0.12);
+  --font-display: "Rethink Sans", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-ice-3) var(--color-bg); }
+body { margin: 0; background: var(--color-bg); color: var(--color-navy); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-ice-2); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+svg { display: block; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.muted { color: var(--color-muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+
+/* top bar */
+.bar { border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
+.bar .wrap { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
+.brand { display: flex; align-items: center; gap: var(--space-xs); text-decoration: none; flex: none; min-height: 44px; }
+.brand svg { width: 30px; height: 30px; }
+.brand span { font: 800 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; }
+.brand span b { font-weight: 500; }
+.stations { display: flex; gap: var(--space-2xs); overflow-x: auto; margin-left: auto; scrollbar-width: none; }
+.stations a { flex: none; display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm); border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--color-muted); transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+.stations a:hover { color: var(--color-navy); background: var(--color-ice); }
+.stations a:active { background: var(--color-ice-2); }
+.stations a[aria-current="page"] { color: var(--color-navy); background: var(--color-ice); font-weight: 600; }
+@media (max-width: 52rem) { .bar .wrap { flex-wrap: wrap; gap: 0; padding-block: var(--space-xs) 0; } .stations { margin-left: calc(var(--space-sm) * -1); width: calc(100% + var(--space-sm)); padding-bottom: var(--space-xs); } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <path d="M16 3 L30 28 H2 Z" style="fill:var(--color-navy)"/>
+    <path d="M16 3 L23.3 16 H8.7 Z" style="fill:var(--color-ice-2)"/>
+    <path d="M5 16 H27" style="stroke:var(--color-surface);stroke-width:1.6"/>
+  </symbol>
+  <symbol id="w-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" style="fill:var(--color-sun)"/><g style="stroke:var(--color-sun);stroke-width:3;stroke-linecap:round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g></symbol>
+  <symbol id="w-moon" viewBox="0 0 48 48"><path d="M30 8a16 16 0 1 0 10 25A13 13 0 0 1 30 8z" style="fill:var(--color-ice-3)"/></symbol>
+  <symbol id="w-cloud" viewBox="0 0 48 48"><path d="M14 36h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0-1 18z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/></symbol>
+  <symbol id="w-over" viewBox="0 0 48 48"><path d="M20 26h19a7 7 0 0 0 0-14 10 10 0 0 0-19 1" style="fill:var(--color-ice-3);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/><path d="M12 38h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0-1 18z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/></symbol>
+  <symbol id="w-part" viewBox="0 0 48 48"><circle cx="18" cy="17" r="8" style="fill:var(--color-sun)"/><g style="stroke:var(--color-sun);stroke-width:3;stroke-linecap:round"><path d="M18 3v3M4 17h3M8 7l2 2M28 7l-2 2"/></g><path d="M16 39h19a7.5 7.5 0 0 0 1-15 10 10 0 0 0-19-2 8 8 0 0 0-1 17z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/></symbol>
+  <symbol id="w-partn" viewBox="0 0 48 48"><path d="M22 6a11 11 0 1 0 7 17 9 9 0 0 1-7-17z" style="fill:var(--color-ice-3)"/><path d="M16 39h19a7.5 7.5 0 0 0 1-15 10 10 0 0 0-19-2 8 8 0 0 0-1 17z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/></symbol>
+  <symbol id="w-fog" viewBox="0 0 48 48"><path d="M14 26h21a7 7 0 0 0 0-14 10 10 0 0 0-19 1 6.5 6.5 0 0 0-2 13z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/><g style="stroke:var(--color-muted);stroke-width:3;stroke-linecap:round"><path d="M8 33h32M12 40h24"/></g></symbol>
+  <symbol id="w-snow" viewBox="0 0 48 48"><path d="M14 28h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0-1 18z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/><g style="fill:var(--color-snow)"><circle cx="16" cy="35" r="2.4"/><circle cx="24" cy="41" r="2.4"/><circle cx="32" cy="35" r="2.4"/><circle cx="20" cy="44" r="1.8"/><circle cx="29" cy="44" r="1.8"/></g></symbol>
+  <symbol id="w-rain" viewBox="0 0 48 48"><path d="M14 28h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0-1 18z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/><g style="stroke:var(--color-rain);stroke-width:3;stroke-linecap:round"><path d="M17 33l-2 6M25 33l-2 6M33 33l-2 6"/></g></symbol>
+  <symbol id="w-sleet" viewBox="0 0 48 48"><path d="M14 28h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0-1 18z" style="fill:var(--color-ice-2);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/><g style="stroke:var(--color-rain);stroke-width:3;stroke-linecap:round"><path d="M17 33l-2 6M31 33l-2 6"/></g><circle cx="24" cy="38" r="2.4" style="fill:var(--color-snow)"/></symbol>
+  <symbol id="w-storm" viewBox="0 0 48 48"><path d="M14 28h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0-1 18z" style="fill:var(--color-ice-3);stroke:var(--color-navy-2);stroke-width:2;stroke-linejoin:round"/><path d="M25 26l-6 10h5l-2 8 8-11h-5l3-7z" style="fill:var(--color-sun)"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Cota Pirineo, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></a>
+    <nav class="stations" id="nav" aria-label="Estaciones"></nav>
+  </div>
+</header>
+
+<style>
+.pick { position: relative; background: var(--color-navy); color: var(--color-on-navy); overflow: hidden; isolation: isolate; }
+.pick-media { position: absolute; inset: 0 0 0 38%; z-index: -1; }
+.pick-media img, .st-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick-media::after, .st-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-veil) 38%, var(--color-veil-2) 100%); }
+.media-off img { display: none; }
+.credit { position: absolute; right: var(--space-sm); bottom: var(--space-xs); z-index: 1; font-size: var(--text-xs); color: var(--color-on-navy-2); }
+.credit a { color: inherit; }
+.pick-in { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-md); max-width: var(--container); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-on-navy-line); border-radius: 999px; justify-self: start; }
+.seg button { appearance: none; border: 0; background: none; color: var(--color-on-navy); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font-weight: 500; cursor: pointer; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+.seg button:hover { background: var(--color-on-navy-line); }
+.seg button:active { background: var(--color-navy-3); }
+.seg button:disabled { opacity: 0.55; cursor: not-allowed; }
+.seg button[aria-pressed="true"] { background: var(--color-ice); color: var(--color-navy); }
+.seg button:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 2px; }
+.pick .intro { font: 500 var(--text-lg)/1.4 var(--font-body); letter-spacing: 0; color: var(--color-on-navy); max-width: 46ch; padding-bottom: var(--space-xs); }
+.pick .pick-q { font: 700 var(--text-xl)/1.2 var(--font-display); color: var(--color-on-navy-2); margin-top: var(--space-md); letter-spacing: -0.01em; max-width: none; }
+.pick-name { font: 800 clamp(3.25rem, 11vw, 7.5rem)/0.92 var(--font-display); letter-spacing: -0.04em; color: var(--color-on-navy); text-decoration: none; max-width: 10ch; }
+.pick-name:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.pick-row { display: grid; grid-template-columns: auto minmax(0, 38rem); gap: var(--space-md) var(--space-xl); align-items: start; }
+.pick-score { display: grid; justify-items: start; }
+.pick-score b { font: 800 clamp(3rem, 7vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.03em; color: var(--color-ice-2); }
+.pick-score span { font-size: var(--text-sm); color: var(--color-on-navy-2); }
+.pick-why { font-size: var(--text-xl); line-height: 1.4; max-width: 34ch; }
+.pick-alt { font-size: var(--text-sm); color: var(--color-on-navy-2); margin-top: var(--space-xs); }
+.bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); max-width: 40rem; margin: 0; }
+.bars div { display: grid; gap: var(--space-2xs); }
+.bars dt { font-size: var(--text-xs); color: var(--color-on-navy-2); }
+.bars dd { margin: 0; height: 6px; border-radius: 999px; background: var(--color-on-navy-line); overflow: hidden; }
+.bars dd i { display: block; height: 100%; background: var(--color-ice-2); border-radius: 999px; }
+.bars dd.na { background: none; height: auto; font-size: var(--text-xs); color: var(--color-on-navy-2); }
+.pick-go { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: 999px; background: var(--color-ice); color: var(--color-navy); font-weight: 600; text-decoration: none; transition: background-color var(--dur-micro) ease; }
+.pick-go:hover { background: var(--color-surface); }
+.pick-go:active { background: var(--color-ice-2); }
+.pick-go:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 3px; }
+.upd { font-size: var(--text-sm); color: var(--color-on-navy-2); }
+.upd.err { color: var(--color-sun); }
+@media (max-width: 52rem) {
+  .pick-media { position: relative; inset: auto; height: 220px; z-index: 0; }
+  .pick-media::after { background: linear-gradient(180deg, var(--color-veil-2) 0%, var(--color-navy) 100%); }
+  .pick-in { padding-block: var(--space-lg) var(--space-xl); }
+  .pick-row { grid-template-columns: minmax(0, 1fr); }
+  .bars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.blk { padding-block: var(--space-2xl) 0; }
+.state-b { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; font: 600 var(--text-xs)/1.4 var(--font-body); white-space: nowrap; vertical-align: middle; }
+.state-b.on { background: var(--color-open-bg); color: var(--color-open); }
+.state-b.off { background: var(--color-ice); color: var(--color-muted); }
+.rank li.closed .n, .rank li.closed .nm, .rank li.closed .sc b { color: var(--color-muted); }
+.rank li.closed .meter i { background: var(--color-ice-3); }
+.rank-sub { font-size: var(--text-sm); color: var(--color-muted); padding: var(--space-md) 0 var(--space-xs); }
+.blk-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 2px solid var(--color-navy); }
+.blk-h h2 { font-size: var(--text-2xl); }
+.blk-h p { font-size: var(--text-sm); color: var(--color-muted); }
+.rank { list-style: none; margin: 0; padding: 0; }
+.rank a { display: grid; grid-template-columns: 3.5rem minmax(9rem, 1fr) minmax(0, 2.2fr) 4.5rem; gap: var(--space-md); align-items: center; min-height: 72px; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-line); text-decoration: none; transition: background-color var(--dur-micro) ease; }
+.rank a:hover { background: var(--color-ice); }
+.rank a:active { background: var(--color-ice-2); }
+.rank a:focus-visible { outline-offset: -2px; }
+.rank .n { font: 800 var(--text-3xl)/1 var(--font-display); color: var(--color-ice-3); text-align: center; }
+.rank li:first-child .n { color: var(--color-snow); }
+.rank .nm { font: 700 var(--text-xl)/1.1 var(--font-display); }
+.rank .why { font-size: var(--text-sm); color: var(--color-navy-2); }
+.rank .sc { display: grid; justify-items: end; gap: var(--space-2xs); }
+.rank .sc b { font: 700 var(--text-xl)/1 var(--font-display); }
+.rank .meter { width: 100%; height: 4px; background: var(--color-line); border-radius: 999px; overflow: hidden; }
+.rank .meter i { display: block; height: 100%; background: var(--color-snow); }
+@media (max-width: 40rem) { .rank a { grid-template-columns: 2.5rem minmax(0, 1fr) 3.5rem; } .rank .why { grid-column: 2 / -1; grid-row: 2; } .rank .n { font-size: var(--text-2xl); grid-row: span 2; } }
+
+.high { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.high a { display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; text-decoration: none; transition: background-color var(--dur-micro) ease; }
+.high a + a { border-left: 1px solid var(--color-line); padding-left: var(--space-lg); }
+.high a:hover { background: var(--color-ice); }
+.high a:active { background: var(--color-ice-2); }
+.high .k { font-size: var(--text-sm); color: var(--color-muted); }
+.high .v { font: 800 var(--text-3xl)/1.05 var(--font-display); letter-spacing: -0.02em; }
+.high .d { font-size: var(--text-sm); color: var(--color-navy-2); }
+@media (max-width: 40rem) { .high { grid-template-columns: minmax(0, 1fr); } .high a + a { border-left: 0; border-top: 1px solid var(--color-line); padding-left: 0; } }
+
+.list { border-bottom: 1px solid var(--color-line); }
+.srow { display: grid; grid-template-columns: minmax(10rem, 1.1fr) minmax(0, 2fr) minmax(15rem, 1.3fr); gap: var(--space-lg); align-items: center; padding: var(--space-md) 0; text-decoration: none; border-top: 1px solid var(--color-line); transition: background-color var(--dur-micro) ease; }
+.list .srow:first-child { border-top: 0; }
+.srow:hover { background: var(--color-ice); }
+.srow:active { background: var(--color-ice-2); }
+.srow:focus-visible { outline-offset: -2px; }
+.srow h3 { font-size: var(--text-xl); }
+.srow .valley { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+.srow .say { font-size: var(--text-md); color: var(--color-navy-2); }
+.mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); text-align: center; }
+.mini div { display: grid; justify-items: center; gap: var(--space-3xs); font-size: var(--text-sm); }
+.mini svg { width: 32px; height: 32px; }
+.mini .lbl { color: var(--color-muted); font-size: var(--text-xs); }
+.mini .t { font-weight: 600; }
+.amt { font-size: var(--text-xs); font-weight: 600; white-space: nowrap; min-height: 1.2em; }
+.amt.sn { color: var(--color-snow); } .amt.rn { color: var(--color-rain); }
+@media (max-width: 52rem) { .srow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .srow .say { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 40rem) { .srow { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .srow .say { grid-row: auto; } }
+
+.how { margin-top: var(--space-2xl); border-top: 1px solid var(--color-line); padding-top: var(--space-md); }
+.how summary { cursor: pointer; font: 700 var(--text-lg)/1.3 var(--font-display); min-height: 44px; display: flex; align-items: center; }
+.how summary:focus-visible { outline-offset: 4px; }
+.how div { display: grid; gap: var(--space-sm); max-width: 68ch; color: var(--color-navy-2); padding-bottom: var(--space-md); }
+</style>
+<main id="view-home">
+  <section class="pick" aria-labelledby="pickTitle">
+    <div class="pick-media" id="pickMedia"><img id="pickImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"><span class="credit" id="pickCredit"></span></div>
+    <div class="wrap pick-in">
+      <h1 class="intro">Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés.</h1>
+      <div class="seg" id="seg" role="group" aria-label="Cuándo quieres esquiar"></div>
+      <h2 class="pick-q" id="pickTitle">¿Dónde esquiar?</h2>
+      <a class="pick-name" id="pickName" href="#inicio">Calculando…</a>
+      <div class="pick-row">
+        <div class="pick-score" id="pickScore"></div>
+        <div><p class="pick-why" id="pickWhy" aria-live="polite"></p><p class="pick-alt" id="pickAlt"></p></div>
+      </div>
+      <dl class="bars" id="pickBars"></dl>
+      <a class="pick-go" id="pickGo" href="#inicio" hidden>Ver la previsión</a>
+      <p class="upd" id="upd" aria-live="polite">Cargando la previsión</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="blk" aria-labelledby="rankH">
+      <div class="blk-h"><h2 id="rankH">Clasificación</h2><p id="rankWhen"></p></div>
+      <ol class="rank" id="rank"></ol>
+    </section>
+    <section class="blk" aria-labelledby="highH">
+      <div class="blk-h"><h2 id="highH">Lo más destacado</h2><p id="highWhen"></p></div>
+      <div class="high" id="high"></div>
+    </section>
+    <section class="blk" aria-labelledby="todayTitle">
+      <div class="blk-h"><h2 id="todayTitle">Hoy en las estaciones</h2><p id="homeNote">Mañana, tarde y noche en la zona media</p></div>
+      <div class="list" id="homeList"></div>
+    </section>
+    <details class="how">
+      <summary>Cómo se calcula la nota</summary>
+      <div>
+        <p>Cada estación recibe una nota de 0 a 10 para las horas de esquí, de 7 a 19 h, a partir de cinco factores calculados con la previsión de sus cotas. La nieve nueva pesa un 30 %: cuenta la de la noche anterior y la del día, en cota alta y zona media, y 20 cm o más dan la máxima puntuación. El viento pesa un 20 %, con la racha máxima en cota alta: hasta 30 km/h no resta y a partir de 80 km/h puntúa cero. La visibilidad pesa otro 20 %, con la nubosidad y las horas de niebla en zona media.</p>
+        <p>La lluvia pesa un 15 %: cada milímetro en zona media resta, y la de la base cuenta la mitad. La temperatura pesa el 15 % restante, con la sensación térmica en zona media: lo ideal está entre −12 y −2 °C. Si falta algún dato, ese factor se deja fuera y los demás se reparten su peso, sin premiar ni castigar a la estación. Para los próximos tres días se hace la media de las tres notas.</p>
+        <p>Es una nota orientativa basada solo en la previsión meteorológica: no conoce el estado de las pistas, los remontes abiertos ni el espesor de nieve real.</p>
+      </div>
+    </details>
+  </div>
+</main>
+
+<style>
+.st-head { position: relative; background: var(--color-navy); color: var(--color-on-navy); overflow: hidden; isolation: isolate; }
+.st-media { position: absolute; inset: 0; z-index: -1; }
+.st-media::after { background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-veil) 45%, var(--color-veil-2) 100%); }
+@media (max-width: 52rem) { .st-media::after { background: var(--color-veil); } }
+.st-logo { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; margin: var(--space-xs) 0 var(--space-sm); }
+.st-logo[hidden] { display: none; }
+.st-logo.tile { height: 76px; max-width: 240px; background: var(--color-surface); padding: var(--space-2xs); border-radius: var(--radius-s); }
+.st-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
+.chip { display: inline-flex; align-items: baseline; gap: var(--space-xs); padding: var(--space-xs) var(--space-md); border-radius: 999px; background: var(--color-on-navy-line); font-size: var(--text-sm); }
+.chip b { font: 700 var(--text-lg)/1 var(--font-display); color: var(--color-ice-2); }
+.cam { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border-radius: 999px; border: 1px solid var(--color-on-navy-2); color: var(--color-on-navy); text-decoration: none; font-weight: 500; font-size: var(--text-sm); transition: background-color var(--dur-micro) ease; }
+.cam:hover { background: var(--color-on-navy-line); }
+.cam:active { background: var(--color-navy-3); }
+.cam:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 2px; }
+.cam svg { width: 18px; height: 18px; }
+.cam path, .cam circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.st-head .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-xl); align-items: center; }
+.back { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-on-navy-2); text-decoration: none; font-size: var(--text-sm); }
+.back:hover { color: var(--color-on-navy); text-decoration: underline; }
+.st-head h1 { font-size: clamp(var(--text-3xl), 6vw, 4.25rem); }
+.st-head .valley { color: var(--color-on-navy-2); margin-top: var(--space-xs); font-size: var(--text-lg); }
+.say-list { margin-top: var(--space-lg); display: grid; gap: var(--space-xs); max-width: 52ch; }
+.say-list p { font-size: var(--text-lg); line-height: 1.45; }
+.say-when { font-size: var(--text-sm); color: var(--color-on-navy-2); }
+.stack { display: grid; border-radius: var(--radius); overflow: hidden; }
+.stack button { appearance: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); min-height: 64px; padding: var(--space-sm) var(--space-lg); border: 0; border-top: 1px solid var(--color-on-navy-line); background: var(--color-navy-2); color: var(--color-on-navy); text-align: left; cursor: pointer; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+.stack button:first-child { border-top: 0; }
+.stack button:hover { background: var(--color-navy-3); }
+.stack button:active { background: var(--color-navy-4); }
+.stack button:disabled { opacity: 0.55; cursor: not-allowed; }
+.stack button[aria-pressed="true"] { background: var(--color-ice); color: var(--color-navy); }
+.stack button:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: -4px; }
+.stack .lv { font: 700 var(--text-lg)/1.1 var(--font-display); }
+.stack .alt { font-size: var(--text-sm); opacity: .8; }
+.stack .cm { font: 700 var(--text-xl)/1 var(--font-display); text-align: right; white-space: nowrap; }
+.stack .cm small { display: block; font: 400 var(--text-xs)/1.3 var(--font-body); opacity: .8; margin-top: var(--space-2xs); }
+.stack-cap { font-size: var(--text-sm); color: var(--color-on-navy-2); margin-top: var(--space-xs); }
+@media (max-width: 52rem) { .st-head .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+@media (max-width: 40rem) { .stack button { padding: var(--space-sm) var(--space-md); } }
+</style>
+<div id="view-st" hidden>
+  <section class="st-head" aria-labelledby="stName">
+    <div class="st-media" id="stMedia"><img id="stImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"><span class="credit" id="stCredit"></span></div>
+    <div class="wrap">
+      <div>
+        <a class="back" href="#inicio">Todas las estaciones</a>
+        <img class="st-logo" id="stLogo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+        <h1 id="stName">Estación</h1>
+        <p class="valley" id="stValley"></p>
+        <div class="say-list" id="say" aria-live="polite"></div>
+        <div class="st-tools"><span class="state-b" id="stState"></span><span class="chip" id="stScore" hidden></span><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a></div>
+      </div>
+      <div>
+        <div class="stack" id="stack" role="group" aria-label="Cota"></div>
+        <p class="stack-cap">Elige una cota para ver su previsión. Cifras: nieve prevista en las próximas 72 horas.</p>
+      </div>
+    </div>
+  </section>
+
+<style>
+.sec { padding-block: var(--space-xl) 0; }
+.sec-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs) var(--space-lg); margin-bottom: var(--space-md); }
+.sec-h h2 { font-size: var(--text-2xl); }
+.sec-h p { font-size: var(--text-sm); color: var(--color-muted); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.facts div { padding: var(--space-md) 0; border-top: 2px solid var(--color-navy); }
+.facts b { display: block; font: 700 var(--text-2xl)/1.1 var(--font-display); white-space: nowrap; }
+.facts b.soft { font-size: var(--text-lg); color: var(--color-muted); padding-block: var(--space-2xs); }
+.facts span { font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 40rem) { .facts { grid-template-columns: minmax(0, 1fr); gap: 0; } .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding: var(--space-sm) 0; border-top-width: 1px; } .facts div:first-child { border-top-width: 2px; } }
+
+.pager { display: flex; gap: var(--space-xs); }
+.pager button { appearance: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface); cursor: pointer; transition: background-color var(--dur-micro) ease; }
+.pager button:hover { background: var(--color-ice); }
+.pager button:active { background: var(--color-ice-2); }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pager svg { width: 18px; height: 18px; }
+.pager path { stroke: var(--color-navy); }
+</style>
+  <main class="wrap">
+    <section class="sec" aria-label="Resumen">
+      <div class="facts" id="facts"></div>
+    </section>
+<style>
+.cams { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 32%); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
+.cams figure { margin: 0; scroll-snap-align: start; }
+.cams .ph { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-s); overflow: hidden; background: var(--color-ice); }
+.cams img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cams .off { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-md); text-align: center; font-size: var(--text-sm); color: var(--color-muted); }
+.cams figcaption { display: flex; justify-content: space-between; gap: var(--space-sm); padding-top: var(--space-xs); font-size: var(--text-sm); }
+.cams figcaption b { font-weight: 600; }
+.cams figcaption span { color: var(--color-muted); }
+.cam-note { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-xs); }
+.cam-note a { color: var(--color-navy-2); }
+@media (max-width: 40rem) { .cams { grid-auto-columns: 82%; } }
+</style>
+    <section class="sec" aria-labelledby="camH">
+      <div class="sec-h"><h2 id="camH">Webcams en directo</h2><p id="camWhen"></p></div>
+      <div class="cams" id="cams"></div>
+      <p class="cam-note" id="camNote"></p>
+    </section>
+
+<style>
+.fc-box { --lab: 9.5rem; --col: 76px; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); overflow: hidden; }
+.fc-scroll { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--lab); scrollbar-width: thin; }
+.fc { border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); }
+.fc th, .fc td { padding: 0; text-align: center; vertical-align: middle; min-width: var(--col); width: var(--col); }
+.fc .lab { position: sticky; left: 0; z-index: 3; min-width: var(--lab); width: var(--lab); text-align: left; padding: 0 var(--space-md); background: var(--color-surface); color: var(--color-muted); font-weight: 500; border-right: 1px solid var(--color-line); box-shadow: 6px 0 12px -10px var(--color-ice-3); }
+.fc .lab small { display: block; font-size: var(--text-xs); font-weight: 400; }
+.fc tr + tr > * { border-top: 1px solid var(--color-line); }
+.fc .d0 { border-left: 2px solid var(--color-ice-2); }
+.fc td.nt, .fc th.nt { background: var(--color-bg); }
+.fc .far { opacity: .72; }
+.dh { scroll-snap-align: start; padding: 0 !important; }
+.dh button { appearance: none; width: 100%; min-height: 64px; display: grid; justify-items: start; align-content: center; gap: var(--space-3xs); padding: var(--space-xs) var(--space-sm); border: 0; background: none; text-align: left; cursor: pointer; transition: background-color var(--dur-micro) ease; }
+.dh button:hover { background: var(--color-ice); }
+.dh button:active { background: var(--color-ice-2); }
+.dh button[aria-pressed="true"] { background: var(--color-navy); color: var(--color-on-navy); }
+.dh button[aria-pressed="true"] .dd, .dh button[aria-pressed="true"] .tag { color: var(--color-on-navy-2); }
+.dh button:focus-visible { outline-offset: -3px; }
+.dh .dn { font: 700 var(--text-md)/1.1 var(--font-display); }
+.dh .dd { font-size: var(--text-xs); color: var(--color-muted); }
+.dh .tot { font: 700 var(--text-xs)/1 var(--font-body); color: var(--color-snow); background: var(--color-ice); padding: var(--space-2xs) var(--space-xs); border-radius: 999px; }
+.dh button[aria-pressed="true"] .tot { background: var(--color-surface); }
+.dh .tag { font-size: var(--text-xs); color: var(--color-muted); }
+.frl { height: 30px; font-size: var(--text-xs); color: var(--color-muted); font-weight: 500; }
+.sky { height: 76px; }
+.sky svg { width: 34px; height: 34px; margin: 0 auto var(--space-2xs); }
+.sky span { display: block; font-size: 11px; line-height: 1.15; color: var(--color-navy-2); padding-inline: var(--space-2xs); }
+.snowc { height: 92px; vertical-align: bottom !important; padding-bottom: var(--space-xs) !important; }
+.snowc .v { display: block; font-weight: 700; color: var(--color-snow); font-size: var(--text-sm); margin-bottom: var(--space-2xs); }
+.snowc .b { display: block; width: 26px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--color-snow); min-height: 2px; }
+.snowc.zero .b { background: var(--color-line); }
+.rainc { height: 40px; font-weight: 600; color: var(--color-rain); }
+.dash { color: var(--color-ice-3); font-weight: 400; }
+.tmp { height: 44px; }
+.tmp span { display: inline-block; min-width: 44px; padding: var(--space-2xs) var(--space-xs); border-radius: 999px; font-weight: 700; color: var(--color-navy); }
+.tmp.feel span { font-weight: 600; }
+.wnd { height: 56px; }
+.wnd svg { width: 18px; height: 18px; margin: 0 auto var(--space-3xs); }
+.wnd path { fill: var(--color-navy-2); }
+.wnd b { font-weight: 600; }
+.wnd.hi b { color: var(--color-warn); } .wnd.hi path { fill: var(--color-warn); }
+.cnc { height: 40px; font-weight: 500; }
+.fc-state { padding: var(--space-xl) var(--space-lg); color: var(--color-muted); }
+.fc-state.err { color: var(--color-warn); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding: var(--space-sm) var(--space-md); border-top: 1px solid var(--color-line); font-size: var(--text-xs); color: var(--color-muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: var(--space-2xs); vertical-align: -2px; border: 1px solid var(--color-line); }
+
+.daytxt { margin-top: var(--space-md); padding: var(--space-lg); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); display: grid; gap: var(--space-sm); }
+.daytxt[hidden] { display: none; }
+.daytxt h3 { font-size: var(--text-xl); }
+.daytxt p { color: var(--color-navy-2); max-width: 70ch; }
+.dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-xs) var(--space-lg); margin: 0; }
+.dl div { display: flex; justify-content: space-between; gap: var(--space-sm); border-top: 1px solid var(--color-line); padding-top: var(--space-xs); font-size: var(--text-sm); }
+.dl dt { color: var(--color-muted); } .dl dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.dl dd.warn { color: var(--color-warn); }
+@media (max-width: 40rem) { .fc-box { --lab: 5.75rem; --col: 60px; } .fc .lab { padding: 0 var(--space-xs); font-size: var(--text-xs); } .sky span { font-size: 10px; } .daytxt { padding: var(--space-md); } }
+</style>
+    <section class="sec" aria-labelledby="daysH">
+      <div class="sec-h">
+        <div><h2 id="daysH">Próximos 15 días</h2><p id="daysCota"></p></div>
+        <div class="pager"><button type="button" id="prev" aria-label="Días anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="next" aria-label="Días siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      </div>
+      <div class="fc-box">
+        <div class="fc-scroll" id="fcScroll" tabindex="0" aria-label="Tabla de previsión, desplázala para ver más días"><table class="fc" id="fc"></table></div>
+        <div class="legend"><span><i style="background:var(--color-surface)"></i>Mañana 7 a 13 h y tarde 13 a 19 h</span><span><i style="background:var(--color-bg)"></i>Noche, de 19 a 7 h</span><span>Desde el día 8, previsión orientativa</span></div>
+      </div>
+      <div class="daytxt" id="daytxt" aria-live="polite"></div>
+    </section>
+<style>
+.news { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-navy); }
+.news a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--space-md); align-items: baseline; padding: var(--space-md) 0; border-bottom: 1px solid var(--color-line); text-decoration: none; transition: background-color var(--dur-micro) ease; }
+.news a:hover { background: var(--color-ice); }
+.news a:active { background: var(--color-ice-2); }
+.news a:focus-visible { outline-offset: -2px; }
+.news time { font-size: var(--text-sm); color: var(--color-muted); }
+.news b { font: 600 var(--text-lg)/1.35 var(--font-body); }
+.news span { font-size: var(--text-sm); color: var(--color-muted); }
+.news-note { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-sm); }
+@media (max-width: 40rem) { .news a { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
+</style>
+    <section class="sec" aria-labelledby="newsH">
+      <div class="sec-h"><h2 id="newsH">Noticias</h2><p id="newsSub"></p></div>
+      <ul class="news" id="news"></ul>
+      <p class="news-note">Titulares de medios y de las propias estaciones, recopilados a mano el 9 de diciembre de 2026. Cada uno enlaza a la noticia original.</p>
+    </section>
+  </main>
+</div>
+
+<style>
+footer { margin-top: var(--space-3xl); border-top: 1px solid var(--color-line); background: var(--color-surface); }
+footer .wrap { padding-block: var(--space-xl); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+footer .brand { pointer-events: none; color: var(--color-navy); }
+footer p + p { margin-top: var(--space-xs); }
+footer a { color: var(--color-navy-2); }
+footer a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 40rem) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<footer>
+  <div class="wrap">
+    <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></div>
+    <div>
+      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
+      <p>Proyecto no comercial e independiente de las estaciones.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* Estado de apertura: comprobar en los partes oficiales y actualizar aquí (o automatizar al publicar) */
+const ESTADO_FECHA = '9 de diciembre';
+const ESTADO = {astun: false, candanchu: true, formigal: false, panticosa: false, cerler: false};
+const PARTE = {astun: 'https://astun.com/', candanchu: 'https://candanchu.com/', formigal: 'https://www.aramon.com/formigal-panticosa/partes/parteNieve?prevision=0', panticosa: 'https://www.aramon.com/formigal-panticosa/partes/parteNieve?prevision=0', cerler: 'https://www.aramon.com/'};
+const NOTICIAS = {
+  astun: [
+    ['2026-12-03', 'Astún para sus remontes unos días para preparar las pistas de cara al fin de semana', 'Nevasport', 'https://nevasport.com/noticias'],
+    ['2026-11-25', 'La gran novedad de la temporada: el telesilla Balsas desde Prado Blanco y el Sarrios Winter Lounge con actuaciones', 'I Love Ski', 'https://www.iloveski.org/es/2026/11/25/astun-novedades-2026-2027-telesilla-balsas/'],
+    ['2026-09-13', 'El telecabina entre Astún y Candanchú se retrasa al menos hasta la temporada 2027-2028', 'Nevasport', 'https://www.nevasport.com/noticias/art/69311/Nuevo-retraso-del-telecabina-Astun-Candanchu-Ademas-sera-algo-mas-caro/']
+  ],
+  candanchu: [
+    ['2026-12-03', 'Candanchú sigue abriendo pistas mientras Astún hace una pausa de unos días', 'Nevasport', 'https://nevasport.com/noticias'],
+    ['2026-12-02', 'Astún y Candanchú arrancan la temporada el 4 de diciembre con 51 km y 26 remontes', 'Moncloa.com', 'https://www.moncloa.com/2026/12/02/formigal-astun-apertura-3479149/'],
+    ['2026-09-13', 'El telecabina entre Candanchú y Astún no estará listo hasta la temporada 2027-2028', 'Nevasport', 'https://www.nevasport.com/noticias/art/69311/Nuevo-retraso-del-telecabina-Astun-Candanchu-Ademas-sera-algo-mas-caro/']
+  ],
+  formigal: [
+    ['2026-12-04', 'Aramón aplaza la apertura general de pistas de Formigal', 'Zaragozalá', 'https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/'],
+    ['2026-11-24', 'Nochevieja en Formigal: campanadas en directo desde el après-ski Marchica y sesión de Carlos Jean en Sarrios', 'Nevasport', 'https://www.nevasport.com/s/69804'],
+    ['2026-11-24', 'Descenso de antorchas en Formigal el 30 de diciembre a partir de las 18:30', 'Nevasport', 'https://www.nevasport.com/s/69804']
+  ],
+  panticosa: [
+    ['2026-12-04', 'Panticosa abre su telecabina durante el puente de diciembre', 'Zaragozalá', 'https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/'],
+    ['2026-12-02', 'Aramón presenta la temporada 2026-2027 tras nevadas de 45 a 65 cm en el valle de Tena', 'Moncloa.com', 'https://www.moncloa.com/2026/12/02/formigal-astun-apertura-3479149/']
+  ],
+  cerler: [
+    ['2026-12-04', 'Cerler prevé abrir sus pistas el sábado 5 de diciembre', 'Zaragozalá', 'https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/'],
+    ['2026-12-03', 'Cerler y Candanchú concentran la oferta de esquí en Aragón estos días', 'Nevasport', 'https://nevasport.com/noticias']
+  ]
+};
+const ST = [
+  {id:'astun', n:'Astún', v:'Valle del Aragón', lat:42.809, lon:-0.506, base:1658, alta:2300,
+    cam:'https://astun.com/webcams', foto:'Zaloa Etxaniz - 31654177534.jpg', autor:'Zaloa Etxaniz', lic:'CC BY-SA 2.0', logo:'data:image/webp;base64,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', tile:true, camBy:'Astún',
+    cams:[['Cima La Raca','https://astuncandanchu.com/camara/cimaraca.jpg'],['Truchas','https://astuncandanchu.com/camara/truchas.jpg'],['Prado Blanco','https://astuncandanchu.com/camara/pradoblanco.jpg'],['Águila','https://astuncandanchu.com/camara/aguila.jpg'],['Canal Roya','https://astuncandanchu.com/camara/canalroya.jpg']]},
+  {id:'candanchu', n:'Candanchú', v:'Valle del Aragón', lat:42.788, lon:-0.528, base:1530, alta:2400,
+    cam:'https://candanchu.com/es/webcams', foto:'Montanyas Candanchú 2.jpg', autor:'Willtron', lic:'CC BY-SA 4.0', logo:'https://candanchu.com/assets/logos/Horizontal_negativo.png', camBy:'Candanchú',
+    cams:[['Tuca Blanca','https://candanchu.com/api/webcam-foto?id=tuca-blanca'],['Cima Tortiellas','https://candanchu.com/api/webcam-foto?id=cima-tortiellas'],['Zapatilla','https://candanchu.com/api/webcam-foto?id=zapatilla'],['Pista Grande','https://candanchu.com/api/webcam-foto?id=pista-grande'],['Rinconada Sarrios','https://candanchu.com/api/webcam-foto?id=rinconada-sarrios']]},
+  {id:'formigal', n:'Formigal', v:'Valle de Tena', lat:42.775, lon:-0.372, base:1510, alta:2250,
+    cam:'https://www.aramon.com/formigal-panticosa/webcam-formigal-panticosa.html', foto:'El Solano, pista en Fornigal.jpg', autor:'Willtron', lic:'CC BY-SA 4.0', logo:'data:image/webp;base64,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', tile:true, camBy:'Aramón y feratel',
+    cams:[['Pico Royo','https://wtvhspt.feratel.com/hotspot/35/15021/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Formigal','https://wtvhspt.feratel.com/hotspot/35/15021/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Cantal','https://wtvpict.feratel.com/picture/38/15026.jpeg?&design=v3&c3=0'],['Anayet','https://wtvpict.feratel.com/picture/38/15021.jpeg?&design=v3&c3=0']]},
+  {id:'panticosa', n:'Panticosa', v:'Valle de Tena', lat:42.722, lon:-0.285, base:1150, alta:2220,
+    cam:'https://www.aramon.com/formigal-panticosa/webcam-formigal-panticosa.html', foto:'Aramón Panticosa Telecabina.jpg', autor:'Willtron', logo:'data:image/webp;base64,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', tile:true, camBy:'Aramón y feratel',
+    cams:[['Petrosos','https://wtvpict.feratel.com/picture/38/15024.jpeg?&design=v3&c3=0'],['Sabocos','https://wtvhspt.feratel.com/hotspot/35/15025/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign']]},
+  {id:'cerler', n:'Cerler', v:'Valle de Benasque', lat:42.575, lon:0.555, base:1500, alta:2630,
+    cam:'https://www.aramon.com/listado-de-webcams.html', foto:'Cerler, telesilla.jpg', autor:'total 13', lic:'CC BY 2.0', logo:'data:image/webp;base64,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', tile:true, camBy:'Aramón y feratel',
+    cams:[['Cota 2.000','https://wtvhspt.feratel.com/hotspot/35/15081/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Ampriu','https://wtvpict.feratel.com/picture/38/15080.jpeg?&design=v3&c3=0'],['Castanesa','https://wtvpict.feratel.com/picture/38/15082.jpeg?&design=v3&c3=0']]}
+];
+ST.forEach(s => s.media = Math.round((s.base + s.alta) / 2 / 10) * 10);
+const COTAS = [['alta','Cota alta'],['media','Zona media'],['base','Base']];
+const FR = [['m','Mañana'],['t','Tarde'],['n','Noche']];
+const DOW = ['dom','lun','mar','mié','jue','vie','sáb'];
+const DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DAYS = 15;
+const DATA = {}, FAIL = {};
+let view = 'inicio', cota = 'media', selDay = null;
+
+const $ = id => document.getElementById(id);
+const NF = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
+const fmt = n => NF.format(Math.round(n) || 0);
+const p2 = n => String(n).padStart(2, '0');
+const dkey = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const hkey = d => `${dkey(d)}T${p2(d.getHours())}:00`;
+const addDays = (s, n) => { const [y,m,d] = s.split('-').map(Number); return dkey(new Date(y, m-1, d+n)); };
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const st = id => ST.find(s => s.id === id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function url(s){
+  const p = new URLSearchParams({
+    latitude: [s.lat,s.lat,s.lat].join(','), longitude: [s.lon,s.lon,s.lon].join(','),
+    elevation: [s.alta,s.media,s.base].join(','),
+    hourly: 'temperature_2m,relative_humidity_2m,precipitation,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code',
+    past_days: '2', forecast_days: '16', timezone: 'Europe/Madrid'
+  });
+  return 'https://api.open-meteo.com/v1/forecast?' + p;
+}
+async function load(s){
+  try {
+    const r = await fetch(url(s));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const a = Array.isArray(j) ? j : [j];
+    if (a.length < 3 || !a[0].hourly) throw new Error('respuesta incompleta');
+    DATA[s.id] = derive(s, {alta: a[0].hourly, media: a[1].hourly, base: a[2].hourly});
+  } catch (e) { FAIL[s.id] = String(e.message || e); throw e; }
+}
+
+/* ---- cálculo: fase de la precipitación y cota de nieve, coherentes con la temperatura de cada cota ---- */
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+/* temperatura de bulbo húmedo (fórmula de Stull, 2011): decide si la precipitación llega como nieve o como lluvia */
+function wetBulb(t, rh){
+  if (t == null) return null; if (rh == null || t < -20) return t;
+  rh = Math.min(99, Math.max(5, rh));
+  return t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.676331) + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh) - 4.686035;
+}
+/* fracción de nieve: toda nieve con bulbo húmedo bajo 0 °C, toda lluvia por encima de 2 °C, mezcla entre medias */
+const snowFrac = tw => tw == null ? 0 : tw <= 0 ? 1 : tw >= 2 ? 0 : 1 - tw / 2;
+/* centímetros de nieve por milímetro de agua: más esponjosa cuanto más frío */
+const ratio = t => t <= -6 ? 1.3 : t <= -2 ? 1.0 : 0.8;
+/* altitud a la que una magnitud alcanza un valor, ajustando una recta con las tres cotas; si el perfil es raro (inversión), gradiente estándar */
+function levelAt(E, Y, target){
+  const pts = E.map((e, i) => [e, Y[i]]).filter(([, y]) => y != null); if (pts.length < 2) return null;
+  const me = pts.reduce((a, [e]) => a + e, 0) / pts.length, my = pts.reduce((a, [, y]) => a + y, 0) / pts.length;
+  let b = pts.reduce((a, [e, y]) => a + (e - me) * (y - my), 0) / pts.reduce((a, [e]) => a + (e - me) ** 2, 0);
+  if (!(b <= -0.003 && b >= -0.012)) b = -0.0065;
+  return Math.max(0, Math.min(4500, me + (target - my) / b));
+}
+function derive(s, H){
+  const K = ['alta','media','base'], E = K.map(k => s[k]), n = H.alta.time.length;
+  K.forEach(k => { const h = H[k]; h.tw = []; h.snw = []; h.sn = []; h.liq = [];
+    for (let i = 0; i < n; i++){
+      const t = num(h.temperature_2m[i]), tw = wetBulb(t, num(h.relative_humidity_2m?.[i])), pr = num(h.precipitation[i]) ?? 0, fs = snowFrac(tw);
+      h.tw.push(tw); h.snw.push(pr * fs); h.liq.push(pr * (1 - fs)); h.sn.push(pr * fs * ratio(t ?? 0));
+    } });
+  const sl = [], iso = [];
+  for (let i = 0; i < n; i++){
+    sl.push(levelAt(E, K.map(k => H[k].tw[i]), 1));
+    iso.push(levelAt(E, K.map(k => num(H[k].temperature_2m[i])), 0));
+  }
+  K.forEach(k => { H[k].sl = sl; H[k].iso = iso; });
+  return H;
+}
+
+/* ---- agrupar horas en franjas ---- */
+function agg(h, startKey, hours){
+  const i0 = h.time.indexOf(startKey); if (i0 < 0) return null;
+  const o = {sn:0, snw:0, liq:0, ch:[], ts:[], cl:[], vis:[], g:[], w:[], fz:[], fzp:[], wc:0, fog:0, n:0, u:0, v:0};
+  for (let i = i0; i < Math.min(h.time.length, i0 + hours); i++){
+    o.n++;
+    const sn = h.sn[i], lq = h.liq[i];
+    /* sensación térmica por viento (fórmula de Environment Canada / NOAA), válida con 10 °C o menos y algo de viento */
+    const tt = num(h.temperature_2m[i]), vv = num(h.wind_speed_10m?.[i]);
+    if (tt != null) o.ch.push(vv != null && tt <= 10 && vv > 4.8 ? 13.12 + 0.6215 * tt - 11.37 * vv ** 0.16 + 0.3965 * tt * vv ** 0.16 : tt);
+    o.sn += sn; o.snw += h.snw[i]; o.liq += lq;
+    [['temperature_2m','ts'],['cloud_cover','cl'],['visibility','vis'],['wind_gusts_10m','g'],['wind_speed_10m','w']].forEach(([k,f]) => { const v = num(h[k]?.[i]); if (v != null) o[f].push(v); });
+    if (h.iso[i] != null) o.fz.push(h.iso[i]); if (h.sl[i] != null && h.snw[i] + lq > 0.1) o.fzp.push(h.sl[i]);
+    const wc = num(h.weather_code?.[i]) ?? 0; o.wc = Math.max(o.wc, wc);
+    const vi = num(h.visibility?.[i]); if (wc === 45 || wc === 48 || (vi != null && vi < 1000)) o.fog++;
+    const wd = num(h.wind_direction_10m?.[i]), ws = num(h.wind_speed_10m?.[i]); if (wd != null && ws != null){ o.u += ws * Math.sin(wd * Math.PI / 180); o.v += ws * Math.cos(wd * Math.PI / 180); }
+  }
+  const mean = a => a.length ? a.reduce((x,y)=>x+y,0) / a.length : null;
+  const fzm = mean(o.fz), fzp = mean(o.fzp); /* la cota de nieve solo tiene sentido cuando precipita */
+  const wat = o.snw + o.liq, fs = wat > 0 ? o.snw / wat : 0;
+  const dir = (o.u || o.v) ? (Math.atan2(o.u, o.v) * 180 / Math.PI + 360) % 360 : null;
+  return {sn: fs > 0.25 ? o.sn : 0, liq: fs < 0.75 ? o.liq : 0, fs, wat, ch: mean(o.ch), t:mean(o.ts), tmin:o.ts.length?Math.min(...o.ts):null, tmax:o.ts.length?Math.max(...o.ts):null,
+    cl:mean(o.cl), vis:o.vis.length?Math.min(...o.vis):null, g:o.g.length?Math.max(...o.g):null, w:mean(o.w),
+    wc:o.wc, fog:o.fog, iso:fzm, cn: fzp == null ? null : Math.max(0, Math.round(fzp / 50) * 50), dir, n:o.n};
+}
+function franjas(h, D){
+  return {m: agg(h, `${D}T07:00`, 6), t: agg(h, `${D}T13:00`, 6), n: agg(h, `${D}T19:00`, 12)};
+}
+function sky(f, night){
+  if (!f) return {ic:'cloud', tx:'Sin datos'};
+  if (f.wc >= 95) return {ic:'storm', tx:'Tormenta'};
+  if (f.wat >= 0.3){
+    if (f.fs >= 0.75) return {ic:'snow', tx: f.sn < 1 ? 'Nieve débil' : f.sn < 6 ? 'Nieve' : 'Nevada fuerte'};
+    if (f.fs <= 0.25) return {ic:'rain', tx: f.liq < 2 ? 'Lluvia débil' : f.liq < 8 ? 'Lluvia' : 'Lluvia fuerte'};
+    return {ic:'sleet', tx:'Aguanieve'};
+  }
+  if (f.fog >= Math.max(2, f.n / 2)) return {ic:'fog', tx:'Niebla'};
+  const c = f.cl ?? 50;
+  if (c < 20) return {ic: night ? 'moon' : 'sun', tx:'Despejado'};
+  if (c < 55) return {ic: night ? 'partn' : 'part', tx:'Poco nuboso'};
+  if (c < 85) return {ic:'cloud', tx:'Nuboso'};
+  return {ic:'over', tx:'Cubierto'};
+}
+function amount(f){
+  if (!f) return {cls:'nil', tx:''};
+  if (f.wat >= 0.3 && f.fs >= 0.5) return {cls:'sn', tx: f.sn < 1 ? '<1 cm' : `${fmt(f.sn)} cm`};
+  if (f.wat >= 0.3) return {cls:'rn', tx: f.liq < 1 ? '<1 mm' : `${fmt(f.liq)} mm`};
+  return {cls:'nil', tx:''};
+}
+function sumSnow(h, fromKey, hours){
+  const i0 = h.time.indexOf(fromKey); if (i0 < 0) return null;
+  let s = 0; for (let i = Math.max(0, i0); i < Math.min(h.time.length, i0 + hours); i++) s += h.sn[i];
+  return s;
+}
+const nowKey = () => hkey(new Date());
+const back48 = () => { const d = new Date(); d.setHours(d.getHours() - 48); return hkey(d); };
+
+/* ---- interpretación: frases derivadas de los datos ---- */
+function target(){ const d = new Date(); const t = dkey(d); return d.getHours() >= 16 ? {D: addDays(t, 1), lbl: 'Mañana'} : {D: t, lbl: 'Hoy'}; }
+function interpret(id, D){
+  const S = DATA[id]; if (!S) return [];
+  const prev = addDays(D, -1);
+  const A = franjas(S.alta, D), B = franjas(S.base, D), M = franjas(S.media, D);
+  const An = franjas(S.alta, prev).n, Bn = franjas(S.base, prev).n;
+  const out = [];
+  const daySnowA = (A.m?.sn ?? 0) + (A.t?.sn ?? 0), dayLiqB = (B.m?.liq ?? 0) + (B.t?.liq ?? 0), daySnowB = (B.m?.sn ?? 0) + (B.t?.sn ?? 0);
+  if (An && An.sn >= 2) out.push((Bn && Bn.sn >= 1 ? 'Nevadas durante la madrugada en toda la estación' : 'Nevadas durante la madrugada en cotas altas') + `, unos ${fmt(An.sn)} cm arriba.`);
+  if (daySnowA >= 1){
+    const when = (A.m?.sn ?? 0) >= 1 && (A.t?.sn ?? 0) >= 1 ? 'durante todo el día' : (A.m?.sn ?? 0) >= 1 ? 'por la mañana' : 'por la tarde';
+    out.push(`Nieve ${when} en cota alta, unos ${fmt(daySnowA)} cm.`);
+  }
+  if (dayLiqB >= 1 && daySnowB < 0.5){
+    const cn = M.m?.cn ?? M.t?.cn;
+    out.push('Riesgo de lluvia en cotas bajas' + (cn != null ? `, con la cota de nieve cerca de los ${fmt(cn)} m.` : '.'));
+  }
+  const recent = (An?.sn ?? 0) + (A.m?.sn ?? 0);
+  const tmaxA = Math.max(A.m?.tmax ?? -99, A.t?.tmax ?? -99), gA = Math.max(A.m?.g ?? 0, A.t?.g ?? 0);
+  if (recent >= 5 && tmaxA <= -3 && gA <= 45) out.push('Posible nieve polvo en cotas altas.');
+  const gHas = (A.m?.g != null) || (A.t?.g != null);
+  if (gHas && gA >= 70) out.push(`Viento fuerte en zonas expuestas, con rachas de hasta ${fmt(gA)} km/h en cota alta.`);
+  else if (gHas && gA >= 45) out.push(`Viento moderado en cotas altas, rachas de ${fmt(gA)} km/h.`);
+  const mm = M.m, mt = M.t;
+  if (mm && mm.fog >= mm.n / 2) out.push('Visibilidad reducida por niebla durante la mañana.');
+  else if (mm && mm.cl != null && mm.cl < 35 && mm.sn < 0.2 && mm.liq < 0.3) out.push('Buena visibilidad durante la mañana.');
+  if (mm && mt && mm.cl != null && mt.cl != null && mm.cl < 50 && mm.sn + mm.liq < 0.3 && (mt.cl > 80 || mt.sn + mt.liq >= 0.5)) out.push('Mejores condiciones durante las primeras horas del día.');
+  const tmaxB = Math.max(B.m?.tmax ?? -99, B.t?.tmax ?? -99);
+  if (tmaxB >= 8 && dayLiqB < 1) out.push(`Temperaturas suaves en la base, hasta ${fmt(tmaxB)} °C: posible nieve húmeda por la tarde.`);
+  const tminA = Math.min(A.m?.tmin ?? 99, A.n?.tmin ?? 99);
+  if (tminA <= -12) out.push(`Frío intenso arriba, con mínimas de ${fmt(tminA)} °C.`);
+  if (!out.length && A.m && A.t) out.push('Día estable, sin precipitaciones destacables.');
+  return out.slice(0, 4);
+}
+
+/* ---- recomendación: nota de 0 a 10 por estación, con datos reales y factores transparentes ---- */
+const WIN = [['hoy','Hoy',[0]],['man','Mañana',[1]],['pas','Pasado mañana',[2]],['tres','Próximos 3 días',[0,1,2]]];
+const WHEN_TXT = {hoy:'hoy', man:'mañana', pas:'pasado mañana', tres:'los próximos tres días'};
+const FACT = [['nieve','Nieve nueva',.30],['viento','Viento',.20],['vis','Visibilidad',.20],['lluvia','Lluvia',.15],['temp','Temperatura',.15]];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function dayScore(id, D){
+  const S = DATA[id]; if (!S) return null;
+  const A = franjas(S.alta, D), M = franjas(S.media, D), B = franjas(S.base, D);
+  const pA = franjas(S.alta, addDays(D, -1)).n, pM = franjas(S.media, addDays(D, -1)).n;
+  if (!A.m || !M.m) return null;
+  const sumF = (...fs) => fs.reduce((a, f) => a + (f?.sn ?? 0), 0);
+  const fresh = (sumF(pA, A.m, A.t) + sumF(pM, M.m, M.t)) / 2;
+  const rain = (M.m?.liq ?? 0) + (M.t?.liq ?? 0) + 0.5 * ((B.m?.liq ?? 0) + (B.t?.liq ?? 0));
+  const gs = [A.m?.g, A.t?.g].filter(v => v != null), g = gs.length ? Math.max(...gs) : null;
+  const cls = [M.m?.cl, M.t?.cl].filter(v => v != null);
+  const fogH = (M.m?.fog ?? 0) + (M.t?.fog ?? 0), hrs = (M.m?.n ?? 0) + (M.t?.n ?? 0);
+  const chs = [M.m?.ch, M.t?.ch].filter(v => v != null), ch = chs.length ? chs.reduce((a, b) => a + b, 0) / chs.length : null;
+  const f = {
+    nieve: clamp(fresh / 2, 0, 10),
+    viento: g == null ? null : clamp(10 * (80 - g) / 50, 0, 10),
+    vis: cls.length ? clamp(10 * (1 - fogH / Math.max(1, hrs)) * (1 - 0.6 * (cls.reduce((a, b) => a + b, 0) / cls.length) / 100), 0, 10) : null,
+    lluvia: clamp(10 - rain * 2, 0, 10),
+    temp: ch == null ? null : ch > -2 ? clamp(10 - (ch + 2) * 1.2, 0, 10) : ch < -12 ? clamp(10 - (-12 - ch) * 0.6, 0, 10) : 10
+  };
+  return {f, raw: {fresh, rain, g, ch, cl: cls.length ? cls.reduce((a, b) => a + b, 0) / cls.length : null, fogH, hrs}};
+}
+function score(id, w){
+  const days = WIN.find(x => x[0] === w)[2].map(i => dayScore(id, addDays(dkey(new Date()), i))).filter(Boolean);
+  if (!days.length) return null;
+  const f = {}, missing = [];
+  FACT.forEach(([k, l]) => { const v = days.map(d => d.f[k]).filter(x => x != null); f[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; if (f[k] == null) missing.push(l.toLowerCase()); });
+  const used = FACT.filter(([k]) => f[k] != null), wsum = used.reduce((a, [, , wt]) => a + wt, 0);
+  const total = wsum ? used.reduce((a, [k, , wt]) => a + f[k] * wt, 0) / wsum : null;
+  const avg = k => { const v = days.map(d => d.raw[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const raw = {fresh: days.reduce((a, d) => a + d.raw.fresh, 0), rain: days.reduce((a, d) => a + d.raw.rain, 0), g: Math.max(...days.map(d => d.raw.g ?? -1)), ch: avg('ch'), cl: avg('cl'), fogH: days.reduce((a, d) => a + d.raw.fogH, 0)};
+  if (raw.g < 0) raw.g = null;
+  return {id, total, f, raw, missing};
+}
+function reasons(r){
+  const pos = [], neg = [];
+  if (r.raw.fresh >= 5) pos.push(`${fmt(r.raw.fresh)} cm de nieve nueva`); else if (r.raw.fresh >= 1) pos.push('algo de nieve nueva');
+  if (r.raw.g != null){ if (r.raw.g < 30) pos.push('viento flojo'); else if (r.raw.g >= 55) neg.push(`rachas de ${fmt(r.raw.g)} km/h arriba`); }
+  if (r.f.vis != null){ if (r.f.vis >= 7) pos.push('buena visibilidad'); else if (r.f.vis <= 3.5) neg.push(r.raw.fogH >= 3 ? 'niebla en buena parte del día' : 'cielos muy cubiertos'); }
+  if (r.raw.rain >= 1) neg.push('riesgo de lluvia en cotas bajas');
+  if (r.raw.ch != null){ if (r.raw.ch <= -15) neg.push(`sensación de ${fmt(r.raw.ch)} °C`); else if (r.raw.ch >= 3) neg.push('temperaturas suaves'); }
+  return {pos, neg};
+}
+const joinY = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+const f1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
+const photo = s => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.foto.replace(/ /g, '_'))}?width=1800`;
+const photoPage = s => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.foto.replace(/ /g, '_'))}`;
+function setPhoto(img, box, credit, s){
+  if (img.dataset.st === s.id) return;
+  img.dataset.st = s.id; box.classList.remove('media-off');
+  const commons = () => {
+    credit.innerHTML = `Foto: ${s.autor ? esc(s.autor) + ', ' : ''}<a href="${photoPage(s)}" target="_blank" rel="noopener">Wikimedia Commons</a>${s.lic ? ', ' + esc(s.lic) : ''}`;
+    img.onerror = () => box.classList.add('media-off'); img.src = photo(s);
+  };
+  if (s.hero){
+    credit.innerHTML = `Imagen en directo: webcam ${esc(s.hero[0])}, <a href="${s.cam}" target="_blank" rel="noopener">${esc(s.n)}</a>`;
+    img.onerror = commons; img.src = s.hero[1] + (s.hero[1].includes('?') ? '&' : '?') + '_=' + Date.now();
+  } else commons();
+}
+let when = new Date().getHours() < 12 ? 'hoy' : 'man';
+
+/* ---- vistas ---- */
+const icon = (k, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#w-${k}"/></svg>`;
+const tdeg = v => v == null ? '–' : `${fmt(v)}°`;
+function dayName(D, i){ const d = pd(D); const rel = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : DOWL[d.getDay()].replace(/^./, c => c.toUpperCase()); return {rel, date: `${d.getDate()} ${MON[d.getMonth()]}`}; }
+
+function renderNav(){
+  $('nav').innerHTML = ST.map(s => `<a href="#${s.id}" ${view===s.id?'aria-current="page"':''}>${s.n}</a>`).join('');
+}
+
+const badge = id => ESTADO[id] ? '<span class="state-b on">Abierta</span>' : '<span class="state-b off">Cerrada</span>';
+function rankRows(list){
+  return list.map((x, i) => { const rr = reasons(x), line = [rr.pos[0], rr.neg[0]].filter(Boolean); return `<li><a href="#${x.id}"><span class="n">${i + 1}</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">${esc(line.length ? (line.join(', ').replace(/^./, c => c.toUpperCase()) + '.') : 'Sin nada destacable.')}</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`; }).join('');
+}
+function shutRows(list){
+  if (!list.length) return '';
+  return `<li class="rank-sub">Cerradas el ${ESTADO_FECHA}: su nota es solo meteorológica y no entran en la recomendación.</li>` + list.map(x => `<li class="closed"><a href="#${x.id}"><span class="n">·</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">Nota solo por el tiempo previsto.</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`).join('');
+}
+function renderHome(){
+  $('seg').innerHTML = WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${k === when}">${l}</button>`).join('');
+  const wt = WHEN_TXT[when];
+  $('pickTitle').textContent = `¿Dónde esquiar ${wt}?`;
+  $('rankWhen').textContent = `Nota de condiciones de esquí para ${wt}, de 0 a 10`;
+  $('highWhen').textContent = `Para ${wt}`;
+  const all = ST.map(s => score(s.id, when)).filter(r => r && r.total != null).sort((a, b) => b.total - a.total);
+  const rs = all.filter(r => ESTADO[r.id]), shut = all.filter(r => !ESTADO[r.id]);
+  if (!rs.length){
+    const failed = Object.keys(FAIL).length === ST.length, loaded = all.length > 0;
+    $('pickName').textContent = failed ? 'Sin datos' : loaded ? 'Ninguna abierta' : 'Calculando…'; $('pickName').href = '#inicio';
+    ['pickScore','pickAlt','pickBars','rank','high'].forEach(i => $(i).innerHTML = '');
+    $('pickWhy').textContent = loaded ? `Según el estado del ${ESTADO_FECHA}, ninguna estación del Pirineo aragonés está abierta. Abajo tienes la nota meteorológica de cada una.` : '';
+    $('pickGo').hidden = true;
+    if (loaded) $('rank').innerHTML = shutRows(shut);
+  } else {
+    const best = rs[0], s = st(best.id), r = reasons(best), second = rs[1];
+    setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), s);
+    $('pickName').textContent = s.n; $('pickName').href = '#' + s.id;
+    $('pickScore').innerHTML = `<b>${f1(best.total)}</b><span>sobre 10</span>`;
+    const hard = best.total < 4;
+    let why = hard ? `Condiciones difíciles en todas las estaciones ${wt}. ${s.n} es la que mejor sale` : `${s.n} presenta las mejores condiciones ${wt}`;
+    why += r.pos.length ? `: ${joinY(r.pos)}` : '';
+    why += r.neg.length ? `${r.pos.length ? ', aunque con' : ', aunque con'} ${joinY(r.neg)}.` : '.';
+    $('pickWhy').textContent = why;
+    $('pickAlt').textContent = [rs.length === 1 ? `Es la única estación abierta según el estado del ${ESTADO_FECHA}.` : '', second && best.total - second.total < 0.3 ? `Muy igualada con ${st(second.id).n} (${f1(second.total)}).` : '', best.missing.length ? `Sin dato de ${joinY(best.missing)}: no cuenta en la nota.` : ''].filter(Boolean).join(' ');
+    $('pickBars').innerHTML = FACT.map(([k, l]) => `<div><dt>${l}</dt>${best.f[k] == null ? '<dd class="na">sin dato</dd>' : `<dd title="${f1(best.f[k])} de 10"><i style="width:${best.f[k] * 10}%"></i></dd>`}</div>`).join('');
+    $('pickGo').hidden = false; $('pickGo').href = '#' + s.id; $('pickGo').textContent = `Ver la previsión de ${s.n}`;
+    $('rank').innerHTML = rankRows(rs) + shutRows(shut);
+    const bySnow = [...rs].sort((a, b) => b.raw.fresh - a.raw.fresh)[0];
+    const byVis = [...rs].filter(x => x.f.vis != null).sort((a, b) => b.f.vis - a.f.vis)[0];
+    const byWind = [...rs].filter(x => x.raw.g != null).sort((a, b) => a.raw.g - b.raw.g)[0];
+    const card = (k, x, d) => x ? `<a href="#${x.id}"><span class="k">${k}</span><span class="v">${st(x.id).n}</span><span class="d">${d}</span></a>` : `<a href="#inicio"><span class="k">${k}</span><span class="v">Sin datos</span><span class="d">No hay datos suficientes.</span></a>`;
+    $('high').innerHTML = [
+      bySnow && bySnow.raw.fresh >= 1 ? card('Donde más va a nevar', bySnow, `${fmt(bySnow.raw.fresh)} cm de nieve nueva estimada`) : `<a href="#inicio"><span class="k">Donde más va a nevar</span><span class="v">Ninguna</span><span class="d">No se espera nieve nueva destacable.</span></a>`,
+      card('Mejor visibilidad', byVis, byVis ? (byVis.raw.fogH >= 2 ? 'Con algo de niebla, pero la mejor del grupo' : `Nubosidad media del ${fmt(byVis.raw.cl ?? 0)} %`) : ''),
+      card('Menos viento', byWind, byWind ? `Rachas máximas de ${fmt(byWind.raw.g)} km/h en cota alta` : '')
+    ].join('');
+  }
+  const today = dkey(new Date());
+  $('homeList').innerHTML = ST.map(s => {
+    const S = DATA[s.id];
+    if (!S) return `<a class="srow" href="#${s.id}"><div><h3>${s.n}</h3><p class="valley">${s.v}</p></div><p class="say">${FAIL[s.id] ? 'No se ha podido cargar la previsión.' : 'Cargando…'}</p></a>`;
+    const tg = target(), F = franjas(S.media, today), say = interpret(s.id, tg.D).slice(0, 2).join(' ');
+    const mini = FR.map(([k,l]) => { const f = F[k], sk = sky(f, k==='n'), a = amount(f); return `<div><span class="lbl">${l}</span>${icon(sk.ic)}<span class="t">${tdeg(f?.t)}</span><span class="amt ${a.cls}">${a.tx}</span></div>`; }).join('');
+    return `<a class="srow" href="#${s.id}"><div><h3>${s.n} ${badge(s.id)}</h3><p class="valley">${s.v}, ${fmt(s.base)} a ${fmt(s.alta)} m</p></div><p class="say">${tg.lbl === 'Mañana' ? 'Mañana: ' : ''}${esc(say)}</p><div class="mini" aria-label="Hoy en zona media">${mini}</div></a>`;
+  }).join('');
+}
+
+function renderStation(){
+  const s = st(view), S = DATA[view];
+  $('stName').textContent = s.n;
+  $('stValley').textContent = `${s.v}, de ${fmt(s.base)} a ${fmt(s.alta)} m`;
+  setPhoto($('stImg'), $('stMedia'), $('stCredit'), s);
+  $('stCam').href = s.cam; $('stCam').querySelector('span').textContent = `Webcams oficiales de ${s.n}`;
+  const lg = $('stLogo');
+  if (s.logo){ if (lg.dataset.src !== s.logo){ lg.dataset.src = s.logo; lg.onerror = () => { lg.hidden = true; }; lg.src = s.logo; } lg.alt = `Logotipo de ${s.n}`; lg.classList.toggle('tile', !!s.tile); lg.hidden = false; } else { lg.hidden = true; lg.dataset.src = ''; }
+  renderCams(s);
+  $('stState').className = 'state-b ' + (ESTADO[s.id] ? 'on' : 'off');
+  $('stState').innerHTML = ESTADO[s.id] ? `Abierta el ${ESTADO_FECHA}` : `Cerrada el ${ESTADO_FECHA}`;
+  const nw = NOTICIAS[s.id] || [];
+  $('newsSub').textContent = nw.length ? `${nw.length} titulares recientes` : '';
+  $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
+  const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
+  $('stScore').hidden = !(sr && sr.total != null);
+  if (sr && sr.total != null) $('stScore').innerHTML = `Nota para esquiar ${WHEN_TXT[sw]} <b>${f1(sr.total)}</b> sobre 10`;
+  const nk = nowKey();
+  $('stack').innerHTML = COTAS.map(([k,l]) => {
+    const v = S ? sumSnow(S[k], nk, 72) : null;
+    return `<button type="button" data-c="${k}" aria-pressed="${k===cota}"><span><span class="lv">${l}</span><br><span class="alt">${fmt(s[k])} m</span></span><span class="cm">${v == null ? '–' : (v < 1 ? '0' : fmt(v)) + ' cm'}<small>72 h</small></span></button>`;
+  }).join('');
+  const lbl = COTAS.find(c => c[0] === cota)[1];
+  $('daysCota').textContent = `${lbl}, ${fmt(s[cota])} m. Toca un día para leer su resumen.`;
+  if (!S){
+    const err = FAIL[view];
+    $('say').innerHTML = err ? '' : '<p class="say-when">Cargando la previsión…</p>';
+    $('facts').innerHTML = '';
+    $('fc').innerHTML = `<tbody><tr><td class="fc-state ${err ? 'err' : ''}">${err ? `No se ha podido cargar la previsión de ${s.n}. Recarga la página en unos minutos.` : 'Cargando la previsión…'}</td></tr></tbody>`;
+    $('daytxt').hidden = true;
+    return;
+  }
+  const tg = target();
+  $('say').innerHTML = `<p class="say-when">${tg.lbl}, ${DOWL[pd(tg.D).getDay()]} ${pd(tg.D).getDate()}</p>` + interpret(view, tg.D).map(t => `<p>${esc(t)}</p>`).join('');
+  const h = S[cota], today = dkey(new Date()), F0 = franjas(h, today);
+  const p48 = sumSnow(h, back48(), 48), n72 = sumSnow(h, nk, 72);
+  const cnT = [F0.m, F0.t, F0.n].map(f => f?.cn).find(v => v != null);
+  $('facts').innerHTML = [
+    [p48 == null ? 'sin dato' : `${p48 < 1 ? '0' : fmt(p48)} cm`, `Nieve caída en 48 h, estimada (${lbl.toLowerCase()})`],
+    [n72 == null ? 'sin dato' : `${n72 < 1 ? '0' : fmt(n72)} cm`, `Nieve prevista en 72 h (${lbl.toLowerCase()})`],
+    [cnT == null ? 'Sin precipitación' : `${fmt(cnT)} m`, 'Cota de nieve hoy', cnT == null]
+  ].map(([v,l,soft]) => `<div><b class="${soft ? 'soft' : ''}">${v}</b><span>${l}</span></div>`).join('');
+
+  const days = [];
+  for (let i = 0; i < DAYS; i++){ const D = addDays(today, i), F = franjas(h, D); if (F.m || F.t) days.push({D, i, F}); }
+  if (!days.some(d => d.D === selDay)) selDay = days[0]?.D;
+  const cols = days.flatMap(d => FR.map(([k,l], j) => ({d, k, l, j, f: d.F[k]})));
+  const smax = Math.max(10, ...cols.map(c => c.f?.sn ?? 0));
+  const cl = c => [c.j === 0 ? 'd0' : '', c.k === 'n' ? 'nt' : '', c.d.i >= 7 ? 'far' : ''].join(' ');
+  const row = (label, unit, cell) => `<tr><th scope="row" class="lab">${label}${unit ? `<small>${unit}</small>` : ''}</th>${cols.map(c => cell(c)).join('')}</tr>`;
+  const head1 = `<tr><th class="lab" scope="col">Día</th>${days.map(d => {
+    const dn = dayName(d.D, d.i), tot = FR.reduce((a,[k]) => a + (d.F[k]?.sn ?? 0), 0);
+    return `<th colspan="3" class="dh d0 ${d.i >= 7 ? 'far' : ''}" scope="colgroup"><button type="button" data-d="${d.D}" aria-pressed="${d.D === selDay}"><span class="dn">${dn.rel}</span><span class="dd">${dn.date}</span>${tot >= 1 ? `<span class="tot">${fmt(tot)} cm</span>` : (d.i >= 7 ? '<span class="tag">Orientativa</span>' : '')}</button></th>`;
+  }).join('')}</tr>`;
+  const head2 = row('Franja', '', c => `<th scope="col" class="frl ${cl(c)}">${c.l}</th>`);
+  const skyR = row('Cielo', '', c => { const k = sky(c.f, c.k === 'n'); return `<td class="sky ${cl(c)}">${icon(k.ic)}<span>${k.tx}</span></td>`; });
+  const snowR = row('Nieve', 'cm', c => { const v = c.f?.sn ?? 0, hpx = Math.round(v / smax * 56); return v >= 0.2 ? `<td class="snowc ${cl(c)}"><span class="v">${v < 1 ? '<1' : fmt(v)}</span><span class="b" style="height:${Math.max(3, hpx)}px"></span></td>` : `<td class="snowc zero ${cl(c)}"><span class="b"></span></td>`; });
+  const rainR = row('Lluvia', 'mm', c => { const v = c.f?.liq ?? 0; return `<td class="rainc ${cl(c)}">${v >= 0.3 ? (v < 1 ? '<1' : fmt(v)) : '<span class="dash">–</span>'}</td>`; });
+  const tmpR = row('Temperatura', '°C', c => { const t = c.f?.t; return `<td class="tmp ${cl(c)}">${t == null ? '<span class="dash">–</span>' : `<span style="background:${tbg(t)}">${fmt(t)}°</span>`}</td>`; });
+  const chR = row('Sensación', '°C', c => { const t = c.f?.ch; return `<td class="tmp feel ${cl(c)}">${t == null ? '<span class="dash">–</span>' : `<span style="background:${tbg(t)}">${fmt(t)}°</span>`}</td>`; });
+  const wndR = row('Viento', 'rachas km/h', c => { const g = c.f?.g, dir = c.f?.dir; if (g == null) return `<td class="wnd ${cl(c)}"><span class="dash">–</span></td>`;
+    const arrow = dir == null ? '' : `<svg viewBox="0 0 20 20" role="img" aria-label="Viento del ${compass(dir)}" style="transform:rotate(${Math.round(dir + 180)}deg)"><path d="M10 2l5 9h-3.5v7h-3v-7H5z"/></svg>`;
+    return `<td class="wnd ${g >= 70 ? 'hi' : ''} ${cl(c)}">${arrow}<b>${fmt(g)}</b></td>`; });
+  const cnR = row('Cota de nieve', 'm', c => { const v = c.f?.cn; return `<td class="cnc ${cl(c)}">${v == null ? '<span class="dash">–</span>' : fmt(v)}</td>`; });
+  const sc = $('fcScroll'), keep = sc.scrollLeft;
+  $('fc').innerHTML = `<thead>${head1}${head2}</thead><tbody>${skyR}${snowR}${rainR}${tmpR}${chR}${wndR}${cnR}</tbody>`;
+  sc.scrollLeft = keep;
+  const sd = days.find(d => d.D === selDay);
+  $('daytxt').hidden = !sd;
+  if (sd){ const dn = dayName(sd.D, sd.i); $('daytxt').innerHTML = `<h3>${dn.rel === 'Hoy' || dn.rel === 'Mañana' ? `${dn.rel}, ${DOWL[pd(sd.D).getDay()]} ${dn.date}` : `${dn.rel} ${dn.date}`}</h3>${detail(sd.D, sd.F)}`; }
+  pagerState();
+}
+let camStamp = Date.now();
+function renderCams(s){
+  if ($('cams').dataset.st === s.id) return;
+  $('cams').dataset.st = s.id;
+  const bust = u => u + (u.includes('?') ? '&' : '?') + '_=' + camStamp;
+  $('cams').innerHTML = s.cams.map(([n, u]) => `<figure><div class="ph"><span class="off">Cargando la imagen de ${esc(n)}…</span><img src="${bust(u)}" alt="Webcam de ${esc(s.n)}: ${esc(n)}" loading="lazy" referrerpolicy="no-referrer"></div><figcaption><b>${esc(n)}</b><span>Imagen: ${esc(s.camBy)}</span></figcaption></figure>`).join('');
+  $('cams').querySelectorAll('.ph').forEach(ph => { const img = ph.querySelector('img'); img.addEventListener('error', () => { img.remove(); ph.querySelector('.off').textContent = 'Esta cámara no está disponible ahora mismo.'; }); img.addEventListener('load', () => { ph.querySelector('.off').textContent = ''; }); });
+  const t = new Date(camStamp);
+  $('camWhen').textContent = `Imágenes cargadas a las ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+  $('camNote').innerHTML = `Imágenes en directo de las cámaras oficiales, propiedad de ${esc(s.camBy)}. <a href="${s.cam}" target="_blank" rel="noopener">Ver todas en su web</a>.`;
+}
+const DIRS = ['norte','nordeste','este','sudeste','sur','suroeste','oeste','noroeste'];
+const compass = d => DIRS[Math.round(d / 45) % 8];
+const tbg = t => t <= 0
+  ? `color-mix(in oklab, var(--color-snow) ${Math.round(Math.min(50, 10 + (-t) * 3.5))}%, var(--color-surface))`
+  : `color-mix(in oklab, var(--color-sun) ${Math.round(Math.min(65, 18 + t * 5))}%, var(--color-surface))`;
+function pagerState(){
+  const sc = $('fcScroll'); if (!sc) return;
+  $('prev').disabled = sc.scrollLeft <= 2;
+  $('next').disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
+}
+function detail(D, F){
+  const say = interpret(view, D);
+  const all = ['m','t','n'].map(k => F[k]).filter(Boolean);
+  const gmax = all.some(f => f.g != null) ? Math.max(...all.filter(f => f.g != null).map(f => f.g)) : null;
+  const vis = [F.m, F.t].filter(f => f && f.vis != null).map(f => f.vis);
+  const isos = all.map(f => f.iso).filter(v => v != null);
+  const tmn = all.map(f => f.tmin).filter(v => v != null), tmx = all.map(f => f.tmax).filter(v => v != null);
+  const rows = [
+    ['Mínima y máxima', tmn.length ? `${fmt(Math.min(...tmn))}° y ${fmt(Math.max(...tmx))}°` : 'sin dato'],
+    ['Racha máxima', gmax == null ? 'sin dato' : `${fmt(gmax)} km/h`, gmax != null && gmax >= 70],
+    ['Isoterma 0°', isos.length ? `${fmt(Math.min(...isos))} a ${fmt(Math.max(...isos))} m` : 'sin dato'],
+    ['Visibilidad mínima de día', !vis.length ? 'sin dato' : Math.min(...vis) >= 10000 ? 'más de 10 km' : `${(Math.min(...vis)/1000).toFixed(1).replace('.', ',')} km`]
+  ];
+  return (say.length ? `<p>${esc(say.join(' '))}</p>` : '') + `<dl class="dl">${rows.map(([t,v,w]) => `<div><dt>${t}</dt><dd class="${w?'warn':''}">${v}</dd></div>`).join('')}</dl>`;
+}
+
+function render(){
+  renderNav();
+  const home = view === 'inicio';
+  $('view-home').hidden = !home; $('view-st').hidden = home;
+  document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión por cotas en Cota Pirineo`;
+  if (home) renderHome(); else renderStation();
+}
+function route(){
+  const h = location.hash.slice(1);
+  const nv = ST.some(s => s.id === h) ? h : 'inicio';
+  if (nv !== view){ selDay = null; view = nv; window.scrollTo(0, 0); const sc = $('fcScroll'); if (sc) sc.scrollLeft = 0; }
+  render();
+}
+$('seg').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b){ when = b.dataset.w; render(); } });
+$('stack').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ cota = b.dataset.c; render(); } });
+$('fc').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b){ selDay = b.dataset.d; render(); } });
+const page = dir => { const sc = $('fcScroll'), col = sc.querySelector('td.sky')?.offsetWidth || 72; sc.scrollBy({left: dir * col * 9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+$('prev').addEventListener('click', () => page(-1));
+$('next').addEventListener('click', () => page(1));
+$('fcScroll').addEventListener('scroll', pagerState, {passive: true});
+window.addEventListener('resize', pagerState);
+window.addEventListener('hashchange', route);
+route();
+Promise.allSettled(ST.map(load)).then(res => {
+  const bad = res.filter(r => r.status === 'rejected').length, now = new Date();
+  $('upd').textContent = bad === ST.length
+    ? 'No se ha podido conectar con el servicio de datos. Comprueba la conexión y recarga la página.'
+    : `Actualizado el ${DOWL[now.getDay()]} ${now.getDate()} a las ${p2(now.getHours())}:${p2(now.getMinutes())}.`;
+  $('upd').classList.toggle('err', bad === ST.length);
+  render();
+});
+}
+</script>
+</body>
+</html>
