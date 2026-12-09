@@ -404,24 +404,6 @@ svg { display: block; }
 @media (max-width: 52rem) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
 @media (max-width: 40rem) { .pt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-    <section class="sec" aria-labelledby="parteH">
-      <div class="sec-h"><h2 id="parteH">Parte de la estación</h2><p id="parteWhen"></p></div>
-      <div class="pt" id="parte"></div>
-      <div class="pt-aviso" id="parteAviso" hidden></div>
-      <p class="pt-note" id="parteNote"></p>
-    </section>
-    <section class="sec two">
-      <div>
-        <h2 id="viasH">Carreteras</h2>
-        <ul class="vias" id="vias" aria-labelledby="viasH"></ul>
-        <p class="pt-note" id="viasNote"></p>
-      </div>
-      <div>
-        <h2 id="aludH">Peligro de aludes</h2>
-        <div class="alud" id="alud" aria-labelledby="aludH"></div>
-        <p class="pt-note" id="aludNote"></p>
-      </div>
-    </section>
 <style>
 .cams { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 32%); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
 .cams figure { margin: 0; scroll-snap-align: start; }
@@ -498,6 +480,12 @@ svg { display: block; }
 .dl dd.warn { color: var(--color-warn); }
 @media (max-width: 40rem) { .fc-box { --lab: 5.75rem; --col: 60px; } .fc .lab { padding: 0 var(--space-xs); font-size: var(--text-xs); } .sky span { font-size: 10px; } .daytxt { padding: var(--space-md); } }
 </style>
+<style>
+section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
+@keyframes cotaFlash { 0% { background: var(--color-ice-2); } 100% { background: transparent; } }
+.flash .fc-box, .flash #daysCota { animation: cotaFlash 1.4s ease-out; border-radius: var(--radius-s); }
+@media (prefers-reduced-motion: reduce) { .flash .fc-box, .flash #daysCota { animation: none; } }
+</style>
     <section class="sec" aria-labelledby="daysH">
       <div class="sec-h">
         <div><h2 id="daysH">Próximos 15 días</h2><p id="daysCota"></p></div>
@@ -508,6 +496,24 @@ svg { display: block; }
         <div class="legend"><span><i style="background:var(--color-surface)"></i>Mañana 7 a 13 h y tarde 13 a 19 h</span><span><i style="background:var(--color-bg)"></i>Noche, de 19 a 7 h</span><span>Desde el día 8, previsión orientativa</span></div>
       </div>
       <div class="daytxt" id="daytxt" aria-live="polite"></div>
+    </section>
+    <section class="sec" aria-labelledby="parteH">
+      <div class="sec-h"><h2 id="parteH">Parte de la estación</h2><p id="parteWhen"></p></div>
+      <div class="pt" id="parte"></div>
+      <div class="pt-aviso" id="parteAviso" hidden></div>
+      <p class="pt-note" id="parteNote"></p>
+    </section>
+    <section class="sec two">
+      <div>
+        <h2 id="viasH">Carreteras</h2>
+        <ul class="vias" id="vias" aria-labelledby="viasH"></ul>
+        <p class="pt-note" id="viasNote"></p>
+      </div>
+      <div>
+        <h2 id="aludH">Peligro de aludes</h2>
+        <div class="alud" id="alud" aria-labelledby="aludH"></div>
+        <p class="pt-note" id="aludNote"></p>
+      </div>
     </section>
 <style>
 .news { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-navy); }
@@ -1151,7 +1157,14 @@ function route(){
   render();
 }
 $('seg').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b){ when = b.dataset.w; render(); } });
-$('stack').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ cota = b.dataset.c; render(); } });
+$('stack').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cota = b.dataset.c; render();
+  /* al elegir cota se baja a la previsión y se resalta, para que se vea qué ha cambiado */
+  const sec = $('daysH').closest('section'), quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.scrollIntoView({behavior: quiet ? 'auto' : 'smooth', block: 'start'});
+  sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
+});
 $('fc').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b){ selDay = b.dataset.d; render(); } });
 const page = dir => { const sc = $('fcScroll'), col = sc.querySelector('td.sky')?.offsetWidth || 72; sc.scrollBy({left: dir * col * 9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
 $('prev').addEventListener('click', () => page(-1));
