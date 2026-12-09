@@ -50,7 +50,8 @@
   --color-line: oklch(91% 0.014 240); --color-on-navy: oklch(97% 0.01 235); --color-on-navy-2: oklch(82% 0.04 240);
   --color-snow: oklch(52% 0.16 250); --color-rain: oklch(53% 0.08 200); --color-sun: oklch(80% 0.14 78); --color-warn: oklch(55% 0.17 42);
   --color-focus: oklch(55% 0.17 250);
-  --color-open: oklch(45% 0.12 155); --color-open-bg: oklch(94% 0.05 155); --color-shut: oklch(52% 0.19 27); --color-shut-bg: oklch(94% 0.04 27);
+  --color-open: oklch(45% 0.12 155); --color-open-bg: oklch(94% 0.05 155); --color-night: oklch(93% 0.03 245);
+  --color-shut: oklch(52% 0.19 27); --color-shut-bg: oklch(94% 0.04 27);
   --alud-1: oklch(80% 0.15 140); --alud-2: oklch(90% 0.16 100); --alud-3: oklch(78% 0.16 60); --alud-4: oklch(58% 0.21 28); --alud-5: oklch(30% 0.05 20);
   --color-veil: oklch(25% 0.065 258 / 0.82); --color-veil-2: oklch(25% 0.065 258 / 0.35);
   --color-navy-3: oklch(40% 0.08 256); --color-navy-4: oklch(44% 0.08 256); --color-on-navy-line: oklch(100% 0 0 / 0.12);
@@ -450,7 +451,7 @@ svg { display: block; }
 .fc .lab small { display: block; font-size: var(--text-xs); font-weight: 400; }
 .fc tr + tr > * { border-top: 1px solid var(--color-line); }
 .fc .d0 { border-left: 2px solid var(--color-ice-2); }
-.fc td.nt, .fc th.nt { background: var(--color-bg); }
+.fc td.nt, .fc th.nt { background: var(--color-night); }
 .fc .far { opacity: .72; }
 .dh { scroll-snap-align: start; padding: 0 !important; }
 .dh button { appearance: none; width: 100%; min-height: 64px; display: grid; justify-items: start; align-content: center; gap: var(--space-3xs); padding: var(--space-xs) var(--space-sm); border: 0; background: none; text-align: left; cursor: pointer; transition: background-color var(--dur-micro) ease; }
@@ -486,7 +487,10 @@ svg { display: block; }
 .fc-state { padding: var(--space-xl) var(--space-lg); color: var(--color-muted); }
 .fc-state.err { color: var(--color-warn); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding: var(--space-sm) var(--space-md); border-top: 1px solid var(--color-line); font-size: var(--text-xs); color: var(--color-muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: var(--space-2xs); vertical-align: -2px; border: 1px solid var(--color-line); }
+.legend span { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.legend .sw { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-s); border: 1px solid var(--color-line); background: var(--color-surface); flex: none; }
+.legend .sw.nt { background: var(--color-night); }
+.legend .sw svg { width: 18px; height: 18px; }
 
 .daytxt { margin-top: var(--space-md); padding: var(--space-lg); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); display: grid; gap: var(--space-sm); }
 .daytxt[hidden] { display: none; }
@@ -511,7 +515,7 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
       </div>
       <div class="fc-box">
         <div class="fc-scroll" id="fcScroll" tabindex="0" aria-label="Tabla de previsión, desplázala para ver más días"><table class="fc" id="fc"></table></div>
-        <div class="legend"><span><i style="background:var(--color-surface)"></i>Mañana 7 a 13 h y tarde 13 a 19 h</span><span><i style="background:var(--color-bg)"></i>Noche, de 19 a 7 h</span><span>Desde el día 8, previsión orientativa</span></div>
+        <div class="legend"><span><i class="sw"><svg aria-hidden="true"><use href="#w-sun"/></svg></i>Columnas blancas: mañana (7 a 13 h) y tarde (13 a 19 h)</span><span><i class="sw nt"><svg aria-hidden="true"><use href="#w-moon"/></svg></i>Columnas azuladas: noche (19 a 7 h)</span><span>Desde el día 8, previsión orientativa</span></div>
       </div>
       <div class="daytxt" id="daytxt" aria-live="polite"></div>
     </section>
