@@ -277,7 +277,7 @@ svg { display: block; }
       <summary>De dónde salen los datos</summary>
       <div>
         <p>Estado, kilómetros, pistas, remontes y espesor salen del parte oficial de cada estación (100K para Astún y Candanchú, Aramón para Formigal, Panticosa y Cerler), que se lee cada 15 minutos. Formigal y Panticosa publican un parte conjunto.</p>
-        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior; viento como racha máxima en cota alta. La precipitación es la mediana de cinco modelos meteorológicos.</p>
+        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior; viento como racha máxima en cota alta. La precipitación es la mediana de cinco modelos meteorológicos; en las primeras 48 horas pesa la mitad el modelo AROME de alta resolución.</p>
         <p>Las carreteras salen de los datos abiertos de la DGT y se miran cada 10 minutos en los accesos de cada estación dentro de la provincia de Huesca. Las estaciones abiertas van primero; entre ellas, la recomendación tiene en cuenta pistas abiertas, nieve nueva, viento, visibilidad, lluvia y frío.</p>
       </div>
     </details>
@@ -566,7 +566,7 @@ footer a:hover { text-decoration-thickness: 2px; }
   <div class="wrap">
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></div>
     <div>
-      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
+      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. En las primeras 48 horas pesa además la mitad el modelo AROME de Météo-France, de 1,5 km de resolución, que ve mejor el relieve del Pirineo. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
       <p>Proyecto no comercial e independiente de las estaciones.</p>
     </div>
   </div>
@@ -651,10 +651,13 @@ function url(s){
 }
 /* la precipitación se toma de cinco modelos y se usa la mediana hora a hora: un solo modelo puede pasarse o quedarse corto */
 const MODELOS = ['ecmwf_ifs025','icon_seamless','gfs_seamless','meteofrance_seamless','ukmo_seamless'];
+/* AROME HD de Météo-France (1,5 km) ve mejor el relieve, pero solo llega a unas 48 h: en ese plazo pesa la mitad */
+const AROME = 'meteofrance_arome_france_hd';
+const RANGO = [...MODELOS, AROME];
 function urlModels(s){
   const p = new URLSearchParams({
     latitude: [s.lat,s.lat,s.lat].join(','), longitude: [s.lon,s.lon,s.lon].join(','),
-    elevation: [s.alta,s.media,s.base].join(','), hourly: 'precipitation', models: MODELOS.join(','),
+    elevation: [s.alta,s.media,s.base].join(','), hourly: 'precipitation', models: RANGO.join(','),
     past_days: '2', forecast_days: '10', timezone: 'Europe/Madrid'
   });
   return 'https://api.open-meteo.com/v1/forecast?' + p;
@@ -663,11 +666,13 @@ const median = a => { a = a.filter(v => v != null).sort((x, y) => x - y); if (!a
 function blend(h, m){
   if (!m || !m.time) return;
   const at = new Map(m.time.map((t, i) => [t, i]));
-  h.pm = {}; MODELOS.forEach(k => { h.pm[k] = []; });
+  h.pm = {}; RANGO.forEach(k => { h.pm[k] = []; });
   h.precipitation = h.time.map((t, i) => {
-    const j = at.get(t); if (j == null){ MODELOS.forEach(k => h.pm[k].push(null)); return h.precipitation[i]; }
-    const v = MODELOS.map(k => num(m['precipitation_' + k]?.[j]));
-    MODELOS.forEach((k, x) => h.pm[k].push(v[x]));
+    const j = at.get(t); if (j == null){ RANGO.forEach(k => h.pm[k].push(null)); return h.precipitation[i]; }
+    const v = MODELOS.map(k => num(m['precipitation_' + k]?.[j])), a = num(m['precipitation_' + AROME]?.[j]);
+    MODELOS.forEach((k, x) => h.pm[k].push(v[x])); h.pm[AROME].push(a);
+    const md = median(v);
+    if (a != null) return md == null ? a : (a + md) / 2;
     return median(v) ?? h.precipitation[i];
   });
   if (h.pm[MODELOS[0]].length !== h.time.length) delete h.pm;
@@ -725,7 +730,7 @@ function derive(s, H){
       h.tw.push(tw); h.snw.push(pr * fs); h.liq.push(pr * (1 - fs)); h.sn.push(pr * fs * ratio(t ?? 0));
     }
     /* nieve que daría cada modelo por separado, para mostrar el abanico */
-    if (h.pm) { h.snm = {}; MODELOS.forEach(m => { h.snm[m] = h.pm[m].map((p, i) => p == null ? null : p * snowFrac(h.tw[i]) * ratio(num(h.temperature_2m[i]) ?? 0)); }); }
+    if (h.pm) { h.snm = {}; RANGO.forEach(m => { h.snm[m] = h.pm[m].map((p, i) => p == null ? null : p * snowFrac(h.tw[i]) * ratio(num(h.temperature_2m[i]) ?? 0)); }); }
   });
   const sl = [], iso = [];
   for (let i = 0; i < n; i++){
@@ -739,7 +744,7 @@ function derive(s, H){
 /* ---- agrupar horas en franjas ---- */
 function agg(h, startKey, hours){
   const i0 = h.time.indexOf(startKey); if (i0 < 0) return null;
-  const o = {sm:{}, sn:0, snw:0, liq:0, ch:[], ts:[], cl:[], vis:[], g:[], w:[], fz:[], fzp:[], wc:0, fog:0, n:0, u:0, v:0};
+  const o = {sm:{}, smN:{}, sn:0, snw:0, liq:0, ch:[], ts:[], cl:[], vis:[], g:[], w:[], fz:[], fzp:[], wc:0, fog:0, n:0, u:0, v:0};
   for (let i = i0; i < Math.min(h.time.length, i0 + hours); i++){
     o.n++;
     const sn = h.sn[i], lq = h.liq[i];
@@ -747,7 +752,7 @@ function agg(h, startKey, hours){
     const tt = num(h.temperature_2m[i]), vv = num(h.wind_speed_10m?.[i]);
     if (tt != null) o.ch.push(vv != null && tt <= 10 && vv > 4.8 ? 13.12 + 0.6215 * tt - 11.37 * vv ** 0.16 + 0.3965 * tt * vv ** 0.16 : tt);
     o.sn += sn; o.snw += h.snw[i]; o.liq += lq;
-    if (h.snm) MODELOS.forEach(m => { const v = h.snm[m][i]; if (v != null) o.sm[m] = (o.sm[m] || 0) + v; });
+    if (h.snm) RANGO.forEach(m => { const v = h.snm[m][i]; if (v != null){ o.sm[m] = (o.sm[m] || 0) + v; o.smN[m] = (o.smN[m] || 0) + 1; } });
     [['temperature_2m','ts'],['cloud_cover','cl'],['visibility','vis'],['wind_gusts_10m','g'],['wind_speed_10m','w']].forEach(([k,f]) => { const v = num(h[k]?.[i]); if (v != null) o[f].push(v); });
     if (h.iso[i] != null) o.fz.push(h.iso[i]); if (h.sl[i] != null && h.snw[i] + lq > 0.1) o.fzp.push(h.sl[i]);
     const wc = num(h.weather_code?.[i]) ?? 0; o.wc = Math.max(o.wc, wc);
@@ -758,7 +763,8 @@ function agg(h, startKey, hours){
   const fzm = mean(o.fz), fzp = mean(o.fzp); /* la cota de nieve solo tiene sentido cuando precipita */
   const wat = o.snw + o.liq, fs = wat > 0 ? o.snw / wat : 0;
   const dir = (o.u || o.v) ? (Math.atan2(o.u, o.v) * 180 / Math.PI + 360) % 360 : null;
-  const sv = Object.values(o.sm);
+  /* para el abanico solo cuentan los modelos que cubren toda la franja */
+  const sv = Object.keys(o.sm).filter(m => o.smN[m] === o.n).map(m => o.sm[m]);
   return {snLo: sv.length >= 2 ? Math.min(...sv) : null, snHi: sv.length >= 2 ? Math.max(...sv) : null, sn: fs > 0.25 ? o.sn : 0, liq: fs < 0.75 ? o.liq : 0, fs, wat, ch: mean(o.ch), t:mean(o.ts), tmin:o.ts.length?Math.min(...o.ts):null, tmax:o.ts.length?Math.max(...o.ts):null,
     cl:mean(o.cl), vis:o.vis.length?Math.min(...o.vis):null, g:o.g.length?Math.max(...o.g):null, w:mean(o.w),
     wc:o.wc, fog:o.fog, iso:fzm, cn: fzp == null ? null : Math.max(0, Math.round(fzp / 50) * 50), dir, n:o.n};
