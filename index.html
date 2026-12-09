@@ -167,6 +167,32 @@ svg { display: block; }
 }
 
 .blk { padding-block: var(--space-2xl) 0; }
+.rec { font: 500 var(--text-xl)/1.4 var(--font-body); max-width: 36ch; color: var(--color-on-navy); }
+.rec b { font: 800 clamp(2.5rem, 8vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.03em; display: block; margin-bottom: var(--space-xs); color: var(--color-on-navy); }
+.cmp { display: grid; border-top: 2px solid var(--color-navy); }
+.cmp-h, .cmp a { display: grid; grid-template-columns: minmax(9rem, 1.3fr) repeat(5, minmax(0, 1fr)); gap: var(--space-md); align-items: center; padding: var(--space-md) var(--space-sm); }
+.cmp-h { font-size: var(--text-xs); color: var(--color-muted); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-line); }
+.cmp a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--color-line); min-height: 72px; }
+.cmp a:hover { background: var(--color-surface); }
+.cmp a:focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: -2px; }
+.cmp a.off { color: var(--color-muted); }
+.cmp .nm { font: 700 var(--text-lg)/1.2 var(--font-display); display: grid; gap: var(--space-2xs); justify-items: start; }
+.cmp .c { display: grid; gap: var(--space-3xs); }
+.cmp .c b { font: 700 var(--text-lg)/1.2 var(--font-display); }
+.cmp .c small { font-size: var(--text-xs); color: var(--color-muted); }
+.cmp .c .l { display: none; font-size: var(--text-xs); color: var(--color-muted); }
+.cmp .warn b { color: var(--color-shut); }
+.cmp .ok b { color: var(--color-open); }
+.cmp-note { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-sm); }
+@media (max-width: 52rem) {
+  .cmp-h { display: none; }
+  .cmp a { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); padding: var(--space-md) 0; }
+  .cmp .nm { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--space-sm); }
+  .cmp .c .l { display: block; }
+  .cmp a.off { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cmp a.off .c:not(:first-of-type) { display: none; }
+  .cmp a.off .c .l { display: none; }
+}
 .state-b { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; font: 600 var(--text-xs)/1.4 var(--font-body); white-space: nowrap; vertical-align: middle; }
 .state-b.on { background: var(--color-open-bg); color: var(--color-open); }
 .state-b.off { background: var(--color-shut-bg); color: var(--color-shut); }
@@ -232,35 +258,23 @@ svg { display: block; }
       <h1 class="intro">Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés.</h1>
       <div class="seg" id="seg" role="group" aria-label="Cuándo quieres esquiar"></div>
       <h2 class="pick-q" id="pickTitle">¿Dónde esquiar?</h2>
-      <a class="pick-name" id="pickName" href="#inicio">Calculando…</a>
-      <div class="pick-row">
-        <div class="pick-score" id="pickScore"></div>
-        <div><p class="pick-why" id="pickWhy" aria-live="polite"></p><p class="pick-alt" id="pickAlt"></p></div>
-      </div>
-      <dl class="bars" id="pickBars"></dl>
+      <p class="rec" id="rec" aria-live="polite">Calculando…</p>
       <a class="pick-go" id="pickGo" href="#inicio" hidden>Ver la previsión</a>
       <p class="upd" id="upd" aria-live="polite">Cargando la previsión</p>
     </div>
   </section>
   <div class="wrap">
-    <section class="blk" aria-labelledby="rankH">
-      <div class="blk-h"><h2 id="rankH">Clasificación</h2><p id="rankWhen"></p></div>
-      <ol class="rank" id="rank"></ol>
-    </section>
-    <section class="blk" aria-labelledby="highH">
-      <div class="blk-h"><h2 id="highH">Lo más destacado</h2><p id="highWhen"></p></div>
-      <div class="high" id="high"></div>
-    </section>
-    <section class="blk" aria-labelledby="todayTitle">
-      <div class="blk-h"><h2 id="todayTitle">Hoy en las estaciones</h2><p id="homeNote">Mañana, tarde y noche en la zona media</p></div>
-      <div class="list" id="homeList"></div>
+    <section class="blk" aria-labelledby="cmpH">
+      <div class="blk-h"><h2 id="cmpH">Las cinco estaciones</h2><p id="cmpWhen"></p></div>
+      <div class="cmp" id="cmp"></div>
+      <p class="cmp-note" id="cmpNote"></p>
     </section>
     <details class="how">
-      <summary>Cómo se calcula la nota</summary>
+      <summary>De dónde salen los datos</summary>
       <div>
-        <p>Cada estación recibe una nota de 0 a 10 para las horas de esquí, de 7 a 19 h, a partir de seis factores: cinco salen de la previsión de sus cotas y uno del parte oficial de la estación. La nieve nueva pesa un 25 %: cuenta la de la noche anterior y la del día, en cota alta y zona media, y 20 cm o más dan la máxima puntuación. Las pistas abiertas pesan un 20 %, con los kilómetros esquiables del parte: 40 km o más dan la máxima puntuación. El viento pesa un 15 %, con la racha máxima en cota alta: hasta 30 km/h no resta y a partir de 80 km/h puntúa cero. La visibilidad pesa otro 15 %, con la nubosidad y las horas de niebla en zona media.</p>
-        <p>La lluvia pesa un 15 %: cada milímetro en zona media resta, y la de la base cuenta la mitad. La temperatura pesa el 10 % restante, con la sensación térmica en zona media: lo ideal está entre −12 y −2 °C. Si falta algún dato, ese factor se deja fuera y los demás se reparten su peso, sin premiar ni castigar a la estación. Para los próximos tres días se hace la media de las tres notas.</p>
-        <p>Es una nota orientativa. Las estaciones cerradas según su parte no reciben nota en su ficha ni entran en la recomendación. El parte se lee de las webs oficiales de cada estación cada pocos minutos; si no se puede leer, el factor de pistas se deja fuera.</p>
+        <p>Estado, kilómetros, pistas, remontes y espesor salen del parte oficial de cada estación (100K para Astún y Candanchú, Aramón para Formigal, Panticosa y Cerler), que se lee cada 15 minutos. Formigal y Panticosa publican un parte conjunto.</p>
+        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior; viento como racha máxima en cota alta. La precipitación es la mediana de cinco modelos meteorológicos.</p>
+        <p>Las carreteras salen de los datos abiertos de la DGT y se miran cada 10 minutos en los accesos de cada estación dentro de la provincia de Huesca. Las estaciones abiertas van primero; entre ellas, la recomendación tiene en cuenta pistas abiertas, nieve nueva, viento, visibilidad, lluvia y frío.</p>
       </div>
     </details>
   </div>
@@ -982,51 +996,44 @@ function shutRows(list){
 function renderHome(){
   const SHORT = {hoy:'Hoy', man:'Mañana', pas:'Pasado', tres:'3 días'};
   $('seg').innerHTML = WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${k === when}" aria-label="${l}"><span class="l" aria-hidden="true">${l}</span><span class="s" aria-hidden="true">${SHORT[k]}</span></button>`).join('');
-  const wt = WHEN_TXT[when];
+  const wt = WHEN_TXT[when], Wt = wt.replace(/^./, c => c.toUpperCase());
   $('pickTitle').textContent = `¿Dónde esquiar ${wt}?`;
-  $('rankWhen').textContent = `Nota de condiciones de esquí para ${wt}, de 0 a 10`;
-  $('highWhen').textContent = `Para ${wt}`;
-  const all = ST.map(s => score(s.id, when)).filter(r => r && r.total != null).sort((a, b) => b.total - a.total);
-  const rs = all.filter(r => ESTADO[r.id]), shut = all.filter(r => !ESTADO[r.id]);
-  if (!rs.length){
-    const failed = Object.keys(FAIL).length === ST.length, loaded = all.length > 0;
-    $('pickName').textContent = failed ? 'Sin datos' : loaded ? 'Ninguna abierta' : 'Calculando…'; $('pickName').href = '#inicio';
-    ['pickScore','pickAlt','pickBars','rank','high'].forEach(i => $(i).innerHTML = '');
-    $('pickWhy').textContent = loaded ? `Según los partes oficiales, ninguna estación del Pirineo aragonés está abierta. Abajo tienes la nota meteorológica de cada una.` : '';
+  $('cmpWhen').textContent = `Parte de hoy y previsión para ${wt}`;
+  const sc = Object.fromEntries(ST.map(s => [s.id, score(s.id, when)]));
+  const open = ST.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
+  const loaded = ST.some(s => DATA[s.id]);
+  /* recomendación en una frase, con datos concretos en vez de una nota */
+  if (!open.length){
+    $('rec').innerHTML = loaded ? '<b>Ninguna abierta</b>Según los partes oficiales, ahora mismo no hay ninguna estación abierta en el Pirineo aragonés.' : (Object.keys(FAIL).length === ST.length ? '<b>Sin datos</b>No se ha podido cargar la previsión.' : 'Calculando…');
     $('pickGo').hidden = true;
-    if (loaded) $('rank').innerHTML = shutRows(shut);
   } else {
-    const best = rs[0], s = st(best.id), r = reasons(best), second = rs[1];
-    setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), s);
-    $('pickName').textContent = s.n; $('pickName').href = '#' + s.id;
-    $('pickScore').innerHTML = `<b>${f1(best.total)}</b><span>sobre 10</span>`;
-    const hard = best.total < 4;
-    let why = hard ? `Condiciones difíciles en todas las estaciones ${wt}. ${s.n} es la que mejor sale` : `${s.n} presenta las mejores condiciones ${wt}`;
-    why += r.pos.length ? `: ${joinY(r.pos)}` : '';
-    why += r.neg.length ? `${r.pos.length ? ', aunque con' : ', aunque con'} ${joinY(r.neg)}.` : '.';
-    $('pickWhy').textContent = why;
-    $('pickAlt').textContent = [rs.length === 1 ? 'Es la única estación abierta según los partes oficiales.' : '', second && best.total - second.total < 0.3 ? `Muy igualada con ${st(second.id).n} (${f1(second.total)}).` : '', best.missing.length ? `Sin dato de ${joinY(best.missing)}: no cuenta en la nota.` : ''].filter(Boolean).join(' ');
-    $('pickBars').innerHTML = FACT.map(([k, l]) => `<div><dt>${l}</dt>${best.f[k] == null ? '<dd class="na">sin dato</dd>' : `<dd title="${f1(best.f[k])} de 10"><i style="width:${best.f[k] * 10}%"></i></dd>`}</div>`).join('');
-    $('pickGo').hidden = false; $('pickGo').href = '#' + s.id; $('pickGo').textContent = `Ver la previsión de ${s.n}`;
-    $('rank').innerHTML = rankRows(rs) + shutRows(shut);
-    const bySnow = [...rs].sort((a, b) => b.raw.fresh - a.raw.fresh)[0];
-    const byVis = [...rs].filter(x => x.f.vis != null).sort((a, b) => b.f.vis - a.f.vis)[0];
-    const byWind = [...rs].filter(x => x.raw.g != null).sort((a, b) => a.raw.g - b.raw.g)[0];
-    const card = (k, x, d) => x ? `<a href="#${x.id}"><span class="k">${k}</span><span class="v">${st(x.id).n}</span><span class="d">${d}</span></a>` : `<a href="#inicio"><span class="k">${k}</span><span class="v">Sin datos</span><span class="d">No hay datos suficientes.</span></a>`;
-    $('high').innerHTML = [
-      bySnow && bySnow.raw.fresh >= 1 ? card('Donde más va a nevar', bySnow, `${fmt(bySnow.raw.fresh)} cm de nieve nueva estimada`) : `<a href="#inicio"><span class="k">Donde más va a nevar</span><span class="v">Ninguna</span><span class="d">No se espera nieve nueva destacable.</span></a>`,
-      card('Mejor visibilidad', byVis, byVis ? (byVis.raw.fogH >= 2 ? 'Con algo de niebla, pero la mejor del grupo' : `Nubosidad media del ${fmt(byVis.raw.cl ?? 0)} %`) : ''),
-      card('Menos viento', byWind, byWind ? `Rachas máximas de ${fmt(byWind.raw.g)} km/h en cota alta` : '')
-    ].join('');
+    const best = open[0], r = reasons(sc[best.id]);
+    setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), best);
+    const px = PARTE[best.id], base = [];
+    if (px?.km) base.push(`${fmt(px.km)} km abiertos`);
+    if (px?.espMax) base.push(`${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor`);
+    const pros = [...base, ...r.pos.filter(t => !/km abiertos/.test(t))].slice(0, 3), cons = r.neg.slice(0, 1);
+    const only = open.length === 1 ? ' Es la única abierta.' : '';
+    $('rec').innerHTML = `<b>${best.n}</b>${pros.length ? `${Wt}, la mejor opción: ${joinY(pros)}` : `${Wt}, la mejor opción entre las abiertas`}${cons.length ? `, aunque con ${cons[0]}` : ''}.${only}`;
+    $('pickGo').hidden = false; $('pickGo').href = '#' + best.id; $('pickGo').textContent = `Ver la previsión de ${best.n}`;
   }
-  const today = dkey(new Date());
-  $('homeList').innerHTML = ST.map(s => {
-    const S = DATA[s.id];
-    if (!S) return `<a class="srow" href="#${s.id}"><div><h3>${s.n}</h3><p class="valley">${s.v}</p></div><p class="say">${FAIL[s.id] ? 'No se ha podido cargar la previsión.' : 'Cargando…'}</p></a>`;
-    const tg = target(), F = franjas(S.media, today), say = interpret(s.id, tg.D).slice(0, 2).join(' ');
-    const mini = FR.map(([k,l]) => { const f = F[k], sk = sky(f, k==='n'), a = amount(f); return `<div><span class="lbl">${l}</span>${icon(sk.ic)}<span class="t">${tdeg(f?.t)}</span><span class="amt ${a.cls}">${a.tx}</span></div>`; }).join('');
-    return `<a class="srow" href="#${s.id}"><div><h3>${s.n} ${badge(s.id)}</h3><p class="valley">${s.v}, ${fmt(s.base)} a ${fmt(s.alta)} m</p></div><p class="say">${tg.lbl === 'Mañana' ? 'Mañana: ' : ''}${esc(say)}</p><div class="mini" aria-label="Hoy en zona media">${mini}</div></a>`;
+  /* tabla comparativa: abiertas primero, en el orden de la recomendación */
+  const order = [...open, ...ST.filter(s => !open.includes(s))];
+  const cell = (lab, v, sub, cls = '') => `<div class="c ${cls}"><span class="l">${lab}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const vias = id => { if (!VIAS) return cell('Carretera', '–', 'sin datos'); const roads = VIAS.accesos?.[id] || ACCESOS[id]; const L = VIAS.incidencias.filter(i => roads.includes(i.via)); const g = L.filter(i => i.grave);
+    return g.length ? cell('Carretera', `${g.length} ${g.length === 1 ? 'aviso' : 'avisos'}`, esc(g[0].via + ': ' + (g[0].detalle || g[0].tipo).split(',')[0]), 'warn') : L.length ? cell('Carretera', 'Con obras', esc(joinY([...new Set(L.map(i => i.via))]))) : cell('Carretera', 'Sin incidencias', esc(roads.slice(0, 2).join(', ')), 'ok'); };
+  const nk = nowKey();
+  $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>Nieve nueva ${wt}</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
+    const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
+    const n72 = S ? sumSnow(S.alta, nk, 72) : null;
+    const pist = !x ? cell('Pistas', '–', 'sin parte') : on ? cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '') : cell('Pistas', 'Cerrada', x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '');
+    const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
+    const fresh = r ? cell(`Nieve ${wt}`, `${r.raw.fresh < 1 ? '0' : fmt(r.raw.fresh)} cm`, n72 != null ? `${n72 < 1 ? '0' : fmt(n72)} cm en 72 h arriba` : '') : cell(`Nieve ${wt}`, '–', S ? '' : 'cargando');
+    const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 60 ? 'warn' : '') : cell('Viento arriba', '–', '');
+    return `<a href="#${s.id}" class="${on ? '' : 'off'}"><span class="nm">${s.n} ${badge(s.id)}</span>${pist}${esp}${fresh}${wind}${vias(s.id)}</a>`;
   }).join('');
+  const A = EXTRA?.aludes;
+  $('cmpNote').textContent = (A ? `Peligro de aludes en el Pirineo aragonés: ${A.nivel} (${A.nombre}), según AEMET. ` : '') + 'Toca una estación para ver su previsión por cotas, webcams y parte completo.';
 }
 
 function renderStation(){
