@@ -111,6 +111,13 @@ svg { display: block; }
 .seg button:disabled { opacity: 0.55; cursor: not-allowed; }
 .seg button[aria-pressed="true"] { background: var(--color-ice); color: var(--color-navy); }
 .seg button:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 2px; }
+.seg .s { display: none; }
+/* móvil: las cuatro opciones en una sola fila, a partes iguales y con nombre corto */
+@media (max-width: 40rem) {
+  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-self: stretch; width: 100%; }
+  .seg button { padding: 0 var(--space-2xs); min-height: 44px; font-size: var(--text-sm); white-space: nowrap; }
+  .seg .l { display: none; } .seg .s { display: inline; }
+}
 .pick .intro { font: 500 var(--text-lg)/1.4 var(--font-body); letter-spacing: 0; color: var(--color-on-navy); max-width: 46ch; padding-bottom: var(--space-xs); }
 .pick .pick-q { font: 700 var(--text-xl)/1.2 var(--font-display); color: var(--color-on-navy-2); margin-top: var(--space-md); letter-spacing: -0.01em; max-width: none; }
 .pick-name { font: 800 clamp(3.25rem, 11vw, 7.5rem)/0.92 var(--font-display); letter-spacing: -0.04em; color: var(--color-on-navy); text-decoration: none; max-width: 10ch; }
@@ -263,6 +270,13 @@ svg { display: block; }
 .back:hover { color: var(--color-on-navy); text-decoration: underline; }
 .st-head h1 { font-size: clamp(var(--text-3xl), 6vw, 4.25rem); }
 .st-head .valley { color: var(--color-on-navy-2); margin-top: var(--space-xs); font-size: var(--text-lg); }
+.st-score { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
+.st-score .big { display: flex; align-items: center; gap: var(--space-sm); }
+.st-score .big[hidden] { display: none; }
+.st-score .big > b { font: 800 clamp(3.5rem, 12vw, 5rem)/0.9 var(--font-display); letter-spacing: -0.03em; color: var(--color-ice-2); }
+.st-score .big > span { display: grid; gap: var(--space-2xs); }
+.st-score .of { font: 700 var(--text-lg)/1 var(--font-display); color: var(--color-on-navy-2); }
+.st-score .lbl { font-size: var(--text-sm); color: var(--color-on-navy); max-width: 12ch; line-height: 1.25; }
 .say-list { margin-top: var(--space-lg); display: grid; gap: var(--space-xs); max-width: 52ch; }
 .say-list p { font-size: var(--text-lg); line-height: 1.45; }
 .say-when { font-size: var(--text-sm); color: var(--color-on-navy-2); }
@@ -280,6 +294,20 @@ svg { display: block; }
 .stack .cm small { display: block; font: 400 var(--text-xs)/1.3 var(--font-body); opacity: .8; margin-top: var(--space-2xs); }
 .stack-cap { font-size: var(--text-sm); color: var(--color-on-navy-2); margin-top: var(--space-xs); }
 @media (max-width: 52rem) { .st-head .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+/* móvil: la pestaña ya dice qué estación es, así que el logo hace de título y la nota sube arriba */
+@media (max-width: 40rem) {
+  .st-head .wrap { padding-block: var(--space-md) var(--space-lg); gap: var(--space-md); }
+  .st-head .back { display: none; }
+  .st-head:has(.st-logo:not([hidden])) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .st-logo.tile { height: 52px; max-width: 170px; margin: 0; }
+  .st-head .valley { font-size: var(--text-sm); margin-top: var(--space-xs); }
+  .st-score { margin-top: var(--space-md); gap: var(--space-xs) var(--space-md); }
+  .say-list { margin-top: var(--space-md); }
+  .say-list p { font-size: var(--text-md); }
+  .st-tools { margin-top: var(--space-md); }
+  .stack button { min-height: 54px; }
+  .stack-cap { font-size: var(--text-xs); }
+}
 @media (max-width: 40rem) { .stack button { padding: var(--space-sm) var(--space-md); } }
 </style>
 <div id="view-st" hidden>
@@ -291,8 +319,9 @@ svg { display: block; }
         <img class="st-logo" id="stLogo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
         <h1 id="stName">Estación</h1>
         <p class="valley" id="stValley"></p>
+        <div class="st-score"><p class="big" id="stScore" hidden></p><span class="state-b" id="stState"></span></div>
         <div class="say-list" id="say" aria-live="polite"></div>
-        <div class="st-tools"><span class="state-b" id="stState"></span><span class="chip" id="stScore" hidden></span><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a></div>
+        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a></div>
       </div>
       <div>
         <div class="stack" id="stack" role="group" aria-label="Cota"></div>
@@ -445,7 +474,7 @@ footer a:hover { text-decoration-thickness: 2px; }
   <div class="wrap">
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></div>
     <div>
-      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
+      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
       <p>Proyecto no comercial e independiente de las estaciones.</p>
     </div>
   </div>
@@ -529,13 +558,37 @@ function url(s){
   });
   return 'https://api.open-meteo.com/v1/forecast?' + p;
 }
+/* la precipitación se toma de cinco modelos y se usa la mediana hora a hora: un solo modelo puede pasarse o quedarse corto */
+const MODELOS = ['ecmwf_ifs025','icon_seamless','gfs_seamless','meteofrance_seamless','ukmo_seamless'];
+function urlModels(s){
+  const p = new URLSearchParams({
+    latitude: [s.lat,s.lat,s.lat].join(','), longitude: [s.lon,s.lon,s.lon].join(','),
+    elevation: [s.alta,s.media,s.base].join(','), hourly: 'precipitation', models: MODELOS.join(','),
+    past_days: '2', forecast_days: '16', timezone: 'Europe/Madrid'
+  });
+  return 'https://api.open-meteo.com/v1/forecast?' + p;
+}
+const median = a => { a = a.filter(v => v != null).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m-1] + a[m]) / 2; };
+function blend(h, m){
+  if (!m || !m.time) return;
+  const at = new Map(m.time.map((t, i) => [t, i]));
+  h.pm = {}; MODELOS.forEach(k => { h.pm[k] = []; });
+  h.precipitation = h.time.map((t, i) => {
+    const j = at.get(t); if (j == null) return h.precipitation[i];
+    const v = MODELOS.map(k => num(m['precipitation_' + k]?.[j]));
+    MODELOS.forEach((k, x) => h.pm[k].push(v[x]));
+    return median(v) ?? h.precipitation[i];
+  });
+  if (h.pm[MODELOS[0]].length !== h.time.length) delete h.pm;
+}
 async function load(s){
   try {
-    const r = await fetch(url(s));
+    const [r, rm] = await Promise.all([fetch(url(s)), fetch(urlModels(s)).catch(() => null)]);
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     const a = Array.isArray(j) ? j : [j];
     if (a.length < 3 || !a[0].hourly) throw new Error('respuesta incompleta');
+    try { if (rm && rm.ok){ const jm = await rm.json(); const b = Array.isArray(jm) ? jm : [jm]; if (b.length === 3) a.forEach((x, i) => blend(x.hourly, b[i].hourly)); } } catch (_) { /* sin el conjunto de modelos se usa el modelo por defecto */ }
     DATA[s.id] = derive(s, {alta: a[0].hourly, media: a[1].hourly, base: a[2].hourly});
   } catch (e) { FAIL[s.id] = String(e.message || e); throw e; }
 }
@@ -551,7 +604,7 @@ function wetBulb(t, rh){
 /* fracción de nieve: toda nieve con bulbo húmedo bajo 0 °C, toda lluvia por encima de 2 °C, mezcla entre medias */
 const snowFrac = tw => tw == null ? 0 : tw <= 0 ? 1 : tw >= 2 ? 0 : 1 - tw / 2;
 /* centímetros de nieve por milímetro de agua: más esponjosa cuanto más frío */
-const ratio = t => t <= -6 ? 1.3 : t <= -2 ? 1.0 : 0.8;
+const ratio = t => t <= -6 ? 1.3 : t <= -2 ? 1.0 : t <= -0.5 ? 0.8 : 0.7;
 /* altitud a la que una magnitud alcanza un valor, ajustando una recta con las tres cotas; si el perfil es raro (inversión), gradiente estándar */
 function levelAt(E, Y, target){
   const pts = E.map((e, i) => [e, Y[i]]).filter(([, y]) => y != null); if (pts.length < 2) return null;
@@ -566,7 +619,10 @@ function derive(s, H){
     for (let i = 0; i < n; i++){
       const t = num(h.temperature_2m[i]), tw = wetBulb(t, num(h.relative_humidity_2m?.[i])), pr = num(h.precipitation[i]) ?? 0, fs = snowFrac(tw);
       h.tw.push(tw); h.snw.push(pr * fs); h.liq.push(pr * (1 - fs)); h.sn.push(pr * fs * ratio(t ?? 0));
-    } });
+    }
+    /* nieve que daría cada modelo por separado, para mostrar el abanico */
+    if (h.pm) { h.snm = {}; MODELOS.forEach(m => { h.snm[m] = h.pm[m].map((p, i) => p == null ? null : p * snowFrac(h.tw[i]) * ratio(num(h.temperature_2m[i]) ?? 0)); }); }
+  });
   const sl = [], iso = [];
   for (let i = 0; i < n; i++){
     sl.push(levelAt(E, K.map(k => H[k].tw[i]), 1));
@@ -579,7 +635,7 @@ function derive(s, H){
 /* ---- agrupar horas en franjas ---- */
 function agg(h, startKey, hours){
   const i0 = h.time.indexOf(startKey); if (i0 < 0) return null;
-  const o = {sn:0, snw:0, liq:0, ch:[], ts:[], cl:[], vis:[], g:[], w:[], fz:[], fzp:[], wc:0, fog:0, n:0, u:0, v:0};
+  const o = {sm:{}, sn:0, snw:0, liq:0, ch:[], ts:[], cl:[], vis:[], g:[], w:[], fz:[], fzp:[], wc:0, fog:0, n:0, u:0, v:0};
   for (let i = i0; i < Math.min(h.time.length, i0 + hours); i++){
     o.n++;
     const sn = h.sn[i], lq = h.liq[i];
@@ -587,6 +643,7 @@ function agg(h, startKey, hours){
     const tt = num(h.temperature_2m[i]), vv = num(h.wind_speed_10m?.[i]);
     if (tt != null) o.ch.push(vv != null && tt <= 10 && vv > 4.8 ? 13.12 + 0.6215 * tt - 11.37 * vv ** 0.16 + 0.3965 * tt * vv ** 0.16 : tt);
     o.sn += sn; o.snw += h.snw[i]; o.liq += lq;
+    if (h.snm) MODELOS.forEach(m => { const v = h.snm[m][i]; if (v != null) o.sm[m] = (o.sm[m] || 0) + v; });
     [['temperature_2m','ts'],['cloud_cover','cl'],['visibility','vis'],['wind_gusts_10m','g'],['wind_speed_10m','w']].forEach(([k,f]) => { const v = num(h[k]?.[i]); if (v != null) o[f].push(v); });
     if (h.iso[i] != null) o.fz.push(h.iso[i]); if (h.sl[i] != null && h.snw[i] + lq > 0.1) o.fzp.push(h.sl[i]);
     const wc = num(h.weather_code?.[i]) ?? 0; o.wc = Math.max(o.wc, wc);
@@ -597,7 +654,8 @@ function agg(h, startKey, hours){
   const fzm = mean(o.fz), fzp = mean(o.fzp); /* la cota de nieve solo tiene sentido cuando precipita */
   const wat = o.snw + o.liq, fs = wat > 0 ? o.snw / wat : 0;
   const dir = (o.u || o.v) ? (Math.atan2(o.u, o.v) * 180 / Math.PI + 360) % 360 : null;
-  return {sn: fs > 0.25 ? o.sn : 0, liq: fs < 0.75 ? o.liq : 0, fs, wat, ch: mean(o.ch), t:mean(o.ts), tmin:o.ts.length?Math.min(...o.ts):null, tmax:o.ts.length?Math.max(...o.ts):null,
+  const sv = Object.values(o.sm);
+  return {snLo: sv.length >= 2 ? Math.min(...sv) : null, snHi: sv.length >= 2 ? Math.max(...sv) : null, sn: fs > 0.25 ? o.sn : 0, liq: fs < 0.75 ? o.liq : 0, fs, wat, ch: mean(o.ch), t:mean(o.ts), tmin:o.ts.length?Math.min(...o.ts):null, tmax:o.ts.length?Math.max(...o.ts):null,
     cl:mean(o.cl), vis:o.vis.length?Math.min(...o.vis):null, g:o.g.length?Math.max(...o.g):null, w:mean(o.w),
     wc:o.wc, fog:o.fog, iso:fzm, cn: fzp == null ? null : Math.max(0, Math.round(fzp / 50) * 50), dir, n:o.n};
 }
@@ -752,7 +810,8 @@ function shutRows(list){
   return `<li class="rank-sub">Cerradas el ${ESTADO_FECHA}: su nota es solo meteorológica y no entran en la recomendación.</li>` + list.map(x => `<li class="closed"><a href="#${x.id}"><span class="n">·</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">Nota solo por el tiempo previsto.</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`).join('');
 }
 function renderHome(){
-  $('seg').innerHTML = WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${k === when}">${l}</button>`).join('');
+  const SHORT = {hoy:'Hoy', man:'Mañana', pas:'Pasado', tres:'3 días'};
+  $('seg').innerHTML = WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${k === when}" aria-label="${l}"><span class="l" aria-hidden="true">${l}</span><span class="s" aria-hidden="true">${SHORT[k]}</span></button>`).join('');
   const wt = WHEN_TXT[when];
   $('pickTitle').textContent = `¿Dónde esquiar ${wt}?`;
   $('rankWhen').textContent = `Nota de condiciones de esquí para ${wt}, de 0 a 10`;
@@ -816,7 +875,7 @@ function renderStation(){
   $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   $('stScore').hidden = !(sr && sr.total != null);
-  if (sr && sr.total != null) $('stScore').innerHTML = `Nota para esquiar ${WHEN_TXT[sw]} <b>${f1(sr.total)}</b> sobre 10`;
+  if (sr && sr.total != null) $('stScore').innerHTML = `<b>${f1(sr.total)}</b><span><span class="of">sobre 10</span><span class="lbl">Nota para esquiar ${WHEN_TXT[sw]}</span></span>`;
   const nk = nowKey();
   $('stack').innerHTML = COTAS.map(([k,l]) => {
     const v = S ? sumSnow(S[k], nk, 72) : null;
@@ -900,7 +959,10 @@ function detail(D, F){
   const vis = [F.m, F.t].filter(f => f && f.vis != null).map(f => f.vis);
   const isos = all.map(f => f.iso).filter(v => v != null);
   const tmn = all.map(f => f.tmin).filter(v => v != null), tmx = all.map(f => f.tmax).filter(v => v != null);
+  const lo = all.filter(f => f.snLo != null), sday = all.reduce((x, f) => x + (f.sn || 0), 0);
+  const rng = lo.length === all.length && all.length ? [lo.reduce((x, f) => x + f.snLo, 0), lo.reduce((x, f) => x + f.snHi, 0)] : null;
   const rows = [
+    ...(rng && rng[1] >= 1 ? [['Nieve en el día', `${sday < 1 ? 'menos de 1' : fmt(sday)} cm (entre ${rng[0] < 1 ? 'menos de 1' : fmt(rng[0])} y ${fmt(rng[1])} según el modelo)`]] : []),
     ['Mínima y máxima', tmn.length ? `${fmt(Math.min(...tmn))}° y ${fmt(Math.max(...tmx))}°` : 'sin dato'],
     ['Racha máxima', gmax == null ? 'sin dato' : `${fmt(gmax)} km/h`, gmax != null && gmax >= 70],
     ['Isoterma 0°', isos.length ? `${fmt(Math.min(...isos))} a ${fmt(Math.max(...isos))} m` : 'sin dato'],
