@@ -1009,7 +1009,10 @@ function renderHome(){
   } else {
     const best = open[0], r = reasons(sc[best.id]);
     setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), best);
-    const pros = r.pos.slice(0, 2), cons = r.neg.slice(0, 1);
+    const px = PARTE[best.id], base = [];
+    if (px?.km) base.push(`${fmt(px.km)} km abiertos`);
+    if (px?.espMax) base.push(`${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor`);
+    const pros = [...base, ...r.pos.filter(t => !/km abiertos/.test(t))].slice(0, 3), cons = r.neg.slice(0, 1);
     const only = open.length === 1 ? ' Es la única abierta.' : '';
     $('rec').innerHTML = `<b>${best.n}</b>${pros.length ? `${Wt}, la mejor opción: ${joinY(pros)}` : `${Wt}, la mejor opción entre las abiertas`}${cons.length ? `, aunque con ${cons[0]}` : ''}.${only}`;
     $('pickGo').hidden = false; $('pickGo').href = '#' + best.id; $('pickGo').textContent = `Ver la previsión de ${best.n}`;
