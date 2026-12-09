@@ -277,7 +277,7 @@ svg { display: block; }
       <summary>De dónde salen los datos</summary>
       <div>
         <p>Estado, kilómetros, pistas, remontes y espesor salen del parte oficial de cada estación (100K para Astún y Candanchú, Aramón para Formigal, Panticosa y Cerler), que se lee cada 15 minutos. Formigal y Panticosa publican un parte conjunto.</p>
-        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior; viento como racha máxima en cota alta. La precipitación es la mediana de cinco modelos meteorológicos; en las primeras 48 horas pesa la mitad el modelo AROME de alta resolución.</p>
+        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior; viento como racha máxima en cota alta. La precipitación es la mediana de cinco modelos meteorológicos; en las primeras 48 horas manda el modelo AROME de alta resolución (70 %).</p>
         <p>Las carreteras salen de los datos abiertos de la DGT y se miran cada 10 minutos en los accesos de cada estación dentro de la provincia de Huesca. Las estaciones abiertas van primero; entre ellas, la recomendación tiene en cuenta pistas abiertas, nieve nueva, viento, visibilidad, lluvia y frío.</p>
       </div>
     </details>
@@ -566,7 +566,7 @@ footer a:hover { text-decoration-thickness: 2px; }
   <div class="wrap">
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></div>
     <div>
-      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. En las primeras 48 horas pesa además la mitad el modelo AROME de Météo-France, de 1,5 km de resolución, que ve mejor el relieve del Pirineo. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
+      <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. En las primeras 48 horas manda el modelo AROME de Météo-France, de 1,5 km de resolución, que ve mejor el relieve del Pirineo: pesa un 70 % y la mediana de los cinco modelos el 30 % restante. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
       <p>Proyecto no comercial e independiente de las estaciones.</p>
     </div>
   </div>
@@ -651,8 +651,8 @@ function url(s){
 }
 /* la precipitación se toma de cinco modelos y se usa la mediana hora a hora: un solo modelo puede pasarse o quedarse corto */
 const MODELOS = ['ecmwf_ifs025','icon_seamless','gfs_seamless','meteofrance_seamless','ukmo_seamless'];
-/* AROME HD de Météo-France (1,5 km) ve mejor el relieve, pero solo llega a unas 48 h: en ese plazo pesa la mitad */
-const AROME = 'meteofrance_arome_france_hd';
+/* AROME HD de Météo-France (1,5 km) ve mejor el relieve, pero solo llega a unas 48 h: en ese plazo es el que más pesa */
+const AROME = 'meteofrance_arome_france_hd', PESO_AROME = 0.7;
 const RANGO = [...MODELOS, AROME];
 function urlModels(s){
   const p = new URLSearchParams({
@@ -672,7 +672,7 @@ function blend(h, m){
     const v = MODELOS.map(k => num(m['precipitation_' + k]?.[j])), a = num(m['precipitation_' + AROME]?.[j]);
     MODELOS.forEach((k, x) => h.pm[k].push(v[x])); h.pm[AROME].push(a);
     const md = median(v);
-    if (a != null) return md == null ? a : (a + md) / 2;
+    if (a != null) return md == null ? a : PESO_AROME * a + (1 - PESO_AROME) * md;
     return median(v) ?? h.precipitation[i];
   });
   if (h.pm[MODELOS[0]].length !== h.time.length) delete h.pm;
