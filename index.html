@@ -1025,7 +1025,10 @@ function score(id, w){
   days.forEach(d => { d.f.pistas = km == null ? null : clamp(km / 4, 0, 10); });
   FACT.forEach(([k, l]) => { const v = days.map(d => d.f[k]).filter(x => x != null); f[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; if (f[k] == null) missing.push(l.toLowerCase()); });
   const used = FACT.filter(([k]) => f[k] != null), wsum = used.reduce((a, [, , wt]) => a + wt, 0);
-  const total = wsum ? used.reduce((a, [k, , wt]) => a + f[k] * wt, 0) / wsum : null;
+  let total = wsum ? used.reduce((a, [k, , wt]) => a + f[k] * wt, 0) / wsum : null;
+  /* con muy pocas pistas abiertas, por buen tiempo que haga, la estación no puede ser la mejor opción:
+     por debajo de 10 km la nota baja con fuerza (1 km: casi a la mitad; 9 km: apenas cambia) */
+  if (total != null && km != null && km < 10) total *= 0.5 + km / 20;
   const avg = k => { const v = days.map(d => d.raw[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const raw = {fresh: days.reduce((a, d) => a + d.raw.fresh, 0), rain: days.reduce((a, d) => a + d.raw.rain, 0), g: Math.max(...days.map(d => d.raw.g ?? -1)), ch: avg('ch'), cl: avg('cl'), fogH: days.reduce((a, d) => a + d.raw.fogH, 0)};
   if (raw.g < 0) raw.g = null;
