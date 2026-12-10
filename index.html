@@ -435,12 +435,29 @@ svg { display: block; }
 .cam-note { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-xs); }
 .cam-note a { color: var(--color-navy-2); }
 @media (max-width: 40rem) { .cams { grid-auto-columns: 82%; } }
+.cams .ph.zoom { cursor: zoom-in; }
+.cams .ph.zoom:focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: 2px; }
+.cams .ph.zoom::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 999px; background: oklch(20% 0.05 258 / 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 16px no-repeat; opacity: 0.85; transition: opacity var(--dur-micro) ease; pointer-events: none; }
+.cams .ph.zoom:hover::after { opacity: 1; }
+.camwin { padding: 0; border: 0; background: transparent; max-width: min(1400px, 96vw); width: 96vw; max-height: 94vh; overflow: visible; }
+.camwin::backdrop { background: oklch(15% 0.04 258 / 0.92); }
+.camwin figure { margin: 0; display: grid; gap: var(--space-xs); justify-items: center; }
+.camwin img { display: block; max-width: 100%; max-height: calc(94vh - 3.5rem); width: auto; height: auto; border-radius: var(--radius-s); background: var(--color-navy); }
+.camwin figcaption { color: #fff; font-size: var(--text-sm); text-align: center; }
+.camwin figcaption span { opacity: 0.75; }
+.camwin .x { position: fixed; top: 12px; right: 12px; width: 48px; height: 48px; border-radius: 999px; border: 0; background: oklch(98% 0 0 / 0.95); color: var(--color-navy); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px oklch(0% 0 0 / 0.3); }
+.camwin .x:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.camwin .x svg { width: 22px; height: 22px; }
 </style>
     <section class="sec" aria-labelledby="camH">
       <div class="sec-h"><h2 id="camH">Webcams en directo</h2><p id="camWhen"></p></div>
       <div class="cams" id="cams"></div>
       <p class="cam-note" id="camNote"></p>
     </section>
+    <dialog class="camwin" id="camWin" aria-label="Webcam ampliada">
+      <button class="x" id="camX" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <figure><img id="camBig" alt=""><figcaption id="camCap"></figcaption></figure>
+    </dialog>
 
 <style>
 .fc-box { --lab: 9.5rem; --col: 76px; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); overflow: hidden; }
@@ -1129,15 +1146,61 @@ function renderStation(){
   if (sd){ const dn = dayName(sd.D, sd.i); $('daytxt').innerHTML = `<h3>${dn.rel === 'Hoy' || dn.rel === 'Mañana' ? `${dn.rel}, ${DOWL[pd(sd.D).getDay()]} ${dn.date}` : `${dn.rel} ${dn.date}`}</h3>${detail(sd.D, sd.F)}`; }
   pagerState();
 }
-let camStamp = Date.now();
+let camStamp = Date.now(), camSt = null, camCur = null;
+const CAM_EVERY = 5 * 60 * 1000;
+const camBust = u => u + (u.includes('?') ? '&' : '?') + '_=' + camStamp;
+function camWhenText(){
+  const t = new Date(camStamp);
+  $('camWhen').textContent = `Pulsa en una webcam para ampliarla · Actualizadas a las ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+}
+function camOpen(ph){
+  camCur = ph;
+  const big = $('camBig');
+  big.src = ph.querySelector('img').src;
+  big.alt = `Webcam de ${camSt ? camSt.n : ''}: ${ph.dataset.n}`;
+  $('camCap').innerHTML = `<b>${esc(ph.dataset.n)}</b> <span>· Imagen: ${esc(camSt ? camSt.camBy : '')}</span>`;
+  const w = $('camWin');
+  if (w.showModal) w.showModal(); else w.setAttribute('open', '');
+  document.documentElement.style.overflow = 'hidden';
+}
+function camClose(){
+  const w = $('camWin');
+  if (w.open) { if (w.close) w.close(); else w.removeAttribute('open'); }
+}
+/* refresca las webcams cada 5 minutos mientras la página está a la vista; precarga antes de cambiar para que no parpadee */
+function camRefresh(){
+  if (document.hidden || !camSt) return;
+  camStamp = Date.now();
+  $('cams').querySelectorAll('.ph').forEach(ph => {
+    const old = ph.querySelector('img'); if (!old) return;
+    const pre = new Image(); pre.referrerPolicy = 'no-referrer';
+    pre.onload = () => { old.src = pre.src; if (camCur === ph && $('camWin').open) $('camBig').src = pre.src; };
+    pre.src = camBust(ph.dataset.u);
+  });
+  camWhenText();
+}
+setInterval(camRefresh, CAM_EVERY);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - camStamp >= CAM_EVERY) camRefresh(); });
+(() => {
+  const w = $('camWin');
+  $('camX').addEventListener('click', camClose);
+  w.addEventListener('click', e => { if (e.target !== $('camBig')) camClose(); });   /* pulsar fuera de la imagen también cierra */
+  w.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (camCur) camCur.focus(); camCur = null; });
+})();
 function renderCams(s){
   if ($('cams').dataset.st === s.id) return;
   $('cams').dataset.st = s.id;
   const bust = u => u + (u.includes('?') ? '&' : '?') + '_=' + camStamp;
-  $('cams').innerHTML = s.cams.map(([n, u]) => `<figure><div class="ph"><span class="off">Cargando la imagen de ${esc(n)}…</span><img src="${bust(u)}" alt="Webcam de ${esc(s.n)}: ${esc(n)}" loading="lazy" referrerpolicy="no-referrer"></div><figcaption><b>${esc(n)}</b><span>Imagen: ${esc(s.camBy)}</span></figcaption></figure>`).join('');
-  $('cams').querySelectorAll('.ph').forEach(ph => { const img = ph.querySelector('img'); img.addEventListener('error', () => { img.remove(); ph.querySelector('.off').textContent = 'Esta cámara no está disponible ahora mismo.'; }); img.addEventListener('load', () => { ph.querySelector('.off').textContent = ''; }); });
-  const t = new Date(camStamp);
-  $('camWhen').textContent = `Imágenes cargadas a las ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+  camSt = s;
+  $('cams').innerHTML = s.cams.map(([n, u]) => `<figure><div class="ph" data-u="${esc(u)}" data-n="${esc(n)}"><span class="off">Cargando la imagen de ${esc(n)}…</span><img src="${bust(u)}" alt="Webcam de ${esc(s.n)}: ${esc(n)}" loading="lazy" referrerpolicy="no-referrer"></div><figcaption><b>${esc(n)}</b><span>Imagen: ${esc(s.camBy)}</span></figcaption></figure>`).join('');
+  $('cams').querySelectorAll('.ph').forEach(ph => {
+    const img = ph.querySelector('img');
+    img.addEventListener('error', () => { img.remove(); ph.classList.remove('zoom'); ph.removeAttribute('role'); ph.removeAttribute('tabindex'); ph.querySelector('.off').textContent = 'Esta cámara no está disponible ahora mismo.'; });
+    img.addEventListener('load', () => { ph.querySelector('.off').textContent = ''; if (!ph.classList.contains('zoom')) { ph.classList.add('zoom'); ph.setAttribute('role', 'button'); ph.setAttribute('tabindex', '0'); ph.setAttribute('aria-label', `Ampliar la webcam ${ph.dataset.n}`); } });
+    ph.addEventListener('click', () => { if (ph.classList.contains('zoom')) camOpen(ph); });
+    ph.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && ph.classList.contains('zoom')) { e.preventDefault(); camOpen(ph); } });
+  });
+  camWhenText();
   $('camNote').innerHTML = `Imágenes en directo de las cámaras oficiales, propiedad de ${esc(s.camBy)}. <a href="${s.cam}" target="_blank" rel="noopener">Ver todas en su web</a>.`;
 }
 const DIRS = ['norte','nordeste','este','sudeste','sur','suroeste','oeste','noroeste'];
