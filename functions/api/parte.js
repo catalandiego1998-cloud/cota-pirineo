@@ -81,6 +81,47 @@ export function parseAramon(html, fuente){
   }, prevision ? masDias(hoyMadrid(), 1) : null);
 }
 
+/* ---------- ATUDEM: parte de las estaciones del Pirineo catalán (lo publican a partir de los partes de cada estación) ---------- */
+export const ATUDEM_URL = 'https://www.atudem.es/20151009/Partes-nieve.aspx';
+const ATUDEM_IDS = {'baqueira beret': 'baqueira', 'masella': 'masella', 'la molina': 'lamolina', 'boi taull': 'boitaull', 'port aine': 'portaine', 'espot esqui': 'espot', 'vallter': 'vallter', 'vall de nuria': 'nuria'};
+const sinTildes = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export function parseAtudem(html){
+  const out = {};
+  const upd = (html.match(/[ÚU]ltima actualizaci[oó]n\s*([0-2]?\d:[0-5]\d)/i) || [])[1] || null;
+  for (const m of html.matchAll(/<tr>\s*<td><b><div[^>]*title="(Abierta|Cerrada|[^"]*)"[^>]*><\/div>([\s\S]*?)<\/b><\/td>([\s\S]*?)<\/tr>/g)){
+    const nombre = clean(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s*\([^)]*\)\s*$/, '');
+    const id = ATUDEM_IDS[sinTildes(nombre)]; if (!id) continue;
+    const td = [...m[3].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x => clean(x[1].replace(/<[^>]+>/g, ' ')));
+    if (td.length < 9) continue;
+    const n = i => toNum(td[i]);
+    /* el título del cuadradito de color: Abierta, Cerrada o Información no disponible */
+    const abierta = /^abierta$/i.test(m[1]) ? true : /^cerrada$/i.test(m[1]) ? false : null;
+    out[id] = {
+      abierta, estado: abierta === true ? 'Abierta' : abierta === false ? 'Cerrada' : 'Sin información',
+      remontes: n(0), remontesTot: n(1), pistas: n(2), pistasTot: n(3), km: n(4), kmTot: n(5),
+      espMin: n(6) || null, espMax: n(7) || null, calidad: td[8] && !/^n-?a$/i.test(td[8]) ? td[8] : null, aviso: td[9] || null,
+      emitido: upd ? `hoy a las ${upd} (ATUDEM)` : 'ATUDEM', prevision: null,
+      fuente: ATUDEM_URL, fuenteNombre: 'ATUDEM'
+    };
+  }
+  return out;
+}
+
+/* ---------- Port del Comte: su propia web ---------- */
+export const PDC_URL = 'https://portdelcomte.net/pistes/';
+export function parsePortDelComte(html){
+  const t = text(html);
+  const tancat = /ESTACI[ÓO]\s+TANCAT/i.test(t), obert = /ESTACI[ÓO]\s+OBERT/i.test(t);
+  if (!tancat && !obert) return null;
+  const km = toNum((t.match(/KM\.?\s*ESQUIABLES\s*([\d.,]+)\s*km/i) || [])[1]);
+  const pistas = toNum((t.match(/TOTAL PISTES OBERTES:?\s*(\d+)/i) || [])[1]);
+  const gMax = toNum((t.match(/GRUIX M[ÀA]XIM\s*(\d+)\s*cm/i) || [])[1]), gMin = toNum((t.match(/GRUIX M[ÍI]NIM\s*(\d+)\s*cm/i) || [])[1]);
+  const upd = (t.match(/[ÚU]LTIMA ACTUALITZACI[ÓO]:?\s*(\d{2}\/\d{2}\/\d{2}\s*\([^)]*\))/i) || [])[1] || null;
+  const abierta = obert && !tancat && (km || 0) > 0;
+  return {abierta, estado: abierta ? 'Abierta' : 'Cerrada', km: abierta ? km : 0, pistas: abierta ? pistas : 0, espMin: gMin || null, espMax: gMax || null,
+    emitido: upd, prevision: null, fuente: PDC_URL, fuenteNombre: 'Port del Comte'};
+}
+
 async function get(url){
   const r = await fetch(url, {headers: {'User-Agent': UA, 'Accept-Language': 'es-ES,es;q=0.9'}, cf: {cacheTtl: 300}});
   if (!r.ok) throw new Error(url + ' → HTTP ' + r.status);
@@ -95,7 +136,9 @@ export async function onRequestGet(ctx){
   const jobs = [
     get('https://tienda.astuncandanchu.com/partenieve/partenieve').then(h => { const r = parse100k(h); if (r.astun) out.estaciones.astun = r.astun; if (r.candanchu) out.estaciones.candanchu = r.candanchu; }),
     get(FP).then(h => { const r = parseAramon(h, FP); out.estaciones.formigal = r; out.estaciones.panticosa = {...r, conjunto: true}; }),
-    get(CE).then(h => { out.estaciones.cerler = parseAramon(h, CE); })
+    get(CE).then(h => { out.estaciones.cerler = parseAramon(h, CE); }),
+    get(ATUDEM_URL).then(h => { const r = parseAtudem(h); if (!Object.keys(r).length) throw new Error('ATUDEM: no se reconoce ninguna estación'); Object.assign(out.estaciones, r); }),
+    get(PDC_URL).then(h => { const r = parsePortDelComte(h); if (!r) throw new Error('Port del Comte: no se reconoce el parte'); out.estaciones.portdelcomte = r; })
   ];
   (await Promise.allSettled(jobs)).forEach(j => { if (j.status === 'rejected') out.errores.push(String(j.reason && j.reason.message || j.reason)); });
   const res = new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${TTL}`, 'Access-Control-Allow-Origin': '*'}});
