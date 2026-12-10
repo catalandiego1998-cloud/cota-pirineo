@@ -9,6 +9,18 @@ const clean = s => (s || '').replace(/&nbsp;/g, ' ').replace(/&aacute;/g, 'á').
 const toNum = s => { if (s == null) return null; const m = String(s).replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; };
 const text = html => clean(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
 
+/* Algunos partes no son del día: 100K publica a veces la "previsión para el fin de semana" y Aramón la
+   "previsión de apertura para mañana". En ese caso el estado no vale para hoy: se deja abierta = null (la web
+   usa entonces el estado de respaldo de datos.json) y se guarda lo previsto en "futuro". */
+const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const hoyMadrid = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid'}).format(new Date());
+const masDias = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const textoFecha = iso => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()}`; };
+function aFuturo(x, fecha){
+  if (!x || !fecha || fecha <= hoyMadrid()) return x;
+  return {...x, futuro: {fecha, texto: textoFecha(fecha), abierta: x.abierta, km: x.km}, abierta: null};
+}
+
 /* ---------- 100K: Astún y Candanchú (mismo parte) ---------- */
 export function parse100k(html){
   const byId = name => { const m = html.match(new RegExp('id="[^"]*?' + name + '"[^>]*>([\\s\\S]*?)<\\/span>')); return m ? clean(m[1].replace(/<[^>]+>/g, ' ')) : null; };
@@ -32,8 +44,10 @@ export function parse100k(html){
       fuente: 'https://tienda.astuncandanchu.com/partenieve/partenieve'
     };
   };
-  const astun = one('', 'LabEstadoDeLaEstacion');
-  const candanchu = one('Can', 'LabEstadoDeLaEstacionCan');
+  const pm = (prevision || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const fecha = pm ? `${pm[3]}-${pm[2].padStart(2, '0')}-${pm[1].padStart(2, '0')}` : null;
+  const astun = aFuturo(one('', 'LabEstadoDeLaEstacion'), fecha);
+  const candanchu = aFuturo(one('Can', 'LabEstadoDeLaEstacionCan'), fecha);
   const causa = byId('LabDatoCausaCierre');
   if (astun && causa) astun.aviso = causa;
   return {astun, candanchu};
@@ -53,7 +67,7 @@ export function parseAramon(html, fuente){
   const [rA, rT] = tot(/Remontes\s+(\d+)\s*\/\s*(\d+)/);
   const esp = (stats['espesor de la nieve'] || stats['espesor de nieve'] || '').match(/(\d+)\s*\/\s*(\d+)/);
   const com = t.match(/Comunicado oficial:?\s*(https?:\/\/\S+)/);
-  return {
+  return aFuturo({
     abierta: !cerrada && (toNum(stats['kilómetros esquiables']) || 0) > 0,
     estado: cerrada ? 'Cerrada' : 'Abierta',
     km: cerrada ? 0 : toNum(stats['kilómetros esquiables']),
@@ -64,7 +78,7 @@ export function parseAramon(html, fuente){
     emitido, prevision: prevision ? 'mañana' : null,
     aviso: com ? 'Comunicado oficial: ' + com[1] : null,
     fuente
-  };
+  }, prevision ? masDias(hoyMadrid(), 1) : null);
 }
 
 async function get(url){

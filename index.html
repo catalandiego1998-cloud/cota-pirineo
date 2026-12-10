@@ -1033,7 +1033,8 @@ function renderParte(s){
 }
 const toNumLvl = t => { const m = String(t).match(/[1-5]/); return m ? +m[0] : null; };
 /* cuándo se comprobó el estado de una estación */
-const estadoCuando = id => PARTE[id]?.emitido ? `Parte oficial: ${PARTE[id].emitido.replace(/^a las /, '')}` : `Estado del ${ESTADO_FECHA}`;
+const futuroTxt = id => { const f = PARTE[id]?.futuro; if (!f) return ''; return f.abierta ? (ESTADO[id] ? `Abierta también el ${f.texto}` : `Abre el ${f.texto}`) : `Cerrada el ${f.texto}`; };
+const estadoCuando = id => PARTE[id]?.futuro ? `Estado del ${ESTADO_FECHA} · ${futuroTxt(id)}` : PARTE[id]?.emitido ? `Parte oficial: ${PARTE[id].emitido.replace(/^a las /, '')}` : `Estado del ${ESTADO_FECHA}`;
 
 /* ---- vistas ---- */
 const icon = (k, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#w-${k}"/></svg>`;
@@ -1085,7 +1086,7 @@ function renderHome(){
   $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>Nieve nueva ${wt}</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
     const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
     const n72 = S ? sumSnow(S.alta, nk, 72) : null;
-    const pist = !x ? cell('Pistas', '–', 'sin parte') : on ? cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '') : cell('Pistas', 'Cerrada', x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '');
+    const pist = !x ? cell('Pistas', '–', 'sin parte') : x.futuro ? cell('Pistas', on ? 'Abierta' : 'Cerrada', esc(futuroTxt(s.id)) + (x.futuro.abierta && x.futuro.km ? ` (${fmt(x.futuro.km)} km)` : '')) : on ? cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '') : cell('Pistas', 'Cerrada', x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '');
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
     const fresh = r ? cell(`Nieve ${wt}`, `${r.raw.fresh < 1 ? '0' : fmt(r.raw.fresh)} cm`, n72 != null ? `${n72 < 1 ? '0' : fmt(n72)} cm en 72 h arriba` : '') : cell(`Nieve ${wt}`, '–', S ? '' : 'cargando');
     const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 60 ? 'warn' : '') : cell('Viento arriba', '–', '');
@@ -1113,7 +1114,7 @@ function renderStation(){
   $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   /* en vez de una nota, el dato que más importa: kilómetros abiertos según el parte oficial */
-  const px = PARTE[s.id], showKm = ESTADO[s.id] && px && px.km != null;
+  const px = PARTE[s.id], showKm = ESTADO[s.id] && px && !px.futuro && px.km != null;
   $('stScore').hidden = !showKm;
   if (showKm){
     const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');
