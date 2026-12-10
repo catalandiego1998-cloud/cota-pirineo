@@ -113,7 +113,7 @@ svg { display: block; }
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Cota Pirineo, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></a>
+    <a class="brand" href="/" aria-label="Cota Pirineo, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></a>
     <nav class="stations" id="nav" aria-label="Estaciones"></nav>
   </div>
 </header>
@@ -264,7 +264,7 @@ svg { display: block; }
       <div class="seg" id="seg" role="group" aria-label="Cuándo quieres esquiar"></div>
       <h2 class="pick-q" id="pickTitle">¿Dónde esquiar?</h2>
       <p class="rec" id="rec" aria-live="polite">Calculando…</p>
-      <a class="pick-go" id="pickGo" href="#inicio" hidden>Ver la previsión</a>
+      <a class="pick-go" id="pickGo" href="/" hidden>Ver la previsión</a>
       <p class="upd" id="upd" aria-live="polite">Cargando la previsión</p>
     </div>
   </section>
@@ -357,7 +357,7 @@ svg { display: block; }
     <div class="st-media" id="stMedia"><img id="stImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"><span class="credit" id="stCredit"></span></div>
     <div class="wrap">
       <div>
-        <a class="back" href="#inicio">Todas las estaciones</a>
+        <a class="back" href="/">Todas las estaciones</a>
         <img class="st-logo" id="stLogo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
         <h1 id="stName">Estación</h1>
         <p class="valley" id="stValley"></p>
@@ -962,7 +962,7 @@ let when = new Date().getHours() < 12 ? 'hoy' : 'man';
 let PARTE = {}, EXTRA = null, VIAS = null;
 const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
 async function loadLive(){
-  const [d, p, c] = await Promise.allSettled([getJSON('datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras')]);
+  const [d, p, c] = await Promise.allSettled([getJSON('/datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras')]);
   if (d.status === 'fulfilled' && d.value){
     EXTRA = d.value;
     if (EXTRA.estadoFecha) ESTADO_FECHA = EXTRA.estadoFecha;
@@ -1052,16 +1052,16 @@ const tdeg = v => v == null ? '–' : `${fmt(v)}°`;
 function dayName(D, i){ const d = pd(D); const rel = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : DOWL[d.getDay()].replace(/^./, c => c.toUpperCase()); return {rel, date: `${d.getDate()} ${MON[d.getMonth()]}`}; }
 
 function renderNav(){
-  $('nav').innerHTML = ST.map(s => `<a href="#${s.id}" ${view===s.id?'aria-current="page"':''}>${s.n}</a>`).join('');
+  $('nav').innerHTML = ST.map(s => `<a href="/${s.id}" ${view===s.id?'aria-current="page"':''}>${s.n}</a>`).join('');
 }
 
 const badge = id => ESTADO[id] ? '<span class="state-b on">Abierta</span>' : '<span class="state-b off">Cerrada</span>';
 function rankRows(list){
-  return list.map((x, i) => { const rr = reasons(x), line = [rr.pos[0], rr.neg[0]].filter(Boolean); return `<li><a href="#${x.id}"><span class="n">${i + 1}</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">${esc(line.length ? (line.join(', ').replace(/^./, c => c.toUpperCase()) + '.') : 'Sin nada destacable.')}</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`; }).join('');
+  return list.map((x, i) => { const rr = reasons(x), line = [rr.pos[0], rr.neg[0]].filter(Boolean); return `<li><a href="/${x.id}"><span class="n">${i + 1}</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">${esc(line.length ? (line.join(', ').replace(/^./, c => c.toUpperCase()) + '.') : 'Sin nada destacable.')}</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`; }).join('');
 }
 function shutRows(list){
   if (!list.length) return '';
-  return `<li class="rank-sub">Cerradas según los partes oficiales: su nota es solo meteorológica y no entran en la recomendación.</li>` + list.map(x => `<li class="closed"><a href="#${x.id}"><span class="n">·</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">Nota solo por el tiempo previsto.</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`).join('');
+  return `<li class="rank-sub">Cerradas según los partes oficiales: su nota es solo meteorológica y no entran en la recomendación.</li>` + list.map(x => `<li class="closed"><a href="/${x.id}"><span class="n">·</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">Nota solo por el tiempo previsto.</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`).join('');
 }
 function renderHome(){
   const SHORT = {hoy:'Hoy', man:'Mañana', pas:'Pasado', tres:'3 días'};
@@ -1085,7 +1085,7 @@ function renderHome(){
     const pros = [...base, ...r.pos.filter(t => !/km abiertos/.test(t))].slice(0, 3), cons = r.neg.slice(0, 1);
     const only = open.length === 1 ? ' Es la única abierta.' : '';
     $('rec').innerHTML = `<b>${best.n}</b>${pros.length ? `${Wt}, la mejor opción: ${joinY(pros)}` : `${Wt}, la mejor opción entre las abiertas`}${cons.length ? `, aunque con ${cons[0]}` : ''}.${only}`;
-    $('pickGo').hidden = false; $('pickGo').href = '#' + best.id; $('pickGo').textContent = `Ver la previsión de ${best.n}`;
+    $('pickGo').hidden = false; $('pickGo').href = '/' + best.id; $('pickGo').textContent = `Ver la previsión de ${best.n}`;
   }
   /* tabla comparativa: abiertas primero, en el orden de la recomendación */
   const order = [...open, ...ST.filter(s => !open.includes(s))];
@@ -1100,7 +1100,7 @@ function renderHome(){
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
     const fresh = r ? cell(`Nieve ${wt}`, `${r.raw.fresh < 1 ? '0' : fmt(r.raw.fresh)} cm`, n72 != null ? `${n72 < 1 ? '0' : fmt(n72)} cm en 72 h arriba` : '') : cell(`Nieve ${wt}`, '–', S ? '' : 'cargando');
     const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 60 ? 'warn' : '') : cell('Viento arriba', '–', '');
-    return `<a href="#${s.id}" class="${on ? '' : 'off'}"><span class="nm">${s.n} ${badge(s.id)}</span>${pist}${esp}${fresh}${wind}${vias(s.id)}</a>`;
+    return `<a href="/${s.id}" class="${on ? '' : 'off'}"><span class="nm">${s.n} ${badge(s.id)}</span>${pist}${esp}${fresh}${wind}${vias(s.id)}</a>`;
   }).join('');
   const A = EXTRA?.aludes;
   $('cmpNote').textContent = (A ? `Peligro de aludes en el Pirineo aragonés: ${A.nivel} (${A.nombre}), según AEMET. ` : '') + 'Toca una estación para ver su previsión por cotas, webcams y parte completo.';
@@ -1304,9 +1304,14 @@ function render(){
   document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión por cotas en Cota Pirineo`;
   if (home) renderHome(); else renderStation();
 }
+/* cada estación tiene su propia dirección (/astun, /cerler…), así las estadísticas distinguen qué se consulta;
+   los enlaces antiguos con # (#astun) se convierten a la dirección nueva */
+const esEstacion = id => ST.some(s => s.id === id);
 function route(){
   const h = location.hash.slice(1);
-  const nv = ST.some(s => s.id === h) ? h : 'inicio';
+  if (h && (esEstacion(h) || h === 'inicio')) history.replaceState(null, '', h === 'inicio' ? '/' : '/' + h);
+  const pth = location.pathname.replace(/^\/+|\/+$/g, '');
+  const nv = esEstacion(pth) ? pth : 'inicio';
   if (nv !== view){ selDay = null; view = nv; window.scrollTo(0, 0); const sc = $('fcScroll'); if (sc) sc.scrollLeft = 0; }
   render();
 }
@@ -1333,6 +1338,16 @@ $('next').addEventListener('click', () => page(1));
 $('fcScroll').addEventListener('scroll', pagerState, {passive: true});
 window.addEventListener('resize', pagerState);
 window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="/"]');
+  if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const path = a.getAttribute('href');
+  if (path !== '/' && !esEstacion(path.slice(1))) return;
+  e.preventDefault();
+  if (location.pathname !== path) history.pushState(null, '', path);
+  route();
+});
 route();
 loadLive().then(() => render()).catch(() => {});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
