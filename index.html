@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cota Pirineo</title>
-<meta name="description" content="Previsión de nieve a 15 días por cotas para Astún, Candanchú, Formigal, Panticosa y Cerler, con el parte oficial, carreteras y peligro de aludes.">
+<meta name="description" content="Previsión de nieve a 15 días por cotas para las estaciones del Pirineo aragonés y catalán: Formigal, Candanchú, Astún, Panticosa, Cerler, Baqueira, La Molina, Masella, Boí Taüll y más, con el parte oficial, carreteras y peligro de aludes.">
 <meta name="theme-color" content="#0c2140">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cota Pirineo">
-<meta property="og:title" content="Cota Pirineo · Nieve y tiempo por cotas en el Pirineo aragonés">
-<meta property="og:description" content="Dónde esquiar hoy y mañana en Astún, Candanchú, Formigal, Panticosa y Cerler: previsión a 15 días por cotas, parte oficial, carreteras y aludes.">
+<meta property="og:title" content="Cota Pirineo · Nieve y tiempo por cotas en el Pirineo aragonés y catalán">
+<meta property="og:description" content="Dónde esquiar hoy y mañana en el Pirineo aragonés y catalán: previsión a 15 días por cotas, parte oficial, carreteras y aludes.">
 <meta name="google-site-verification" content="ng_GtgDNfuDJrsGNoYfXPMpi6kMQOnPyXv26fSUtjk4" />
 <link rel="canonical" id="canon" href="https://cotapirineo.pages.dev/">
 <meta property="og:url" content="https://cotapirineo.pages.dev/">
@@ -116,6 +116,7 @@ svg { display: block; }
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Cota Pirineo, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></a>
+    <div class="zsel" id="zsel" role="group" aria-label="Zona del Pirineo"></div>
     <nav class="stations" id="nav" aria-label="Estaciones"></nav>
   </div>
 </header>
@@ -129,11 +130,12 @@ svg { display: block; }
 .credit { position: absolute; right: var(--space-sm); bottom: var(--space-xs); z-index: 1; font-size: var(--text-xs); color: var(--color-on-navy-2); }
 .credit a { color: inherit; }
 .pick-in { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-md); max-width: var(--container); }
-.zsel { display: inline-flex; gap: var(--space-2xs); margin-bottom: var(--space-sm); justify-self: start; }
-.zsel button { appearance: none; border: 1px solid var(--color-on-navy-2); background: none; color: var(--color-on-navy); min-height: 36px; padding: 0 var(--space-md); border-radius: 999px; font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
-.zsel button:hover { background: var(--color-on-navy-line); }
-.zsel button[aria-pressed="true"] { background: var(--color-on-navy); color: var(--color-navy); border-color: var(--color-on-navy); }
-.zsel button:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 2px; }
+.zsel { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--color-ice); flex: none; }
+.zsel button { appearance: none; border: 0; background: none; color: var(--color-navy-2); min-height: 34px; padding: 0 var(--space-sm); border-radius: 999px; font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
+.zsel button:hover { background: var(--color-surface); }
+.zsel button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
+.zsel button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 52rem) { .zsel { margin-left: auto; } }
 .seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-on-navy-line); border-radius: 999px; justify-self: start; }
 .seg button { appearance: none; border: 0; background: none; color: var(--color-on-navy); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font-weight: 500; cursor: pointer; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
 .seg button:hover { background: var(--color-on-navy-line); }
@@ -276,8 +278,7 @@ svg { display: block; }
   <section class="pick" aria-labelledby="pickTitle">
     <div class="pick-media" id="pickMedia"><img id="pickImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"><span class="credit" id="pickCredit"></span></div>
     <div class="wrap pick-in">
-      <h1 class="intro">Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés.</h1>
-      <div class="zsel" id="zsel" role="group" aria-label="Zona del Pirineo"></div>
+      <h1 class="intro" id="intro">Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés.</h1>
       <div class="seg" id="seg" role="group" aria-label="Cuándo quieres esquiar"></div>
       <h2 class="pick-q" id="pickTitle">¿Dónde esquiar?</h2>
       <p class="rec" id="rec" aria-live="polite">Calculando…</p>
@@ -720,22 +721,30 @@ const ST = [
     cam:'https://www.aramon.com/listado-de-webcams.html', foto:'Cerler, telesilla.jpg', autor:'total 13', lic:'CC BY 2.0', logo:'data:image/webp;base64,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', tile:true, camBy:'Aramón y feratel',
     cams:[['Cota 2.000 · valle','https://wtvhspt.feratel.com/hotspot/35/15081/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Cota 2.000 · pistas','https://wtvhspt.feratel.com/hotspot/35/15081/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Ampriu · montaña','https://wtvhspt.feratel.com/hotspot/35/15080/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Ampriu · pistas','https://wtvhspt.feratel.com/hotspot/35/15080/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Castanesa','https://wtvhspt.feratel.com/hotspot/35/15082/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign']]},
   {id:'baqueira', zona:'cat', n:'Baqueira Beret', v:"Val d'Aran", lat:42.699, lon:0.947, base:1500, alta:2610,
-    cam:'https://www.baqueira.es/es/webcams', camBy:'Baqueira Beret', cams:[]},
+    cam:'https://www.baqueira.es/es/webcams', foto:'Baqueira-Beret 08.jpg', autor:'Cantabrucu', lic:'CC0', camBy:'Baqueira Beret', cams:[]},
   {id:'masella', zona:'cat', n:'Masella', v:'Cerdanya', lat:42.351, lon:1.902, base:1600, alta:2535,
-    cam:'https://www.masella.com/es/webcam', camBy:'Masella',
+    cam:'https://www.masella.com/es/webcam', foto:'Masella @ Cité Enveitg 01.jpg', autor:'Rémih', lic:'CC BY-SA 4.0', logo:'https://www.masella.com/frontoffice/images/logoMasella_ca.svg', camBy:'Masella',
     cams:[['La Tosa 2.500 m','https://www.masella.com/webcam/view/17'],['Cap del Bosc 2.150 m','https://www.masella.com/webcam/view/16'],['Retorn TGV 2.000 m','https://www.masella.com/webcam/view/22'],['Coma Oriola 1.950 m','https://www.masella.com/webcam/view/7'],['Pla de Masella 1.600 m','https://www.masella.com/webcam/view/3']]},
   {id:'lamolina', zona:'cat', n:'La Molina', v:'Cerdanya', lat:42.344, lon:1.956, base:1667, alta:2537,
-    cam:'https://pirineu365.cat/lamolina/en-directe/webcams/', camBy:'FGC · Pirineu365', cams:[]},
+    cam:'https://pirineu365.cat/lamolina/en-directe/webcams/', foto:'Molina La1.JPG', autor:'Antonio De Lorenzo', lic:'CC BY 2.5', logo:'https://pirineu365.cat/wp-content/uploads/2025/06/La-Molina-W.png', camBy:'FGC · Pirineu365',
+    cams:[["Niu de l'Àliga 2.537 m",'https://storage4.roundshot.com/674f4292ca1009.15295334/niu-d-aliga-1920x1080.jpg'],['Cap de Comella Superior 2.070 m','https://storage.roundshot.com/674f40430050f9.26319565/cap-de-comella-superior-1920x1080.jpg'],['Torrent Negre 2.040 m','https://storage.roundshot.com/656f3fd6762a86.54893814/torrent-negre-inferior-1920x1080.jpg'],['Pista Llarga','https://media.turismefgc.cat/lamolina/plcomercial.jpg'],['Cap de Comella Inferior 1.664 m','https://storage.roundshot.com/5ee2416452a007.74035005/cap-de-comella-inferior-1920x1080.jpg']]},
   {id:'boitaull', zona:'cat', n:'Boí Taüll', v:'Alta Ribagorça', lat:42.478, lon:0.871, base:2020, alta:2751,
-    cam:'https://pirineu365.cat/boitaull/en-directe/webcams/', camBy:'FGC · Pirineu365', cams:[]},
+    cam:'https://pirineu365.cat/boitaull/en-directe/webcams/', logo:'https://pirineu365.cat/wp-content/uploads/2025/06/BoiTaull-W.png', hero:['Cap TC Express 2.535 m','https://app.projecte4estacions.com/snapshots/boi-taull-express.jpg'], camBy:'FGC · Pirineu365',
+    cams:[['Cap TC Express 2.535 m','https://app.projecte4estacions.com/snapshots/boi-taull-express.jpg'],['Cap de Vaques 2.300 m','https://storage.roundshot.com/6870cdf362cb58.21736089/cap-de-vaques-1920x1080.jpg'],['Cap TC Mulleres 2.270 m','https://app.projecte4estacions.com/snapshots/boi-taull-mulleres.jpg'],['Pla de Vaques 2.020 m','https://media.turismefgc.cat/fgc/boitaull/Base_Junior.jpg']]},
   {id:'portaine', zona:'cat', n:'Port Ainé', v:'Pallars Sobirà', lat:42.428, lon:1.212, base:1650, alta:2440,
-    cam:'https://pirineu365.cat/ca/portaine/en-directe/webcams/', camBy:'FGC · Pirineu365', cams:[]},
+    cam:'https://pirineu365.cat/ca/portaine/en-directe/webcams/', foto:'Port Ainé 01 Vista des del Telecadira Jet-Cim.JPG', autor:'Jordiferrer', lic:'CC BY-SA 4.0', logo:'https://pirineu365.cat/wp-content/uploads/2025/07/logotip-port-aine-_logotip-a-una-tinta-blanc.png', camBy:'FGC · Pirineu365',
+    cams:[['Clots 2.100 m','https://storage.roundshot.com/5ee241e35235e5.12062238/clots-1920x1080.jpg'],['Cota 2.000','https://media.turismefgc.cat/portaine/port-aine-hd.jpg']]},
   {id:'espot', zona:'cat', n:'Espot', v:'Pallars Sobirà', lat:42.551, lon:1.081, base:1500, alta:2500,
-    cam:'https://pirineu365.cat/espotesqui/en-directe/webcams/', camBy:'FGC · Pirineu365', cams:[]},
+    cam:'https://pirineu365.cat/espotesqui/en-directe/webcams/', logo:'https://pirineu365.cat/wp-content/uploads/2025/06/Espot-W.png', hero:['Cap de la Pala 2.400 m','https://storage.roundshot.com/674f40df7b9d85.90974659/cap-del-bosc-1920x1080.jpg'], camBy:'FGC · Pirineu365',
+    cams:[['Cap de la Pala 2.400 m','https://storage.roundshot.com/674f40df7b9d85.90974659/cap-del-bosc-1920x1080.jpg'],['Edifici de Serveis 2.000 m','https://storage.roundshot.com/5ee24236922316.05011060/centre-de-serveis-1920x1080.jpg'],['Cafetería cota 2.000','https://media.turismefgc.cat/espot/espot-esqui-hd.jpg']]},
   {id:'vallter', zona:'cat', n:'Vallter', v:'Ripollès', lat:42.427, lon:2.265, base:2000, alta:2535,
-    cam:'https://pirineu365.cat/vallter/en-directe/webcams/', camBy:'FGC · Pirineu365', cams:[]},
+    cam:'https://pirineu365.cat/vallter/en-directe/webcams/', logo:'https://pirineu365.cat/wp-content/uploads/2025/07/logo-vallter_logotip-a-una-tinta-blanc.png', hero:['Pla de Morens 2.100 m','https://storage.roundshot.com/5ee24085e2f5c2.07690483/vallter-2000-1920x1080.jpg'], camBy:'FGC · Pirineu365',
+    cams:[['Marmotes 2.535 m','https://storage.roundshot.com/674f4183370063.60691911/marmotes-1920x1080.jpg'],['Pla de Morens 2.100 m','https://storage.roundshot.com/5ee24085e2f5c2.07690483/vallter-2000-1920x1080.jpg']]},
+  {id:'nuria', zona:'cat', n:'Vall de Núria', v:'Ripollès', lat:42.398, lon:2.156, base:1964, alta:2252,
+    cam:'https://pirineu365.cat/ca/valldenuria/en-directe/webcams/', foto:"Estació d'esquí de Vall de Núria.JPG", autor:'Nil Sanmartí', lic:'Dominio público', logo:'https://pirineu365.cat/wp-content/uploads/2025/06/VallDeNuria-W.png', camBy:'FGC · Pirineu365',
+    cams:[['Mirador de la Canal 2.050 m','https://storage.roundshot.com/6870ccaf00ae84.48976456/mirador-de-la-canal-1920x1080.jpg'],['Cremallera Túnel 1.964 m','https://storage.roundshot.com/5ee24104de9f43.14885429/cremallera-tunel-1920x1080.jpg'],['Santuario desde el lago','https://media.turismefgc.cat/valldenuria/nuriabarques.jpg']]},
   {id:'portdelcomte', zona:'cat', n:'Port del Comte', v:'Solsonès', lat:42.173, lon:1.562, base:1700, alta:2400,
-    cam:'https://portdelcomte.net/webcams-i-meteo/', camBy:'Port del Comte',
+    cam:'https://portdelcomte.net/webcams-i-meteo/', logo:'https://portdelcomte.net/wp-content/uploads/2025/10/Logo-port-del-comte-e1763558958997.png', hero:['Pistes','https://app.projecte4estacions.com/snapshots/portdelcomte1-data.jpg'], camBy:'Port del Comte',
     cams:[['Pistes','https://app.projecte4estacions.com/snapshots/portdelcomte1-data.jpg'],['Zona de debutants','https://app.projecte4estacions.com/snapshots/portdelcomte-debutants-data.jpg']]}
 ];
 ST.forEach(s => { s.media = Math.round((s.base + s.alta) / 2 / 10) * 10; s.zona ??= 'ara'; });
@@ -1032,7 +1041,7 @@ function setPhoto(img, box, credit, s){
   };
   if (s.hero){
     credit.innerHTML = `Imagen en directo: webcam ${esc(s.hero[0])}, <a href="${s.cam}" target="_blank" rel="noopener">${esc(s.n)}</a>`;
-    img.onerror = commons; img.src = s.hero[1] + (s.hero[1].includes('?') ? '&' : '?') + '_=' + Date.now();
+    img.onerror = s.foto ? commons : () => box.classList.add('media-off'); img.src = s.hero[1] + (s.hero[1].includes('?') ? '&' : '?') + '_=' + Date.now();
   } else commons();
 }
 let when = new Date().getHours() < 12 ? 'hoy' : 'man';
@@ -1089,6 +1098,7 @@ function renderParte(s){
       cell(esp, 'Espesor de nieve'),
       x.nieve24 != null ? cell(`${fmt(x.nieve24)} cm`, 'Nieve nueva en 24 h') : '',
       x.temp != null ? cell(`${fmt(x.temp)}°`, 'Temperatura en la estación') : '',
+      x.calidad ? cell(esc(x.calidad.replace(/^./, c => c.toUpperCase())), 'Calidad de la nieve') : '',
       x.accesos ? cell(esc(x.accesos), 'Accesos') : ''
     ].join('');
     $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${/\d/.test(x.prevision) ? 'el ' + x.prevision : x.prevision}` : 'Parte del día') + (x.emitido ? ` · emitido ${x.emitido.replace(/^a las /, 'a las ')}` : '');
@@ -1143,6 +1153,8 @@ const tdeg = v => v == null ? '–' : `${fmt(v)}°`;
 function dayName(D, i){ const d = pd(D); const rel = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : DOWL[d.getDay()].replace(/^./, c => c.toUpperCase()); return {rel, date: `${d.getDate()} ${MON[d.getMonth()]}`}; }
 
 function renderNav(){
+  $('zsel').innerHTML = Object.entries(ZONAS).map(([k, l]) => `<button type="button" data-z="${k}" aria-pressed="${k === zona}" aria-label="${l}">${k === 'ara' ? 'Aragón' : 'Cataluña'}</button>`).join('');
+  $('intro').textContent = `Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del ${ZONAS[zona]}.`;
   $('nav').innerHTML = zst().map(s => `<a href="/${s.id}" ${view===s.id?'aria-current="page"':''}>${s.n}</a>`).join('');
 }
 
@@ -1161,7 +1173,6 @@ function renderHome(){
   $('pickTitle').textContent = `¿Dónde esquiar ${wt}?`;
   $('cmpWhen').textContent = `Parte de hoy y previsión para ${wt}`;
   const Z = zst();
-  $('zsel').innerHTML = Object.entries(ZONAS).map(([k, l]) => `<button type="button" data-z="${k}" aria-pressed="${k === zona}">${l}</button>`).join('');
   $('promoSt').innerHTML = Z.map(s => `<a href="/${s.id}?campana">${esc(s.n)}</a>`).join('');
   const sc = Object.fromEntries(Z.map(s => [s.id, score(s.id, when)]));
   const open = Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
@@ -1418,7 +1429,11 @@ function route(){
   if (nv !== view){ selDay = null; view = nv; window.scrollTo(0, 0); const sc = $('fcScroll'); if (sc) sc.scrollLeft = 0; }
   render();
 }
-$('zsel').addEventListener('click', e => { const b = e.target.closest('button[data-z]'); if (b && setZona(b.dataset.z)) render(); });
+$('zsel').addEventListener('click', e => {
+  const b = e.target.closest('button[data-z]'); if (!b || !setZona(b.dataset.z)) return;
+  /* desde la ficha de una estación, cambiar de zona lleva a la portada de esa zona */
+  if (view !== 'inicio'){ history.pushState(null, '', '/'); route(); } else render();
+});
 $('seg').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b){ when = b.dataset.w; render(); } });
 $('cotaSel').addEventListener('click', e => {
   const b = e.target.closest('button[data-c]'); if (!b || b.dataset.c === cota) return;

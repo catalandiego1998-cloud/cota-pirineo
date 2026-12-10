@@ -107,6 +107,24 @@ export function parseAtudem(html){
   return out;
 }
 
+/* ---------- FGC (Pirineu365): parte oficial de La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll ---------- */
+export const FGC = {lamolina: [15, 'lamolina'], nuria: [16, 'valldenuria'], vallter: [17, 'vallter'], espot: [18, 'espotesqui'], portaine: [19, 'portaine'], boitaull: [20, 'boitaull']};
+const FGC_API = id => `https://api.pirineu365.cat/api/v1/web/stations/${id}/report?days_offset=0&format=json&language=es`;
+export function parseFgc(j, slug){
+  const d = j && j.success && j.data; if (!d || !d.is_winter) return null;
+  const st = d.skislopes?.stats || {}, li = d.skilifts?.stats || {}, km = d.kilometers || {}, sn = d.snow || {};
+  /* abierta para esquiar: la estación abierta y con alguna pista o kilómetro (Núria abre el cremallera aunque no se esquíe) */
+  const abierta = !!d.is_open && ((st.open || 0) > 0 || (km.open || 0) > 0);
+  const upd = (d.updated || '').match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{1,2}:\d{2})/);
+  return {
+    abierta, estado: abierta ? 'Abierta' : 'Cerrada',
+    km: toNum(km.open), kmTot: toNum(km.total), pistas: toNum(st.open), pistasTot: toNum(st.total), remontes: toNum(li.open), remontesTot: toNum(li.total),
+    espMin: toNum(sn.min) || null, espMax: toNum(sn.max) || null, calidad: sn.quality && !/no aplica/i.test(sn.quality) ? sn.quality : null, riesgo: sn.avalanche_risk || null,
+    emitido: upd ? `${+upd[1]}/${+upd[2]} a las ${upd[4]}` : (d.updated || null), prevision: null,
+    fuente: `https://pirineu365.cat/${slug}/en-directe/infoneu/`, fuenteNombre: 'FGC'
+  };
+}
+
 /* ---------- Port del Comte: su propia web ---------- */
 export const PDC_URL = 'https://portdelcomte.net/pistes/';
 export function parsePortDelComte(html){
@@ -132,15 +150,19 @@ export async function onRequestGet(ctx){
   const cache = caches.default, key = new Request(new URL('/api/parte', ctx.request.url).toString());
   const hit = await cache.match(key); if (hit) return hit;
   const out = {leido: new Date().toISOString(), estaciones: {}, errores: []};
+  let atu = {};
   const FP = 'https://www.aramon.com/formigal-panticosa/partes/parteNieve', CE = 'https://www.aramon.com/cerler/partes/parteNieve';
   const jobs = [
     get('https://tienda.astuncandanchu.com/partenieve/partenieve').then(h => { const r = parse100k(h); if (r.astun) out.estaciones.astun = r.astun; if (r.candanchu) out.estaciones.candanchu = r.candanchu; }),
     get(FP).then(h => { const r = parseAramon(h, FP); out.estaciones.formigal = r; out.estaciones.panticosa = {...r, conjunto: true}; }),
     get(CE).then(h => { out.estaciones.cerler = parseAramon(h, CE); }),
-    get(ATUDEM_URL).then(h => { const r = parseAtudem(h); if (!Object.keys(r).length) throw new Error('ATUDEM: no se reconoce ninguna estación'); Object.assign(out.estaciones, r); }),
+    get(ATUDEM_URL).then(h => { atu = parseAtudem(h); if (!Object.keys(atu).length) throw new Error('ATUDEM: no se reconoce ninguna estación'); }),
+    ...Object.entries(FGC).map(([id, [n, slug]]) => get(FGC_API(n)).then(t => { const r = parseFgc(JSON.parse(t), slug); if (!r) throw new Error(`FGC ${id}: parte no reconocido`); out.estaciones[id] = r; })),
     get(PDC_URL).then(h => { const r = parsePortDelComte(h); if (!r) throw new Error('Port del Comte: no se reconoce el parte'); out.estaciones.portdelcomte = r; })
   ];
   (await Promise.allSettled(jobs)).forEach(j => { if (j.status === 'rejected') out.errores.push(String(j.reason && j.reason.message || j.reason)); });
+  /* ATUDEM para Baqueira y Masella, y de respaldo para las de FGC si su servicio falla */
+  for (const [id, r] of Object.entries(atu)) if (!out.estaciones[id]) out.estaciones[id] = r;
   const res = new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${TTL}`, 'Access-Control-Allow-Origin': '*'}});
   if (Object.keys(out.estaciones).length) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
