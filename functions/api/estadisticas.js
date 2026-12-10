@@ -42,21 +42,27 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const hasta = new Date(), desde = new Date(hasta.getTime() - dias * 86400000);
   const f = { AND: [{ datetime_geq: desde.toISOString(), datetime_leq: hasta.toISOString() }, { requestHost: HOST }] };
 
-  let r, body;
-  try {
-    r = await fetch(GQL, {
-      method: 'POST',
-      headers: { 'authorization': `Bearer ${env.CF_API_TOKEN}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ query: QUERY, variables: { acc: env.CF_ACCOUNT_ID, f } })
-    });
-    body = await r.json();
-  } catch (e) {
-    return json({ error: 'No se ha podido consultar Cloudflare', detalle: String(e) }, 502);
+  /* a veces Cloudflare devuelve algunos apartados vacíos y otros llenos: se repite la consulta hasta 3 veces */
+  const GRUPOS = ['dia', 'origen', 'pais', 'dispositivo', 'navegador', 'ruta'];
+  const completo = a => { const llenos = GRUPOS.filter(g => (a[g] || []).length).length; return llenos === 0 || llenos === GRUPOS.length; };
+  let a = null, ok = false;
+  for (let intento = 0; intento < 3 && !ok; intento++) {
+    let r, body;
+    try {
+      r = await fetch(GQL, {
+        method: 'POST',
+        headers: { 'authorization': `Bearer ${env.CF_API_TOKEN}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ query: QUERY, variables: { acc: env.CF_ACCOUNT_ID, f } })
+      });
+      body = await r.json();
+    } catch (e) {
+      return json({ error: 'No se ha podido consultar Cloudflare', detalle: String(e) }, 502);
+    }
+    if (!r.ok || body.errors?.length) return json({ error: 'Cloudflare ha devuelto un error', detalle: body.errors || r.status }, 502);
+    a = body.data?.viewer?.accounts?.[0];
+    if (!a) return json({ error: 'La cuenta no tiene datos o el CF_ACCOUNT_ID no es correcto' }, 502);
+    ok = completo(a);
   }
-  if (!r.ok || body.errors?.length) return json({ error: 'Cloudflare ha devuelto un error', detalle: body.errors || r.status }, 502);
-
-  const a = body.data?.viewer?.accounts?.[0];
-  if (!a) return json({ error: 'La cuenta no tiene datos o el CF_ACCOUNT_ID no es correcto' }, 502);
 
   const lista = (g, k) => (a[g] || []).map(x => ({ [k]: x.dimensions[Object.keys(x.dimensions)[0]] || '(directo)', visitas: x.sum.visits, paginas: x.count }));
   const porDia = lista('dia', 'fecha');
@@ -73,7 +79,8 @@ export async function onRequestGet({ request, env, waitUntil }) {
     nota: 'Visitas = sesiones que entran desde fuera; páginas = cargas de página. Las fichas de estación (#astun, #cerler…) no cuentan como páginas aparte.',
     leido: new Date().toISOString()
   };
-  const res = json(out, 200, TTL);
-  if (!env.STATS_KEY) waitUntil(cache.put(cacheKey, res.clone()));
+  if (!ok) out.aviso = 'Cloudflare ha devuelto datos incompletos; vuelve a consultar en unos minutos.';
+  const res = json(out, 200, ok ? TTL : 0);
+  if (ok && !env.STATS_KEY) waitUntil(cache.put(cacheKey, res.clone()));
   return res;
 }
