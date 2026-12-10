@@ -1116,11 +1116,15 @@ function renderStation(){
   $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   /* en vez de una nota, el dato que más importa: kilómetros abiertos según el parte oficial */
-  const px = PARTE[s.id], showKm = ESTADO[s.id] && px && !px.futuro && px.km != null;
+  /* km del parte de hoy; si el parte publicado es la previsión de otro día (p. ej. el fin de semana), se muestran sus km previstos diciendo de qué día son */
+  const px = PARTE[s.id], prev = px?.futuro?.abierta && px.km ? px.futuro : null;
+  const showKm = px && px.km != null && px.km > 0 && (prev || (ESTADO[s.id] && !px.futuro));
   $('stScore').hidden = !showKm;
   if (showKm){
     const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');
-    $('stScore').innerHTML = `<b>${fmt(px.km)}</b><span><span class="of">km abiertos</span><span class="lbl">${sub}</span></span>`;
+    $('stScore').innerHTML = prev
+      ? `<b>${fmt(px.km)}</b><span><span class="of">km previstos el ${esc(prev.texto)}</span><span class="lbl">${sub}</span></span>`
+      : `<b>${fmt(px.km)}</b><span><span class="of">km abiertos</span><span class="lbl">${sub}</span></span>`;
   }
   const nk = nowKey();
   $('stack').innerHTML = COTAS.map(([k,l]) => {
