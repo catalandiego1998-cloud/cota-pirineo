@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }){
   let prueba = null;
   if (b.prueba && IDS.includes(b.prueba)){
     const s = ESTACIONES.find(x => x.id === b.prueba);
-    prueba = await enviar(env, clean, {title: `🔔 Avisos de paquetón activados en ${s.n}`, body: 'Así te llegará el aviso cuando venga una nevada fuerte con nieve hasta la base. ❄️', url: '/' + s.id, tag: 'prueba-' + s.id}, 600);
+    prueba = await enviar(env, clean, {title: `🔔 ¡Listo! Te avisaremos de los paquetones en ${s.n}`, body: 'Cuando se acerque una gran nevada, serás de los primeros en saberlo. ❄️🎿', url: '/' + s.id, tag: 'prueba-' + s.id}, 600);
   }
   return json({ok: true, estaciones, prueba});
 }

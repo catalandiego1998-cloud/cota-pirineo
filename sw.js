@@ -1,5 +1,5 @@
 // Cota Pirineo: guarda la página para que abra al instante y funcione sin cobertura con los últimos datos vistos.
-const CACHE = 'cota-v3';
+const CACHE = 'cota-v4';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/datos.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
 /* avisos de paquetón */
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = {title: 'Cota Pirineo', body: e.data && e.data.text()}; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Cota Pirineo', {body: d.body || '', icon: '/icon-192.png', badge: '/favicon.png', tag: d.tag, data: {url: d.url || '/'}, vibrate: [120, 60, 120]}));
+  e.waitUntil(self.registration.showNotification(d.title || 'Cota Pirineo', {body: d.body || '', icon: '/icon-192.png', badge: '/badge.png', tag: d.tag, data: {url: d.url || '/'}, vibrate: [120, 60, 120]}));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

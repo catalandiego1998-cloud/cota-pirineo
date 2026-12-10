@@ -1373,7 +1373,7 @@ function bellRender(note){
   b.hidden = !(PUSH_OK || IOS);
   b.setAttribute('aria-pressed', String(on));
   b.querySelector('span').textContent = on ? `Avisos de paquetón activados` : 'Avísame si viene un paquetón';
-  $('bellNote').textContent = note ?? (on ? `Te avisaremos si vienen 30 cm o más arriba con nieve hasta la base. Pulsa otra vez para quitarlo.` : '');
+  $('bellNote').textContent = note ?? (on ? `Te avisaremos cuando se acerque un paquetón: mucha nieve arriba y nieve hasta abajo. Pulsa otra vez para quitarlo.` : '');
 }
 const b64ToU8 = b => { const s = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
 async function bellSend(sub, estaciones, prueba){
@@ -1400,7 +1400,7 @@ $('stBell').addEventListener('click', async () => {
       if (!sub){ const {publicKey} = await (await fetch('/api/avisos/clave')).json(); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToU8(publicKey)}); }
       const lista = [...new Set([...cur.filter(x => x !== id), id])];
       await bellSend(sub.toJSON(), lista, id);
-      bellSet(lista); bellRender(`¡Listo! Te avisaremos si viene un paquetón a ${st(id).n}. Te acabamos de enviar un aviso de prueba.`);
+      bellSet(lista); bellRender(`¡Hecho! Te avisaremos cuando venga un paquetón a ${st(id).n}. Te acabamos de mandar una notificación para que veas cómo llega.`);
     }
   } catch (e) { bellRender('No se ha podido activar ahora mismo. Inténtalo de nuevo en un rato.'); }
   finally { b.disabled = false; }
