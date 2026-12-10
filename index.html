@@ -529,6 +529,21 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
 .fc-aviso { display: flex; gap: var(--space-sm); align-items: flex-start; margin-bottom: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-ice); border-left: 3px solid var(--color-navy-2); border-radius: var(--radius-s); font-size: var(--text-sm); color: var(--color-navy-2); }
 .fc-aviso svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
 .fc-aviso b { color: var(--color-navy); }
+.fc-aviso .s { display: none; }
+@media (max-width: 40rem) {
+  .fc-aviso { gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs); padding: 6px var(--space-sm); font-size: var(--text-xs); line-height: 1.35; border-left-width: 2px; }
+  .fc-aviso svg { width: 15px; height: 15px; margin-top: 0; }
+  .fc-aviso .l { display: none; } .fc-aviso .s { display: inline; }
+}
+@media (max-width: 40rem) {
+  /* en móvil las flechas van a la derecha del texto de ayuda, para no separar el selector de la tabla */
+  section[aria-labelledby="daysH"] .sec-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-sm); row-gap: 0; margin-bottom: var(--space-xs); }
+  section[aria-labelledby="daysH"] .sec-h > div:first-child { display: contents; }
+  #daysH, #cotaSel { grid-column: 1 / -1; justify-self: start; }
+  #daysCota { grid-column: 1; font-size: var(--text-xs); }
+  section[aria-labelledby="daysH"] .pager { grid-column: 2; }
+  section[aria-labelledby="daysH"] .pager button { width: 38px; height: 38px; }
+}
 .cotasel { display: inline-flex; gap: 2px; padding: 3px; margin: var(--space-xs) 0 var(--space-2xs); background: var(--color-ice); border-radius: 999px; }
 .cotasel button { appearance: none; border: 0; background: none; color: var(--color-navy-2); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font: 600 var(--text-sm)/1.1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
 .cotasel button small { font-weight: 400; opacity: .75; margin-left: 4px; }
@@ -542,7 +557,7 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
         <div><h2 id="daysH">Próximos 15 días</h2><div class="cotasel" id="cotaSel" role="group" aria-label="Cota de la previsión"></div><p id="daysCota"></p></div>
         <div class="pager"><button type="button" id="prev" aria-label="Días anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="next" aria-label="Días siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button></div>
       </div>
-      <p class="fc-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><b>A partir del día 8, la previsión es solo orientativa:</b> sirve para ver tendencias, no cifras exactas. Los primeros días son los más fiables.</span></p>
+      <p class="fc-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><span class="l"><b>A partir del día 8, la previsión es solo orientativa:</b> sirve para ver tendencias, no cifras exactas. Los primeros días son los más fiables.</span><span class="s"><b>Desde el día 8, previsión solo orientativa.</b></span></span></p>
       <div class="fc-box">
         <div class="fc-scroll" id="fcScroll" tabindex="0" aria-label="Tabla de previsión, desplázala para ver más días"><table class="fc" id="fc"></table></div>
         <div class="legend"><span><i class="sw"><svg aria-hidden="true"><use href="#w-sun"/></svg></i>Mañana y tarde, de 7 a 19 h</span><span><i class="sw nt"><svg aria-hidden="true"><use href="#w-moon"/></svg></i>Noche, de 19 a 7 h</span></div>
