@@ -304,6 +304,18 @@ svg { display: block; }
 .cam:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 2px; }
 .cam svg { width: 18px; height: 18px; }
 .cam path, .cam circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
+button.cam { background: none; font: inherit; font-weight: 500; font-size: var(--text-sm); cursor: pointer; }
+.cam.bell[aria-pressed="true"] { background: var(--color-ice); color: var(--color-navy); border-color: var(--color-ice); }
+.cam.bell[aria-pressed="true"]:hover { background: var(--color-ice-2); }
+.cam.bell:disabled { opacity: .6; cursor: progress; }
+.bell-note { flex-basis: 100%; font-size: var(--text-xs); color: var(--color-on-navy-2); margin-top: calc(-1 * var(--space-2xs)); }
+.bell-note:empty { display: none; }
+.bellwin { border: 0; border-radius: var(--radius); padding: var(--space-lg); max-width: min(420px, 92vw); color: var(--color-navy); background: var(--color-surface); }
+.bellwin::backdrop { background: oklch(15% 0.04 258 / 0.7); }
+.bellwin h3 { font: 700 var(--text-xl)/1.2 var(--font-display); margin-bottom: var(--space-sm); }
+.bellwin p { font-size: var(--text-sm); color: var(--color-navy-2); margin-bottom: var(--space-sm); }
+.bellwin ol { font-size: var(--text-sm); padding-left: 1.2em; margin: 0 0 var(--space-md); display: grid; gap: var(--space-2xs); }
+.bellwin button { appearance: none; border: 0; border-radius: 999px; background: var(--color-navy); color: #fff; font: 600 var(--text-sm)/1 var(--font-body); min-height: 44px; padding: 0 var(--space-lg); cursor: pointer; }
 .st-head .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-xl); align-items: center; }
 .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-on-navy-2); text-decoration: none; font-size: var(--text-sm); }
 .back:hover { color: var(--color-on-navy); text-decoration: underline; }
@@ -365,7 +377,7 @@ svg { display: block; }
         <p class="valley" id="stValley"></p>
         <div class="st-score"><p class="big" id="stScore" hidden></p><span class="state-b" id="stState"></span></div>
         <div class="say-list" id="say" aria-live="polite"></div>
-        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a></div>
+        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a><button type="button" class="cam bell" id="stBell" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span>Avísame si viene un paquetón</span></button><p class="bell-note" id="bellNote" aria-live="polite"></p></div>
       </div>
       <div>
         <div class="stack" id="stack" role="group" aria-label="Cota"></div>
@@ -459,6 +471,12 @@ svg { display: block; }
       <div class="cams" id="cams"></div>
       <p class="cam-note" id="camNote"></p>
     </section>
+    <dialog class="bellwin" id="bellWin" aria-labelledby="bellWinH">
+      <h3 id="bellWinH">🔔 Avisos de paquetón en iPhone</h3>
+      <p>En iPhone, los avisos solo funcionan si Cota Pirineo está en tu pantalla de inicio, como una app:</p>
+      <ol><li>Pulsa el botón <b>Compartir</b> de Safari (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Abre Cota Pirineo desde ese icono y pulsa de nuevo la campanita.</li></ol>
+      <form method="dialog"><button>Entendido</button></form>
+    </dialog>
     <dialog class="camwin" id="camWin" aria-label="Webcam ampliada">
       <button class="x" id="camX" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <figure><img id="camBig" alt=""><figcaption id="camCap"></figcaption></figure>
@@ -1114,6 +1132,7 @@ function renderStation(){
   $('stValley').textContent = `${s.v}, de ${fmt(s.base)} a ${fmt(s.alta)} m`;
   setPhoto($('stImg'), $('stMedia'), $('stCredit'), s);
   $('stCam').href = s.cam; $('stCam').querySelector('span').textContent = `Webcams oficiales de ${s.n}`;
+  bellRender();
   const lg = $('stLogo');
   if (s.logo){ if (lg.dataset.src !== s.logo){ lg.dataset.src = s.logo; lg.onerror = () => { lg.hidden = true; }; lg.src = s.logo; } lg.alt = `Logotipo de ${s.n}`; lg.classList.toggle('tile', !!s.tile); lg.hidden = false; } else { lg.hidden = true; lg.dataset.src = ''; }
   renderCams(s);
@@ -1342,6 +1361,52 @@ $('fcScroll').addEventListener('scroll', pagerState, {passive: true});
 window.addEventListener('resize', pagerState);
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', route);
+/* ---- avisos de paquetón: la campanita de cada estación ---- */
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const bellGet = () => { try { return JSON.parse(localStorage.getItem('cp:avisos') || '[]'); } catch (_) { return []; } };
+const bellSet = a => { try { localStorage.setItem('cp:avisos', JSON.stringify(a)); } catch (_) {} };
+function bellRender(note){
+  const b = $('stBell'); if (!b || view === 'inicio') return;
+  const on = bellGet().includes(view) && (!PUSH_OK || Notification.permission === 'granted');
+  b.hidden = !(PUSH_OK || IOS);
+  b.setAttribute('aria-pressed', String(on));
+  b.querySelector('span').textContent = on ? `Avisos de paquetón activados` : 'Avísame si viene un paquetón';
+  $('bellNote').textContent = note ?? (on ? `Te avisaremos si vienen 30 cm o más arriba con nieve hasta la base. Pulsa otra vez para quitarlo.` : '');
+}
+const b64ToU8 = b => { const s = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+async function bellSend(sub, estaciones, prueba){
+  const r = await fetch('/api/avisos/suscribir', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sub, estaciones, prueba})});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+$('stBell').addEventListener('click', async () => {
+  const b = $('stBell'), id = view;
+  if (!PUSH_OK || (IOS && !STANDALONE)){ if (IOS) { const w = $('bellWin'); w.showModal ? w.showModal() : w.setAttribute('open', ''); } else bellRender('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari.'); return; }
+  const cur = bellGet(), activo = cur.includes(id) && Notification.permission === 'granted';
+  b.disabled = true;
+  try {
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw')), 8000))]);
+    if (activo){
+      const sub = await reg.pushManager.getSubscription(), resto = cur.filter(x => x !== id);
+      if (sub) await bellSend(sub.toJSON(), resto);
+      if (sub && !resto.length) await sub.unsubscribe().catch(() => {});
+      bellSet(resto); bellRender(`Ya no recibirás avisos de ${st(id).n}.`);
+    } else {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted'){ bellRender(perm === 'denied' ? 'Has bloqueado las notificaciones de esta web. Actívalas en los ajustes del navegador y vuelve a intentarlo.' : 'Necesitamos tu permiso para enviarte los avisos.'); return; }
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub){ const {publicKey} = await (await fetch('/api/avisos/clave')).json(); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToU8(publicKey)}); }
+      const lista = [...new Set([...cur.filter(x => x !== id), id])];
+      await bellSend(sub.toJSON(), lista, id);
+      bellSet(lista); bellRender(`¡Listo! Te avisaremos si viene un paquetón a ${st(id).n}. Te acabamos de enviar un aviso de prueba.`);
+    }
+  } catch (e) { bellRender('No se ha podido activar ahora mismo. Inténtalo de nuevo en un rato.'); }
+  finally { b.disabled = false; }
+});
+/* cada visita da un toque al detector de paquetones; el servidor solo revisa de verdad una vez por hora */
+if (location.hostname.endsWith('pages.dev')) setTimeout(() => fetch('/api/avisos/revisar', {keepalive: true}).catch(() => {}), 4000);
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -1353,7 +1418,7 @@ document.addEventListener('click', e => {
 });
 route();
 loadLive().then(() => render()).catch(() => {});
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});
 Promise.allSettled(ST.map(load)).then(res => {
   const bad = res.filter(r => r.status === 'rejected').length, now = new Date();
   $('upd').textContent = bad === ST.length

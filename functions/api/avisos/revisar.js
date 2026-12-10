@@ -1,0 +1,54 @@
+// Revisa la previsión de las cinco estaciones y envía los avisos de paquetón nuevos.
+// La llaman la propia web (como mucho una revisión cada hora) y la tarea programada de mantenimiento.
+//   /api/avisos/revisar           -> revisa en segundo plano si toca y devuelve la última revisión
+//   /api/avisos/revisar?ver=1     -> solo muestra la última revisión
+//   /api/avisos/revisar?simular=1 -> calcula ahora sin enviar nada (para comprobar las reglas)
+import { ESTACIONES, REGLAS, detectar } from '../../../lib/paqueton.js';
+import { kv, enviar, suscripciones, json } from '../../../lib/avisos.js';
+const CADA = 60 * 60 * 1000;
+
+async function revisar(env){
+  const K = kv(env), res = [], enviados = [];
+  const det = await Promise.allSettled(ESTACIONES.map(s => detectar(s)));
+  let subs = null;
+  for (let i = 0; i < ESTACIONES.length; i++){
+    const s = ESTACIONES[i], d = det[i];
+    if (d.status === 'rejected'){ res.push({id: s.id, error: String(d.reason?.message || d.reason)}); continue; }
+    const r = d.value; res.push(r);
+    if (!r.hay) continue;
+    const base = `env:${s.id}:${r.fecha}`;
+    if (await K.get(`${base}:${r.nivel}`)) continue;                 /* ya avisado */
+    if (r.nivel === 'vista' && await K.get(`${base}:alerta`)) continue;
+    subs ??= await suscripciones(env);
+    const dest = subs.filter(x => x.estaciones?.includes(s.id));
+    let ok = 0, cad = 0, err = 0;
+    for (const x of dest){
+      const e = await enviar(env, x.sub, r.texto);
+      if (e === 'ok') ok++; else if (e === 'caducada'){ cad++; await K.delete(x.key); } else err++;
+    }
+    await K.put(`${base}:${r.nivel}`, JSON.stringify({en: new Date().toISOString(), alta: r.alta, base: r.base, enviados: ok}), {expirationTtl: 10 * 86400});
+    enviados.push({id: s.id, nivel: r.nivel, fecha: r.fecha, destinatarios: dest.length, ok, caducadas: cad, errores: err});
+  }
+  const out = {cuando: new Date().toISOString(), reglas: REGLAS, estaciones: res, enviados};
+  await K.put('revision', JSON.stringify(out));
+  return out;
+}
+
+export async function onRequestGet({ request, env, waitUntil }){
+  const u = new URL(request.url);
+  try {
+    if (u.searchParams.has('simular')){
+      const det = await Promise.allSettled(ESTACIONES.map(s => detectar(s)));
+      return json({simulacion: true, reglas: REGLAS, estaciones: det.map((d, i) => d.status === 'fulfilled' ? d.value : {id: ESTACIONES[i].id, error: String(d.reason?.message || d.reason)})});
+    }
+    const K = kv(env), ult = await K.get('revision', 'json');
+    const toca = !u.searchParams.has('ver') && (!ult || Date.now() - Date.parse(ult.cuando) > CADA);
+    if (toca){
+      await K.put('revision', JSON.stringify({...(ult || {}), cuando: new Date().toISOString(), enCurso: true}));
+      waitUntil(revisar(env).catch(e => K.put('revision', JSON.stringify({cuando: new Date().toISOString(), error: String(e.message || e)}))));
+    }
+    const subs = await suscripciones(env);
+    const porEstacion = Object.fromEntries(ESTACIONES.map(s => [s.id, subs.filter(x => x.estaciones?.includes(s.id)).length]));
+    return json({revisando: toca, ultima: ult, apuntados: {total: subs.length, porEstacion}});
+  } catch (e) { return json({error: String(e.message || e)}, 503); }
+}
