@@ -1051,7 +1051,8 @@ let when = new Date().getHours() < 12 ? 'hoy' : 'man';
 let PARTE = {}, EXTRA = null, VIAS = null;
 const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
 async function loadLive(){
-  const [d, p, c] = await Promise.allSettled([getJSON('/datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras')]);
+  const [d, p, c, al] = await Promise.allSettled([getJSON('/datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras'), getJSON('/api/aludes')]);
+  if (al.status === 'fulfilled' && al.value && al.value.zonas) ICGC = al.value;
   if (d.status === 'fulfilled' && d.value){
     EXTRA = d.value;
     if (EXTRA.estadoFecha) ESTADO_FECHA = EXTRA.estadoFecha;
@@ -1078,7 +1079,12 @@ async function loadLive(){
 const PARTE_URL = {astun:'https://tienda.astuncandanchu.com/partenieve/partenieve', candanchu:'https://tienda.astuncandanchu.com/partenieve/partenieve', formigal:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', panticosa:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', cerler:'https://www.aramon.com/cerler/partes/parteNieve'};
 const ACCESOS = {astun:['N-330','A-23'], candanchu:['N-330','A-23'], formigal:['A-136','N-260','A-23'], panticosa:['A-136','A-2606','N-260','A-23'], cerler:['A-139','N-260','N-123']};
 const ALUD = ['', 'Débil', 'Limitado', 'Notable', 'Fuerte', 'Muy fuerte'];
-const aludesDe = z => z === 'ara' ? EXTRA?.aludes : EXTRA?.aludesZonas?.[z];
+const aludesDe = z => z === 'ara' ? EXTRA?.aludes : null;
+/* Pirineo catalán: boletín del ICGC, una zona por estación */
+let ICGC = null;
+const ICGC_ZONA = {baqueira:'1', boitaull:'2', espot:'3', portaine:'3', masella:'5', lamolina:'5', portdelcomte:'6', vallter:'7', nuria:'7'};
+const fdia = f => { const d = pd(String(f).slice(0, 10)); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const primeras = (t, n = 2) => (String(t).match(/[^.]+\.?/g) || []).slice(0, n).join('').trim();
 function renderParte(s){
   const x = PARTE[s.id];
   const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
@@ -1126,6 +1132,18 @@ function renderParte(s){
     const t = new Date(VIAS.leido);
     $('viasNote').innerHTML = `Tramos de la provincia de Huesca en las vías de acceso. Datos abiertos de la DGT, consultados a las ${p2(t.getHours())}:${p2(t.getMinutes())}. Antes de salir, mira también el ${dgt}.`;
   }
+  }
+  /* aludes en Cataluña: boletín del ICGC de la zona de la estación */
+  if (s.zona === 'cat'){
+    const Z = ICGC?.zonas?.[ICGC_ZONA[s.id]];
+    if (Z){
+      const lvc = Z.nivel;
+      $('alud').innerHTML = lvc
+        ? `<div class="lv l${lvc}" aria-hidden="true">${lvc}</div><div><b>${lvc} · ${ALUD[lvc]}</b><p>${Z.texto ? esc(primeras(Z.texto)) : ''}</p></div>`
+        : `<div class="lv l0" aria-hidden="true">–</div><div><b>Sin grado de peligro</b><p>${Z.texto ? esc(primeras(Z.texto)) : 'Por ahora el ICGC solo publica información sobre la nieve, sin grado de peligro de aludes.'}</p></div>`;
+      $('aludNote').innerHTML = `Boletín del Institut Cartogràfic i Geològic de Catalunya (ICGC) para la zona ${esc(Z.nombre)}, válido del ${fdia(Z.desde)} al ${fdia(Z.hasta)}. <a href="${esc(ICGC.web)}" target="_blank" rel="noopener">Ver el boletín completo</a>.`;
+      return;
+    }
   }
   /* aludes: boletín de AEMET de la zona de la estación */
   const A = aludesDe(s.zona);
@@ -1209,7 +1227,8 @@ function renderHome(){
     return `<a href="/${s.id}" class="${on ? '' : 'off'}"><span class="nm">${s.n} ${badge(s.id)}</span>${pist}${esp}${fresh}${wind}${vias(s.id)}</a>`;
   }).join('');
   const A = aludesDe(zona);
-  $('cmpNote').textContent = (A ? `Peligro de aludes en el ${ZONAS[zona]}: ${A.nivel} (${A.nombre}), según AEMET. ` : '') + 'Toca una estación para ver su previsión por cotas, webcams y parte completo.';
+  const ic = zona === 'cat' && ICGC?.zonas ? Math.max(...Object.values(ICGC.zonas).map(z => z.nivel || 0)) : null;
+  $('cmpNote').textContent = (A ? `Peligro de aludes en el ${ZONAS[zona]}: ${A.nivel} (${A.nombre}), según AEMET. ` : ic ? `Peligro de aludes máximo en el ${ZONAS[zona]}: ${ic} (${ALUD[ic]}), según el ICGC. ` : '') + 'Toca una estación para ver su previsión por cotas, webcams y parte completo.';
 }
 
 function renderStation(){
