@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-10T08:24:01+01:00",
+ "actualizado": "2026-12-10T08:39:05+01:00",
  "estadoFecha": "10 de diciembre",
  "estado": {
   "astun": false,
@@ -149,5 +149,8 @@
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fcerler-apertura-5-diciembre-temporada-esqui-2026-2027"
    ]
   ]
+ },
+ "_webcamsFallando": {
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
  }
 }
