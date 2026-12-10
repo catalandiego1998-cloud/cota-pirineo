@@ -1034,10 +1034,8 @@ function renderParte(s){
   }
 }
 const toNumLvl = t => { const m = String(t).match(/[1-5]/); return m ? +m[0] : null; };
-/* cuándo se comprobó el estado de una estación */
-/* solo se avisa de lo que cambia: una estación cerrada que abre ese día, o una abierta que cierra */
+/* solo se avisa de lo que cambia: una estación cerrada que abre en una fecha concreta, o una abierta que cierra */
 const futuroTxt = id => { const f = PARTE[id]?.futuro; if (!f) return ''; return f.abierta && !ESTADO[id] ? `Abre el ${f.texto}` : !f.abierta && ESTADO[id] ? `Cierra el ${f.texto}` : ''; };
-const estadoCuando = id => PARTE[id]?.futuro ? `Estado del ${ESTADO_FECHA}` + (futuroTxt(id) ? ` · ${futuroTxt(id)}` : '') : PARTE[id]?.emitido ? `Parte oficial: ${PARTE[id].emitido.replace(/^a las /, '')}` : `Estado del ${ESTADO_FECHA}`;
 
 /* ---- vistas ---- */
 const icon = (k, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#w-${k}"/></svg>`;
@@ -1109,7 +1107,8 @@ function renderStation(){
   if (s.logo){ if (lg.dataset.src !== s.logo){ lg.dataset.src = s.logo; lg.onerror = () => { lg.hidden = true; }; lg.src = s.logo; } lg.alt = `Logotipo de ${s.n}`; lg.classList.toggle('tile', !!s.tile); lg.hidden = false; } else { lg.hidden = true; lg.dataset.src = ''; }
   renderCams(s);
   $('stState').className = 'state-b big ' + (ESTADO[s.id] ? 'on' : 'off');
-  $('stState').innerHTML = (ESTADO[s.id] ? 'Abierta' : 'Cerrada') + `<small>${esc(estadoCuando(s.id)).replace(' · ', '<br>')}</small>`;
+  /* solo Abierta/Cerrada; debajo, únicamente si abre o cierra en una fecha concreta (la fecha del parte ya sale en su apartado) */
+  $('stState').innerHTML = (ESTADO[s.id] ? 'Abierta' : 'Cerrada') + (futuroTxt(s.id) ? `<small>${esc(futuroTxt(s.id))}</small>` : '');
   renderParte(s);
   const nw = NOTICIAS[s.id] || [];
   $('newsSub').textContent = nw.length ? `${nw.length} titulares recientes` : '';
