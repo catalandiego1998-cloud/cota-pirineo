@@ -526,10 +526,17 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
 @keyframes cotaFlash { 0% { background: var(--color-ice-2); } 100% { background: transparent; } }
 .flash .fc-box, .flash #daysCota { animation: cotaFlash 1.4s ease-out; border-radius: var(--radius-s); }
 @media (prefers-reduced-motion: reduce) { .flash .fc-box, .flash #daysCota { animation: none; } }
+.cotasel { display: inline-flex; gap: 2px; padding: 3px; margin: var(--space-xs) 0 var(--space-2xs); background: var(--color-ice); border-radius: 999px; }
+.cotasel button { appearance: none; border: 0; background: none; color: var(--color-navy-2); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font: 600 var(--text-sm)/1.1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+.cotasel button small { font-weight: 400; opacity: .75; margin-left: 4px; }
+.cotasel button:hover { background: var(--color-surface); }
+.cotasel button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
+.cotasel button:focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: 2px; }
+@media (max-width: 23rem) { .cotasel button { padding: 0 var(--space-sm); } .cotasel button small { display: none; } }
 </style>
     <section class="sec" aria-labelledby="daysH">
       <div class="sec-h">
-        <div><h2 id="daysH">Próximos 15 días</h2><p id="daysCota"></p></div>
+        <div><h2 id="daysH">Próximos 15 días</h2><div class="cotasel" id="cotaSel" role="group" aria-label="Cota de la previsión"></div><p id="daysCota"></p></div>
         <div class="pager"><button type="button" id="prev" aria-label="Días anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="next" aria-label="Días siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button></div>
       </div>
       <div class="fc-box">
@@ -1099,7 +1106,8 @@ function renderStation(){
     return `<button type="button" data-c="${k}" aria-pressed="${k===cota}"><span><span class="lv">${l}</span><br><span class="alt">${fmt(s[k])} m</span></span><span class="cm">${v == null ? '–' : (v < 1 ? '0' : fmt(v)) + ' cm'}<small>72 h</small></span></button>`;
   }).join('');
   const lbl = COTAS.find(c => c[0] === cota)[1];
-  $('daysCota').textContent = `${lbl}, ${fmt(s[cota])} m. Toca un día para leer su resumen.`;
+  $('daysCota').textContent = 'Elige la cota y toca un día para leer su resumen.';
+  $('cotaSel').innerHTML = COTAS.map(([k,l]) => `<button type="button" data-c="${k}" aria-pressed="${k===cota}" aria-label="${l}, ${fmt(s[k])} metros">${l.replace('Cota alta','Alta').replace('Zona media','Media')}<small>${fmt(s[k])} m</small></button>`).join('');
   if (!S){
     const err = FAIL[view];
     $('say').innerHTML = err ? '' : '<p class="say-when">Cargando la previsión…</p>';
@@ -1268,6 +1276,13 @@ function route(){
   render();
 }
 $('seg').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b){ when = b.dataset.w; render(); } });
+$('cotaSel').addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]'); if (!b || b.dataset.c === cota) return;
+  cota = b.dataset.c; render();
+  /* aquí ya se está viendo la previsión: solo se resalta, sin mover la página */
+  const sec = $('daysH').closest('section');
+  sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
+});
 $('stack').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   cota = b.dataset.c; render();
