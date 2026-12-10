@@ -517,7 +517,8 @@ svg { display: block; }
 .daytxt p { color: var(--color-navy-2); max-width: 70ch; }
 .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-xs) var(--space-lg); margin: 0; }
 .dl div { display: flex; justify-content: space-between; gap: var(--space-sm); border-top: 1px solid var(--color-line); padding-top: var(--space-xs); font-size: var(--text-sm); }
-.dl dt { color: var(--color-muted); } .dl dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.dl div { align-items: baseline; }
+.dl dt { color: var(--color-muted); min-width: 0; } .dl dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 .dl dd.warn { color: var(--color-warn); }
 @media (max-width: 40rem) { .fc-box { --lab: 5.75rem; --col: 60px; } .fc .lab { padding: 0 var(--space-xs); font-size: var(--text-xs); } .sky span { font-size: 10px; } .daytxt { padding: var(--space-md); } }
 </style>
@@ -1273,7 +1274,7 @@ function detail(D, F){
   const lo = all.filter(f => f.snLo != null), sday = all.reduce((x, f) => x + (f.sn || 0), 0);
   const rng = lo.length === all.length && all.length ? [lo.reduce((x, f) => x + f.snLo, 0), lo.reduce((x, f) => x + f.snHi, 0)] : null;
   const rows = [
-    ...(rng && rng[1] >= 1 ? [['Nieve en el día', `${sday < 1 ? 'menos de 1' : fmt(sday)} cm (entre ${rng[0] < 1 ? 'menos de 1' : fmt(rng[0])} y ${fmt(rng[1])} según el modelo)`]] : []),
+    ...(rng && rng[1] >= 1 ? [['Nieve en el día', `${sday < 1 ? 'menos de 1' : fmt(sday)} cm`], ['Rango entre modelos', `de ${rng[0] < 1 ? '0' : fmt(rng[0])} a ${fmt(rng[1])} cm`]] : []),
     ['Mínima y máxima', tmn.length ? `${fmt(Math.min(...tmn))}° y ${fmt(Math.max(...tmx))}°` : 'sin dato'],
     ['Racha máxima', gmax == null ? 'sin dato' : `${fmt(gmax)} km/h`, gmax != null && gmax >= 70],
     ['Isoterma 0°', isos.length ? `${fmt(Math.min(...isos))} a ${fmt(Math.max(...isos))} m` : 'sin dato'],
