@@ -9,15 +9,11 @@ const TTL = 600;
 const grupo = (alias, dim, orden, limite) =>
   `${alias}: rumPageloadEventsAdaptiveGroups(limit: ${limite}, filter: $f, orderBy: [${orden}]) { count sum { visits } avg { sampleInterval } dimensions { ${dim} } }`;
 
-const QUERY = `query ($acc: String!, $f: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject) {
-  viewer { accounts(filter: { accountTag: $acc }) {
-    ${grupo('dia', 'date', 'date_ASC', 100)}
-    ${grupo('origen', 'refererHost', 'sum_visits_DESC', 15)}
-    ${grupo('pais', 'countryName', 'sum_visits_DESC', 10)}
-    ${grupo('dispositivo', 'deviceType', 'sum_visits_DESC', 5)}
-    ${grupo('navegador', 'userAgentBrowser', 'sum_visits_DESC', 8)}
-    ${grupo('ruta', 'requestPath', 'sum_visits_DESC', 10)}
-  } }
+/* una consulta por apartado: las consultas pequeñas suelen salir sin muestreo (cifras exactas) */
+const APARTADOS = [['dia', 'date', 'date_ASC', 100], ['origen', 'refererHost', 'sum_visits_DESC', 15], ['pais', 'countryName', 'sum_visits_DESC', 10],
+  ['dispositivo', 'deviceType', 'sum_visits_DESC', 5], ['navegador', 'userAgentBrowser', 'sum_visits_DESC', 8], ['ruta', 'requestPath', 'sum_visits_DESC', 10]];
+const consulta = ([alias, dim, orden, limite]) => `query ($acc: String!, $f: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject) {
+  viewer { accounts(filter: { accountTag: $acc }) { ${grupo(alias, dim, orden, limite)} } }
 }`;
 
 const json = (obj, status = 200, cache = 0) => new Response(JSON.stringify(obj, null, 1), {
@@ -42,32 +38,35 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const hasta = new Date(), desde = new Date(hasta.getTime() - dias * 86400000);
   const f = { AND: [{ datetime_geq: desde.toISOString(), datetime_leq: hasta.toISOString() }, { requestHost: HOST }] };
 
-  /* a veces Cloudflare devuelve algunos apartados vacíos y otros llenos: se repite la consulta hasta 3 veces */
-  const GRUPOS = ['dia', 'origen', 'pais', 'dispositivo', 'navegador', 'ruta'];
-  const completo = a => { const llenos = GRUPOS.filter(g => (a[g] || []).length).length; return llenos === 0 || llenos === GRUPOS.length; };
-  /* además, Cloudflare a veces muestrea (1 de cada N visitas) y da cifras redondeadas: se busca la consulta con muestreo 1 */
-  const muestreo = a => Math.max(1, ...GRUPOS.flatMap(g => (a[g] || []).map(x => x.avg?.sampleInterval || 1)));
-  let a = null, ok = false, best = null;
-  for (let intento = 0; intento < 4 && !(ok && muestreo(a) <= 1); intento++) {
-    let r, body;
-    try {
-      r = await fetch(GQL, {
+  const muestreo = filas => Math.max(1, ...filas.map(x => x.avg?.sampleInterval || 1));
+  /* cada apartado se pide por separado y se repite (hasta 3 veces) si sale muestreado; se queda con el de menor muestreo */
+  async function pedir(ap){
+    let mejor = null;
+    for (let intento = 0; intento < 3; intento++) {
+      const r = await fetch(GQL, {
         method: 'POST',
         headers: { 'authorization': `Bearer ${env.CF_API_TOKEN}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ query: QUERY, variables: { acc: env.CF_ACCOUNT_ID, f } })
+        body: JSON.stringify({ query: consulta(ap), variables: { acc: env.CF_ACCOUNT_ID, f } })
       });
-      body = await r.json();
-    } catch (e) {
-      return json({ error: 'No se ha podido consultar Cloudflare', detalle: String(e) }, 502);
+      const body = await r.json();
+      if (!r.ok || body.errors?.length) throw new Error(JSON.stringify(body.errors || r.status));
+      const acc = body.data?.viewer?.accounts?.[0];
+      if (!acc) throw new Error('La cuenta no tiene datos o el CF_ACCOUNT_ID no es correcto');
+      const filas = acc[ap[0]] || [];
+      if (!mejor || muestreo(filas) < muestreo(mejor)) mejor = filas;
+      if (muestreo(mejor) <= 1) break;
     }
-    if (!r.ok || body.errors?.length) return json({ error: 'Cloudflare ha devuelto un error', detalle: body.errors || r.status }, 502);
-    a = body.data?.viewer?.accounts?.[0];
-    if (!a) return json({ error: 'La cuenta no tiene datos o el CF_ACCOUNT_ID no es correcto' }, 502);
-    ok = completo(a);
-    if (ok && (!best || muestreo(a) < muestreo(best))) best = a;
+    return mejor;
   }
-  if (best) { a = best; ok = true; }
-  const estimado = ok && muestreo(a) > 1;
+  let a = {};
+  try {
+    const res = await Promise.all(APARTADOS.map(pedir));
+    APARTADOS.forEach((ap, i) => { a[ap[0]] = res[i]; });
+  } catch (e) {
+    return json({ error: 'No se ha podido consultar Cloudflare', detalle: String(e.message || e) }, 502);
+  }
+  const m = Math.max(...APARTADOS.map(ap => muestreo(a[ap[0]])));
+  const ok = true, estimado = m > 1;
 
   const lista = (g, k) => (a[g] || []).map(x => ({ [k]: x.dimensions[Object.keys(x.dimensions)[0]] || '(directo)', visitas: x.sum.visits, paginas: x.count }));
   const porDia = lista('dia', 'fecha');
@@ -84,7 +83,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     nota: 'Visitas = sesiones que entran desde fuera; páginas = cargas de página. Las fichas de estación (#astun, #cerler…) no cuentan como páginas aparte.',
     leido: new Date().toISOString()
   };
-  if (estimado) out.aviso = `Cifras estimadas por Cloudflare (muestreo 1 de cada ${Math.round(muestreo(a))}): pueden variar un poco al volver a consultar.`;
+  if (estimado) out.aviso = `Cifras estimadas por Cloudflare (muestreo 1 de cada ${Math.round(m)}): pueden variar un poco al volver a consultar.`;
   if (!ok) out.aviso = 'Cloudflare ha devuelto datos incompletos; vuelve a consultar en unos minutos.';
   const res = json(out, 200, ok && !estimado ? TTL : 0);
   if (ok && !estimado && !env.STATS_KEY) waitUntil(cache.put(cacheKey, res.clone()));
