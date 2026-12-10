@@ -1405,7 +1405,7 @@ function camOpen(ph){
   const big = $('camBig');
   big.src = ph.querySelector('img').src;
   big.alt = `Webcam de ${camSt ? camSt.n : ''}: ${ph.dataset.n}`;
-  $('camCap').innerHTML = `<b>${esc(ph.dataset.n)}</b> <span>· Imagen: ${esc(camSt ? camSt.camBy : '')}</span>`;
+  $('camCap').innerHTML = `<b>${esc(ph.dataset.n)}</b>`;
   const w = $('camWin');
   if (w.showModal) w.showModal(); else w.setAttribute('open', '');
   document.documentElement.style.overflow = 'hidden';
