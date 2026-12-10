@@ -16,6 +16,7 @@
 <meta property="og:site_name" content="Cota Pirineo">
 <meta property="og:title" content="Cota Pirineo · Nieve y tiempo por cotas en el Pirineo aragonés">
 <meta property="og:description" content="Dónde esquiar hoy y mañana en Astún, Candanchú, Formigal, Panticosa y Cerler: previsión a 15 días por cotas, parte oficial, carreteras y aludes.">
+<link rel="canonical" id="canon" href="https://cotapirineo.pages.dev/">
 <meta property="og:url" content="https://cotapirineo.pages.dev/">
 <meta property="og:image" content="https://cotapirineo.pages.dev/og.jpg">
 <meta property="og:image:secure_url" content="https://cotapirineo.pages.dev/og.jpg">
@@ -1302,6 +1303,7 @@ function render(){
   const home = view === 'inicio';
   $('view-home').hidden = !home; $('view-st').hidden = home;
   document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión por cotas en Cota Pirineo`;
+  $('canon').href = 'https://cotapirineo.pages.dev/' + (home ? '' : view);
   if (home) renderHome(); else renderStation();
 }
 /* cada estación tiene su propia dirección (/astun, /cerler…), así las estadísticas distinguen qué se consulta;
