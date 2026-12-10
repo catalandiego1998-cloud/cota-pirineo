@@ -217,6 +217,7 @@ svg { display: block; }
   .cmp a.off { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .cmp a.off .c:not(:first-of-type) { display: none; }
   .cmp a.off .c .l { display: none; }
+  .cmp a.off .c.cerr b, .cmp a.off .c.vacia { display: none; }
 }
 .state-b { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; font: 600 var(--text-xs)/1.4 var(--font-body); white-space: nowrap; vertical-align: middle; }
 .state-b.on { background: var(--color-open-bg); color: var(--color-open); }
@@ -305,9 +306,10 @@ svg { display: block; }
     <details class="how">
       <summary>De dónde salen los datos</summary>
       <div>
-        <p>Estado, kilómetros, pistas, remontes y espesor salen del parte oficial de cada estación (100K para Astún y Candanchú, Aramón para Formigal, Panticosa y Cerler), que se lee cada 15 minutos. Formigal y Panticosa publican un parte conjunto.</p>
-        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior; viento como racha máxima en cota alta. La precipitación es la mediana de cinco modelos meteorológicos; en las primeras 48 horas manda el modelo AROME de alta resolución (70 %).</p>
-        <p>Las carreteras salen de los datos abiertos de la DGT y se miran cada 10 minutos en los accesos de cada estación dentro de la provincia de Huesca. Las estaciones abiertas van primero; entre ellas, la recomendación tiene en cuenta pistas abiertas, nieve nueva, viento, visibilidad, lluvia y frío.</p>
+        <p>Estado, kilómetros, pistas, remontes y espesor salen del parte oficial de cada estación, que se lee cada 15 minutos: 100K para Astún y Candanchú; Aramón para Formigal, Panticosa y Cerler (Formigal y Panticosa publican un parte conjunto); Pirineu365 (FGC) para La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll; ATUDEM para Baqueira Beret y Masella, y la web de Port del Comte para Port del Comte.</p>
+        <p>La nieve prevista y el viento salen de la previsión por cotas de la web: nieve nueva en cota alta y zona media durante las horas de esquí, de 7 a 19 h, más la de la noche anterior, y viento como racha máxima en cota alta.</p>
+        <p>Las carreteras de Aragón salen de los datos abiertos de la DGT y se miran cada 10 minutos en los accesos de cada estación dentro de la provincia de Huesca. En Cataluña el tráfico lo gestiona el Servei Català de Trànsit, y la web enlaza a su mapa. El peligro de aludes sale del boletín de AEMET en Aragón y del Institut Cartogràfic i Geològic de Catalunya (ICGC) en Cataluña.</p>
+        <p>Las estaciones abiertas van primero. Entre ellas, la recomendación tiene en cuenta pistas abiertas, nieve nueva, viento, visibilidad, lluvia y frío; con menos de 10 km abiertos, una estación baja puestos aunque haga buen tiempo.</p>
       </div>
     </details>
   </div>
@@ -461,6 +463,9 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 .vias li.grave b, .vias li.grave em { color: var(--color-shut); }
 .vias em { font-style: normal; font-weight: 600; }
 .vias li.ok { grid-template-columns: minmax(0, 1fr); color: var(--color-open); font-weight: 600; }
+.vias li.leves details { margin-top: var(--space-xs); }
+.vias li.leves summary { cursor: pointer; color: var(--color-navy-2); text-decoration: underline; text-underline-offset: 2px; min-height: 32px; display: inline-flex; align-items: center; }
+.vias li.leves .vias li:first-child { border-top: 0; }
 .alud { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-top: var(--space-sm); border-top: 1px solid var(--color-line); }
 .alud .lv { width: 64px; height: 64px; display: grid; place-items: center; border-radius: var(--radius-s); font: 800 var(--text-3xl)/1 var(--font-display); color: var(--color-navy); }
 .alud .lv.l1 { background: var(--alud-1); } .alud .lv.l2 { background: var(--alud-2); } .alud .lv.l3 { background: var(--alud-3); }
@@ -778,6 +783,27 @@ const dkey = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
 const hkey = d => `${dkey(d)}T${p2(d.getHours())}:00`;
 const addDays = (s, n) => { const [y,m,d] = s.split('-').map(Number); return dkey(new Date(y, m-1, d+n)); };
 const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+/* fechas: siempre «viernes 11 dic»; «hoy», «mañana» y «ayer» cuando toca */
+const DIA = iso => { const d = pd(iso); return `${DOWL[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+const REL = (iso, art = true) => { const t = dkey(new Date()); return iso === t ? 'hoy' : iso === addDays(t, 1) ? 'mañana' : iso === addDays(t, -1) ? 'ayer' : (art ? 'el ' : '') + DIA(iso); };
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+/* convierte las fechas que publica cada estación («10/12/2026», «a las 16:38 h del 10 de diciembre de 2026», «06/12/26 (11:00 AM)»…) a ISO */
+function isoDe(t){
+  const s = String(t || ''), hoy = new Date();
+  if (/\bhoy\b/i.test(s)) return dkey(hoy);
+  let d, m, y = null, x = s.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  if (x){ d = +x[1]; m = +x[2] - 1; if (x[3]) y = +x[3] < 100 ? 2000 + +x[3] : +x[3]; }
+  else if ((x = s.toLowerCase().match(/(\d{1,2})\s+(?:de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?:\s+(?:de\s+)?(\d{4}))?/))){ d = +x[1]; m = MESES.indexOf(x[2]); if (x[3]) y = +x[3]; }
+  else return null;
+  if (y == null){ y = hoy.getFullYear(); if (m - hoy.getMonth() > 6) y--; else if (hoy.getMonth() - m > 6) y++; }
+  return `${y}-${p2(m + 1)}-${p2(d)}`;
+}
+function emitTxt(t){
+  const s = String(t || ''), iso = isoDe(s), h = s.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  if (!iso) return s.replace(/\s*\(ATUDEM\)/, '');
+  let hh = h ? +h[1] : null; if (h && h[3]){ if (/pm/i.test(h[3]) && hh < 12) hh += 12; if (/am/i.test(h[3]) && hh === 12) hh = 0; }
+  return REL(iso, false) + (h ? ` a las ${p2(hh)}:${h[2]}` : '');
+}
 const st = id => ST.find(s => s.id === id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -962,6 +988,18 @@ function interpret(id, D){
   const A = franjas(S.alta, D), B = franjas(S.base, D), M = franjas(S.media, D);
   const An = franjas(S.alta, prev).n, Bn = franjas(S.base, prev).n;
   const out = [];
+  /* hoy a partir de las 15 h la mañana ya ha pasado: se habla de lo que queda (tarde y noche) */
+  const tarde = D === dkey(new Date()) && new Date().getHours() >= 15;
+  if (tarde){
+    const An0 = A.n, Bn0 = B.n;
+    if (An0 && An0.sn >= 1) out.push((Bn0 && Bn0.sn >= 1 ? 'Esta noche nieva en toda la estación' : 'Esta noche nieva en cotas altas') + `, unos ${fmt(An0.sn)} cm arriba.`);
+    else if (Bn0 && Bn0.liq >= 1) out.push('Esta noche, lluvia en cotas bajas.');
+    if (An0?.g != null && An0.g >= 60) out.push(`Viento fuerte esta noche, con rachas de ${fmt(An0.g)} km/h arriba.`);
+    if (An0?.tmin != null && An0.tmin <= -10) out.push(`Noche muy fría arriba, con mínimas de ${fmt(An0.tmin)} °C.`);
+    if ((A.t?.sn ?? 0) >= 1) out.push(`Nieve por la tarde en cota alta, unos ${fmt(A.t.sn)} cm.`);
+    if (!out.length) out.push('Tarde y noche sin precipitaciones destacables.');
+    return out.slice(0, 4);
+  }
   const daySnowA = (A.m?.sn ?? 0) + (A.t?.sn ?? 0), dayLiqB = (B.m?.liq ?? 0) + (B.t?.liq ?? 0), daySnowB = (B.m?.sn ?? 0) + (B.t?.sn ?? 0);
   if (An && An.sn >= 2) out.push((Bn && Bn.sn >= 1 ? 'Nevadas durante la madrugada en toda la estación' : 'Nevadas durante la madrugada en cotas altas') + `, unos ${fmt(An.sn)} cm arriba.`);
   if (daySnowA >= 1){
@@ -1125,7 +1163,8 @@ function renderParte(s){
       x.calidad ? cell(esc(x.calidad.replace(/^./, c => c.toUpperCase())), 'Calidad de la nieve') : '',
       x.accesos ? cell(esc(x.accesos), 'Accesos') : ''
     ].join('');
-    $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${/\d/.test(x.prevision) ? 'el ' + x.prevision : x.prevision}` : 'Parte del día') + (x.emitido ? ` · emitido ${x.emitido.replace(/^a las /, 'a las ')}` : '');
+    const pIso = x.prevision ? isoDe(x.prevision) : null;
+    $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${pIso ? REL(pIso) : x.prevision}` : 'Parte del día') + (x.emitido ? ` · publicado ${emitTxt(x.emitido)}` : '');
     const av = [x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso) : '', x.aviso && /^Comunicado/.test(x.aviso) ? `La estación ha publicado un <a href="${esc(x.aviso.replace(/^Comunicado oficial: /, ''))}" target="_blank" rel="noopener">comunicado oficial</a>.` : ''].filter(Boolean).join(' ');
     $('parteAviso').hidden = !av; $('parteAviso').innerHTML = av;
     $('parteNote').innerHTML = (x.conjunto ? 'Formigal y Panticosa publican un parte conjunto: las cifras son del dominio completo. ' : '') + `Datos leídos del ${src} hace unos minutos.`;
@@ -1142,10 +1181,12 @@ function renderParte(s){
     $('viasNote').innerHTML = `No se ha podido consultar la DGT ahora mismo. Antes de salir, mira el ${dgt}.`;
   } else {
     const list = VIAS.incidencias.filter(i => roads.includes(i.via));
-    const shown = list.slice(0, 6);
-    $('vias').innerHTML = list.length
-      ? shown.map(i => `<li class="${i.grave ? 'grave' : ''}"><b>${esc(i.via)}</b><div><em>${esc(i.tipo)}</em>${i.detalle ? ': ' + esc(i.detalle) : ''}<span>${[i.pk, i.municipio].filter(Boolean).map(esc).join(', ')}</span></div></li>`).join('') + (list.length > shown.length ? `<li class="ok" style="color:var(--color-muted);font-weight:400">Y ${list.length - shown.length} incidencias más.</li>` : '')
-      : `<li class="ok">Sin incidencias en ${joinY(roads)}.</li>`;
+    /* lo grave (cortes, cadenas, nieve) arriba y entero; obras y avisos menores, resumidos por carretera y plegados */
+    const row = i => `<li class="${i.grave ? 'grave' : ''}"><b>${esc(i.via)}</b><div><em>${esc(i.tipo)}</em>${i.detalle ? ': ' + esc(i.detalle) : ''}<span>${[i.pk, i.municipio].filter(Boolean).map(esc).join(', ')}</span></div></li>`;
+    const graves = list.filter(i => i.grave), leves = list.filter(i => !i.grave);
+    const porVia = [...new Set(leves.map(i => i.via))].map(v => { const n = leves.filter(i => i.via === v).length; return `${v} (${n} ${n === 1 ? 'tramo' : 'tramos'})`; });
+    $('vias').innerHTML = (graves.length ? graves.map(row).join('') : `<li class="ok">Sin cortes de carretera, cadenas ni nieve en ${joinY(roads)}.</li>`)
+      + (leves.length ? `<li class="leves"><b>Obras</b><div>${leves.every(i => /obra/i.test(i.tipo)) ? 'Obras' : 'Obras y avisos menores'} en ${joinY(porVia)}.<details><summary>Ver los ${leves.length} tramos</summary><ul class="vias">${leves.map(row).join('')}</ul></details></div></li>` : '');
     const t = new Date(VIAS.leido);
     $('viasNote').innerHTML = `Tramos de la provincia de Huesca en las vías de acceso. Datos abiertos de la DGT, consultados a las ${p2(t.getHours())}:${p2(t.getMinutes())}. Antes de salir, mira también el ${dgt}.`;
   }
@@ -1158,7 +1199,7 @@ function renderParte(s){
       $('alud').innerHTML = lvc
         ? `<div class="lv l${lvc}" aria-hidden="true">${lvc}</div><div><b>${lvc} · ${ALUD[lvc]}</b><p>${Z.texto ? esc(primeras(Z.texto)) : ''}</p></div>`
         : `<div class="lv l0" aria-hidden="true">–</div><div><b>Sin grado de peligro</b><p>${Z.texto ? esc(primeras(Z.texto)) : 'Por ahora el ICGC solo publica información sobre la nieve, sin grado de peligro de aludes.'}</p></div>`;
-      $('aludNote').innerHTML = `Boletín del Institut Cartogràfic i Geològic de Catalunya (ICGC) para la zona ${esc(Z.nombre)}, válido del ${fdia(Z.desde)} al ${fdia(Z.hasta)}. <a href="${esc(ICGC.web)}" target="_blank" rel="noopener">Ver el boletín completo</a>.`;
+      $('aludNote').innerHTML = `Boletín del Institut Cartogràfic i Geològic de Catalunya (ICGC) para la zona ${esc(Z.nombre)}, válido del ${DIA(String(Z.desde).slice(0, 10))} al ${DIA(String(Z.hasta).slice(0, 10))}. <a href="${esc(ICGC.web)}" target="_blank" rel="noopener">Ver el boletín completo</a>.`;
       return;
     }
   }
@@ -1181,7 +1222,8 @@ function renderParte(s){
 }
 const toNumLvl = t => { const m = String(t).match(/[1-5]/); return m ? +m[0] : null; };
 /* solo se avisa de lo que cambia: una estación cerrada que abre en una fecha concreta, o una abierta que cierra */
-const futuroTxt = id => { const f = PARTE[id]?.futuro; if (!f) return ''; return f.abierta && !ESTADO[id] ? `Abre el ${f.texto}` : !f.abierta && ESTADO[id] ? `Cierra el ${f.texto}` : ''; };
+const futuroTxt = id => { const f = PARTE[id]?.futuro; if (!f || PARTE[id]?.deHoy && f.fecha === dkey(new Date())) return ''; const r = REL(f.fecha);
+  return f.abierta && !ESTADO[id] ? `Abre ${r}` : !f.abierta && ESTADO[id] ? `Cierra ${r}` : f.abierta && ESTADO[id] ? `Hoy y ${r.replace(/^el /, 'el ')}` : ''; };
 
 /* ---- vistas ---- */
 const icon = (k, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#w-${k}"/></svg>`;
@@ -1247,7 +1289,13 @@ function renderHome(){
   $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>Nieve nueva ${wt}</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
     const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
     const n72 = S ? sumSnow(S.alta, nk, 72) : null;
-    const pist = !x ? cell('Pistas', '–', 'sin parte') : x.futuro && !x.deHoy ? cell('Pistas', on ? 'Abierta' : 'Cerrada', futuroTxt(s.id) ? esc(futuroTxt(s.id)) + (x.futuro.abierta && x.futuro.km ? ` (${fmt(x.futuro.km)} km)` : '') : '') : on ? cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '') : cell('Pistas', 'Cerrada', x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '');
+    /* cerrada: en el móvil no se repite «Cerrada» (ya lo dice la etiqueta); solo se ve si abre otro día o el aviso de la estación */
+    const ft = futuroTxt(s.id), fut = x?.futuro && !x.deHoy ? x.futuro : null;
+    const cerr = (sub) => cell('Pistas', 'Cerrada', sub, 'cerr' + (sub ? '' : ' vacia'));
+    const pist = !x ? cell('Pistas', '–', 'sin parte')
+      : !on ? cerr(ft ? esc(ft) + (fut?.km ? ` (${fmt(fut.km)} km previstos)` : '') : x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '')
+      : fut ? (fut.abierta && fut.km ? cell('Pistas', `${fmt(fut.km)} km`, `previstos ${esc(REL(fut.fecha))}`) : cell('Pistas', 'Abierta', esc(ft)))
+      : cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '');
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
     const fresh = r ? cell(`Nieve ${wt}`, `${r.raw.fresh < 1 ? '0' : fmt(r.raw.fresh)} cm`, n72 != null ? `${n72 < 1 ? '0' : fmt(n72)} cm en 72 h arriba` : '') : cell(`Nieve ${wt}`, '–', S ? '' : 'cargando');
     const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 60 ? 'warn' : '') : cell('Viento arriba', '–', '');
@@ -1277,7 +1325,7 @@ function renderStation(){
   const nw = NOTICIAS[s.id] || [];
   $('newsSub').textContent = nw.length ? `${nw.length} titulares recientes` : '';
   if (EXTRA?.noticiasFecha) $('newsNote').textContent = `Titulares de medios y de las propias estaciones, recopilados el ${EXTRA.noticiasFecha}. Cada uno enlaza a la noticia original.`;
-  $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { const d = pd(f); return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
+  $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${DIA(f).replace(/^./, c => c.toUpperCase())}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   /* en vez de una nota, el dato que más importa: kilómetros abiertos según el parte oficial */
   /* km del parte de hoy; si el parte publicado es la previsión de otro día (p. ej. el fin de semana), se muestran sus km previstos diciendo de qué día son */
@@ -1287,7 +1335,7 @@ function renderStation(){
   if (showKm){
     const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');
     $('stScore').innerHTML = prev
-      ? `<b>${fmt(px.km)}</b><span><span class="of">km previstos el ${esc(prev.texto)}</span><span class="lbl">${sub}</span></span>`
+      ? `<b>${fmt(px.km)}</b><span><span class="of">km previstos ${esc(REL(prev.fecha))}</span><span class="lbl">${sub}</span></span>`
       : `<b>${fmt(px.km)}</b><span><span class="of">km abiertos</span><span class="lbl">${sub}</span></span>`;
   }
   const nk = nowKey();
@@ -1307,13 +1355,12 @@ function renderStation(){
     return;
   }
   const tg = target();
-  $('say').innerHTML = `<p class="say-when">${tg.lbl}, ${DOWL[pd(tg.D).getDay()]} ${pd(tg.D).getDate()}</p>` + interpret(view, tg.D).map(t => `<p>${esc(t)}</p>`).join('');
+  $('say').innerHTML = `<p class="say-when">${tg.lbl}, ${DIA(tg.D)}</p>` + interpret(view, tg.D).map(t => `<p>${esc(t)}</p>`).join('');
   const h = S[cota], today = dkey(new Date()), F0 = franjas(h, today);
   const p48 = sumSnow(h, back48(), 48), n72 = sumSnow(h, nk, 72);
   const cnT = [F0.m, F0.t, F0.n].map(f => f?.cn).find(v => v != null);
   $('facts').innerHTML = [
-    [p48 == null ? 'sin dato' : `${p48 < 1 ? '0' : fmt(p48)} cm`, `Nieve caída en 48 h, estimada (${lbl.toLowerCase()})`],
-    [n72 == null ? 'sin dato' : `${n72 < 1 ? '0' : fmt(n72)} cm`, `Nieve prevista en 72 h (${lbl.toLowerCase()})`],
+    [p48 == null ? 'sin dato' : `${p48 < 1 ? '0' : fmt(p48)} cm`, `Nieve de las últimas 48 h en ${lbl.toLowerCase()} (estimada)`],
     [cnT == null ? 'Sin precipitación' : `${fmt(cnT)} m`, 'Cota de nieve hoy', cnT == null]
   ].map(([v,l,soft]) => `<div><b class="${soft ? 'soft' : ''}">${v}</b><span>${l}</span></div>`).join('');
 
@@ -1417,7 +1464,7 @@ function renderCams(s){
     return;
   }
   camSt = s;
-  $('cams').innerHTML = s.cams.map(([n, u]) => `<figure><div class="ph" data-u="${esc(u)}" data-n="${esc(n)}"><span class="off">Cargando la imagen de ${esc(n)}…</span><img${camFeratel(u) ? ' crossorigin="anonymous"' : ''} src="${camBust(u)}" alt="Webcam de ${esc(s.n)}: ${esc(n)}" loading="lazy" referrerpolicy="no-referrer"></div><figcaption><b>${esc(n)}</b><span>Imagen: ${esc(s.camBy)}</span></figcaption></figure>`).join('');
+  $('cams').innerHTML = s.cams.map(([n, u]) => `<figure><div class="ph" data-u="${esc(u)}" data-n="${esc(n)}"><span class="off">Cargando la imagen de ${esc(n)}…</span><img${camFeratel(u) ? ' crossorigin="anonymous"' : ''} src="${camBust(u)}" alt="Webcam de ${esc(s.n)}: ${esc(n)}" loading="lazy" referrerpolicy="no-referrer"></div><figcaption><b>${esc(n)}</b></figcaption></figure>`).join('');
   $('cams').querySelectorAll('.ph').forEach(ph => {
     const img = ph.querySelector('img');
     img.addEventListener('error', () => camState(ph, 'err'));
