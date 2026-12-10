@@ -10,7 +10,7 @@ Web: https://cotapirineo.pages.dev
 - `functions/api/parte.js`: función de Cloudflare que lee los partes oficiales de 100K (Astún y Candanchú) y Aramón (Formigal-Panticosa y Cerler). Caché de 15 minutos.
 - `functions/api/carreteras.js`: función de Cloudflare que lee las incidencias de la DGT (DATEX II, datos abiertos) en los accesos. Caché de 10 minutos.
 - `functions/api/estadisticas.js`: estadísticas de visitas (Cloudflare Web Analytics). Consulta: https://cotapirineo.pages.dev/api/estadisticas?dias=7 (de 1 a 31 días). Usa las variables `CF_API_TOKEN` (secreta, solo «Account Analytics: Read») y `CF_ACCOUNT_ID` del proyecto de Pages. Caché de 10 minutos.
-- `datos.json`: lo actualiza una tarea programada dos veces al día. Guarda el boletín de aludes de AEMET, las noticias y un estado de respaldo por si los partes no se pueden leer. `forzar` permite corregir a mano el estado de una estación (por ejemplo, Panticosa cuando el parte conjunto no la distingue).
+- `datos.json`: lo actualiza una tarea programada dos veces al día. Guarda el boletín de aludes de AEMET, las noticias y un estado de respaldo por si los partes no se pueden leer. `parteHoy` es una copia del parte del día (la guarda la tarea a las 7:30 y 11:30): hasta las 18:30 la web la usa si la estación ya ha publicado la previsión de otro día. `forzar` permite corregir a mano el estado de una estación (por ejemplo, Panticosa cuando el parte conjunto no la distingue).
 - `manifest.webmanifest`, `sw.js` e iconos: para instalarla en el móvil.
 
 Datos meteorológicos: Open-Meteo (CC BY 4.0). Fotos: Wikimedia Commons, con autor y licencia indicados en cada una.

@@ -971,6 +971,15 @@ async function loadLive(){
   }
   if (p.status === 'fulfilled' && p.value && p.value.estaciones){
     PARTE = p.value.estaciones;
+    /* Hasta las 18:30 manda el parte de HOY. Si la estación ya ha publicado la previsión de otro día (fin de semana,
+       mañana), se usa la copia del parte de hoy que guarda la tarea diaria en datos.json (parteHoy). Desde las 18:30
+       se deja ver la previsión del día siguiente. */
+    const H = EXTRA?.parteHoy, ahora = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date());
+    const g = t => ahora.find(x => x.type === t)?.value, hoy = `${g('year')}-${g('month')}-${g('day')}`, hm = +g('hour') * 60 + +g('minute');
+    if (H && H.fecha === hoy && hm < 18 * 60 + 30) Object.entries(PARTE).forEach(([id, x]) => {
+      const c = H.estaciones?.[id];
+      if (x?.futuro && c && typeof c.abierta === 'boolean') PARTE[id] = {...x, ...c, prevision: null, deHoy: true};
+    });
     Object.entries(PARTE).forEach(([id, x]) => { if (x && typeof x.abierta === 'boolean') ESTADO[id] = x.abierta; });
   }
   /* corrección a mano cuando el parte conjunto no distingue (p. ej. Panticosa dentro de Formigal-Panticosa) */
@@ -1087,7 +1096,7 @@ function renderHome(){
   $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>Nieve nueva ${wt}</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
     const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
     const n72 = S ? sumSnow(S.alta, nk, 72) : null;
-    const pist = !x ? cell('Pistas', '–', 'sin parte') : x.futuro ? cell('Pistas', on ? 'Abierta' : 'Cerrada', futuroTxt(s.id) ? esc(futuroTxt(s.id)) + (x.futuro.abierta && x.futuro.km ? ` (${fmt(x.futuro.km)} km)` : '') : '') : on ? cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '') : cell('Pistas', 'Cerrada', x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '');
+    const pist = !x ? cell('Pistas', '–', 'sin parte') : x.futuro && !x.deHoy ? cell('Pistas', on ? 'Abierta' : 'Cerrada', futuroTxt(s.id) ? esc(futuroTxt(s.id)) + (x.futuro.abierta && x.futuro.km ? ` (${fmt(x.futuro.km)} km)` : '') : '') : on ? cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '') : cell('Pistas', 'Cerrada', x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '');
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
     const fresh = r ? cell(`Nieve ${wt}`, `${r.raw.fresh < 1 ? '0' : fmt(r.raw.fresh)} cm`, n72 != null ? `${n72 < 1 ? '0' : fmt(n72)} cm en 72 h arriba` : '') : cell(`Nieve ${wt}`, '–', S ? '' : 'cargando');
     const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 60 ? 'warn' : '') : cell('Viento arriba', '–', '');
@@ -1117,8 +1126,8 @@ function renderStation(){
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   /* en vez de una nota, el dato que más importa: kilómetros abiertos según el parte oficial */
   /* km del parte de hoy; si el parte publicado es la previsión de otro día (p. ej. el fin de semana), se muestran sus km previstos diciendo de qué día son */
-  const px = PARTE[s.id], prev = px?.futuro?.abierta && px.km ? px.futuro : null;
-  const showKm = px && px.km != null && px.km > 0 && (prev || (ESTADO[s.id] && !px.futuro));
+  const px = PARTE[s.id], prev = px?.futuro?.abierta && !px.deHoy && px.km ? px.futuro : null;
+  const showKm = px && px.km != null && px.km > 0 && (prev || (ESTADO[s.id] && (!px.futuro || px.deHoy)));
   $('stScore').hidden = !showKm;
   if (showKm){
     const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');

@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-10T08:39:05+01:00",
+ "actualizado": "2026-12-10T12:20:53+01:00",
  "estadoFecha": "10 de diciembre",
  "estado": {
   "astun": false,
@@ -152,5 +152,33 @@
  },
  "_webcamsFallando": {
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+ },
+ "parteHoy": {
+  "fecha": "2026-12-10",
+  "estaciones": {
+   "astun": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "remontes": 0,
+    "espMin": 20,
+    "espMax": 20,
+    "nieve24": 0,
+    "emitido": "miércoles, 9 diciembre 16:19",
+    "aviso": "Astún permanecerá cerrado de miércoles a viernes. El sábado 12 se abrirán de nuevo las instalaciones al público"
+   },
+   "candanchu": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 23,
+    "pistas": 24,
+    "remontes": 12,
+    "espMin": 15,
+    "espMax": 40,
+    "nieve24": 0,
+    "emitido": "miércoles, 9 diciembre 16:19"
+   }
+  }
  }
 }
