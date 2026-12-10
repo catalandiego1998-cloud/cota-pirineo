@@ -10,7 +10,7 @@ const grupo = (alias, dim, orden, limite) =>
   `${alias}: rumPageloadEventsAdaptiveGroups(limit: ${limite}, filter: $f, orderBy: [${orden}]) { count sum { visits } avg { sampleInterval } dimensions { ${dim} } }`;
 
 /* una consulta por apartado: las consultas pequeñas suelen salir sin muestreo (cifras exactas) */
-const APARTADOS = [['dia', 'date', 'date_ASC', 100], ['origen', 'refererHost', 'sum_visits_DESC', 15], ['pais', 'countryName', 'sum_visits_DESC', 10],
+const APARTADOS = [['dia', 'date', 'date_ASC', 100], ['hora', 'datetimeHour', 'datetimeHour_ASC', 200], ['origen', 'refererHost', 'sum_visits_DESC', 15], ['pais', 'countryName', 'sum_visits_DESC', 10],
   ['dispositivo', 'deviceType', 'sum_visits_DESC', 5], ['navegador', 'userAgentBrowser', 'sum_visits_DESC', 8], ['ruta', 'requestPath', 'sum_visits_DESC', 10]];
 const consulta = ([alias, dim, orden, limite]) => `query ($acc: String!, $f: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject) {
   viewer { accounts(filter: { accountTag: $acc }) { ${grupo(alias, dim, orden, limite)} } }
@@ -66,7 +66,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     return json({ error: 'No se ha podido consultar Cloudflare', detalle: String(e.message || e) }, 502);
   }
   const m = Math.max(...APARTADOS.map(ap => muestreo(a[ap[0]])));
-  const ok = true, estimado = m > 1;
+  const ok = true, estimado = Math.round(m) > 1;
 
   const lista = (g, k) => (a[g] || []).map(x => ({ [k]: x.dimensions[Object.keys(x.dimensions)[0]] || '(directo)', visitas: x.sum.visits, paginas: x.count }));
   const porDia = lista('dia', 'fecha');
@@ -75,6 +75,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     desde: desde.toISOString(), hasta: hasta.toISOString(), dias,
     total: { visitas: porDia.reduce((s, x) => s + x.visitas, 0), paginas: porDia.reduce((s, x) => s + x.paginas, 0) },
     porDia,
+    porHora: lista('hora', 'hora').map(x => ({...x, hora: new Date(x.hora).toLocaleString('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})})),
     origen: lista('origen', 'web'),
     pais: lista('pais', 'pais'),
     dispositivo: lista('dispositivo', 'tipo'),
