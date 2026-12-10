@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-09T18:40:00+01:00",
- "estadoFecha": "9 de diciembre",
+ "actualizado": "2026-12-10T08:01:28+01:00",
+ "estadoFecha": "10 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": true,
@@ -17,46 +17,58 @@
   "resumen": "Placas de viento por encima de unos 2.700 m en laderas umbrías muy inclinadas; solo con sobrecargas fuertes y aludes pequeños.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "9 de diciembre de 2026",
+ "noticiasFecha": "10 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
+    "2026-12-04",
+    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+   ],
+   [
+    "2026-12-04",
+    "Astún y Candanchú abren con 43 kilómetros esquiables",
+    "Onda Aragonesa",
+    "https://www.ondaaragonesa.com/noticias/astun-candanchu-abren-43-kilometros-esquiables/20261204113125013381.html"
+   ],
+   [
     "2026-12-03",
-    "Astún para sus remontes unos días para preparar las pistas de cara al fin de semana",
+    "Astún y Candanchú abren la temporada de esquí este viernes con 43 kms esquiables",
     "Nevasport",
-    "https://nevasport.com/noticias"
+    "https://www.nevasport.com/noticias/art/71750/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kms-esquiables/"
    ],
    [
     "2026-11-25",
     "La gran novedad de la temporada: el telesilla Balsas desde Prado Blanco y el Sarrios Winter Lounge con actuaciones",
     "I Love Ski",
     "https://www.iloveski.org/es/2026/11/25/astun-novedades-2026-2027-telesilla-balsas/"
-   ],
-   [
-    "2026-09-13",
-    "El telecabina entre Astún y Candanchú se retrasa al menos hasta la temporada 2027-2028",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/69311/Nuevo-retraso-del-telecabina-Astun-Candanchu-Ademas-sera-algo-mas-caro/"
    ]
   ],
   "candanchu": [
    [
+    "2026-12-04",
+    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+   ],
+   [
+    "2026-12-04",
+    "Astún y Candanchú abren con 43 kilómetros esquiables",
+    "Onda Aragonesa",
+    "https://www.ondaaragonesa.com/noticias/astun-candanchu-abren-43-kilometros-esquiables/20261204113125013381.html"
+   ],
+   [
     "2026-12-03",
-    "Candanchú sigue abriendo pistas mientras Astún hace una pausa de unos días",
+    "Astún y Candanchú abren la temporada de esquí este viernes con 43 kms esquiables",
     "Nevasport",
-    "https://nevasport.com/noticias"
+    "https://www.nevasport.com/noticias/art/71750/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kms-esquiables/"
    ],
    [
     "2026-12-02",
     "Astún y Candanchú arrancan la temporada el 4 de diciembre con 51 km y 26 remontes",
     "Moncloa.com",
     "https://www.moncloa.com/2026/12/02/formigal-astun-apertura-3479149/"
-   ],
-   [
-    "2026-09-13",
-    "El telecabina entre Candanchú y Astún no estará listo hasta la temporada 2027-2028",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/69311/Nuevo-retraso-del-telecabina-Astun-Candanchu-Ademas-sera-algo-mas-caro/"
    ]
   ],
   "formigal": [
@@ -67,14 +79,20 @@
     "https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/"
    ],
    [
-    "2026-11-24",
-    "Nochevieja en Formigal: campanadas en directo desde el après-ski Marchica y sesión de Carlos Jean en Sarrios",
-    "Nevasport",
-    "https://www.nevasport.com/s/69804"
+    "2026-12-04",
+    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+   ],
+   [
+    "2026-12-02",
+    "Aramón abrirá 25 kilómetros de pistas entre Formigal y Cerler durante el puente de la Purísima",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
    ],
    [
     "2026-11-24",
-    "Descenso de antorchas en Formigal el 30 de diciembre a partir de las 18:30",
+    "Nochevieja en Formigal: campanadas en directo desde el après-ski Marchica y sesión de Carlos Jean en Sarrios",
     "Nevasport",
     "https://www.nevasport.com/s/69804"
    ]
@@ -85,6 +103,18 @@
     "Panticosa abre su telecabina durante el puente de diciembre",
     "Zaragozalá",
     "https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/"
+   ],
+   [
+    "2026-12-04",
+    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+   ],
+   [
+    "2026-12-02",
+    "Aramón abrirá 25 kilómetros de pistas entre Formigal y Cerler durante el puente de la Purísima",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
    ],
    [
     "2026-12-02",
@@ -101,10 +131,22 @@
     "https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/"
    ],
    [
-    "2026-12-03",
-    "Cerler y Candanchú concentran la oferta de esquí en Aragón estos días",
-    "Nevasport",
-    "https://nevasport.com/noticias"
+    "2026-12-04",
+    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+   ],
+   [
+    "2026-12-02",
+    "Aramón abrirá 25 kilómetros de pistas entre Formigal y Cerler durante el puente de la Purísima",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
+   ],
+   [
+    "2026-11-27",
+    "Cerler confirma su apertura el 5 de diciembre y completa el calendario del Pirineo aragonés",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fcerler-apertura-5-diciembre-temporada-esqui-2026-2027"
    ]
   ]
  }
