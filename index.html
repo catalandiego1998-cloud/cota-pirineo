@@ -465,6 +465,7 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 .vias em { font-style: normal; font-weight: 600; }
 .vias li.ok { grid-template-columns: minmax(0, 1fr); color: var(--color-open); font-weight: 600; }
 .vias li.leves details { margin-top: var(--space-xs); }
+.vias li.largo em { color: var(--color-navy); }
 .vias li.leves summary { cursor: pointer; color: var(--color-navy-2); text-decoration: underline; text-underline-offset: 2px; min-height: 32px; display: inline-flex; align-items: center; }
 .vias li.leves .vias li:first-child { border-top: 0; }
 .alud { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-top: var(--space-sm); border-top: 1px solid var(--color-line); }
@@ -1135,6 +1136,8 @@ async function loadLive(){
 const PARTE_URL = {astun:'https://tienda.astuncandanchu.com/partenieve/partenieve', candanchu:'https://tienda.astuncandanchu.com/partenieve/partenieve', formigal:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', panticosa:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', cerler:'https://www.aramon.com/cerler/partes/parteNieve'};
 const ACCESOS = {astun:['N-330','A-23'], candanchu:['N-330','A-23'], formigal:['A-136','N-260','A-23'], panticosa:['A-136','A-2606','N-260','A-23'], cerler:['A-139','N-260','N-123']};
 /* incidencias de una estación: el servidor indica a qué estaciones afecta cada una (est); si no, por carretera */
+/* un corte que dura más de 30 días (cierre de temporada como el Port de la Bonaigua, obras largas) se informa, pero no es una alarma */
+const prolongado = i => i.grave && i.desde && Date.now() - Date.parse(i.desde) > 30 * 864e5;
 const incDe = id => { const roads = VIAS?.accesos?.[id] || ACCESOS[id] || []; return (VIAS?.incidencias || []).filter(i => i.est ? i.est.includes(id) : roads.includes(i.via)); };
 const ALUD = ['', 'Débil', 'Limitado', 'Notable', 'Fuerte', 'Muy fuerte'];
 const aludesDe = z => z === 'ara' ? EXTRA?.aludes : null;
@@ -1186,9 +1189,11 @@ function renderParte(s){
     const list = incDe(s.id);
     /* lo grave (cortes, cadenas, nieve) arriba y entero; obras y avisos menores, resumidos por carretera y plegados */
     const row = i => `<li class="${i.grave ? 'grave' : ''}"><b>${esc(i.via)}</b><div><em>${esc(i.tipo)}</em>${i.detalle ? ': ' + esc(i.detalle) : ''}<span>${[i.pk, i.municipio].filter(Boolean).map(esc).join(', ')}</span></div></li>`;
-    const graves = list.filter(i => i.grave), leves = list.filter(i => !i.grave);
+    const graves = list.filter(i => i.grave && !prolongado(i)), largos = list.filter(prolongado), leves = list.filter(i => !i.grave);
+    const rowL = i => { const d = new Date(i.desde); return `<li class="largo"><b>${esc(i.via)}</b><div><em>${esc((i.detalle || 'cortada').split(/,(?! con desvío)/)[0].replace(', con desvío', ' con desvío').replace(/^./, c => c.toUpperCase()))}</em> desde el ${d.getDate()} ${MON[d.getMonth()]}${i.tipo === 'Obras' ? ', por obras' : ''}<span>${[i.pk, i.municipio].filter(Boolean).map(esc).join(', ')}</span></div></li>`; };
     const porVia = [...new Set(leves.map(i => i.via))].map(v => { const n = leves.filter(i => i.via === v).length; return `${v} (${n} ${n === 1 ? 'tramo' : 'tramos'})`; });
-    $('vias').innerHTML = (graves.length ? graves.map(row).join('') : `<li class="ok">Sin cortes de carretera, cadenas ni nieve en ${joinY(roads)}${cat ? ' ni cerca de la estación' : ''}.</li>`)
+    $('vias').innerHTML = (graves.length ? graves.map(row).join('') : largos.length ? '' : `<li class="ok">Sin cortes de carretera, cadenas ni nieve en ${joinY(roads)}${cat ? ' ni cerca de la estación' : ''}.</li>`)
+      + largos.map(rowL).join('')
       + (leves.length ? `<li class="leves"><b>Obras</b><div>${leves.every(i => /obra/i.test(i.tipo)) ? 'Obras' : 'Obras y avisos menores'} en ${joinY(porVia)}.<details><summary>Ver ${leves.length === 1 ? 'el tramo' : `los ${leves.length} tramos`}</summary><ul class="vias">${leves.map(row).join('')}</ul></details></div></li>` : '');
     const t = new Date(VIAS.leido), hora = `${p2(t.getHours())}:${p2(t.getMinutes())}`;
     $('viasNote').innerHTML = cat
@@ -1287,8 +1292,8 @@ function renderHome(){
   /* tabla comparativa: abiertas primero, en el orden de la recomendación */
   const order = [...open, ...Z.filter(s => !open.includes(s))];
   const cell = (lab, v, sub, cls = '') => `<div class="c ${cls}"><span class="l">${lab}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
-  const vias = id => { const ct = st(id).zona === 'cat'; if (!VIAS || (ct ? VIAS.errorCat : VIAS.error)) return cell('Carretera', '–', 'sin datos'); const roads = VIAS.accesos?.[id] || ACCESOS[id] || []; const L = incDe(id); const g = L.filter(i => i.grave);
-    return g.length ? cell('Carretera', `${g.length} ${g.length === 1 ? 'aviso' : 'avisos'}`, esc(g[0].via + ': ' + (g[0].detalle || g[0].tipo).split(/,(?! con desvío)/)[0]), 'warn') : L.length ? cell('Carretera', 'Con obras', esc(joinY([...new Set(L.map(i => i.via))]))) : cell('Carretera', 'Sin incidencias', esc(roads.slice(0, 2).join(', ')), 'ok'); };
+  const vias = id => { const ct = st(id).zona === 'cat'; if (!VIAS || (ct ? VIAS.errorCat : VIAS.error)) return cell('Carretera', '–', 'sin datos'); const roads = VIAS.accesos?.[id] || ACCESOS[id] || []; const L = incDe(id); const g = L.filter(i => i.grave && !prolongado(i));
+    return g.length ? cell('Carretera', `${g.length} ${g.length === 1 ? 'aviso' : 'avisos'}`, esc(g[0].via + ': ' + (g[0].detalle || g[0].tipo).split(/,(?! con desvío)/)[0]), 'warn') : L.length ? cell('Carretera', L.some(prolongado) ? 'Con avisos' : 'Con obras', esc(joinY([...new Set(L.map(i => i.via))]))) : cell('Carretera', 'Sin incidencias', esc(roads.slice(0, 2).join(', ')), 'ok'); };
   const nk = nowKey();
   $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>Nieve nueva ${wt}</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
     const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
