@@ -289,7 +289,7 @@ svg { display: block; }
       <div class="promo-ic" aria-hidden="true">🔔</div>
       <div class="promo-tx">
         <h2 id="promoH">¿Quieres enterarte cuando venga un paquetón?</h2>
-        <p>Activa la campanita de tu estación y te llegará un aviso al móvil cuando se acerque una gran nevada, con nieve hasta abajo. ❄️</p>
+        <p>Activa la campanita de tu estación y te avisaremos al móvil cuando se acerque una gran nevada que cubra toda la estación, de la base a la cima. ¡Que no se te escape ni uno! ❄️🎿</p>
         <nav class="promo-st" aria-label="Activar avisos en una estación"><a href="/astun?campana">Astún</a><a href="/candanchu?campana">Candanchú</a><a href="/formigal?campana">Formigal</a><a href="/panticosa?campana">Panticosa</a><a href="/cerler?campana">Cerler</a></nav>
       </div>
     </section>
@@ -1401,7 +1401,7 @@ function bellRender(note){
   b.hidden = !(PUSH_OK || IOS);
   b.setAttribute('aria-pressed', String(on));
   b.querySelector('span').textContent = on ? '✓ Avisos de paquetón activados' : '¡Avísame si viene un paquetón!';
-  $('bellNote').textContent = note ?? (on ? `Te avisaremos cuando se acerque un paquetón: mucha nieve arriba y nieve hasta abajo. Pulsa otra vez para quitarlo.` : '');
+  $('bellNote').textContent = note ?? (on ? `Te avisaremos cuando se acerque una gran nevada que cubra toda la estación, de la base a la cima. Pulsa otra vez para quitarlo.` : '');
 }
 const b64ToU8 = b => { const s = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
 async function bellSend(sub, estaciones, prueba){
