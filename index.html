@@ -774,7 +774,7 @@ const DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábad
 const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DAYS = 15;
 const DATA = {}, FAIL = {};
-let view = 'inicio', cota = 'media', selDay = null;
+let view = 'inicio', cota = 'media', selDay = null, LIVE_OK = false;
 
 const $ = id => document.getElementById(id);
 const NF = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
@@ -1134,6 +1134,8 @@ async function loadLive(){
 }
 const PARTE_URL = {astun:'https://tienda.astuncandanchu.com/partenieve/partenieve', candanchu:'https://tienda.astuncandanchu.com/partenieve/partenieve', formigal:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', panticosa:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', cerler:'https://www.aramon.com/cerler/partes/parteNieve'};
 const ACCESOS = {astun:['N-330','A-23'], candanchu:['N-330','A-23'], formigal:['A-136','N-260','A-23'], panticosa:['A-136','A-2606','N-260','A-23'], cerler:['A-139','N-260','N-123']};
+/* incidencias de una estación: el servidor indica a qué estaciones afecta cada una (est); si no, por carretera */
+const incDe = id => { const roads = VIAS?.accesos?.[id] || ACCESOS[id] || []; return (VIAS?.incidencias || []).filter(i => i.est ? i.est.includes(id) : roads.includes(i.via)); };
 const ALUD = ['', 'Débil', 'Limitado', 'Notable', 'Fuerte', 'Muy fuerte'];
 const aludesDe = z => z === 'ara' ? EXTRA?.aludes : null;
 /* Pirineo catalán: boletín del ICGC, una zona por estación */
@@ -1170,27 +1172,28 @@ function renderParte(s){
     $('parteAviso').hidden = !av; $('parteAviso').innerHTML = av;
     $('parteNote').innerHTML = (x.conjunto ? 'Formigal y Panticosa publican un parte conjunto: las cifras son del dominio completo. ' : '') + `Datos leídos del ${src} hace unos minutos.`;
   }
-  /* carreteras */
+  /* carreteras: DGT en Aragón (provincia de Huesca) y Servei Català de Trànsit en Cataluña */
   const roads = (VIAS?.accesos?.[s.id]) || ACCESOS[s.id] || [];
-  if (s.zona === 'cat'){
+  const cat = s.zona === 'cat';
+  const mapa = cat ? '<a href="https://transit.gencat.cat/" target="_blank" rel="noopener">mapa de tráfico de Cataluña</a>' : '<a href="https://etraffic.dgt.es/etrafficWEB/" target="_blank" rel="noopener">mapa de la DGT</a>';
+  if (!VIAS && !LIVE_OK){
     $('vias').innerHTML = '';
-    $('viasNote').innerHTML = 'En Cataluña el tráfico lo gestiona el Servei Català de Trànsit, no la DGT. Antes de salir, consulta el <a href="https://transit.gencat.cat/" target="_blank" rel="noopener">estado de las carreteras en Cataluña</a>.';
-  } else {
-  const dgt = '<a href="https://etraffic.dgt.es/etrafficWEB/" target="_blank" rel="noopener">mapa de la DGT</a>';
-  if (!VIAS){
+    $('viasNote').textContent = 'Consultando el estado de las carreteras…';
+  } else if (!VIAS || (cat && VIAS.errorCat) || (!cat && VIAS.error)){
     $('vias').innerHTML = '';
-    $('viasNote').innerHTML = `No se ha podido consultar la DGT ahora mismo. Antes de salir, mira el ${dgt}.`;
+    $('viasNote').innerHTML = `No se ha podido consultar ${cat ? 'el Servei Català de Trànsit' : 'la DGT'} ahora mismo. Antes de salir, mira el ${mapa}.`;
   } else {
-    const list = VIAS.incidencias.filter(i => roads.includes(i.via));
+    const list = incDe(s.id);
     /* lo grave (cortes, cadenas, nieve) arriba y entero; obras y avisos menores, resumidos por carretera y plegados */
     const row = i => `<li class="${i.grave ? 'grave' : ''}"><b>${esc(i.via)}</b><div><em>${esc(i.tipo)}</em>${i.detalle ? ': ' + esc(i.detalle) : ''}<span>${[i.pk, i.municipio].filter(Boolean).map(esc).join(', ')}</span></div></li>`;
     const graves = list.filter(i => i.grave), leves = list.filter(i => !i.grave);
     const porVia = [...new Set(leves.map(i => i.via))].map(v => { const n = leves.filter(i => i.via === v).length; return `${v} (${n} ${n === 1 ? 'tramo' : 'tramos'})`; });
-    $('vias').innerHTML = (graves.length ? graves.map(row).join('') : `<li class="ok">Sin cortes de carretera, cadenas ni nieve en ${joinY(roads)}.</li>`)
-      + (leves.length ? `<li class="leves"><b>Obras</b><div>${leves.every(i => /obra/i.test(i.tipo)) ? 'Obras' : 'Obras y avisos menores'} en ${joinY(porVia)}.<details><summary>Ver los ${leves.length} tramos</summary><ul class="vias">${leves.map(row).join('')}</ul></details></div></li>` : '');
-    const t = new Date(VIAS.leido);
-    $('viasNote').innerHTML = `Tramos de la provincia de Huesca en las vías de acceso. Datos abiertos de la DGT, consultados a las ${p2(t.getHours())}:${p2(t.getMinutes())}. Antes de salir, mira también el ${dgt}.`;
-  }
+    $('vias').innerHTML = (graves.length ? graves.map(row).join('') : `<li class="ok">Sin cortes de carretera, cadenas ni nieve en ${joinY(roads)}${cat ? ' ni cerca de la estación' : ''}.</li>`)
+      + (leves.length ? `<li class="leves"><b>Obras</b><div>${leves.every(i => /obra/i.test(i.tipo)) ? 'Obras' : 'Obras y avisos menores'} en ${joinY(porVia)}.<details><summary>Ver ${leves.length === 1 ? 'el tramo' : `los ${leves.length} tramos`}</summary><ul class="vias">${leves.map(row).join('')}</ul></details></div></li>` : '');
+    const t = new Date(VIAS.leido), hora = `${p2(t.getHours())}:${p2(t.getMinutes())}`;
+    $('viasNote').innerHTML = cat
+      ? `Carreteras de acceso y alrededores de la estación. Datos abiertos del Servei Català de Trànsit, consultados a las ${hora}. Antes de salir, mira también el ${mapa}.`
+      : `Tramos de la provincia de Huesca en las vías de acceso. Datos abiertos de la DGT, consultados a las ${hora}. Antes de salir, mira también el ${mapa}.`;
   }
   /* aludes en Cataluña: boletín del ICGC de la zona de la estación */
   if (s.zona === 'cat'){
@@ -1284,8 +1287,8 @@ function renderHome(){
   /* tabla comparativa: abiertas primero, en el orden de la recomendación */
   const order = [...open, ...Z.filter(s => !open.includes(s))];
   const cell = (lab, v, sub, cls = '') => `<div class="c ${cls}"><span class="l">${lab}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
-  const vias = id => { if (st(id).zona === 'cat') return cell('Carretera', '–', 'tráfico de Cataluña'); if (!VIAS) return cell('Carretera', '–', 'sin datos'); const roads = VIAS.accesos?.[id] || ACCESOS[id] || []; const L = VIAS.incidencias.filter(i => roads.includes(i.via)); const g = L.filter(i => i.grave);
-    return g.length ? cell('Carretera', `${g.length} ${g.length === 1 ? 'aviso' : 'avisos'}`, esc(g[0].via + ': ' + (g[0].detalle || g[0].tipo).split(',')[0]), 'warn') : L.length ? cell('Carretera', 'Con obras', esc(joinY([...new Set(L.map(i => i.via))]))) : cell('Carretera', 'Sin incidencias', esc(roads.slice(0, 2).join(', ')), 'ok'); };
+  const vias = id => { const ct = st(id).zona === 'cat'; if (!VIAS || (ct ? VIAS.errorCat : VIAS.error)) return cell('Carretera', '–', 'sin datos'); const roads = VIAS.accesos?.[id] || ACCESOS[id] || []; const L = incDe(id); const g = L.filter(i => i.grave);
+    return g.length ? cell('Carretera', `${g.length} ${g.length === 1 ? 'aviso' : 'avisos'}`, esc(g[0].via + ': ' + (g[0].detalle || g[0].tipo).split(/,(?! con desvío)/)[0]), 'warn') : L.length ? cell('Carretera', 'Con obras', esc(joinY([...new Set(L.map(i => i.via))]))) : cell('Carretera', 'Sin incidencias', esc(roads.slice(0, 2).join(', ')), 'ok'); };
   const nk = nowKey();
   $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>Nieve nueva ${wt}</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
     const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
@@ -1614,7 +1617,7 @@ document.addEventListener('click', e => {
   route();
 });
 route();
-loadLive().then(() => render()).catch(() => {});
+loadLive().catch(() => {}).then(() => { LIVE_OK = true; render(); });
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});
 const inicio = zst();
 Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
