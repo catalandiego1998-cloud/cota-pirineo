@@ -174,6 +174,15 @@ svg { display: block; }
 }
 
 .blk { padding-block: var(--space-2xl) 0; }
+.promo { display: flex; gap: var(--space-lg); align-items: flex-start; margin-top: var(--space-xl); padding: var(--space-lg); border-radius: var(--radius); background: var(--color-navy); color: var(--color-on-navy); }
+.promo-ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--color-ice); font-size: 28px; line-height: 1; }
+.promo h2 { font: 700 var(--text-xl)/1.2 var(--font-display); }
+.promo p { color: var(--color-on-navy-2); margin-top: var(--space-2xs); font-size: var(--text-sm); max-width: 60ch; }
+.promo-st { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+.promo-st a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; background: var(--color-ice); color: var(--color-navy); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }
+.promo-st a:hover { background: var(--color-ice-2); }
+.promo-st a:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 2px; }
+@media (max-width: 40rem) { .promo { flex-direction: column; gap: var(--space-sm); padding: var(--space-md); } .promo-ic { width: 44px; height: 44px; font-size: 22px; } }
 .rec { font: 500 var(--text-xl)/1.4 var(--font-body); max-width: 36ch; color: var(--color-on-navy); }
 .rec b { font: 800 clamp(2.5rem, 8vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.03em; display: block; margin-bottom: var(--space-xs); color: var(--color-on-navy); }
 .cmp { display: grid; border-top: 2px solid var(--color-navy); }
@@ -276,6 +285,14 @@ svg { display: block; }
       <div class="cmp" id="cmp"></div>
       <p class="cmp-note" id="cmpNote"></p>
     </section>
+    <section class="promo" aria-labelledby="promoH">
+      <div class="promo-ic" aria-hidden="true">🔔</div>
+      <div class="promo-tx">
+        <h2 id="promoH">¿Quieres enterarte cuando venga un paquetón?</h2>
+        <p>Activa la campanita de tu estación y te llegará un aviso al móvil cuando se acerque una gran nevada, con nieve hasta abajo. ❄️</p>
+        <nav class="promo-st" aria-label="Activar avisos en una estación"><a href="/astun?campana">Astún</a><a href="/candanchu?campana">Candanchú</a><a href="/formigal?campana">Formigal</a><a href="/panticosa?campana">Panticosa</a><a href="/cerler?campana">Cerler</a></nav>
+      </div>
+    </section>
     <details class="how">
       <summary>De dónde salen los datos</summary>
       <div>
@@ -305,8 +322,15 @@ svg { display: block; }
 .cam svg { width: 18px; height: 18px; }
 .cam path, .cam circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
 button.cam { background: none; font: inherit; font-weight: 500; font-size: var(--text-sm); cursor: pointer; }
-.cam.bell[aria-pressed="true"] { background: var(--color-ice); color: var(--color-navy); border-color: var(--color-ice); }
-.cam.bell[aria-pressed="true"]:hover { background: var(--color-ice-2); }
+.cam.bell { background: var(--color-ice); color: var(--color-navy); border-color: var(--color-ice); font-weight: 600; box-shadow: 0 0 0 4px oklch(89% 0.045 232 / 0.25); }
+.cam.bell:hover { background: var(--color-ice-2); }
+.cam.bell[aria-pressed="true"] { background: none; color: var(--color-on-navy); border-color: var(--color-on-navy-2); box-shadow: none; font-weight: 500; }
+@keyframes bellRing { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-16deg); } 20%, 40% { transform: rotate(16deg); } 50% { transform: rotate(0); } }
+.cam.bell[aria-pressed="false"] svg { transform-origin: 50% 15%; animation: bellRing 1.6s ease-in-out 0.8s 2; }
+.cam.bell.foco { animation: bellFoco 1.2s ease-out 3; }
+@keyframes bellFoco { 0% { box-shadow: 0 0 0 0 oklch(89% 0.045 232 / 0.9); } 100% { box-shadow: 0 0 0 14px oklch(89% 0.045 232 / 0); } }
+@media (prefers-reduced-motion: reduce) { .cam.bell svg, .cam.bell.foco { animation: none !important; } }
+.cam.bell[aria-pressed="true"]:hover { background: var(--color-on-navy-line); }
 .cam.bell:disabled { opacity: .6; cursor: progress; }
 .bell-note { flex-basis: 100%; font-size: var(--text-xs); color: var(--color-on-navy-2); margin-top: calc(-1 * var(--space-2xs)); }
 .bell-note:empty { display: none; }
@@ -377,7 +401,7 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
         <p class="valley" id="stValley"></p>
         <div class="st-score"><p class="big" id="stScore" hidden></p><span class="state-b" id="stState"></span></div>
         <div class="say-list" id="say" aria-live="polite"></div>
-        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a><button type="button" class="cam bell" id="stBell" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span>Avísame si viene un paquetón</span></button><p class="bell-note" id="bellNote" aria-live="polite"></p></div>
+        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a><button type="button" class="cam bell" id="stBell" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span>¡Avísame si viene un paquetón!</span></button><p class="bell-note" id="bellNote" aria-live="polite"></p></div>
       </div>
       <div>
         <div class="stack" id="stack" role="group" aria-label="Cota"></div>
@@ -1325,6 +1349,10 @@ function render(){
   document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión por cotas en Cota Pirineo`;
   $('canon').href = 'https://cotapirineo.pages.dev/' + (home ? '' : view);
   if (home) renderHome(); else renderStation();
+  if (!home && new URLSearchParams(location.search).has('campana')){
+    history.replaceState(null, '', location.pathname);
+    const b = $('stBell'); if (b && !b.hidden){ b.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); b.classList.remove('foco'); void b.offsetWidth; b.classList.add('foco'); }
+  }
 }
 /* cada estación tiene su propia dirección (/astun, /cerler…), así las estadísticas distinguen qué se consulta;
    los enlaces antiguos con # (#astun) se convierten a la dirección nueva */
@@ -1372,7 +1400,7 @@ function bellRender(note){
   const on = bellGet().includes(view) && (!PUSH_OK || Notification.permission === 'granted');
   b.hidden = !(PUSH_OK || IOS);
   b.setAttribute('aria-pressed', String(on));
-  b.querySelector('span').textContent = on ? `Avisos de paquetón activados` : 'Avísame si viene un paquetón';
+  b.querySelector('span').textContent = on ? '✓ Avisos de paquetón activados' : '¡Avísame si viene un paquetón!';
   $('bellNote').textContent = note ?? (on ? `Te avisaremos cuando se acerque un paquetón: mucha nieve arriba y nieve hasta abajo. Pulsa otra vez para quitarlo.` : '');
 }
 const b64ToU8 = b => { const s = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
@@ -1410,10 +1438,10 @@ if (location.hostname.endsWith('pages.dev')) setTimeout(() => fetch('/api/avisos
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const path = a.getAttribute('href');
+  const href = a.getAttribute('href'), path = href.split('?')[0];
   if (path !== '/' && !esEstacion(path.slice(1))) return;
   e.preventDefault();
-  if (location.pathname !== path) history.pushState(null, '', path);
+  if (location.pathname + location.search !== href) history.pushState(null, '', href);
   route();
 });
 route();
