@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe semanal · Cota Pirineo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c2140">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.5rem;
+  --radius: 16px; --radius-s: 10px;
+  --color-bg: oklch(98.4% 0.006 235); --color-surface: oklch(100% 0 0);
+  --color-ice: oklch(95.5% 0.022 232); --color-ice-2: oklch(89% 0.045 232); --color-ice-3: oklch(80% 0.07 235);
+  --color-navy: oklch(25% 0.065 258); --color-navy-2: oklch(35% 0.075 256); --color-muted: oklch(49% 0.03 252);
+  --color-line: oklch(91% 0.014 240); --color-on-navy: oklch(97% 0.01 235); --color-on-navy-2: oklch(82% 0.04 240);
+  --color-bar: oklch(52% 0.16 250); --color-up: oklch(45% 0.12 155); --color-down: oklch(52% 0.19 27);
+  --font-display: "Rethink Sans", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--color-bg); color: var(--color-navy); font: 400 var(--text-md)/1.5 var(--font-body); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+header { background: var(--color-navy); color: var(--color-on-navy); padding: var(--space-xl) 0 var(--space-lg); }
+.brand { display: flex; align-items: center; gap: var(--space-xs); color: var(--color-on-navy); text-decoration: none; }
+.brand svg { width: 28px; height: 28px; }
+.brand span { font: 800 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; } .brand b { font-weight: 500; }
+h1 { font: 800 var(--text-3xl)/1.05 var(--font-display); letter-spacing: -0.02em; margin-top: var(--space-lg); }
+.range { color: var(--color-on-navy-2); margin-top: var(--space-xs); font-size: var(--text-sm); }
+main { padding: var(--space-lg) 0 var(--space-xl); display: grid; gap: var(--space-lg); }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin-top: calc(-1 * var(--space-xl)); }
+.kpi { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-md); }
+.kpi b { display: block; font: 800 var(--text-2xl)/1.1 var(--font-display); }
+.kpi span { font-size: var(--text-sm); color: var(--color-muted); }
+.kpi small { display: block; font-size: var(--text-xs); font-weight: 600; margin-top: var(--space-2xs); }
+.up { color: var(--color-up); } .down { color: var(--color-down); } .flat { color: var(--color-muted); }
+section { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-lg); }
+h2 { font: 700 var(--text-xl)/1.2 var(--font-display); }
+.sub { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-2xs); }
+.cols { display: flex; align-items: flex-end; gap: 6px; height: 180px; margin-top: var(--space-lg); }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; position: relative; }
+.col i { display: block; width: 100%; max-width: 48px; background: var(--color-bar); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col em { font-style: normal; font-size: var(--text-xs); font-weight: 600; margin-bottom: 4px; }
+.col.zero em { color: var(--color-muted); font-weight: 400; }
+.axis { display: flex; gap: 6px; border-top: 1px solid var(--color-line); padding-top: 6px; }
+.axis span { flex: 1; text-align: center; font-size: var(--text-xs); color: var(--color-muted); min-width: 0; }
+.col:hover i, .col:focus i { background: var(--color-navy-2); }
+.rows { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+.row { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 3.5rem; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); }
+.row .bar { height: 12px; background: var(--color-ice); border-radius: 999px; overflow: hidden; }
+.row .bar i { display: block; height: 100%; background: var(--color-bar); border-radius: 999px; }
+.row b { text-align: right; font-weight: 600; }
+.row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+.note { font-size: var(--text-xs); color: var(--color-muted); }
+.state { padding: var(--space-lg); color: var(--color-muted); }
+.state.err { color: var(--color-down); }
+table.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 40rem) {
+  h1 { font-size: var(--text-2xl); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  section { padding: var(--space-md); }
+  .row { grid-template-columns: 8.5rem minmax(0, 1fr) 2.5rem; gap: var(--space-xs); }
+  .cols { gap: 3px; } .axis { gap: 3px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><path d="M16 3 L30 28 H2 Z" style="fill:var(--color-on-navy)"/><path d="M16 3 L23.3 16 H8.7 Z" style="fill:var(--color-ice-3)"/><path d="M5 16 H27" style="stroke:var(--color-navy);stroke-width:1.6"/></symbol></svg>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true"><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></a>
+    <h1>Informe semanal</h1>
+    <p class="range" id="range">Cargando…</p>
+  </div>
+</header>
+<div class="wrap">
+  <main id="main"><p class="state">Cargando las estadísticas…</p></main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const NF = new Intl.NumberFormat('es-ES');
+const fmt = n => NF.format(Math.round(n || 0));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOMBRE = {'/': 'Portada', '/nieve': 'Portada (/nieve)', '/astun': 'Astún', '/candanchu': 'Candanchú', '/formigal': 'Formigal', '/panticosa': 'Panticosa', '/cerler': 'Cerler', '/informe': 'Este informe'};
+const ORIGEN = w => w === '(directo)' ? 'Directo / WhatsApp' : w;
+const DISP = {mobile: 'Móvil', desktop: 'Ordenador', tablet: 'Tableta'};
+const dia = iso => new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric'});
+const largo = d => d.toLocaleDateString('es-ES', {day: 'numeric', month: 'long', timeZone: 'Europe/Madrid'});
+
+function cambio(a, b){
+  if (b < 20) return a ? '<small class="flat">sin semana anterior para comparar</small>' : '';
+  const p = Math.round((a - b) / b * 100);
+  return p === 0 ? '<small class="flat">igual que la semana anterior</small>' : `<small class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '▲ +' : '▼ '}${p} % frente a la semana anterior</small>`;
+}
+function filas(list, key, nombre, max = 6){
+  const top = list.filter(x => x.visitas > 0).slice(0, max), m = Math.max(1, ...top.map(x => x.visitas));
+  if (!top.length) return '<p class="sub">Sin datos esta semana.</p>';
+  return `<div class="rows">${top.map(x => `<div class="row" title="${esc(nombre(x[key]))}: ${fmt(x.visitas)} visitas"><span>${esc(nombre(x[key]))}</span><span class="bar"><i style="width:${Math.max(2, x.visitas / m * 100)}%"></i></span><b>${fmt(x.visitas)}</b></div>`).join('')}</div>`;
+}
+
+Promise.all([7, 14].map(d => fetch(`/api/estadisticas?dias=${d}`, {cache: 'no-store'}).then(r => r.json()))).then(([s, s2]) => {
+  if (s.error) throw new Error(s.error);
+  const hasta = new Date(s.hasta), desde = new Date(s.desde);
+  $('range').textContent = `Del ${largo(desde)} al ${largo(hasta)} · últimos 7 días`;
+  const prevVis = Math.max(0, (s2.total?.visitas || 0) - s.total.visitas), prevPag = Math.max(0, (s2.total?.paginas || 0) - s.total.paginas);
+  const movil = s.dispositivo.find(x => x.tipo === 'mobile')?.visitas || 0;
+  const pm = s.total.visitas ? Math.round(movil / s.total.visitas * 100) : 0;
+  const porVisita = s.total.visitas ? (s.total.paginas / s.total.visitas).toLocaleString('es-ES', {maximumFractionDigits: 1}) : '–';
+
+  /* los 7 días completos, también los que no tienen visitas */
+  const dias = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(hasta.getTime() - i * 86400000); dias.push(d.toLocaleDateString('en-CA', {timeZone: 'Europe/Madrid'})); }
+  const porDia = dias.map(f => ({fecha: f, visitas: s.porDia.find(x => x.fecha === f)?.visitas || 0}));
+  const mx = Math.max(1, ...porDia.map(x => x.visitas));
+  const mejor = porDia.reduce((a, b) => b.visitas > a.visitas ? b : a, porDia[0]);
+
+  const rutas = s.ruta.filter(x => NOMBRE[x.ruta] && x.ruta !== '/informe');
+  const est = rutas.filter(x => !['/', '/nieve'].includes(x.ruta));
+
+  $('main').innerHTML = `
+  <div class="kpis">
+    <div class="kpi"><b>${fmt(s.total.visitas)}</b><span>visitas</span>${cambio(s.total.visitas, prevVis)}</div>
+    <div class="kpi"><b>${fmt(s.total.paginas)}</b><span>páginas vistas</span>${prevVis < 20 ? '' : cambio(s.total.paginas, prevPag)}</div>
+    <div class="kpi"><b>${pm} %</b><span>desde el móvil</span></div>
+    <div class="kpi"><b>${porVisita}</b><span>páginas por visita</span></div>
+  </div>
+  <section aria-labelledby="h-dia">
+    <h2 id="h-dia">Visitas por día</h2>
+    <p class="sub">El día con más visitas fue el ${esc(dia(mejor.fecha))}, con ${fmt(mejor.visitas)}.</p>
+    <div class="cols" role="img" aria-label="Visitas por día: ${porDia.map(x => `${dia(x.fecha)} ${x.visitas}`).join(', ')}">
+      ${porDia.map(x => `<div class="col ${x.visitas ? '' : 'zero'}" tabindex="0" title="${esc(dia(x.fecha))}: ${fmt(x.visitas)} visitas"><em>${fmt(x.visitas)}</em><i style="height:${x.visitas / mx * 100}%"></i></div>`).join('')}
+    </div>
+    <div class="axis" aria-hidden="true">${porDia.map(x => `<span>${esc(dia(x.fecha))}</span>`).join('')}</div>
+    <table class="sr"><caption>Visitas por día</caption><tr><th>Día</th><th>Visitas</th></tr>${porDia.map(x => `<tr><td>${esc(dia(x.fecha))}</td><td>${x.visitas}</td></tr>`).join('')}</table>
+  </section>
+  <section aria-labelledby="h-est">
+    <h2 id="h-est">Qué se consulta</h2>
+    <p class="sub">${est.length ? 'Visitas a cada página de la web.' : 'Todavía no hay datos por estación: cada estación tiene su propia dirección desde el 10 de diciembre.'}</p>
+    ${filas(rutas, 'ruta', r => NOMBRE[r] || r, 8)}
+  </section>
+  <div class="two">
+    <section aria-labelledby="h-or"><h2 id="h-or">De dónde llegan</h2>${filas(s.origen, 'web', ORIGEN, 5)}</section>
+    <section aria-labelledby="h-di"><h2 id="h-di">Dispositivo</h2>${filas(s.dispositivo, 'tipo', t => DISP[t] || t, 3)}</section>
+  </div>
+  <p class="note">Datos de Cloudflare Web Analytics, sin cookies y sin identificar a nadie. Una visita es una persona que entra en la web; las páginas vistas cuentan cada página que abre. ${s.aviso ? esc(s.aviso) : ''}</p>`;
+}).catch(e => {
+  $('range').textContent = '';
+  $('main').innerHTML = `<p class="state err">No se han podido cargar las estadísticas ahora mismo. Vuelve a intentarlo en unos minutos.</p>`;
+});
+}
+</script>
+</body>
+</html>
