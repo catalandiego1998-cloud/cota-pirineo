@@ -168,6 +168,7 @@ svg { display: block; }
 .bars dd i { display: block; height: 100%; background: var(--color-ice-2); border-radius: 999px; }
 .bars dd.na { background: none; height: auto; font-size: var(--text-xs); color: var(--color-on-navy-2); }
 .pick-go { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: 999px; background: var(--color-ice); color: var(--color-navy); font-weight: 600; text-decoration: none; transition: background-color var(--dur-micro) ease; }
+.pick-go[hidden] { display: none; }
 .pick-go:hover { background: var(--color-surface); }
 .pick-go:active { background: var(--color-ice-2); }
 .pick-go:focus-visible { outline: 2px solid var(--color-ice-3); outline-offset: 3px; }
@@ -819,10 +820,22 @@ function blend(h, m){
 }
 /* la previsión se guarda 30 minutos en el dispositivo: recargar o cambiar de estación no vuelve a pedirla */
 const TTL_PREV = 30 * 60 * 1000;
+let enCurso = 0; const cola = [];
+async function turno(f){
+  if (enCurso >= 4) await new Promise(ok => cola.push(ok));
+  enCurso++;
+  try { return await f(); } finally { enCurso--; const sig = cola.shift(); if (sig) sig(); }
+}
 async function cached(key, u){
   try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.u === u && Date.now() - c.t < TTL_PREV) return c.j; } catch (_) {}
-  let r = await fetch(u);
-  if (r.status === 429){ await new Promise(ok => setTimeout(ok, 2500)); r = await fetch(u); }
+  /* Open-Meteo corta si se le piden muchas cosas a la vez (y ese corte llega como fallo de red):
+     como mucho 4 peticiones a la vez y hasta 3 intentos */
+  let r = null;
+  for (let i = 0; i < 3; i++){
+    if (i) await new Promise(ok => setTimeout(ok, 2000 * i + Math.random() * 1000));
+    try { r = await turno(() => fetch(u)); if (r.status !== 429 && r.status < 500) break; } catch (e) { r = null; }
+  }
+  if (!r) r = {ok: false, status: 0};
   if (!r.ok){
     /* si el servicio no responde, se usa la última previsión guardada aunque tenga más de 30 minutos (hasta 6 horas) */
     try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.u === u && Date.now() - c.t < 6 * 3600 * 1000) return c.j; } catch (_) {}
@@ -1198,16 +1211,26 @@ function renderHome(){
   const open = Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
   const loaded = Z.some(s => DATA[s.id]);
   /* recomendación en una frase, con datos concretos en vez de una nota */
+  const abiertas = Z.filter(s => ESTADO[s.id]);
   if (!open.length){
-    $('rec').innerHTML = loaded ? '<b>Ninguna abierta</b>Según los partes oficiales, ahora mismo no hay ninguna estación abierta en el ' + ZONAS[zona] + '.' : (Z.every(s => FAIL[s.id]) ? '<b>Sin datos</b>No se ha podido cargar la previsión.' : 'Calculando…');
-    $('pickGo').hidden = true;
+    const espera = abiertas.some(s => !DATA[s.id] && !FAIL[s.id]);
+    if (abiertas.length && !espera){
+      /* hay abiertas pero no se ha podido cargar su previsión: se dice cuáles están abiertas, sin recomendar */
+      $('rec').innerHTML = `<b>${abiertas.length === 1 ? 'Abierta: ' : 'Abiertas: '}${joinY(abiertas.map(s => s.n))}</b>No se ha podido cargar la previsión ahora mismo. Prueba a recargar la página en un momento.`;
+      setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), abiertas[0]);
+      $('pickGo').hidden = false; $('pickGo').href = '/' + abiertas[0].id; $('pickGo').textContent = `Ver ${abiertas[0].n}`;
+    } else {
+      $('rec').innerHTML = abiertas.length || !loaded ? (Z.every(s => FAIL[s.id]) ? '<b>Sin datos</b>No se ha podido cargar la previsión.' : 'Calculando…') : '<b>Ninguna abierta</b>Según los partes oficiales, ahora mismo no hay ninguna estación abierta en el ' + ZONAS[zona] + '.';
+      $('pickGo').hidden = true;
+      if (!abiertas.length) setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), Z[0]);
+    }
   } else {
     const best = open[0], r = reasons(sc[best.id]);
     setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), best);
     const px = PARTE[best.id], base = [];
     if (px?.km) base.push(`${fmt(px.km)} km abiertos`);
     if (px?.espMax) base.push(`${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor`);
-    const pros = [...base, ...r.pos.filter(t => !/km abiertos/.test(t))].slice(0, 3), cons = r.neg.slice(0, 1);
+    const pros = [...base, ...r.pos.filter(t => !/km abiertos/.test(t))].slice(0, 3), cons = r.neg.filter(t => !(base.length && /km abiertos/.test(t))).slice(0, 1);
     const only = open.length === 1 ? ' Es la única abierta.' : '';
     $('rec').innerHTML = `<b>${best.n}</b>${pros.length ? `${Wt}, la mejor opción: ${joinY(pros)}` : `${Wt}, la mejor opción entre las abiertas`}${cons.length ? `, aunque con ${cons[0]}` : ''}.${only}`;
     $('pickGo').hidden = false; $('pickGo').href = '/' + best.id; $('pickGo').textContent = `Ver la previsión de ${best.n}`;
