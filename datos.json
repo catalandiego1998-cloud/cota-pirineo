@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-10T08:01:28+01:00",
+ "actualizado": "2026-12-10T08:24:01+01:00",
  "estadoFecha": "10 de diciembre",
  "estado": {
   "astun": false,
@@ -13,8 +13,8 @@
  "aludes": {
   "nivel": 1,
   "nombre": "Débil",
-  "emitido": "el 8 de diciembre a las 17:00, válido para el 9 de diciembre",
-  "resumen": "Placas de viento por encima de unos 2.700 m en laderas umbrías muy inclinadas; solo con sobrecargas fuertes y aludes pequeños.",
+  "emitido": "el 9 de diciembre a las 17:00, válido para el 10 de diciembre",
+  "resumen": "Placas de viento pequeñas por encima de unos 2.700 m en umbrías muy inclinadas, solo con sobrecargas fuertes. Tendencia al alza el viernes junto a la frontera.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "10 de diciembre de 2026",
