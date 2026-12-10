@@ -1,20 +1,29 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-10T12:20:53+01:00",
+ "actualizado": "2026-12-10T18:42:00+01:00",
  "estadoFecha": "10 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": true,
   "formigal": false,
   "panticosa": false,
-  "cerler": true
+  "cerler": true,
+  "baqueira": false,
+  "masella": true,
+  "lamolina": false,
+  "boitaull": true,
+  "portaine": false,
+  "espot": false,
+  "vallter": false,
+  "nuria": false,
+  "portdelcomte": false
  },
  "forzar": {},
  "aludes": {
-  "nivel": 1,
-  "nombre": "Débil",
-  "emitido": "el 9 de diciembre a las 17:00, válido para el 10 de diciembre",
-  "resumen": "Placas de viento pequeñas por encima de unos 2.700 m en umbrías muy inclinadas, solo con sobrecargas fuertes. Tendencia al alza el viernes junto a la frontera.",
+  "nivel": 2,
+  "nombre": "Limitado",
+  "emitido": "el 10 de diciembre a las 17:00, válido para el 11 de diciembre",
+  "resumen": "Nuevas placas de viento por la nevada y el viento fuerte, sobre todo en laderas muy inclinadas al sur y este y en umbrías resguardadas; aludes medianos y fáciles de soltar. Sin cambios el sábado.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "10 de diciembre de 2026",
@@ -277,7 +286,8 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
+  "https://ipcamlive.com/player/snapshot.php?alias=679383b68931d": "2026-12-10T18:35:00+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-10",
