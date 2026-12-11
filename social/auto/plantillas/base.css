@@ -1,0 +1,17 @@
+/* Estilo común de las publicaciones de Cota Pirineo en Instagram: los colores y letras de la web */
+@font-face{font-family:R;font-weight:700;src:url(../node_modules/@fontsource/rethink-sans/files/rethink-sans-latin-700-normal.woff2)}
+@font-face{font-family:R;font-weight:800;src:url(../node_modules/@fontsource/rethink-sans/files/rethink-sans-latin-800-normal.woff2)}
+@font-face{font-family:O;font-weight:400;src:url(../node_modules/@fontsource/onest/files/onest-latin-400-normal.woff2)}
+@font-face{font-family:O;font-weight:500;src:url(../node_modules/@fontsource/onest/files/onest-latin-500-normal.woff2)}
+@font-face{font-family:O;font-weight:600;src:url(../node_modules/@fontsource/onest/files/onest-latin-600-normal.woff2)}
+:root{--navy:#0f2342;--navy2:#1c3459;--navy3:#2a4570;--ice:#eef5fb;--ice2:#d6e6f3;--snow:#2f6fd0;--snowL:#8fc0ff;--on2:#b9cbe0;--hot:#ffcf3f;--open:#2e9e6b;--shut:#d9544a}
+*{box-sizing:border-box;margin:0}
+body{margin:0;background:#333;font-family:O,sans-serif;-webkit-font-smoothing:antialiased}
+.R{font-family:R;font-weight:800;letter-spacing:-.03em;line-height:.98}
+.dark{background:linear-gradient(#0b1b36,#1a3a66);color:var(--ice)}
+.light{background:var(--ice);color:var(--navy)}
+.flake{position:absolute;top:-30px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--dx),2000px)}}
+.brand{display:flex;align-items:center;gap:18px;font-family:R;font-weight:700;font-size:36px}
+.brand svg{width:54px;height:54px}
+.ex{font-size:24px;opacity:.75}

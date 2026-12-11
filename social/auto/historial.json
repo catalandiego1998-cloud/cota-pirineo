@@ -1,0 +1,23 @@
+{
+    "publicaciones": [
+        {
+            "fecha": "2026-12-11",
+            "tipo": "presentacion",
+            "formato": "carrusel",
+            "url": "https://www.instagram.com/p/DgzVSOuJYNz/"
+        },
+        {
+            "fecha": "2026-12-11",
+            "tipo": "presentacion",
+            "formato": "reel",
+            "url": "https://www.instagram.com/reel/DgzeXEriEg8/"
+        }
+    ],
+    "aperturasTemporada": [
+        "cerler",
+        "masella",
+        "boitaull",
+        "candanchu",
+        "astun"
+    ]
+}

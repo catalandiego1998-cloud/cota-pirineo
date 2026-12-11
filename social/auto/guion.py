@@ -1,0 +1,117 @@
+"""Prepara el guion (textos y cifras) de una publicación a partir de datos.json.
+
+Uso: python3 guion.py datos.json TIPO salida.json
+TIPO: finde (carrusel del jueves), semana (reel del lunes), nieve (carrusel «nieve a la vista»),
+      caida (carrusel «así ha quedado»), paqueton ID (reel de paquetón de la estación ID)
+
+Las cifras salen tal cual de la web (cm por día en cota alta). Los textos son una base: quien publica puede retocarlos
+en el JSON antes de dibujar, sin cambiar las cifras.
+"""
+import json, sys, datetime as dt
+
+DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+ZONA = {'ara': 'Aragón', 'cat': 'Cataluña'}
+CORTO = {'Baqueira Beret': 'Baqueira', 'Vall de Núria': 'Núria'}
+
+D = json.load(open(sys.argv[1]))
+tipo = sys.argv[2]
+HOY = dt.date.fromisoformat(D['hoy'])
+EST = [e for e in D['estaciones'] if not e.get('error')]
+
+def f(d): return dt.date.fromisoformat(d)
+def nom_dia(d): return DIAS[f(d).weekday()]
+def fecha_txt(d): x = f(d); return f'{x.day} de {MESES[x.month - 1]}'
+def cm(e, dias, cota='alta'): return round(sum(x.get(cota, 0) for x in e['dias'] if x['d'] in dias))
+def estado(e):
+    p = e.get('parte') or {}
+    return 'abierta' if p.get('abierta') is True else 'cerrada' if p.get('abierta') is False else None
+def rango(n): return [(HOY + dt.timedelta(days=i)).isoformat() for i in range(n)]
+def nota(dias):
+    lejos = any((f(d) - HOY).days >= 7 for d in dias)
+    return 'Previsión de cotapirineo.pages.dev, cm en cota alta' + (' · a más de 7 días es solo una tendencia' if lejos else '')
+CIERRE = {'titulo': '¿Viene un paquetón? Te avisamos', 'texto': 'Activa la campana de tu estación en la web y te llega un aviso al móvil cuando se espere una gran nevada.', 'boton': 'Enlace en el perfil'}
+
+def esp(e):
+    p = e.get('parte') or {}; a, b = p.get('espMin'), p.get('espMax')
+    if not a and not b: return '–'
+    return f'{a}–{b} cm' if a is not None and b is not None and a != b else f'{a if a is not None else b} cm'
+
+def zonas(dias, cols, nieve=True):
+    out = []
+    for z in ('ara', 'cat'):
+        if nieve:
+            filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [cm(e, [d]) for d in dias]} for e in EST if e['zona'] == z]
+            out.append({'kicker': 'Estación a estación', 'titulo': ZONA[z], 'cols': cols, 'cabecera': 'cm arriba', 'filas': filas})
+        else:
+            filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [esp(e)], 'estado': estado(e)} for e in EST if e['zona'] == z]
+            out.append({'kicker': 'La nieve que hay', 'titulo': ZONA[z], 'cols': ['Espesor'], 'cabecera': 'Según el parte de hoy', 'filas': filas})
+    return out
+
+def ranking(dias, n=5):
+    r = sorted(EST, key=lambda e: -cm(e, dias))[:n]
+    return [{'n': CORTO.get(e['n'], e['n']), 'cm': cm(e, dias), 'nota': ZONA[e['zona']]} for e in r if cm(e, dias) >= 1]
+
+G = {'tipo': tipo, 'hoy': D['hoy']}
+if tipo in ('finde', 'nieve', 'caida'):
+    if tipo == 'finde':
+        sab = next(d for d in rango(8) if f(d).weekday() == 5); dias = [sab, (f(sab) + dt.timedelta(days=1)).isoformat()]
+        cols = ['Sáb', 'Dom']
+    elif tipo == 'nieve':
+        dias = rango(3); cols = [nom_dia(d)[:3].capitalize() for d in dias]
+    else:
+        dias = []; cols = []
+    if tipo == 'caida':
+        r = sorted(EST, key=lambda e: -e['cotas']['alta']['nieve48'])
+        top = r[0]
+        filas = [{'n': CORTO.get(e['n'], e['n']), 'cm': round(e['cotas']['alta']['nieve48']), 'nota': ZONA[e['zona']]} for e in r[:5] if e['cotas']['alta']['nieve48'] >= 1]
+        G['portada'] = {'kicker': 'Nieve de las últimas 48 horas', 'titulo': 'Así ha quedado el Pirineo', 'sub': 'La nevada de estos días, estación a estación.',
+                        'dato': {'valor': str(round(top['cotas']['alta']['nieve48'])), 'unidad': 'cm', 'texto': f"en {CORTO.get(top['n'], top['n'])}, arriba"}}
+        G['ranking'] = {'kicker': 'Lo que ha caído', 'titulo': 'Dónde ha nevado más', 'sub': 'Nieve nueva estimada en las últimas 48 horas, cota alta.', 'filas': filas}
+        G['zonas'] = []
+        G['nota'] = 'Estimación de cotapirineo.pages.dev con los modelos meteorológicos, no medida en pista'
+    else:
+        rk = ranking(dias); top = rk[0] if rk else None
+        hay = bool(top and top['cm'] >= 5)
+        if tipo == 'finde':
+            txt_dias = f'sábado {f(dias[0]).day} y domingo {f(dias[1]).day}'
+            if hay:
+                G['portada'] = {'kicker': 'Este finde en el Pirineo', 'titulo': 'Dónde esquiar este finde', 'sub': f'La nieve prevista para el {txt_dias} en las 14 estaciones.',
+                                'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} entre sábado y domingo"}}
+            else:
+                ab = sum(1 for e in EST if estado(e) == 'abierta')
+                G['portada'] = {'kicker': 'Este finde en el Pirineo', 'titulo': 'Finde para disfrutar la nieve que hay', 'sub': f'No se espera nieve nueva el {txt_dias}. Así está cada estación.',
+                                'dato': {'valor': str(ab), 'unidad': 'de 14', 'texto': 'estaciones abiertas hoy, según sus partes'}} if ab else {'kicker': 'Este finde en el Pirineo', 'titulo': 'Finde para disfrutar la nieve que hay', 'sub': f'No se espera nieve nueva el {txt_dias}.'}
+        else:
+            G['portada'] = {'kicker': 'Próximos 3 días', 'titulo': 'Nieve a la vista', 'sub': 'Lo que se espera en las 14 estaciones del Pirineo.',
+                            'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} en tres días"}} if top else None
+        if hay:
+            G['ranking'] = {'kicker': 'Nieve nueva prevista', 'titulo': 'Dónde caerá más', 'sub': ('Sábado y domingo' if tipo == 'finde' else 'Próximos 3 días') + ', cota alta.', 'filas': rk}
+        G['zonas'] = zonas(dias, cols, hay)
+        G['nota'] = nota(dias) if hay else 'Parte oficial de cada estación, leído en cotapirineo.pages.dev'
+    G['cierre'] = CIERRE
+
+elif tipo == 'semana':
+    dias = rango(8)[1:]                               # de mañana a dentro de 7 días
+    porDia = [{'d': d, 'dn': nom_dia(d)[:3].capitalize(), 'cm': max(cm(e, [d]) for e in EST)} for d in dias]
+    rk = ranking(dias)
+    tot = rk[0]['cm'] if rk else 0
+    mejor = max(porDia, key=lambda x: x['cm'])
+    G.update({'gancho': ['¿Viene', 'NIEVE', 'esta semana?'],
+              'dias': porDia, 'ranking': rk,
+              'veredicto': (f"La gran nevada, el {nom_dia(mejor['d'])}" if mejor['cm'] >= 15 else f"Algo de nieve el {nom_dia(mejor['d'])}" if mejor['cm'] >= 3 else 'Semana tranquila'),
+              'sub': ('Hasta ' + str(tot) + ' cm arriba en ' + rk[0]['n']) if rk and tot >= 3 else 'Sin nevadas importantes a la vista',
+              'nota': nota(dias)})
+
+elif tipo == 'paqueton':
+    sid = sys.argv[4] if len(sys.argv) > 4 else None
+    A = D.get('avisos') or {}
+    est = next(x for x in A.get('estaciones', []) if x.get('id') == sid)
+    e = next(x for x in EST if x['id'] == sid)
+    dias = rango(6)
+    G.update({'estacion': CORTO.get(e['n'], e['n']), 'zona': ZONA[e['zona']], 'nivel': est.get('nivel'),
+              'dias': [{'d': d, 'dn': nom_dia(d)[:3].capitalize(), 'cm': cm(e, [d])} for d in dias],
+              'total': cm(e, dias), 'base': cm(e, dias, 'base'), 'texto': est.get('texto'), 'nota': nota(dias)})
+
+json.dump(G, open(sys.argv[3], 'w'), ensure_ascii=False, indent=1)
+print(json.dumps(G, ensure_ascii=False)[:1500])

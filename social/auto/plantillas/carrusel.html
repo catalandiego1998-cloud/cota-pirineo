@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Carrusel 1080x1350 dibujado desde window.GUION (ver ../LEEME.md) */
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px}
+.pad{position:absolute;left:84px;right:84px;top:92px}
+.kick{font-family:R;font-weight:700;font-size:38px;color:var(--snowL);margin-bottom:26px}
+.light .kick{color:var(--snow)}
+h1{font-size:120px}
+h2{font-size:84px}
+.lead{font-size:38px;line-height:1.35;margin-top:30px;max-width:880px}
+.dark .lead{color:var(--on2)}
+.light .lead{color:#3f5677}
+.foot{position:absolute;left:84px;right:84px;bottom:70px;display:flex;justify-content:space-between;align-items:center}
+.foot .pg{font-size:30px;font-weight:500;opacity:.7}
+.nota{position:absolute;left:84px;right:84px;bottom:150px;font-size:24px;opacity:.7}
+.mt{position:absolute;left:0;bottom:0;width:1080px;height:290px}
+.hero{margin-top:44px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.hero .v{font-family:R;font-weight:800;font-size:210px;letter-spacing:-.04em;line-height:.9;color:#fff}
+.hero .u{font-family:R;font-weight:800;font-size:90px;color:var(--snowL)}
+.hero .t{flex-basis:100%;font-family:R;font-weight:700;font-size:42px;color:var(--ice);margin-top:10px}
+.rk{position:absolute;left:84px;right:84px;top:420px;display:grid;gap:20px}
+.rk .f{display:grid;grid-template-columns:64px 330px 1fr 170px;align-items:center;gap:22px;background:#fff;border-radius:26px;padding:26px 30px;border:2px solid var(--ice2)}
+.rk .pos{font-family:R;font-weight:800;font-size:44px;color:var(--snow)}
+.rk .n{font-family:R;font-weight:700;font-size:42px;line-height:1.05}
+.rk .n small{display:block;font-family:O;font-weight:500;font-size:24px;color:#5a6f8c;margin-top:4px}
+.bar{height:20px;border-radius:10px;background:var(--ice2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:10px;background:var(--snow)}
+.rk .v{font-family:R;font-weight:800;font-size:60px;text-align:right;color:var(--snow);white-space:nowrap}
+.rk .v small{font-size:30px}
+.zt{position:absolute;left:84px;right:84px;top:330px}
+.zt table{width:100%;border-collapse:collapse}
+.zt th{font-size:28px;font-weight:600;color:var(--snowL);text-align:right;padding:0 0 16px;border-bottom:2px solid var(--navy3)}
+.zt th:first-child{text-align:left}
+.zt td{font-size:40px;padding:20px 0;border-bottom:2px solid var(--navy3);text-align:right;font-family:R;font-weight:800;white-space:nowrap}
+.zt td:first-child{text-align:left;font-weight:700;font-size:40px}
+.zt.apr td{padding:13px 0;font-size:36px}
+.zt td.cero{color:var(--on2);font-weight:700;opacity:.6}
+.zt td.big{color:var(--snowL)}
+.chip{display:inline-block;font-family:O;font-weight:600;font-size:22px;padding:5px 14px;border-radius:20px;margin-left:14px;vertical-align:middle}
+.chip.ab{background:rgba(46,158,107,.25);color:#8ee6b9}
+.chip.ce{background:rgba(217,84,74,.22);color:#ffb3ad}
+.cta{position:absolute;left:84px;right:84px;top:520px}
+.bell{width:150px;height:150px;border-radius:38px;background:var(--hot);display:grid;place-items:center;margin-bottom:46px}
+.btn{display:inline-block;margin-top:50px;background:var(--hot);color:var(--navy);font-family:R;font-weight:800;font-size:52px;padding:24px 44px;border-radius:60px}
+</style></head><body>
+<div id="out"></div>
+<script>
+{
+  const G = window.GUION;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const LOGO_D = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>';
+  const LOGO_L = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f2342"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#eef5fb"/></svg>';
+  const MT = '<svg class="mt" viewBox="0 0 1080 520" preserveAspectRatio="xMidYMax slice"><path d="M0 520 L0 330 L170 250 L300 300 L560 70 L700 190 L790 150 L1080 330 L1080 520Z" fill="#eef5fb"/><path d="M560 70 L700 190 L790 150 L1080 330 L1080 520 L640 520 L620 270Z" fill="#c9dcef"/><path d="M0 520 L0 420 L160 370 L300 410 L470 340 L640 410 L820 360 L1080 440 L1080 520Z" fill="#8fb4d8"/></svg>';
+  const slides = [];
+  const total = () => slides.length;
+  const foot = (i, dark) => `<div class="foot" ${dark ? 'style="color:#eef5fb"' : ''}><div class="brand">${dark ? LOGO_D : LOGO_L}Cota Pirineo</div><div class="pg">${i}/__T__</div></div>`;
+  const P = G.portada;
+  if (P) slides.push(d => `<section class="s dark">${MT}<div class="pad">${P.kicker ? `<div class="kick">${esc(P.kicker)}</div>` : ''}<h1 class="R">${esc(P.titulo)}</h1>${P.sub ? `<p class="lead">${esc(P.sub)}</p>` : ''}${P.dato ? `<div class="hero"><span class="v">${esc(P.dato.valor)}</span><span class="u">${esc(P.dato.unidad || 'cm')}</span><span class="t">${esc(P.dato.texto)}</span></div>` : ''}</div>${d}</section>`);
+  const K = G.ranking;
+  if (K) slides.push(d => { const mx = Math.max(1, ...K.filas.map(f => f.cm)); return `<section class="s light"><div class="pad">${K.kicker ? `<div class="kick">${esc(K.kicker)}</div>` : ''}<h2 class="R">${esc(K.titulo)}</h2>${K.sub ? `<p class="lead">${esc(K.sub)}</p>` : ''}</div><div class="rk">${K.filas.map((f, i) => `<div class="f"><span class="pos">${i + 1}</span><span class="n">${esc(f.n)}${f.nota ? `<small>${esc(f.nota)}</small>` : ''}</span><div class="bar"><i style="width:${Math.max(3, 100 * f.cm / mx)}%"></i></div><span class="v">${esc(f.cm)}<small> cm</small></span></div>`).join('')}</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}${d}</section>`; });
+  for (const Z of G.zonas || []) slides.push(d => `<section class="s dark"><div class="pad"><div class="kick">${esc(Z.kicker || 'Estación a estación')}</div><h2 class="R">${esc(Z.titulo)}</h2></div><div class="zt ${Z.filas.length > 6 ? 'apr' : ''}"><table><thead><tr><th>${esc(Z.cabecera || 'cm arriba')}</th>${Z.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${Z.filas.map(f => `<tr><td>${esc(f.n)}${f.estado === 'abierta' ? '<span class="chip ab">Abierta hoy</span>' : f.estado === 'cerrada' ? '<span class="chip ce">Cerrada hoy</span>' : ''}</td>${f.v.map(v => typeof v === 'string' ? `<td class="${v === '–' ? 'cero' : ''}">${esc(v)}</td>` : `<td class="${v < 1 ? 'cero' : v >= 15 ? 'big' : ''}">${v < 1 ? '–' : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${G.nota ? `<p class="nota" style="color:#b9cbe0">${esc(G.nota)}</p>` : ''}${d}</section>`);
+  const C = G.cierre;
+  if (C) slides.push(d => `<section class="s light"><div class="cta"><div class="bell"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#0f2342" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h2 class="R">${esc(C.titulo).replace(/\? /, '?<br>')}</h2><p class="lead">${esc(C.texto)}</p><div class="btn">${esc(C.boton || 'Enlace en el perfil')}</div></div>${d}</section>`);
+  const dark = [true, false, ...(G.zonas || []).map(() => true), false];
+  document.getElementById('out').innerHTML = slides.map((f, i) => f(foot(i + 1, /class="s dark"/.test(f('')))).replace('__T__', total())).join('').replace(/__T__/g, total());
+  [...document.querySelectorAll('.s')].forEach((s, i) => s.id = 's' + (i + 1));
+  window.LISTO = slides.length;
+}
+</script>
+</body></html>
