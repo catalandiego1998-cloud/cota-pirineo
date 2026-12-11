@@ -47,9 +47,12 @@ def dia_celda(e, d):
     x = next((y for y in e['dias'] if y['d'] == d), {})
     t = x.get('tiempo') or {}
     cielo = (t.get('cielo') or [None, None])[1]; temp = (t.get('temp') or [None, None])[1]
-    if c >= 1: return {'icon': 'nieve', 'txt': f'{c} cm', 'cls': 'nv'}
     if temp is None: return '–'
-    return {'icon': icono(cielo), 'txt': f'{round(temp)}°', 'cls': 'tp'}
+    return {'icon': 'nieve' if c >= 1 else icono(cielo), 'txt': f'{round(temp)}°', 'cls': 'tp'}
+
+def nueva(e, dias):
+    c = cm(e, dias)
+    return {'icon': 'nieve', 'txt': f'{c} cm', 'cls': 'nv'} if c >= 1 else '–'
 
 def esp(e):
     p = e.get('parte') or {}; a, b = p.get('espMin'), p.get('espMax')
@@ -63,9 +66,9 @@ def zonas(dias, cols, nieve=True):
             filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [cm(e, [d]) for d in dias]} for e in EST if e['zona'] == z]
             out.append({'kicker': 'Estación a estación', 'titulo': ZONA[z], 'cols': cols, 'cabecera': 'cm arriba', 'filas': filas})
         else:
-            filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [dia_celda(e, d) for d in dias]} for e in EST if e['zona'] == z]
-            out.append({'kicker': 'El fin de semana, estación a estación', 'titulo': ZONA[z], 'cols': cols, 'cabecera': 'Por la tarde', 'filas': filas,
-                        'nota': 'Previsión de cotapirineo.pages.dev: cielo y temperatura de la tarde en zona media, o nieve nueva en cota alta'})
+            filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [dia_celda(e, d) for d in dias] + [nueva(e, dias)]} for e in EST if e['zona'] == z]
+            out.append({'kicker': 'El fin de semana, estación a estación', 'titulo': ZONA[z], 'cols': cols + ['Nieve nueva'], 'cabecera': 'Tiempo por la tarde', 'filas': filas,
+                        'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media; nieve nueva del fin de semana en cota alta'})
     return out
 
 def ranking(dias, n=5):
@@ -108,7 +111,7 @@ if tipo in ('finde', 'nieve', 'caida'):
                             'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} en tres días"}} if top else None
         if hay:
             G['ranking'] = {'kicker': 'Nieve nueva prevista', 'titulo': 'Dónde caerá más', 'sub': ('Sábado y domingo' if tipo == 'finde' else 'Próximos 3 días') + ', cota alta.', 'filas': rk}
-        G['zonas'] = zonas(dias, cols, hay or tipo != 'finde')
+        G['zonas'] = zonas(dias, cols, tipo != 'finde')
         G['nota'] = nota(dias)
     G['cierre'] = CIERRE
 

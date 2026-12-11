@@ -10,7 +10,22 @@ HITS = [float(x) for x in sys.argv[4].split(',')]
 A, Z = HITS[0], HITS[-1]
 B = 60 / BPM                      # beat = 0.5 s
 N = int(SR * DUR)
-rng = np.random.default_rng(3)
+SEMILLA = int(sys.argv[5]) if len(sys.argv) > 5 else 3          # cada semilla da una canción distinta
+rng = np.random.default_rng(SEMILLA)
+V = np.random.default_rng(SEMILLA + 1000)
+PROG = [  # progresiones (acordes como notas MIDI de la tríada, raíz del bajo)
+    ([[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], [45, 41, 48, 43]),   # Am F C G
+    ([[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]], [48, 43, 45, 41]),   # C G Am F
+    ([[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]], [50, 46, 53, 48]),   # Dm Bb F C
+    ([[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]], [40, 48, 43, 50]),   # Em C G D
+    ([[53, 57, 60], [48, 52, 55], [50, 53, 57], [46, 50, 53]], [41, 48, 50, 46])]   # F C Dm Bb
+ARPS = [[0, 1, 2, 1], [0, 2, 1, 2], [2, 1, 0, 1], [0, 1, 2, 0], [0, 0, 2, 1]]
+chords, roots = PROG[V.integers(len(PROG))]
+TR = int(V.integers(-2, 3)); chords = [[m + TR for m in c] for c in chords]; roots = [r + TR for r in roots]
+ARP = ARPS[V.integers(len(ARPS))]
+BAJO_OCT = bool(V.integers(2))        # bajo saltando de octava o fijo
+HAT_ABIERTO = bool(V.integers(2))     # charles abierto en contratiempo o todo cerrado
+PLUCK_DEC = float(V.uniform(6, 12))
 
 def t_(d): return np.arange(int(SR * d)) / SR
 def add(buf, x, at, g=1.0):
@@ -40,10 +55,8 @@ def saw(f, d, det=0.0):
         ph = (t * f * (1 + k)) % 1; x = x + (2 * ph - 1)
     return x / 3
 def pluck(f, d=0.35):
-    t = t_(d); return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 9)
+    t = t_(d); return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * PLUCK_DEC)
 
-chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]   # Am F C G
-roots = [45, 41, 48, 43]
 
 drums = np.zeros(N); bass = np.zeros(N); pad = np.zeros(N); lead = np.zeros(N); fx = np.zeros(N)
 bars = int(DUR / (4 * B)) + 1
@@ -57,16 +70,16 @@ for bar in range(bars):
         ts = t0 + s * B / 4
         if ts >= DUR: break
         if ts < Z:
-            arp = ch[[0, 1, 2, 1][s % 4]] + 12 + (12 if s % 8 >= 6 else 0)
+            arp = ch[ARP[s % 4]] + 12 + (12 if s % 8 >= 6 else 0)
             add(lead, pluck(note(arp)), ts, 0.22 if ts >= A else 0.16)
     for e in range(8):                                # 8ths
         te = t0 + e * B / 2
         if te >= DUR: break
         if A <= te < Z:
-            m = r + (12 if e % 2 else 0)
+            m = r + (12 if e % 2 and BAJO_OCT else 0)
             b = saw(note(m), B / 2 * 0.9); b *= np.exp(-t_(B / 2 * 0.9) * 6)
             add(bass, onepole_lp(b, 700), te, 0.55)
-            add(drums, hat(open_=(e % 2 == 1)), te, 1.0)
+            add(drums, hat(open_=(e % 2 == 1 and HAT_ABIERTO)), te, 1.0)
     for k in range(4):                                # beats
         tb = t0 + k * B
         if A <= tb < Z:
