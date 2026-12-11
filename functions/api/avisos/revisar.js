@@ -3,13 +3,13 @@
 //   /api/avisos/revisar           -> revisa en segundo plano si toca y devuelve la última revisión
 //   /api/avisos/revisar?ver=1     -> solo muestra la última revisión
 //   /api/avisos/revisar?simular=1 -> calcula ahora sin enviar nada (para comprobar las reglas)
-import { ESTACIONES, REGLAS, detectar } from '../../../lib/paqueton.js';
+import { ESTACIONES, REGLAS, detectarTodas } from '../../../lib/paqueton.js';
 import { kv, enviar, suscripciones, json } from '../../../lib/avisos.js';
 const CADA = 60 * 60 * 1000;
 
 async function revisar(env){
   const K = kv(env), res = [], enviados = [];
-  const det = await Promise.allSettled(ESTACIONES.map(s => detectar(s)));
+  const det = await detectarTodas();
   let subs = null;
   for (let i = 0; i < ESTACIONES.length; i++){
     const s = ESTACIONES[i], d = det[i];
@@ -38,7 +38,7 @@ export async function onRequestGet({ request, env, waitUntil }){
   const u = new URL(request.url);
   try {
     if (u.searchParams.has('simular')){
-      const det = await Promise.allSettled(ESTACIONES.map(s => detectar(s)));
+      const det = await detectarTodas();
       return json({simulacion: true, reglas: REGLAS, estaciones: det.map((d, i) => d.status === 'fulfilled' ? d.value : {id: ESTACIONES[i].id, error: String(d.reason?.message || d.reason)})});
     }
     const K = kv(env), ult = await K.get('revision', 'json');

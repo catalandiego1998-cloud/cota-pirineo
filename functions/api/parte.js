@@ -15,6 +15,9 @@ const text = html => clean(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').repl
 const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const hoyMadrid = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid'}).format(new Date());
 const masDias = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/* fecha (AAAA-MM-DD) de un texto como "a las 16:38 h del 10 de diciembre de 2026"; null si no la trae */
+const isoDeTexto = s => { const m = String(s || '').toLowerCase().match(/(\d{1,2})\s+de\s+([a-zé]+)\s+de\s+(\d{4})/); const i = m ? MESES.indexOf(m[2]) : -1; return i < 0 ? null : `${m[3]}-${String(i + 1).padStart(2, '0')}-${String(+m[1]).padStart(2, '0')}`; };
 const textoFecha = iso => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()}`; };
 function aFuturo(x, fecha){
   if (!x || !fecha || fecha <= hoyMadrid()) return x;
@@ -67,18 +70,22 @@ export function parseAramon(html, fuente){
   const [rA, rT] = tot(/Remontes\s+(\d+)\s*\/\s*(\d+)/);
   const esp = (stats['espesor de la nieve'] || stats['espesor de nieve'] || '').match(/(\d+)\s*\/\s*(\d+)/);
   const com = t.match(/Comunicado oficial:?\s*(https?:\/\/\S+)/);
+  /* "mañana" es el día siguiente a la emisión del parte, no a hoy: el parte de la tarde sigue publicado de madrugada */
+  const fPrev = prevision ? masDias(isoDeTexto(emitido) || hoyMadrid(), 1) : null;
+  /* previsión de un día ya pasado: no sirve para hoy, la web usa el estado de respaldo */
+  const caducado = fPrev && fPrev < hoyMadrid();
   return aFuturo({
-    abierta: !cerrada && (toNum(stats['kilómetros esquiables']) || 0) > 0,
+    abierta: caducado ? null : !cerrada && (toNum(stats['kilómetros esquiables']) || 0) > 0,
     estado: cerrada ? 'Cerrada' : 'Abierta',
     km: cerrada ? 0 : toNum(stats['kilómetros esquiables']),
     pistas: cerrada ? 0 : (pA ?? toNum(stats['pistas abiertas'])), pistasTot: pT,
     remontes: cerrada ? 0 : (rA ?? toNum(stats['remontes abiertos'])), remontesTot: rT,
     espMin: esp ? +esp[1] : null, espMax: esp ? +esp[2] : null,
     temp: toNum(stats['temperatura']),
-    emitido, prevision: prevision ? 'mañana' : null,
+    emitido, prevision: fPrev ? fPrev.split('-').reverse().join('/') : null,
     aviso: com ? 'Comunicado oficial: ' + com[1] : null,
     fuente
-  }, prevision ? masDias(hoyMadrid(), 1) : null);
+  }, fPrev);
 }
 
 /* ---------- ATUDEM: parte de las estaciones del Pirineo catalán (lo publican a partir de los partes de cada estación) ---------- */
