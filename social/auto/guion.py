@@ -30,7 +30,26 @@ def rango(n): return [(HOY + dt.timedelta(days=i)).isoformat() for i in range(n)
 def nota(dias):
     lejos = any((f(d) - HOY).days >= 7 for d in dias)
     return 'Previsión de cotapirineo.pages.dev, cm en cota alta' + (' · a más de 7 días es solo una tendencia' if lejos else '')
-CIERRE = {'titulo': '¿Viene un paquetón? Te avisamos', 'texto': 'Activa la campana de tu estación en la web y te llega un aviso al móvil cuando se espere una gran nevada.', 'boton': 'Enlace en el perfil'}
+CIERRE = {'titulo': 'Toda la previsión, estación a estación', 'texto': 'Nieve, tiempo, partes y carreteras de las 14 estaciones, a 15 días: mañana, tarde y noche.', 'boton': 'Enlace en el perfil', 'icono': 'logo'}
+CIERRE_PAQ = {'titulo': '¿Viene un paquetón? Te avisamos', 'texto': 'Activa la campana de tu estación en la web y te llega un aviso al móvil cuando se espere una gran nevada.', 'boton': 'Enlace en el perfil', 'icono': 'campana'}
+
+def icono(cielo):
+    c = (cielo or '').lower()
+    if 'niev' in c or 'nevad' in c or 'aguaniev' in c: return 'nieve'
+    if 'niebla' in c: return 'niebla'
+    if 'despejado' in c: return 'sol'
+    if 'poco nuboso' in c or 'claros' in c: return 'solnube'
+    return 'nube'
+
+def dia_celda(e, d):
+    """Celda de un día: nieve nueva si la hay; si no, el cielo y la temperatura de la tarde en zona media."""
+    c = cm(e, [d])
+    x = next((y for y in e['dias'] if y['d'] == d), {})
+    t = x.get('tiempo') or {}
+    cielo = (t.get('cielo') or [None, None])[1]; temp = (t.get('temp') or [None, None])[1]
+    if c >= 1: return {'icon': 'nieve', 'txt': f'{c} cm', 'cls': 'nv'}
+    if temp is None: return '–'
+    return {'icon': icono(cielo), 'txt': f'{round(temp)}°', 'cls': 'tp'}
 
 def esp(e):
     p = e.get('parte') or {}; a, b = p.get('espMin'), p.get('espMax')
@@ -44,8 +63,9 @@ def zonas(dias, cols, nieve=True):
             filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [cm(e, [d]) for d in dias]} for e in EST if e['zona'] == z]
             out.append({'kicker': 'Estación a estación', 'titulo': ZONA[z], 'cols': cols, 'cabecera': 'cm arriba', 'filas': filas})
         else:
-            filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [esp(e)], 'estado': estado(e)} for e in EST if e['zona'] == z]
-            out.append({'kicker': 'La nieve que hay', 'titulo': ZONA[z], 'cols': ['Espesor'], 'cabecera': 'Según el parte de hoy', 'filas': filas})
+            filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [dia_celda(e, d) for d in dias] + [esp(e)]} for e in EST if e['zona'] == z]
+            out.append({'kicker': 'El finde, estación a estación', 'titulo': ZONA[z], 'cols': cols + ['Nieve en pista*'], 'cabecera': 'Tarde, zona media', 'filas': filas,
+                        'nota': '*Espesor según el último parte de cada estación · tiempo y nieve: previsión de cotapirineo.pages.dev'})
     return out
 
 def ranking(dias, n=5):
@@ -79,16 +99,17 @@ if tipo in ('finde', 'nieve', 'caida'):
                 G['portada'] = {'kicker': 'Este finde en el Pirineo', 'titulo': 'Dónde esquiar este finde', 'sub': f'La nieve prevista para el {txt_dias} en las 14 estaciones.',
                                 'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} entre sábado y domingo"}}
             else:
-                ab = sum(1 for e in EST if estado(e) == 'abierta')
-                G['portada'] = {'kicker': 'Este finde en el Pirineo', 'titulo': 'Finde para disfrutar la nieve que hay', 'sub': f'No se espera nieve nueva el {txt_dias}. Así está cada estación.',
-                                'dato': {'valor': str(ab), 'unidad': 'de 14', 'texto': 'estaciones abiertas hoy, según sus partes'}} if ab else {'kicker': 'Este finde en el Pirineo', 'titulo': 'Finde para disfrutar la nieve que hay', 'sub': f'No se espera nieve nueva el {txt_dias}.'}
+                tardes = [icono(((next((y for y in e['dias'] if y['d'] == d), {}).get('tiempo') or {}).get('cielo') or [None, None])[1]) for e in EST for d in dias]
+                sol = sum(1 for x in tardes if x in ('sol', 'solnube')) >= len(tardes) * 0.6
+                G['portada'] = {'kicker': 'Este finde en el Pirineo', 'titulo': 'Finde de sol en la nieve' if sol else 'Así viene el finde',
+                                'sub': f'Sin nevadas a la vista para el {txt_dias}. Tiempo y nieve en pista de las 14 estaciones.'}
         else:
             G['portada'] = {'kicker': 'Próximos 3 días', 'titulo': 'Nieve a la vista', 'sub': 'Lo que se espera en las 14 estaciones del Pirineo.',
                             'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} en tres días"}} if top else None
         if hay:
             G['ranking'] = {'kicker': 'Nieve nueva prevista', 'titulo': 'Dónde caerá más', 'sub': ('Sábado y domingo' if tipo == 'finde' else 'Próximos 3 días') + ', cota alta.', 'filas': rk}
-        G['zonas'] = zonas(dias, cols, hay)
-        G['nota'] = nota(dias) if hay else 'Parte oficial de cada estación, leído en cotapirineo.pages.dev'
+        G['zonas'] = zonas(dias, cols, hay or tipo != 'finde')
+        G['nota'] = nota(dias)
     G['cierre'] = CIERRE
 
 elif tipo == 'semana':

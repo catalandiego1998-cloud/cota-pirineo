@@ -24,6 +24,11 @@ async function leer(ctx, [id, n, zona]) {
           d: [...document.querySelectorAll('#fc th.dh button')].map(b => ({d: b.dataset.d, dn: b.querySelector('.dn')?.textContent, cm: b.querySelector('.tot')?.textContent || ''}))
         }));
         out.cotas[c] = {m: +r.m.replace(/\D/g, ''), nieve48: parseFloat(r.p48.replace(',', '.')) || 0};
+        if (c === 'media') {   // tiempo de cada día en zona media: cielo, temperatura y rachas de mañana, tarde y noche
+          const t = await p.evaluate(() => { const fila = sel => [...document.querySelectorAll(`#fc tr td.${sel}`)].map(x => x.textContent.trim().replace(/\s+/g, ' '));
+            return {cielo: fila('sky'), temp: [...document.querySelectorAll('#fc tr td.tmp:not(.feel)')].map(x => parseFloat(x.textContent.replace('−', '-'))), racha: fila('wnd').map(x => parseFloat(x))}; });
+          r.d.forEach((x, j) => { (out.dias[x.d] ??= {dn: x.dn}).tiempo = {cielo: t.cielo.slice(3 * j, 3 * j + 3), temp: t.temp.slice(3 * j, 3 * j + 3), racha: t.racha.slice(3 * j, 3 * j + 3)}; });
+        }
         for (const x of r.d) { (out.dias[x.d] ??= {dn: x.dn})[c] = x.cm.includes('<') ? 0.5 : (parseFloat(x.cm) || 0); }
       }
       out.dias = Object.entries(out.dias).map(([d, v]) => ({d, ...v}));

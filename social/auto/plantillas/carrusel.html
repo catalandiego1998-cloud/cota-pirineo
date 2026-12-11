@@ -15,9 +15,9 @@ h2{font-size:84px}
 .foot{position:absolute;left:84px;right:84px;bottom:70px;display:flex;justify-content:space-between;align-items:center}
 .foot .pg{font-size:30px;font-weight:500;opacity:.7}
 .nota{position:absolute;left:84px;right:84px;bottom:150px;font-size:24px;opacity:.7}
-.mt{position:absolute;left:0;bottom:0;width:1080px;height:290px}
-.hero{margin-top:44px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
-.hero .v{font-family:R;font-weight:800;font-size:210px;letter-spacing:-.04em;line-height:.9;color:#fff}
+.mt{position:absolute;left:0;bottom:0;width:1080px;height:470px}
+.hero{margin-top:36px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.hero .v{font-family:R;font-weight:800;font-size:180px;letter-spacing:-.04em;line-height:.9;color:#fff}
 .hero .u{font-family:R;font-weight:800;font-size:90px;color:var(--snowL)}
 .hero .t{flex-basis:100%;font-family:R;font-weight:700;font-size:42px;color:var(--ice);margin-top:10px}
 .rk{position:absolute;left:84px;right:84px;top:420px;display:grid;gap:20px}
@@ -36,6 +36,9 @@ h2{font-size:84px}
 .zt td{font-size:40px;padding:20px 0;border-bottom:2px solid var(--navy3);text-align:right;font-family:R;font-weight:800;white-space:nowrap}
 .zt td:first-child{text-align:left;font-weight:700;font-size:40px}
 .zt.apr td{padding:13px 0;font-size:36px}
+.zt td .ic{display:inline-block;width:46px;height:46px;vertical-align:-10px;margin-right:12px}
+.zt td.nv{color:var(--snowL)}
+.zt td.tp{font-weight:700;font-size:36px}
 .zt td.cero{color:var(--on2);font-weight:700;opacity:.6}
 .zt td.big{color:var(--snowL)}
 .chip{display:inline-block;font-family:O;font-weight:600;font-size:22px;padding:5px 14px;border-radius:20px;margin-left:14px;vertical-align:middle}
@@ -53,6 +56,13 @@ h2{font-size:84px}
   const LOGO_D = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>';
   const LOGO_L = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f2342"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#eef5fb"/></svg>';
   const MT = '<svg class="mt" viewBox="0 0 1080 520" preserveAspectRatio="xMidYMax slice"><path d="M0 520 L0 330 L170 250 L300 300 L560 70 L700 190 L790 150 L1080 330 L1080 520Z" fill="#eef5fb"/><path d="M560 70 L700 190 L790 150 L1080 330 L1080 520 L640 520 L620 270Z" fill="#c9dcef"/><path d="M0 520 L0 420 L160 370 L300 410 L470 340 L640 410 L820 360 L1080 440 L1080 520Z" fill="#8fb4d8"/></svg>';
+  const IC = {
+    sol: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffcf3f"/><g stroke="#ffcf3f" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>',
+    nube: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z" fill="#b9cbe0"/></svg>',
+    solnube: '<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="#ffcf3f"/><path d="M8 20h9a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8 12.6 3.7 3.7 0 0 0 8 20z" fill="#d6e6f3"/></svg>',
+    nieve: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14z" fill="#d6e6f3"/><g fill="#8fc0ff"><circle cx="8" cy="18" r="1.4"/><circle cx="12" cy="20" r="1.4"/><circle cx="16" cy="18" r="1.4"/><circle cx="10" cy="22.5" r="1.2"/><circle cx="14" cy="22.5" r="1.2"/></g></svg>',
+    niebla: '<svg class="ic" viewBox="0 0 24 24"><g stroke="#b9cbe0" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h18M5 12h14M3 16h18M7 20h10"/></g></svg>'};
+  const celda = v => typeof v === 'object' && v ? `<td class="${esc(v.cls || '')}">${IC[v.icon] || ''}${esc(v.txt)}</td>` : typeof v === 'string' ? `<td class="${v === '–' ? 'cero' : ''}">${esc(v)}</td>` : `<td class="${v < 1 ? 'cero' : v >= 15 ? 'big' : ''}">${v < 1 ? '–' : esc(v)}</td>`;
   const slides = [];
   const total = () => slides.length;
   const foot = (i, dark) => `<div class="foot" ${dark ? 'style="color:#eef5fb"' : ''}><div class="brand">${dark ? LOGO_D : LOGO_L}Cota Pirineo</div><div class="pg">${i}/__T__</div></div>`;
@@ -60,9 +70,9 @@ h2{font-size:84px}
   if (P) slides.push(d => `<section class="s dark">${MT}<div class="pad">${P.kicker ? `<div class="kick">${esc(P.kicker)}</div>` : ''}<h1 class="R">${esc(P.titulo)}</h1>${P.sub ? `<p class="lead">${esc(P.sub)}</p>` : ''}${P.dato ? `<div class="hero"><span class="v">${esc(P.dato.valor)}</span><span class="u">${esc(P.dato.unidad || 'cm')}</span><span class="t">${esc(P.dato.texto)}</span></div>` : ''}</div>${d}</section>`);
   const K = G.ranking;
   if (K) slides.push(d => { const mx = Math.max(1, ...K.filas.map(f => f.cm)); return `<section class="s light"><div class="pad">${K.kicker ? `<div class="kick">${esc(K.kicker)}</div>` : ''}<h2 class="R">${esc(K.titulo)}</h2>${K.sub ? `<p class="lead">${esc(K.sub)}</p>` : ''}</div><div class="rk">${K.filas.map((f, i) => `<div class="f"><span class="pos">${i + 1}</span><span class="n">${esc(f.n)}${f.nota ? `<small>${esc(f.nota)}</small>` : ''}</span><div class="bar"><i style="width:${Math.max(3, 100 * f.cm / mx)}%"></i></div><span class="v">${esc(f.cm)}<small> cm</small></span></div>`).join('')}</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}${d}</section>`; });
-  for (const Z of G.zonas || []) slides.push(d => `<section class="s dark"><div class="pad"><div class="kick">${esc(Z.kicker || 'Estación a estación')}</div><h2 class="R">${esc(Z.titulo)}</h2></div><div class="zt ${Z.filas.length > 6 ? 'apr' : ''}"><table><thead><tr><th>${esc(Z.cabecera || 'cm arriba')}</th>${Z.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${Z.filas.map(f => `<tr><td>${esc(f.n)}${f.estado === 'abierta' ? '<span class="chip ab">Abierta hoy</span>' : f.estado === 'cerrada' ? '<span class="chip ce">Cerrada hoy</span>' : ''}</td>${f.v.map(v => typeof v === 'string' ? `<td class="${v === '–' ? 'cero' : ''}">${esc(v)}</td>` : `<td class="${v < 1 ? 'cero' : v >= 15 ? 'big' : ''}">${v < 1 ? '–' : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${G.nota ? `<p class="nota" style="color:#b9cbe0">${esc(G.nota)}</p>` : ''}${d}</section>`);
+  for (const Z of G.zonas || []) slides.push(d => `<section class="s dark"><div class="pad"><div class="kick">${esc(Z.kicker || 'Estación a estación')}</div><h2 class="R">${esc(Z.titulo)}</h2></div><div class="zt ${Z.filas.length > 6 ? 'apr' : ''}"><table><thead><tr><th>${esc(Z.cabecera || 'cm arriba')}</th>${Z.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${Z.filas.map(f => `<tr><td>${esc(f.n)}${f.estado === 'abierta' ? '<span class="chip ab">Abierta hoy</span>' : f.estado === 'cerrada' ? '<span class="chip ce">Cerrada hoy</span>' : ''}</td>${f.v.map(celda).join('')}</tr>`).join('')}</tbody></table></div>${Z.nota || G.nota ? `<p class="nota" style="color:#b9cbe0">${esc(Z.nota || G.nota)}</p>` : ''}${d}</section>`);
   const C = G.cierre;
-  if (C) slides.push(d => `<section class="s light"><div class="cta"><div class="bell"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#0f2342" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h2 class="R">${esc(C.titulo).replace(/\? /, '?<br>')}</h2><p class="lead">${esc(C.texto)}</p><div class="btn">${esc(C.boton || 'Enlace en el perfil')}</div></div>${d}</section>`);
+  if (C) slides.push(d => `<section class="s light"><div class="cta">${C.icono === 'campana' ? '<div class="bell"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#0f2342" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>' : `<div style="width:150px;height:150px;margin-bottom:46px">${LOGO_L.replace('<svg', '<svg width="150" height="150"')}</div>`}<h2 class="R">${esc(C.titulo).replace(/\? /, '?<br>').replace(/\. /, '.<br>')}</h2><p class="lead">${esc(C.texto)}</p><div class="btn">${esc(C.boton || 'Enlace en el perfil')}</div></div>${d}</section>`);
   const dark = [true, false, ...(G.zonas || []).map(() => true), false];
   document.getElementById('out').innerHTML = slides.map((f, i) => f(foot(i + 1, /class="s dark"/.test(f('')))).replace('__T__', total())).join('').replace(/__T__/g, total());
   [...document.querySelectorAll('.s')].forEach((s, i) => s.id = 's' + (i + 1));
