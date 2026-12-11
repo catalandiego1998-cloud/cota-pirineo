@@ -809,6 +809,8 @@ function emitTxt(t){
 }
 const st = id => ST.find(s => s.id === id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* enlaces que vienen de fuera (noticias, partes): solo http(s), escapados */
+const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? esc(String(u).trim()) : '#';
 
 function url(s){
   const p = new URLSearchParams({
@@ -1107,7 +1109,8 @@ let when = new Date().getHours() < 12 ? 'hoy' : 'man';
 
 /* ---- datos en directo: parte oficial, carreteras (DGT) y datos que actualiza la tarea diaria (aludes, noticias) ---- */
 let PARTE = {}, EXTRA = null, VIAS = null;
-const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+/* como mucho 15 s por fuente: si una no responde, la web sigue con las demás */
+const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
 const HOY_TXT = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'long'}).format(new Date());
 async function loadLive(){
   const [d, p, c, al] = await Promise.allSettled([getJSON('/datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras'), getJSON('/api/aludes')]);
@@ -1164,8 +1167,8 @@ const primeras = (t, n = 2) => (String(t).match(/[^.]+\.?/g) || []).slice(0, n).
 function renderParte(s){
   const x = PARTE[s.id];
   const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
-  const src = x?.fuenteNombre === 'ATUDEM' ? `<a href="${x.fuente}" target="_blank" rel="noopener">parte de ATUDEM</a> (Asociación Turística de Estaciones de Esquí y Montaña), que recoge el parte oficial de ${esc(s.n)}`
-    : `<a href="${x?.fuente || PARTE_URL[s.id] || s.cam}" target="_blank" rel="noopener">parte oficial de ${s.id === 'panticosa' || s.id === 'formigal' ? 'Formigal-Panticosa' : esc(s.n)}</a>`;
+  const src = x?.fuenteNombre === 'ATUDEM' ? `<a href="${safeUrl(x.fuente)}" target="_blank" rel="noopener">parte de ATUDEM</a> (Asociación Turística de Estaciones de Esquí y Montaña), que recoge el parte oficial de ${esc(s.n)}`
+    : `<a href="${safeUrl(x?.fuente || PARTE_URL[s.id] || s.cam)}" target="_blank" rel="noopener">parte oficial de ${s.id === 'panticosa' || s.id === 'formigal' ? 'Formigal-Panticosa' : esc(s.n)}</a>`;
   if (!x){
     $('parteWhen').textContent = '';
     $('parte').innerHTML = '';
@@ -1186,7 +1189,7 @@ function renderParte(s){
     ].join('');
     const pIso = x.prevision ? isoDe(x.prevision) : null;
     $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${pIso ? REL(pIso) : x.prevision}` : 'Parte del día') + (x.emitido ? ` · publicado ${emitTxt(x.emitido)}` : '');
-    const av = [x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso) : '', x.aviso && /^Comunicado/.test(x.aviso) ? `La estación ha publicado un <a href="${esc(x.aviso.replace(/^Comunicado oficial: /, ''))}" target="_blank" rel="noopener">comunicado oficial</a>.` : ''].filter(Boolean).join(' ');
+    const av = [x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso) : '', x.aviso && /^Comunicado/.test(x.aviso) ? `La estación ha publicado un <a href="${safeUrl(x.aviso.replace(/^Comunicado oficial: /, ''))}" target="_blank" rel="noopener">comunicado oficial</a>.` : ''].filter(Boolean).join(' ');
     $('parteAviso').hidden = !av; $('parteAviso').innerHTML = av;
     $('parteNote').innerHTML = (x.conjunto ? 'Formigal y Panticosa publican un parte conjunto: las cifras son del dominio completo. ' : '') + `Datos leídos del ${src} hace unos minutos.`;
   }
@@ -1223,7 +1226,7 @@ function renderParte(s){
       $('alud').innerHTML = lvc
         ? `<div class="lv l${lvc}" aria-hidden="true">${lvc}</div><div><b>${lvc} · ${ALUD[lvc]}</b><p>${Z.texto ? esc(primeras(Z.texto)) : ''}</p></div>`
         : `<div class="lv l0" aria-hidden="true">–</div><div><b>Sin grado de peligro</b><p>${Z.texto ? esc(primeras(Z.texto)) : 'Por ahora el ICGC solo publica información sobre la nieve, sin grado de peligro de aludes.'}</p></div>`;
-      $('aludNote').innerHTML = `Boletín del Institut Cartogràfic i Geològic de Catalunya (ICGC) para la zona ${esc(Z.nombre)}, válido del ${DIA(String(Z.desde).slice(0, 10))} al ${DIA(String(Z.hasta).slice(0, 10))}. <a href="${esc(ICGC.web)}" target="_blank" rel="noopener">Ver el boletín completo</a>.`;
+      $('aludNote').innerHTML = `Boletín del Institut Cartogràfic i Geològic de Catalunya (ICGC) para la zona ${esc(Z.nombre)}, válido del ${DIA(String(Z.desde).slice(0, 10))} al ${DIA(String(Z.hasta).slice(0, 10))}. <a href="${safeUrl(ICGC.web)}" target="_blank" rel="noopener">Ver el boletín completo</a>.`;
       return;
     }
   }
@@ -1233,7 +1236,7 @@ function renderParte(s){
   const lv = A?.nivel ?? own;
   if (lv){
     $('alud').innerHTML = `<div class="lv l${lv}" aria-hidden="true">${lv}</div><div><b>${lv} · ${ALUD[lv]}</b><p>${A?.resumen ? esc(A.resumen) : 'Nivel indicado en el parte de la estación.'}</p></div>`;
-    $('aludNote').innerHTML = A ? `Boletín de AEMET para el ${ZONAS[s.zona]}${A.emitido ? ', emitido ' + esc(A.emitido) : ''}. <a href="${esc(A.url)}" target="_blank" rel="noopener">Ver el boletín completo</a>.` : `Según el ${src}.`;
+    $('aludNote').innerHTML = A ? `Boletín de AEMET para el ${ZONAS[s.zona]}${A.emitido ? ', emitido ' + esc(A.emitido) : ''}. <a href="${safeUrl(A.url)}" target="_blank" rel="noopener">Ver el boletín completo</a>.` : `Según el ${src}.`;
   } else {
     if (s.zona === 'cat'){
       $('alud').innerHTML = `<div class="lv l0" aria-hidden="true">–</div><div><b>Consulta el boletín oficial</b><p>En Cataluña el peligro de aludes lo publica el Institut Cartogràfic i Geològic de Catalunya (ICGC).</p></div>`;
@@ -1349,7 +1352,7 @@ function renderStation(){
   const nw = NOTICIAS[s.id] || [];
   $('newsSub').textContent = nw.length ? `${nw.length} titulares recientes` : '';
   if (EXTRA?.noticiasFecha) $('newsNote').textContent = `Titulares de medios y de las propias estaciones, recopilados el ${EXTRA.noticiasFecha}. Cada uno enlaza a la noticia original.`;
-  $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { return `<li><a href="${u}" target="_blank" rel="noopener"><time datetime="${f}">${DIA(f).replace(/^./, c => c.toUpperCase())}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
+  $('news').innerHTML = nw.length ? nw.map(([f, t, src, u]) => { return `<li><a href="${safeUrl(u)}" target="_blank" rel="noopener"><time datetime="${esc(f)}">${DIA(f).replace(/^./, c => c.toUpperCase())}</time><b>${esc(t)}</b><span>${esc(src)}</span></a></li>`; }).join('') : '<li class="rank-sub">No hay noticias recientes recopiladas para esta estación.</li>';
   const sw = new Date().getHours() < 12 ? 'hoy' : 'man', sr = S ? score(s.id, sw) : null;
   /* en vez de una nota, el dato que más importa: kilómetros abiertos según el parte oficial */
   /* km del parte de hoy; si el parte publicado es la previsión de otro día (p. ej. el fin de semana), se muestran sus km previstos diciendo de qué día son */
@@ -1626,7 +1629,7 @@ $('stBell').addEventListener('click', async () => {
   finally { b.disabled = false; }
 });
 /* cada visita da un toque al detector de paquetones; el servidor solo revisa de verdad una vez por hora */
-if (location.hostname.endsWith('pages.dev')) setTimeout(() => fetch('/api/avisos/revisar', {keepalive: true}).catch(() => {}), 4000);
+if (!/^(localhost$|127\.|\[)/.test(location.hostname)) setTimeout(() => fetch('/api/avisos/revisar', {keepalive: true}).catch(() => {}), 4000);
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

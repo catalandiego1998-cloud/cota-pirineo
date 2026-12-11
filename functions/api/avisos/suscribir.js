@@ -2,10 +2,20 @@
 // Solo se guarda la dirección anónima del móvil y las estaciones elegidas.
 import { kv, hash, enviar, json, IDS } from '../../../lib/avisos.js';
 import { ESTACIONES } from '../../../lib/paqueton.js';
+/* solo se aceptan direcciones de los servicios de notificaciones de los navegadores (Chrome, Firefox, Safari, Edge) */
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)$/i;
+const esPush = e => { try { const u = new URL(e); return u.protocol === 'https:' && PUSH_HOSTS.test(u.hostname); } catch (_) { return false; } };
 export async function onRequestPost({ request, env }){
-  let b; try { b = await request.json(); } catch (_) { return json({error: 'JSON no válido'}, 400); }
+  /* solo desde la propia web */
+  const origen = request.headers.get('origin');
+  if (origen && new URL(origen).host !== new URL(request.url).host) return json({error: 'Origen no permitido'}, 403);
+  const txt = await request.text();
+  if (txt.length > 4000) return json({error: 'Petición demasiado grande'}, 413);
+  let b; try { b = JSON.parse(txt); } catch (_) { return json({error: 'JSON no válido'}, 400); }
   const sub = b?.sub;
-  if (!sub?.endpoint || !/^https:\/\//.test(sub.endpoint) || !sub.keys?.p256dh || !sub.keys?.auth || sub.endpoint.length > 1000) return json({error: 'Suscripción no válida'}, 400);
+  if (!sub?.endpoint || typeof sub.endpoint !== 'string' || sub.endpoint.length > 1000 || !esPush(sub.endpoint)
+      || typeof sub.keys?.p256dh !== 'string' || typeof sub.keys?.auth !== 'string' || sub.keys.p256dh.length > 200 || sub.keys.auth.length > 100) return json({error: 'Suscripción no válida'}, 400);
+  if (!Array.isArray(b.estaciones || [])) return json({error: 'Estaciones no válidas'}, 400);
   const estaciones = [...new Set((b.estaciones || []).filter(id => IDS.includes(id)))];
   let K; try { K = kv(env); } catch (e) { return json({error: String(e.message)}, 503); }
   const key = 'sub:' + await hash(sub.endpoint);

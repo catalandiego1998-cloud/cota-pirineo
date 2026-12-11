@@ -67,7 +67,7 @@ export function parseSct(b){
   };
 }
 async function leerSct(){
-  const r = await fetch(FEED_SCT, {headers: {'User-Agent': 'CotaPirineo/1.0 (+https://cotapirineo.pages.dev)'}});
+  const r = await fetch(FEED_SCT, {headers: {'User-Agent': 'CotaPirineo/1.0 (+https://cotapirineo.pages.dev)'}, signal: AbortSignal.timeout(10000)});
   if (!r.ok) throw new Error('SCT HTTP ' + r.status);
   const t = await r.text();
   return t.split(/<[\w]+:situationRecord /).slice(1).map(x => parseSct(x.split(/<\/[\w]+:situationRecord>/)[0])).filter(Boolean);
@@ -127,7 +127,7 @@ export async function onRequestGet(ctx){
     accesos: {...ACCESOS, ...Object.fromEntries(Object.entries(ACCESOS_CAT).map(([id, a]) => [id, a.vias]))}, incidencias: [], error: null, errorCat: null};
   const cat = leerSct().catch(e => { out.errorCat = String(e.message || e); return []; });
   try {
-    const r = await fetch(FEED, {headers: {'User-Agent': 'CotaPirineo/1.0 (+https://cotapirineo.pages.dev)'}});
+    const r = await fetch(FEED, {headers: {'User-Agent': 'CotaPirineo/1.0 (+https://cotapirineo.pages.dev)'}, signal: AbortSignal.timeout(10000)});
     if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
     const reader = r.body.getReader(), dec = new TextDecoder();
     const END = '</sit:situation>', START = '<sit:situation ';

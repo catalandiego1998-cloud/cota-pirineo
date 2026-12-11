@@ -38,8 +38,14 @@ export async function onRequestGet({ request, env, waitUntil }){
   const u = new URL(request.url);
   try {
     if (u.searchParams.has('simular')){
+      /* la simulación pide 14 previsiones: se guarda 10 minutos para que no se pueda abusar de ella */
+      const ck = new Request(new URL('/api/avisos/revisar?simular=1', request.url).toString()), hit = await caches.default.match(ck);
+      if (hit) return hit;
       const det = await detectarTodas();
-      return json({simulacion: true, reglas: REGLAS, estaciones: det.map((d, i) => d.status === 'fulfilled' ? d.value : {id: ESTACIONES[i].id, error: String(d.reason?.message || d.reason)})});
+      const res = json({simulacion: true, reglas: REGLAS, estaciones: det.map((d, i) => d.status === 'fulfilled' ? d.value : {id: ESTACIONES[i].id, error: String(d.reason?.message || d.reason)})});
+      const pub = new Response(res.clone().body, {status: 200, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600', 'x-robots-tag': 'noindex'}});
+      waitUntil(caches.default.put(ck, pub));
+      return res;
     }
     const K = kv(env), ult = await K.get('revision', 'json');
     const toca = !u.searchParams.has('ver') && (!ult || Date.now() - Date.parse(ult.cuando) > CADA);
@@ -47,6 +53,8 @@ export async function onRequestGet({ request, env, waitUntil }){
       await K.put('revision', JSON.stringify({...(ult || {}), cuando: new Date().toISOString(), enCurso: true}));
       waitUntil(revisar(env).catch(e => K.put('revision', JSON.stringify({cuando: new Date().toISOString(), error: String(e.message || e)}))));
     }
+    /* las visitas a la web solo ponen en marcha la revisión; el recuento de apuntados (lee todo el almacén) solo con ?ver=1 */
+    if (!u.searchParams.has('ver')) return json({revisando: toca});
     const subs = await suscripciones(env);
     const porEstacion = Object.fromEntries(ESTACIONES.map(s => [s.id, subs.filter(x => x.estaciones?.includes(s.id)).length]));
     return json({revisando: toca, ultima: ult, apuntados: {total: subs.length, porEstacion}});

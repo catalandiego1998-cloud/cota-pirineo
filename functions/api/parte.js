@@ -150,7 +150,7 @@ export function parsePortDelComte(html){
 }
 
 async function get(url){
-  const r = await fetch(url, {headers: {'User-Agent': UA, 'Accept-Language': 'es-ES,es;q=0.9'}, cf: {cacheTtl: 300}});
+  const r = await fetch(url, {headers: {'User-Agent': UA, 'Accept-Language': 'es-ES,es;q=0.9'}, cf: {cacheTtl: 300}, signal: AbortSignal.timeout(10000)});
   if (!r.ok) throw new Error(url + ' → HTTP ' + r.status);
   return r.text();
 }

@@ -25,7 +25,7 @@ export async function onRequestGet({ request, waitUntil }){
   const hoy = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid'}).format(new Date());
   let out;
   try {
-    const r = await fetch(`https://bpa.icgc.cat/api/apiext/butlletiglobal?id=512&values=${hoy};2`, {headers: {'User-Agent': 'CotaPirineo/1.0 (+https://cotapirineo.pages.dev)'}, cf: {cacheTtl: 900}});
+    const r = await fetch(`https://bpa.icgc.cat/api/apiext/butlletiglobal?id=512&values=${hoy};2`, {headers: {'User-Agent': 'CotaPirineo/1.0 (+https://cotapirineo.pages.dev)'}, cf: {cacheTtl: 900}, signal: AbortSignal.timeout(10000)});
     if (!r.ok) throw new Error('ICGC HTTP ' + r.status);
     const zonas = parseIcgc(await r.json());
     if (!zonas) throw new Error('ICGC: boletín vacío');
