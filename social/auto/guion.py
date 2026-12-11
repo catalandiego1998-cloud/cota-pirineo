@@ -99,7 +99,10 @@ if tipo in ('finde', 'nieve', 'caida'):
         if tipo == 'finde':
             txt_dias = f'sábado {f(dias[0]).day} y domingo {f(dias[1]).day}'
             if hay:
-                G['portada'] = {'kicker': 'Este fin de semana en el Pirineo', 'titulo': 'Dónde esquiar este fin de semana', 'sub': f'La nieve prevista para el {txt_dias} en las 14 estaciones.',
+                # «Dónde esquiar» solo si la estación con más nieve no está cerrada (p. ej. cerrada a la espera de nevadas)
+                top_e = next((e for e in EST if CORTO.get(e['n'], e['n']) == top['n']), None)
+                titulo = 'Dónde nevará este fin de semana' if top_e and estado(top_e) == 'cerrada' else 'Dónde esquiar este fin de semana'
+                G['portada'] = {'kicker': 'Este fin de semana en el Pirineo', 'titulo': titulo, 'sub': f'La nieve prevista para el {txt_dias} en las 14 estaciones.',
                                 'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} entre sábado y domingo"}}
             else:
                 tardes = [icono(((next((y for y in e['dias'] if y['d'] == d), {}).get('tiempo') or {}).get('cielo') or [None, None])[1]) for e in EST for d in dias]
