@@ -1,10 +1,10 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-11T07:45:00+01:00",
+ "actualizado": "2026-12-11T09:17:00+01:00",
  "estadoFecha": "11 de diciembre",
  "estado": {
   "astun": false,
-  "candanchu": true,
+  "candanchu": false,
   "formigal": false,
   "panticosa": false,
   "cerler": true,
@@ -411,15 +411,16 @@
     "aviso": "Astún permanecerá cerrado de miércoles a viernes. El sábado 12 se abrirán de nuevo las instalaciones al público"
    },
    "candanchu": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 23,
-    "pistas": 24,
-    "remontes": 12,
-    "espMin": 15,
-    "espMax": 40,
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "remontes": 0,
+    "espMin": 0,
+    "espMax": 0,
     "nieve24": 0,
-    "emitido": "jueves, 10 diciembre 16:20"
+    "emitido": "viernes, 11 diciembre 08:49",
+    "aviso": "Debido a las condiciones meteorológicas adversas de hoy viernes 11 de diciembre, nos vemos obligados a mantener la estación cerrada por motivos de seguridad. Mañana sábado, la previsión es abrir con normalidad."
    },
    "baqueira": {
     "abierta": false,
