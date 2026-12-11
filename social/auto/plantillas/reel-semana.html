@@ -29,6 +29,18 @@
 .rk .n small{display:block;font-family:O;font-weight:500;font-size:28px;color:var(--on2)}
 .rk .v{font-family:R;font-weight:800;font-size:76px;text-align:right;white-space:nowrap}
 .rk .v small{font-size:36px}
+.est{position:absolute;left:60px;right:100px;display:grid;gap:12px}
+.eh,.ef{display:grid;grid-template-columns:330px 1fr 190px;align-items:center;gap:22px}
+.eh .mini{height:auto}
+.eh b{font-family:R;font-weight:700;font-size:28px;color:var(--on2);text-align:center}
+.ef{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:26px;padding:14px 26px;height:116px}
+.ef .n{font-family:R;font-weight:800;font-size:46px;text-align:left;line-height:1}
+.ef .n small{display:block;font-family:O;font-weight:500;font-size:24px;color:var(--on2);margin-top:4px}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:70px;align-items:end}
+.mini i{display:block;background:var(--snowL);border-radius:6px 6px 2px 2px}
+.mini i.z{background:rgba(255,255,255,.2)}
+.ef .v{font-family:R;font-weight:800;font-size:64px;text-align:right;white-space:nowrap;color:var(--hot)}
+.ef .v small{font-size:30px}
 .nota{position:absolute;left:70px;right:110px;top:1260px;text-align:center;font-size:26px;color:var(--on2)}
 .bell{width:200px;height:200px;margin:0 auto 30px;border-radius:50px;background:var(--hot);display:grid;place-items:center;animation:ring .5s ease-in-out var(--s) 4 both}
 @keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
@@ -53,7 +65,8 @@
   document.getElementById('snow').innerHTML = h;
   const mx = Math.max(10, ...G.dias.map(d => d.cm));
   const top = G.dias.reduce((a, b) => b.cm > a.cm ? b : a, G.dias[0]);
-  const hay = G.ranking && G.ranking.length && G.ranking[0].cm >= 10;
+  const hay = G.estaciones && G.estaciones.length > 0;
+  const emx = Math.max(10, ...(G.estaciones || []).flatMap(f => f.dias));
   const [g1, g2, g3] = G.gancho;
   const scenes = [
     `<div class="show" style="--s:0s;--d:2.4s;position:absolute;inset:0"><div class="c" style="top:440px">
@@ -66,9 +79,9 @@
        <div class="strip">${G.dias.map((d, i) => `<div class="col ${d === top && d.cm >= 3 ? 'top' : ''}"><span class="cm pop" style="--s:${3.6 + i * .3 + .5}s">${d.cm < 1 ? '–' : esc(d.cm) + '<small>cm</small>'}</span><div class="b ${d.cm < 1 ? 'cero' : ''}" style="--s:${3.6 + i * .3}s;height:${Math.max(4, 82 * d.cm / mx)}%"></div><span class="dn">${esc(d.dn)}</span></div>`).join('')}</div>
        <p class="nota" style="top:1240px">${esc(G.nota)} · máximo de las 14 estaciones</p></div>`,
     hay ? `<div class="show" style="--s:7.2s;--d:4.8s;position:absolute;inset:0">
-       <div class="c" style="top:300px"><div class="R pop" style="--s:7.2s;font-size:110px">Dónde caerá más</div><div class="R pop" style="--s:7.5s;font-size:56px;color:var(--snowL);margin-top:18px">${esc(G.sub)}</div></div>
-       <div class="rk">${G.ranking.map((f, i) => `<div class="f pop" style="--s:${7.8 + i * .6}s"><span class="pos">${i + 1}</span><span class="n">${esc(f.n)}<small>${esc(f.nota)}</small></span><span class="v">${esc(f.cm)}<small> cm</small></span></div>`).join('')}</div>
-       <p class="nota" style="top:${520 + G.ranking.length * 172 + 10}px">${esc(G.nota)}</p></div>`
+       <div class="c" style="top:200px"><div class="R pop" style="--s:7.2s;font-size:104px">Dónde llega la nieve</div><div class="R pop" style="--s:7.5s;font-size:50px;color:var(--snowL);margin-top:16px">cm en cota alta, día a día</div></div>
+       <div class="est" style="top:${G.estaciones.length > 5 ? 420 : 470}px"><div class="eh"><span></span><span class="mini">${G.dias.map(d => `<b>${esc(({'Mié': 'X'})[d.dn] || d.dn.slice(0, 1))}</b>`).join('')}</span><span></span></div>${G.estaciones.map((f, i) => `<div class="ef pop" style="--s:${7.8 + i * .35}s"><span class="n">${esc(f.n)}<small>${esc(f.zona)}</small></span><span class="mini">${f.dias.map(c => `<i style="height:${c < 1 ? 4 : Math.max(10, 100 * c / emx)}%" class="${c < 1 ? 'z' : ''}"></i>`).join('')}</span><span class="v">${esc(f.cm)}<small> cm</small></span></div>`).join('')}</div>
+       <p class="nota" style="top:${(G.estaciones.length > 5 ? 420 : 470) + 60 + G.estaciones.length * 128 + 10}px">${esc(G.nota)}</p></div>`
       : `<div class="show" style="--s:7.2s;--d:4.8s;position:absolute;inset:0"><div class="c" style="top:500px"><div class="R pop" style="--s:7.2s;font-size:130px">${top.cm >= 3 ? 'Poca nieve a la vista' : 'Semana tranquila'}</div><div class="R pop" style="--s:7.8s;font-size:70px;color:var(--snowL);margin-top:30px">${esc(G.sub)}</div><div class="R pop" style="--s:8.4s;font-size:60px;margin-top:40px">La nieve que hay se mantiene</div></div></div>`,
     `<div class="show" style="--s:12s;--d:3.61s;position:absolute;inset:0"><div class="c" style="top:330px">
        <svg class="pop" style="--s:12s;width:200px;height:200px;display:block;margin:0 auto" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>
