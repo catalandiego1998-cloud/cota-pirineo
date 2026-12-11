@@ -1108,13 +1108,15 @@ let when = new Date().getHours() < 12 ? 'hoy' : 'man';
 /* ---- datos en directo: parte oficial, carreteras (DGT) y datos que actualiza la tarea diaria (aludes, noticias) ---- */
 let PARTE = {}, EXTRA = null, VIAS = null;
 const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+const HOY_TXT = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'long'}).format(new Date());
 async function loadLive(){
   const [d, p, c, al] = await Promise.allSettled([getJSON('/datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras'), getJSON('/api/aludes')]);
   if (al.status === 'fulfilled' && al.value && al.value.zonas) ICGC = al.value;
   if (d.status === 'fulfilled' && d.value){
     EXTRA = d.value;
     if (EXTRA.estadoFecha) ESTADO_FECHA = EXTRA.estadoFecha;
-    if (EXTRA.estado) ESTADO = {...ESTADO, ...EXTRA.estado};
+    /* el estado de respaldo de la tarea diaria solo vale si es de hoy: si las tareas dejan de funcionar, no se usa un estado viejo */
+    if (EXTRA.estado && EXTRA.estadoFecha === HOY_TXT) ESTADO = {...ESTADO, ...EXTRA.estado};
     if (EXTRA.noticias) NOTICIAS = EXTRA.noticias;
   }
   if (p.status === 'fulfilled' && p.value && p.value.estaciones){
@@ -1131,7 +1133,8 @@ async function loadLive(){
     Object.entries(PARTE).forEach(([id, x]) => { if (x && typeof x.abierta === 'boolean') ESTADO[id] = x.abierta; });
   }
   /* corrección a mano cuando el parte conjunto no distingue (p. ej. Panticosa dentro de Formigal-Panticosa) */
-  if (EXTRA && EXTRA.forzar) Object.entries(EXTRA.forzar).forEach(([id, v]) => { if (typeof v === 'boolean') ESTADO[id] = v; });
+  /* las correcciones a mano también caducan: solo valen el mismo día en que la tarea revisó el estado */
+  if (EXTRA && EXTRA.forzar && EXTRA.estadoFecha === HOY_TXT) Object.entries(EXTRA.forzar).forEach(([id, v]) => { if (typeof v === 'boolean') ESTADO[id] = v; });
   if (c.status === 'fulfilled' && c.value && !c.value.error) VIAS = c.value;
 }
 const PARTE_URL = {astun:'https://tienda.astuncandanchu.com/partenieve/partenieve', candanchu:'https://tienda.astuncandanchu.com/partenieve/partenieve', formigal:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', panticosa:'https://www.aramon.com/formigal-panticosa/partes/parteNieve', cerler:'https://www.aramon.com/cerler/partes/parteNieve'};
@@ -1150,6 +1153,7 @@ const avisoCorto = t => {
   t = String(t).trim();
   if (/espera de (las |nuevas |próximas )*(nuevas |próximas )*nevadas/i.test(t)) return 'En espera de las próximas nevadas';
   if (/falta de nieve|escasez de nieve|nieve insuficiente/i.test(t)) return 'Por falta de nieve';
+  if (/manto (nivoso|de nieve)|perdido calidad|estado de la nieve/i.test(t)) return 'Por el mal estado de la nieve';
   if (/viento/i.test(t) && /cerrad|cierre/i.test(t)) return 'Por viento';
   if (/(condiciones|meteorolog|mal tiempo|temporal)/i.test(t) && /cerrad|cierre/i.test(t)) return 'Por mal tiempo';
   const f = t.split(/\.(\s|$)/)[0];

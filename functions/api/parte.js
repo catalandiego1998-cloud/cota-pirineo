@@ -53,6 +53,8 @@ export function parse100k(html){
   const candanchu = aFuturo(one('Can', 'LabEstadoDeLaEstacionCan'), fecha);
   const causa = byId('LabDatoCausaCierre');
   if (astun && causa) astun.aviso = causa;
+  const causaCan = byId('LabDatoCausaCierreCan');
+  if (candanchu && causaCan) candanchu.aviso = causaCan;
   return {astun, candanchu};
 }
 
@@ -153,6 +155,16 @@ async function get(url){
   return r.text();
 }
 
+/* ¿el aviso anuncia el cierre de TODA la estación? (no el de una pista o un remonte) */
+export function avisaCierre(t){
+  t = String(t || '');
+  if (!t || /^Comunicado/.test(t)) return false;
+  if (/en espera de (las )?(próximas|nuevas) nevadas/i.test(t)) return true;
+  if (/(estaci[oó]n|Ast[uú]n|Candanch[uú]|Formigal|Panticosa|Cerler)[^.]{0,60}(permanecer[áa]|estar[áa]|seguir[áa]|continuar[áa]|se mantendr[áa])\s+cerrad[ao]/i.test(t)) return true;
+  if (/(estaci[oó]n|Ast[uú]n|Candanch[uú]|Formigal|Panticosa|Cerler)[^.]{0,30}\s(cerrad[ao]|cierra)\s+(hoy|hasta|indefinidamente|temporalmente)/i.test(t)) return true;
+  return false;
+}
+
 export async function onRequestGet(ctx){
   const cache = caches.default, key = new Request(new URL('/api/parte', ctx.request.url).toString());
   const hit = await cache.match(key); if (hit) return hit;
@@ -170,6 +182,8 @@ export async function onRequestGet(ctx){
   (await Promise.allSettled(jobs)).forEach(j => { if (j.status === 'rejected') out.errores.push(String(j.reason && j.reason.message || j.reason)); });
   /* ATUDEM para Baqueira y Masella, y de respaldo para las de FGC si su servicio falla */
   for (const [id, r] of Object.entries(atu)) if (!out.estaciones[id]) out.estaciones[id] = r;
+  /* red de seguridad: si el aviso de la estación anuncia que está cerrada, no se da por abierta aunque el estado diga otra cosa */
+  for (const r of Object.values(out.estaciones)) if (r && r.abierta === true && avisaCierre(r.aviso)) { r.abierta = false; r.cierrePorAviso = true; }
   const res = new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${TTL}`, 'Access-Control-Allow-Origin': '*'}});
   if (Object.keys(out.estaciones).length) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
