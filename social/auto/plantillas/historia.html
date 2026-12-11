@@ -6,7 +6,7 @@
 #v{width:1080px;height:1920px;position:relative;overflow:hidden}
 .foto{position:absolute;inset:0;background-size:cover;background-position:center}
 .velo{position:absolute;inset:0;background:linear-gradient(rgba(11,27,54,.15) 0%,rgba(11,27,54,.55) 45%,rgba(11,27,54,.92) 100%)}
-.mt{position:absolute;left:0;bottom:0;width:1080px;height:300px}
+.mt{position:absolute;left:0;bottom:0;width:1080px;height:340px}
 .box{position:absolute;left:80px;right:110px;top:250px}
 .kick{font-family:R;font-weight:700;font-size:44px;color:var(--snowL);margin-bottom:28px}
 .hot .kick{color:var(--hot)}
@@ -30,7 +30,7 @@ h1{font-size:130px}
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const v = document.getElementById('v');
   if (G.color === 'hot') v.classList.add('hot');
-  v.innerHTML = (G.foto ? `<div class="foto" style="background-image:url('${esc(G.foto)}')"></div><div class="velo"></div>` : `<svg class="mt" viewBox="0 0 1080 520" preserveAspectRatio="xMidYMax slice"><path d="M0 520 L0 330 L170 250 L300 300 L560 70 L700 190 L790 150 L1080 330 L1080 520Z" fill="#eef5fb" opacity=".95"/><path d="M0 520 L0 420 L160 370 L300 410 L470 340 L640 410 L820 360 L1080 440 L1080 520Z" fill="#8fb4d8"/></svg>`)
+  v.innerHTML = (G.foto ? `<div class="foto" style="background-image:url('${esc(G.foto)}')"></div><div class="velo"></div>` : `<svg class="mt" viewBox="0 0 1080 520" preserveAspectRatio="none"><path d="M0 520 L0 330 L170 250 L300 300 L560 70 L700 190 L790 150 L1080 330 L1080 520Z" fill="#eef5fb" opacity=".95"/><path d="M0 520 L0 420 L160 370 L300 410 L470 340 L640 410 L820 360 L1080 440 L1080 520Z" fill="#8fb4d8"/></svg>`)
     + `<div class="box">${G.kicker ? `<div class="kick">${esc(G.kicker)}</div>` : ''}<h1 class="R" style="font-size:${G.titulo.length > 40 ? 100 : G.titulo.length > 24 ? 116 : 130}px">${esc(G.titulo)}</h1>${G.texto ? `<p class="txt">${esc(G.texto)}</p>` : ''}${G.dato ? `<div class="dato"><span class="v">${esc(G.dato.valor)}</span><span class="u">${esc(G.dato.unidad || '')}</span>${G.dato.texto ? `<span class="t">${esc(G.dato.texto)}</span>` : ''}</div>` : ''}`
     + `<div class="pie"><div class="btn">${esc(G.boton || 'Enlace en el perfil')}</div><div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>Cota Pirineo</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}</div></div>`;
   window.LISTO = 1;
