@@ -687,7 +687,8 @@ footer a:hover { text-decoration-thickness: 2px; }
 {
 /* Estado de apertura: comprobar en los partes oficiales y actualizar aquí (o automatizar al publicar) */
 let ESTADO_FECHA = '9 de diciembre';
-let ESTADO = {astun: false, candanchu: true, formigal: false, panticosa: false, cerler: true};
+/* sin valores fijos: hasta que llegan datos.json y el parte oficial no se da ninguna estación por abierta ni se recomienda nada */
+let ESTADO = {};
 let NOTICIAS = {
   astun: [
     ['2026-12-03', 'Astún para sus remontes unos días para preparar las pistas de cara al fin de semana', 'Nevasport', 'https://nevasport.com/noticias'],
@@ -1255,7 +1256,7 @@ function renderNav(){
   $('nav').innerHTML = zst().map(s => `<a href="/${s.id}" ${view===s.id?'aria-current="page"':''}>${s.corto || s.n}</a>`).join('');
 }
 
-const badge = id => ESTADO[id] ? '<span class="state-b on">Abierta</span>' : '<span class="state-b off">Cerrada</span>';
+const badge = id => !LIVE_OK ? '' : ESTADO[id] ? '<span class="state-b on">Abierta</span>' : '<span class="state-b off">Cerrada</span>';
 function rankRows(list){
   return list.map((x, i) => { const rr = reasons(x), line = [rr.pos[0], rr.neg[0]].filter(Boolean); return `<li><a href="/${x.id}"><span class="n">${i + 1}</span><span class="nm">${st(x.id).n} ${badge(x.id)}</span><span class="why">${esc(line.length ? (line.join(', ').replace(/^./, c => c.toUpperCase()) + '.') : 'Sin nada destacable.')}</span><span class="sc"><b>${f1(x.total)}</b><span class="meter"><i style="width:${x.total * 10}%"></i></span></span></a></li>`; }).join('');
 }
@@ -1272,10 +1273,10 @@ function renderHome(){
   const Z = zst();
   $('promoSt').innerHTML = Z.map(s => `<a href="/${s.id}?campana">${esc(s.n)}</a>`).join('');
   const sc = Object.fromEntries(Z.map(s => [s.id, score(s.id, when)]));
-  const open = Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
+  const open = !LIVE_OK ? [] : Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
   const loaded = Z.some(s => DATA[s.id]);
   /* recomendación en una frase, con datos concretos en vez de una nota */
-  const abiertas = Z.filter(s => ESTADO[s.id]);
+  const abiertas = !LIVE_OK ? [] : Z.filter(s => ESTADO[s.id]);
   if (!open.length){
     const espera = abiertas.some(s => !DATA[s.id] && !FAIL[s.id]);
     if (abiertas.length && !espera){
@@ -1284,7 +1285,7 @@ function renderHome(){
       setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), abiertas[0]);
       $('pickGo').hidden = false; $('pickGo').href = '/' + abiertas[0].id; $('pickGo').textContent = `Ver ${abiertas[0].n}`;
     } else {
-      $('rec').innerHTML = abiertas.length || !loaded ? (Z.every(s => FAIL[s.id]) ? '<b>Sin datos</b>No se ha podido cargar la previsión.' : 'Calculando…') : '<b>Ninguna abierta</b>Según los partes oficiales, ahora mismo no hay ninguna estación abierta en el ' + ZONAS[zona] + '.';
+      $('rec').innerHTML = abiertas.length || !loaded || !LIVE_OK ? (Z.every(s => FAIL[s.id]) ? '<b>Sin datos</b>No se ha podido cargar la previsión.' : 'Calculando…') : '<b>Ninguna abierta</b>Según los partes oficiales, ahora mismo no hay ninguna estación abierta en el ' + ZONAS[zona] + '.';
       $('pickGo').hidden = true;
       if (!abiertas.length) setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), Z[0]);
     }
@@ -1339,7 +1340,7 @@ function renderStation(){
   renderCams(s);
   $('stState').className = 'state-b big ' + (ESTADO[s.id] ? 'on' : 'off');
   /* solo Abierta/Cerrada; debajo, únicamente si abre o cierra en una fecha concreta (la fecha del parte ya sale en su apartado) */
-  $('stState').innerHTML = (ESTADO[s.id] ? 'Abierta' : 'Cerrada') + (futuroTxt(s.id) ? `<small>${esc(futuroTxt(s.id))}</small>` : '');
+  $('stState').innerHTML = !LIVE_OK ? 'Comprobando…' : (ESTADO[s.id] ? 'Abierta' : 'Cerrada') + (futuroTxt(s.id) ? `<small>${esc(futuroTxt(s.id))}</small>` : '');
   renderParte(s);
   const nw = NOTICIAS[s.id] || [];
   $('newsSub').textContent = nw.length ? `${nw.length} titulares recientes` : '';
