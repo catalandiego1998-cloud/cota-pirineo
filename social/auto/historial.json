@@ -1,35 +1,42 @@
 {
-    "publicaciones": [
-        {
-            "fecha": "2026-12-11",
-            "tipo": "presentacion",
-            "formato": "carrusel",
-            "url": "https://www.instagram.com/p/DgzVSOuJYNz/"
-        },
-        {
-            "fecha": "2026-12-11",
-            "tipo": "presentacion",
-            "formato": "reel",
-            "url": "https://www.instagram.com/reel/DgzeXEriEg8/"
-        },
-        {
-            "fecha": "2026-12-11",
-            "tipo": "aviso-parte",
-            "formato": "historia",
-            "estacion": "astun,candanchu",
-            "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8463569825468075857"
-        }
-    ],
-    "aperturasTemporada": [
-        "cerler",
-        "masella",
-        "boitaull",
-        "candanchu",
-        "astun",
-        "lamolina"
-    ],
-    "avisosVistos": {
-        "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
-        "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación."
+  "publicaciones": [
+    {
+      "fecha": "2026-12-11",
+      "tipo": "presentacion",
+      "formato": "carrusel",
+      "url": "https://www.instagram.com/p/DgzVSOuJYNz/"
+    },
+    {
+      "fecha": "2026-12-11",
+      "tipo": "presentacion",
+      "formato": "reel",
+      "url": "https://www.instagram.com/reel/DgzeXEriEg8/"
+    },
+    {
+      "fecha": "2026-12-11",
+      "tipo": "aviso-parte",
+      "formato": "historia",
+      "estacion": "astun,candanchu",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8463569825468075857"
     }
+  ],
+  "aperturasTemporada": [
+    "cerler",
+    "masella",
+    "boitaull",
+    "candanchu",
+    "astun",
+    "lamolina"
+  ],
+  "avisosVistos": {
+    "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
+    "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación. La nieve acumulada estas semanas ha perdido calidad y espesor de forma importante en buena parte del dominio esquiable.",
+    "formigal": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
+    "panticosa": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
+    "portdelcomte": "No obrirem pel pont de la Puríssima. Iniciarem temporada tan aviat com les condicions de neu ho permetin.",
+    "vallter": "Los días 9, 10 y 11 de diciembre la estación de esquí permanecerá cerrada al público. Seguimos trabajando para abrir tan pronto como las condiciones lo permitan.",
+    "espot": "Le informamos que, con el objetivo de consolidar la nieve producida y continuar los trabajos de preparación de pistas, las estaciones de Espot y Port Ainé permanecerán cerradas a la actividad comercial los días 9, 10 y 11 de diciembre. La previsión de trabajo actual contempla el objetivo de iniciar la actividad de esquí y disponer de dominio esquiable en ambas estaciones a partir del 12 de diciembre, siempre sujeto a la evolución de las condiciones meteorológicas y de producción de nieve. Para facilitar la planificación de la operativa, el jueves por la tarde emitiremos un nuevo comunicado con la previsión definitiva de apertura y las condiciones operativas previstas para el fin de semana.",
+    "portaine": "Le informamos que, con el objetivo de consolidar la nieve producida y continuar los trabajos de preparación de pistas, las estaciones de Espot y Port Ainé permanecerán cerradas a la actividad comercial los días 9, 10 y 11 de diciembre. La previsión de trabajo actual contempla el objetivo de iniciar la actividad de esquí y disponer de dominio esquiable en ambas estaciones a partir del 12 de diciembre, siempre sujeto a la evolución de las condiciones meteorológicas y de producción de nieve. Para facilitar la planificación de la operativa, el jueves por la tarde emitiremos un nuevo comunicado con la previsión definitiva de apertura y las condiciones operativas previstas para el fin de semana.",
+    "boitaull": "Zona Lúdica y Trineos abierta de 10:00h a 14:30h."
+  }
 }
