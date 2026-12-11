@@ -21,11 +21,13 @@ PROG = [  # progresiones (acordes como notas MIDI de la tríada, raíz del bajo)
     ([[53, 57, 60], [48, 52, 55], [50, 53, 57], [46, 50, 53]], [41, 48, 50, 46])]   # F C Dm Bb
 ARPS = [[0, 1, 2, 1], [0, 2, 1, 2], [2, 1, 0, 1], [0, 1, 2, 0], [0, 0, 2, 1]]
 chords, roots = PROG[V.integers(len(PROG))]
-TR = int(V.integers(-2, 3)); chords = [[m + TR for m in c] for c in chords]; roots = [r + TR for r in roots]
-ARP = ARPS[V.integers(len(ARPS))]
-BAJO_OCT = bool(V.integers(2))        # bajo saltando de octava o fijo
-HAT_ABIERTO = bool(V.integers(2))     # charles abierto en contratiempo o todo cerrado
-PLUCK_DEC = float(V.uniform(6, 12))
+FIJA = len(sys.argv) <= 5      # sin semilla: siempre la misma canción (la del primer reel)
+TR = 0 if FIJA else int(V.integers(-2, 3)); chords = [[m + TR for m in c] for c in chords]; roots = [r + TR for r in roots]
+ARP = ARPS[0] if FIJA else ARPS[V.integers(len(ARPS))]
+BAJO_OCT = True if FIJA else bool(V.integers(2))        # bajo saltando de octava o fijo
+HAT_ABIERTO = True if FIJA else bool(V.integers(2))     # charles abierto en contratiempo o todo cerrado
+PLUCK_DEC = 9.0 if FIJA else float(V.uniform(6, 12))
+if FIJA: chords, roots = PROG[0]
 
 def t_(d): return np.arange(int(SR * d)) / SR
 def add(buf, x, at, g=1.0):
