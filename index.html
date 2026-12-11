@@ -1144,6 +1144,16 @@ const aludesDe = z => z === 'ara' ? EXTRA?.aludes : null;
 /* Pirineo catalán: boletín del ICGC, una zona por estación */
 let ICGC = null;
 const ICGC_ZONA = {baqueira:'1', boitaull:'2', espot:'3', portaine:'3', masella:'5', lamolina:'5', portdelcomte:'6', vallter:'7', nuria:'7'};
+/* resumen corto del aviso de la estación para la tarjeta (sin cortar palabras a medias) */
+const avisoCorto = t => {
+  t = String(t).trim();
+  if (/espera de (las |nuevas |próximas )*(nuevas |próximas )*nevadas/i.test(t)) return 'En espera de las próximas nevadas';
+  if (/falta de nieve|escasez de nieve|nieve insuficiente/i.test(t)) return 'Por falta de nieve';
+  if (/viento/i.test(t) && /cerrad|cierre/i.test(t)) return 'Por viento';
+  if (/(condiciones|meteorolog|mal tiempo|temporal)/i.test(t) && /cerrad|cierre/i.test(t)) return 'Por mal tiempo';
+  const f = t.split(/\.(\s|$)/)[0];
+  return f.length <= 70 ? f : f.slice(0, 70).replace(/\s+\S*$/, '') + '…';
+};
 const fdia = f => { const d = pd(String(f).slice(0, 10)); return `${d.getDate()} ${MON[d.getMonth()]}`; };
 const primeras = (t, n = 2) => (String(t).match(/[^.]+\.?/g) || []).slice(0, n).join('').trim();
 function renderParte(s){
@@ -1302,7 +1312,7 @@ function renderHome(){
     const ft = futuroTxt(s.id), fut = x?.futuro && !x.deHoy ? x.futuro : null;
     const cerr = (sub) => cell('Pistas', 'Cerrada', sub, 'cerr' + (sub ? '' : ' vacia'));
     const pist = !x ? cell('Pistas', '–', 'sin parte')
-      : !on ? cerr(ft ? esc(ft) + (fut?.km ? ` (${fmt(fut.km)} km previstos)` : '') : x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso.split('.')[0]).slice(0, 60) : '')
+      : !on ? cerr(ft ? esc(ft) + (fut?.km ? ` (${fmt(fut.km)} km previstos)` : '') : x.aviso && !/^Comunicado/.test(x.aviso) ? esc(avisoCorto(x.aviso)) : '')
       : fut ? (fut.abierta && fut.km ? cell('Pistas', `${fmt(fut.km)} km`, `previstos ${esc(REL(fut.fecha))}`) : cell('Pistas', 'Abierta', esc(ft)))
       : cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '');
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
