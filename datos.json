@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-10T18:42:00+01:00",
- "estadoFecha": "10 de diciembre",
+ "actualizado": "2026-12-11T07:45:00+01:00",
+ "estadoFecha": "11 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": true,
@@ -26,7 +26,7 @@
   "resumen": "Nuevas placas de viento por la nevada y el viento fuerte, sobre todo en laderas muy inclinadas al sur y este y en umbrías resguardadas; aludes medianos y fáciles de soltar. Sin cambios el sábado.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "10 de diciembre de 2026",
+ "noticiasFecha": "11 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -152,10 +152,10 @@
     "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
    ],
    [
-    "2026-11-27",
-    "Cerler confirma su apertura el 5 de diciembre y completa el calendario del Pirineo aragonés",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fcerler-apertura-5-diciembre-temporada-esqui-2026-2027"
+    "2026-11-29",
+    "Aramón prepara el inicio de la temporada de esquí en Aragón con nuevas pistas y una inversión de 29,8 millones",
+    "Zaragozalá",
+    "https://zaragozala.com/aragon/aramon-temporada-esqui-2026-2027/"
    ]
   ],
   "baqueira": [
@@ -286,12 +286,118 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://ipcamlive.com/player/snapshot.php?alias=679383b68931d": "2026-12-10T18:35:00+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-11",
   "estaciones": {
+   "nuria": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 0,
+    "remontes": 1,
+    "remontesTot": 1,
+    "espMin": null,
+    "espMax": null,
+    "emitido": "11/12 a las 08:30"
+   },
+   "lamolina": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 67,
+    "remontes": 0,
+    "remontesTot": 16,
+    "espMin": null,
+    "espMax": null,
+    "emitido": "11/12 a las 08:00"
+   },
+   "vallter": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 14,
+    "remontes": 0,
+    "remontesTot": 0,
+    "espMin": null,
+    "espMax": null,
+    "emitido": "11/12 a las 08:00"
+   },
+   "portaine": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 25,
+    "remontes": 0,
+    "remontesTot": 7,
+    "espMin": 2,
+    "espMax": 20,
+    "emitido": "11/12 a las 08:35"
+   },
+   "boitaull": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 9,
+    "pistas": 7,
+    "pistasTot": 43,
+    "remontes": 5,
+    "remontesTot": 10,
+    "espMin": 20,
+    "espMax": 25,
+    "emitido": "11/12 a las 08:00"
+   },
+   "espot": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 22,
+    "remontes": 0,
+    "remontesTot": 5,
+    "espMin": null,
+    "espMax": 7,
+    "emitido": "11/12 a las 08:35"
+   },
+   "formigal": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": null,
+    "remontes": 0,
+    "remontesTot": null,
+    "espMin": 0,
+    "espMax": 0,
+    "emitido": "a las 12:54 h del 3 de diciembre de 2026",
+    "aviso": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/"
+   },
+   "panticosa": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": null,
+    "remontes": 0,
+    "remontesTot": null,
+    "espMin": 0,
+    "espMax": 0,
+    "emitido": "a las 12:54 h del 3 de diciembre de 2026",
+    "aviso": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/"
+   },
+   "portdelcomte": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "espMin": null,
+    "espMax": null,
+    "emitido": "06/12/26 (11:00 AM)"
+   },
    "astun": {
     "abierta": false,
     "estado": "Cerrada",
@@ -301,7 +407,7 @@
     "espMin": 20,
     "espMax": 20,
     "nieve24": 0,
-    "emitido": "miércoles, 9 diciembre 16:19",
+    "emitido": "jueves, 10 diciembre 16:20",
     "aviso": "Astún permanecerá cerrado de miércoles a viernes. El sábado 12 se abrirán de nuevo las instalaciones al público"
    },
    "candanchu": {
@@ -313,7 +419,33 @@
     "espMin": 15,
     "espMax": 40,
     "nieve24": 0,
-    "emitido": "miércoles, 9 diciembre 16:19"
+    "emitido": "jueves, 10 diciembre 16:20"
+   },
+   "baqueira": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 122,
+    "remontes": 0,
+    "remontesTot": 36,
+    "espMin": null,
+    "espMax": null,
+    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "aviso": null
+   },
+   "masella": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 1,
+    "pistas": 1,
+    "pistasTot": 65,
+    "remontes": 1,
+    "remontesTot": 17,
+    "espMin": 20,
+    "espMax": 40,
+    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "aviso": null
    }
   }
  }
