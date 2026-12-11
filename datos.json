@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-11T09:17:00+01:00",
+ "actualizado": "2026-12-11T11:33:21+01:00",
  "estadoFecha": "11 de diciembre",
  "estado": {
   "astun": false,
@@ -297,7 +297,7 @@
     "km": 0,
     "pistas": 0,
     "pistasTot": 0,
-    "remontes": 1,
+    "remontes": 0,
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
@@ -342,10 +342,10 @@
    "boitaull": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 9,
-    "pistas": 7,
+    "km": 6,
+    "pistas": 6,
     "pistasTot": 43,
-    "remontes": 5,
+    "remontes": 4,
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
@@ -407,7 +407,7 @@
     "espMin": 20,
     "espMax": 20,
     "nieve24": 0,
-    "emitido": "jueves, 10 diciembre 16:20",
+    "emitido": "viernes, 11 diciembre 08:49",
     "aviso": "Astún permanecerá cerrado de miércoles a viernes. El sábado 12 se abrirán de nuevo las instalaciones al público"
    },
    "candanchu": {
@@ -419,8 +419,7 @@
     "espMin": 0,
     "espMax": 0,
     "nieve24": 0,
-    "emitido": "viernes, 11 diciembre 08:49",
-    "aviso": "Debido a las condiciones meteorológicas adversas de hoy viernes 11 de diciembre, nos vemos obligados a mantener la estación cerrada por motivos de seguridad. Mañana sábado, la previsión es abrir con normalidad."
+    "emitido": "viernes, 11 diciembre 08:49"
    },
    "baqueira": {
     "abierta": false,
@@ -432,7 +431,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:02 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -445,7 +444,20 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:02 (ATUDEM)",
+    "aviso": null
+   },
+   "cerler": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 14,
+    "pistas": 9,
+    "pistasTot": 75,
+    "remontes": 8,
+    "remontesTot": 19,
+    "espMin": 25,
+    "espMax": 30,
+    "emitido": "a las 8:11 h del 11 de diciembre de 2026",
     "aviso": null
    }
   }
