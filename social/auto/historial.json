@@ -11,6 +11,13 @@
             "tipo": "presentacion",
             "formato": "reel",
             "url": "https://www.instagram.com/reel/DgzeXEriEg8/"
+        },
+        {
+            "fecha": "2026-12-11",
+            "tipo": "aviso-parte",
+            "formato": "historia",
+            "estacion": "astun,candanchu",
+            "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8463569825468075857"
         }
     ],
     "aperturasTemporada": [
@@ -20,5 +27,9 @@
         "candanchu",
         "astun",
         "lamolina"
-    ]
+    ],
+    "avisosVistos": {
+        "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
+        "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación."
+    }
 }
