@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-11T11:33:21+01:00",
+ "actualizado": "2026-12-11T18:36:24+01:00",
  "estadoFecha": "11 de diciembre",
  "estado": {
   "astun": false,
@@ -22,8 +22,8 @@
  "aludes": {
   "nivel": 2,
   "nombre": "Limitado",
-  "emitido": "el 10 de diciembre a las 17:00, válido para el 11 de diciembre",
-  "resumen": "Nuevas placas de viento por la nevada y el viento fuerte, sobre todo en laderas muy inclinadas al sur y este y en umbrías resguardadas; aludes medianos y fáciles de soltar. Sin cambios el sábado.",
+  "emitido": "el 11 de diciembre a las 17:00, válido para el 12 de diciembre",
+  "resumen": "Placas de viento recientes por encima de 2000 m, sobre todo en laderas muy inclinadas al sur y este y umbrías resguardadas; aludes medianos y fáciles de soltar. Sin cambios el domingo.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "11 de diciembre de 2026",
@@ -286,7 +286,9 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
+  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-11T18:36:24+01:00",
+  "https://ipcamlive.com/player/snapshot.php?alias=67a0c2da05960": "2026-12-11T18:36:24+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-11",
