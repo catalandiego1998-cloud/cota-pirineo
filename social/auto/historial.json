@@ -18,6 +18,20 @@
       "formato": "historia",
       "estacion": "astun,candanchu",
       "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8463569825468075857"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "apertura",
+      "formato": "historia",
+      "estacion": "portaine,espot",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5995805732202790853"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "caida",
+      "formato": "carrusel",
+      "estacion": "candanchu",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-2215369639098235058"
     }
   ],
   "aperturasTemporada": [
@@ -26,7 +40,9 @@
     "boitaull",
     "candanchu",
     "astun",
-    "lamolina"
+    "lamolina",
+    "portaine",
+    "espot"
   ],
   "avisosVistos": {
     "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
