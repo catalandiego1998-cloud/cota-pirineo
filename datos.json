@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-12T11:40:00+01:00",
+ "actualizado": "2026-12-12T18:45:00+01:00",
  "estadoFecha": "12 de diciembre",
  "estado": {
   "astun": false,
@@ -22,8 +22,8 @@
  "aludes": {
   "nivel": 2,
   "nombre": "Limitado",
-  "emitido": "el 11 de diciembre a las 17:00, válido para el 12 de diciembre",
-  "resumen": "Placas de viento recientes por encima de 2000 m, sobre todo en laderas muy inclinadas al sur y este y umbrías resguardadas; aludes medianos y fáciles de soltar. Sin cambios el domingo.",
+  "emitido": "el 12 de diciembre a las 17:00, válido para el 13 de diciembre",
+  "resumen": "Placas de viento por encima de 2200 m, sobre todo en umbrías muy inclinadas orientadas al norte; aludes medianos, a veces fáciles de soltar. Tendencia a la baja el lunes.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "12 de diciembre de 2026",
@@ -329,10 +329,7 @@
  },
  "_webcamsFallando": {
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://www.masella.com/webcam/view/17": "2026-12-12T11:36:30+01:00",
-  "https://www.masella.com/webcam/view/16": "2026-12-12T11:36:30+01:00",
-  "https://www.masella.com/webcam/view/22": "2026-12-12T11:36:30+01:00",
-  "https://www.masella.com/webcam/view/7": "2026-12-12T11:36:30+01:00"
+  "https://www.masella.com/webcam/view/22": "2026-12-12T11:36:30+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-12",
