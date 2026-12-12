@@ -1,12 +1,196 @@
-{"tipo":"explica",
- "textos":[
-  {"t":"¿Por qué abajo llueve y arriba nieva?"},
-  {"k":"Esa frontera es la","t":"cota de nieve","sb":"La altura a la que la lluvia *se convierte en nieve*"},
-  {"t":"Cuanto más subes, más frío hace","sb":"Arriba, los copos llegan enteros al suelo"},
-  {"t":"Los copos tardan en derretirse","sb":"Empiezan a fundirse al pasar de 0 °C, por eso la nieve llega *unos 200–300 m más abajo*"},
-  {"k":"¿Nieve con +2 °C?","t":"¡Sí!","sb":"Si el aire es seco, los copos se evaporan un poco al caer y *enfrían el aire* a su alrededor"},
-  {"k":"Curiosidad","t":"Si nieva fuerte, la nieve baja más","sb":"Cuanto más copiosa es la nevada, *más tarda en convertirse en lluvia*"},
-  {"t":"En Cota Pirineo ves la nieve en tres alturas"}],
- "etiquetas":{"cota":"Cota de nieve","nieve":"Nieve","lluvia":"Lluvia","frio":"↑ más frío","cero":"0 °C","distancia":"200–300 m","mas2":"+2 °C","seco":"aire seco","baja":"↓ la cota baja"},
- "niveles":["Alta","Media","Base"],
- "fuentes":"Fuentes: AEMET (cota de nieve y transición nieve-lluvia) · snowy.es (temperatura de bulbo húmedo)"}
+{
+ "tipo": "explica",
+ "textos": [
+  {
+   "t": "¿Por qué abajo llueve y arriba nieva?"
+  },
+  {
+   "k": "Esa frontera es la",
+   "t": "cota de nieve",
+   "sb": "La altura a la que la lluvia *se convierte en nieve*"
+  },
+  {
+   "t": "Cuanto más subes, más frío hace",
+   "sb": "Arriba, los copos llegan enteros al suelo"
+  },
+  {
+   "t": "Los copos tardan en derretirse",
+   "sb": "Empiezan a fundirse al pasar de 0 °C, por eso la nieve llega *unos 200–300 m más abajo*"
+  },
+  {
+   "k": "¿Nieve con +2 °C?",
+   "t": "¡Sí!",
+   "sb": "Si el aire es seco, los copos se evaporan un poco al caer y *enfrían el aire* a su alrededor"
+  },
+  {
+   "k": "Curiosidad",
+   "t": "Si nieva fuerte, la nieve baja más",
+   "sb": "Cuanto más copiosa es la nevada, *más tarda en convertirse en lluvia*"
+  },
+  {
+   "t": "En Cota Pirineo ves la nieve en tres alturas"
+  }
+ ],
+ "etiquetas": {
+  "cota": "Cota de nieve",
+  "nieve": "Nieve",
+  "lluvia": "Lluvia",
+  "frio": "↑ más frío",
+  "cero": "0 °C",
+  "distancia": "200–300 m",
+  "mas2": "+2 °C",
+  "seco": "aire seco",
+  "baja": "↓ la cota baja"
+ },
+ "niveles": [
+  "Alta",
+  "Media",
+  "Base"
+ ],
+ "fuentes": "Fuentes: AEMET (cota de nieve y transición nieve-lluvia) · snowy.es (temperatura de bulbo húmedo)",
+ "base": [
+  0,
+  4,
+  10,
+  16,
+  23,
+  30,
+  35,
+  40
+ ],
+ "efectos": [
+  [
+   0.25,
+   "pop"
+  ],
+  [
+   4,
+   "whoosh"
+  ],
+  [
+   4.25,
+   "pop"
+  ],
+  [
+   4.7,
+   "teclas"
+  ],
+  [
+   6,
+   "pop"
+  ],
+  [
+   6.5,
+   "pop"
+  ],
+  [
+   10,
+   "whoosh"
+  ],
+  [
+   10.25,
+   "pop"
+  ],
+  [
+   10.7,
+   "teclas"
+  ],
+  [
+   12.5,
+   "pop"
+  ],
+  [
+   16,
+   "whoosh"
+  ],
+  [
+   16.25,
+   "pop"
+  ],
+  [
+   16.7,
+   "teclas"
+  ],
+  [
+   19.2,
+   "gota"
+  ],
+  [
+   19.5,
+   "pop"
+  ],
+  [
+   23,
+   "whoosh"
+  ],
+  [
+   23.25,
+   "campana"
+  ],
+  [
+   23.6,
+   "pop"
+  ],
+  [
+   23.7,
+   "teclas"
+  ],
+  [
+   25.5,
+   "pop"
+  ],
+  [
+   30,
+   "whoosh"
+  ],
+  [
+   30.05,
+   "campana"
+  ],
+  [
+   30.25,
+   "pop"
+  ],
+  [
+   30.7,
+   "teclas"
+  ],
+  [
+   32,
+   "pop"
+  ],
+  [
+   35,
+   "whoosh"
+  ],
+  [
+   35.3,
+   "pop"
+  ],
+  [
+   36,
+   "pop"
+  ],
+  [
+   36.35,
+   "pop"
+  ],
+  [
+   36.7,
+   "pop"
+  ],
+  [
+   37.4,
+   "campana"
+  ]
+ ],
+ "voz": [
+  "¿Por qué en la misma montaña abajo llueve y arriba nieva?",
+  "Esa frontera se llama cota de nieve: la altura a la que la lluvia se convierte en nieve.",
+  "Cuanto más subes, más frío hace. Y arriba, los copos llegan enteros al suelo.",
+  "Al pasar de los cero grados, los copos empiezan a derretirse, pero tardan. Por eso la nieve llega unos doscientos o trescientos metros más abajo.",
+  "¿Y nieve con dos grados positivos? ¡Pues sí! Si el aire es seco, los copos se evaporan un poco al caer y enfrían el aire a su alrededor.",
+  "Y una curiosidad: cuanto más fuerte nieva, más tarda en convertirse en lluvia. Así que la nieve baja más.",
+  "En Cota Pirineo ves la nieve en tres alturas: alta, media y base. Tienes el enlace en el perfil."
+ ]
+}

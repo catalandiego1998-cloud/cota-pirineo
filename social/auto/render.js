@@ -27,9 +27,11 @@ const [,, plantilla, guionF, out, modo, momentos] = process.argv;   // --fotos 1
     const fr = path.join(out, 'fr'); fs.mkdirSync(fr, {recursive: true});
     const el = await p.$('#v'); const n = Math.round(info.dur * 30);
     for (let i = 0; i < n; i++) { await p.evaluate(t => window.seek(t), i / 30); await el.screenshot({path: path.join(fr, `f${String(i).padStart(4, '0')}.png`)}); }
-    const wav = path.join(out, 'musica.wav');
-    // siempre la misma canción; con "musica": <número> en el guion se puede pedir una variante
-    execFileSync('python3', [path.join(__dirname, 'musica.py'), wav, String(info.dur), String(info.bpm), info.golpes.join(','), ...(guion.musica != null ? [String(guion.musica)] : [])]);
+    let wav = path.join(out, 'musica.wav');
+    // con "audio": <ruta a un .wav> en el guion (voz en off y efectos ya montados) se usa ese sonido en vez de la música
+    if (guion.audio) wav = path.resolve(path.dirname(guionF), guion.audio);
+    // si no, siempre la misma canción; con "musica": <número> en el guion se puede pedir una variante
+    else execFileSync('python3', [path.join(__dirname, 'musica.py'), wav, String(info.dur), String(info.bpm), info.golpes.join(','), ...(guion.musica != null ? [String(guion.musica)] : [])]);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(fr, 'f%04d.png'), '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', path.join(out, 'reel.mp4')]);
     fs.rmSync(fr, {recursive: true}); console.log('video', info.dur, 's');
   }

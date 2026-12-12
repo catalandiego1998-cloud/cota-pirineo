@@ -123,7 +123,7 @@
        <div class="tag pop" style="--s:25.5s;left:600px;top:1200px">${esc(G.etiquetas.seco)}</div>
        ${[[420, 1000], [560, 1110], [760, 1040], [880, 1150], [480, 1240]].map(([x, y], i) => `<span class="fk" style="position:absolute;left:${x}px;top:${y}px;font-size:60px;animation:bob 1s ${-i * .3}s ease-in-out infinite alternate">❄</span>${[0, 1, 2].map(j => `<i class="puff" style="left:${x + 20}px;top:${y + 10}px;--px:${(j - 1) * 26}px;animation-delay:${-(i * .4 + j * .45)}s"></i>`).join('')}`).join('')}`),
     // 6 · curiosidad: si nieva fuerte, baja la cota
-    sc(30, 5, txt(30, T[5]) + `<div class="ln lcota"><span>${esc(G.etiquetas.cota)}</span></div><div class="ch cloud" style="left:300px;top:540px;width:480px"><div class="bob">${cloud}</div></div>
+    sc(30, 5, txt(30, T[5]) + `<div class="ln lcota"><span>${esc(G.etiquetas.cota)}</span></div><div class="ch cloud" style="left:350px;top:690px;width:380px"><div class="bob">${cloud}</div></div>
        <div class="tag pop" style="--s:32s;left:120px;top:1560px">${esc(G.etiquetas.baja)}</div>`),
     // 7 · Cota Pirineo
     sc(35, 5.01, `<div class="lay fin"><div class="txt" style="top:230px">
@@ -135,8 +135,12 @@
   document.getElementById('esc').innerHTML = scenes.join('');
   const fl = document.getElementById('flash');
   [4, 10, 16, 23, 30, 35].forEach(t => fl.animate([{opacity: .35}, {opacity: 0}], {duration: 220, delay: t * 1000}));
-  window.seek = t => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
-  window.LISTO = {dur: 40, bpm: 100, golpes: [4, 16, 30, 35]};
+  // Tiempos: la animación está diseñada sobre BASE (inicio de cada escena y final). Si el guion trae "tiempos"
+  // (los inicios reales de cada escena según la voz en off, y el final), cada escena se estira o encoge para encajar.
+  const BASE = [0, 4, 10, 16, 23, 30, 35, 40], R = G.tiempos || BASE;
+  const aBase = t => { let i = 0; while (i < 6 && t >= R[i + 1]) i++; return BASE[i] + (t - R[i]) * (BASE[i + 1] - BASE[i]) / (R[i + 1] - R[i]); };
+  window.seek = t => { const b = aBase(t); for (const a of document.getAnimations()) { a.pause(); a.currentTime = b * 1000; } };
+  window.LISTO = {dur: R[7], bpm: 100, golpes: [4, 16, 30, 35]};
 }
 </script>
 </body></html>
