@@ -24,14 +24,7 @@
       "tipo": "apertura",
       "formato": "historia",
       "estacion": "portaine,espot",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5995805732202790853"
-    },
-    {
-      "fecha": "2026-12-12",
-      "tipo": "caida",
-      "formato": "carrusel",
-      "estacion": "candanchu",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-2215369639098235058"
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5123063002102282265"
     }
   ],
   "aperturasTemporada": [
