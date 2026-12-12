@@ -1,6 +1,6 @@
 # Publicaciones automáticas de Instagram (@cotapirineo)
 
-Todo lo que hay aquí sirve para preparar publicaciones con los datos reales de la web. Las historias de la tarea diaria se publican solas a su hora (`autoPublish: true`). Los carruseles y reels se dejan en Metricool en modo aviso y Diego los aprueba desde la app de Metricool.
+Todo lo que hay aquí sirve para preparar publicaciones con los datos reales de la web. Las historias (las de la tarea diaria y las de avisos de los partes, como aperturas y cierres) se publican solas (`autoPublish: true`). Los carruseles y reels se dejan en Metricool en modo aviso y Diego los aprueba desde la app de Metricool.
 
 ## Preparar el entorno (una vez por sesión)
 
