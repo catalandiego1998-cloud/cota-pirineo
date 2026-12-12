@@ -37,3 +37,10 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 - Datos de ejemplo, solo con la palabra «Ejemplo» visible.
 - No usar imágenes de webcams ni fotos de prensa. Fotos solo de Diego o con permiso.
 - Textos de 3 a 6 líneas, de 3 a 5 hashtags, y una llamada a la acción (guardar, compartir con quien sube contigo, activar la campana).
+
+## Reels explicativos con voz en off (desde el 12/12/2026)
+
+- Plantilla `plantillas/reel-explica.html` (animación con muñecos) + `montar_audio.py` (voz + efectos de sonido sintetizados: whoosh, pop, teclas, campana, gota y viento). Sin música.
+- Voz: ElevenLabs (conector «Elevenlabs MCP»), voz «Gabriel Blanco» (`RwzBDEn5f6FIgpAjH9YN`), modelo `eleven_v4`. El audio se descarga de elevenlabsusercontent.com (dominio permitido).
+- **Una sola toma por vídeo** (`generations_count: 1`) para gastar menos créditos (Diego, 12/12/2026). Todo el guion en una sola generación; las marcas de tiempo por palabra dan `inicios_voz` para sincronizar las escenas.
+- Datos comprobados en fuentes fiables (AEMET…) y fuentes visibles en la última escena. Marcar `isAiGenerated: true` y poner «Voz: ElevenLabs» en el texto mientras la cuenta de ElevenLabs sea gratuita.

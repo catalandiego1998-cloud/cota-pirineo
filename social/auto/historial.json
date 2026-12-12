@@ -25,6 +25,14 @@
       "formato": "historia",
       "estacion": "portaine,espot",
       "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5123063002102282265"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "explica",
+      "tema": "cota de nieve",
+      "formato": "reel",
+      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-535649211595731927"
     }
   ],
   "aperturasTemporada": [
