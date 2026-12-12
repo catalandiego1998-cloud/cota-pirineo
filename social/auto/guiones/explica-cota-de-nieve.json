@@ -1,0 +1,12 @@
+{"tipo":"explica",
+ "textos":[
+  {"t":"¿Por qué abajo llueve y arriba nieva?"},
+  {"k":"Esa frontera es la","t":"cota de nieve","sb":"La altura a la que la lluvia *se convierte en nieve*"},
+  {"t":"Cuanto más subes, más frío hace","sb":"Arriba, los copos llegan enteros al suelo"},
+  {"t":"Los copos tardan en derretirse","sb":"Empiezan a fundirse al pasar de 0 °C, por eso la nieve llega *unos 200–300 m más abajo*"},
+  {"k":"¿Nieve con +2 °C?","t":"¡Sí!","sb":"Si el aire es seco, los copos se evaporan un poco al caer y *enfrían el aire* a su alrededor"},
+  {"k":"Curiosidad","t":"Si nieva fuerte, la nieve baja más","sb":"Cuanto más copiosa es la nevada, *más tarda en convertirse en lluvia*"},
+  {"t":"En Cota Pirineo ves la nieve en tres alturas"}],
+ "etiquetas":{"cota":"Cota de nieve","nieve":"Nieve","lluvia":"Lluvia","frio":"↑ más frío","cero":"0 °C","distancia":"200–300 m","mas2":"+2 °C","seco":"aire seco","baja":"↓ la cota baja"},
+ "niveles":["Alta","Media","Base"],
+ "fuentes":"Fuentes: AEMET (cota de nieve y transición nieve-lluvia) · snowy.es (temperatura de bulbo húmedo)"}

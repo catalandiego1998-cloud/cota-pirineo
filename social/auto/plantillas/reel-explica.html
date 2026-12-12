@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Reel explicativo «¿Qué es la cota de nieve?». 1080x1920, 40 s a 100 ppm. Textos desde window.GUION (tipo explica). */
+#v{width:1080px;height:1920px;position:relative;overflow:hidden}
+.show{opacity:0;animation:vis var(--d) var(--s) none}
+@keyframes vis{from,to{opacity:1}}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) var(--s) both}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.lay{position:absolute;inset:0}
+.txt{position:absolute;left:80px;right:110px;top:190px;text-align:center}
+.k{font-family:R;font-weight:700;font-size:56px;color:var(--snowL)}
+.t{font-family:R;font-weight:800;letter-spacing:-.03em;line-height:1.02;font-size:96px;margin-top:14px}
+.sb{font-family:O;font-weight:500;font-size:46px;line-height:1.25;color:var(--ice);margin-top:26px}
+.sb b{color:var(--hot);font-weight:600}
+/* montaña */
+.mtn{position:absolute;left:0;top:820px;width:1080px;height:1100px}
+.mtn svg{position:absolute;left:0;top:0;width:1080px;height:1100px}
+.cap{position:absolute;left:0;top:0;width:1080px;overflow:hidden;height:510px;animation:capd 5s 30s both}
+@keyframes capd{0%{height:510px}100%{height:620px}}
+/* líneas */
+.ln{position:absolute;left:0;right:0;height:0;border-top:7px dashed var(--hot)}
+.ln span{position:absolute;right:40px;top:-74px;background:var(--hot);color:var(--navy);font-family:R;font-weight:800;font-size:42px;padding:8px 24px;border-radius:40px;white-space:nowrap}
+.ln.z{border-top-color:#ff8a7a}
+.ln.z span{background:#ff8a7a}
+.lcota{top:1330px;animation:lcd 5s 30s both}
+@keyframes lcd{from{top:1330px}to{top:1440px}}
+.bra{position:absolute;left:70px;top:1150px;height:180px;width:46px;border:6px solid #fff;border-right:0;border-radius:18px 0 0 18px}
+.bra-t{position:absolute;left:130px;top:1200px;font-family:R;font-weight:800;font-size:52px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+/* precipitación */
+.zona{position:absolute;left:0;right:0;overflow:hidden}
+.zn{top:700px;height:630px;animation:znd 5s 30s both}
+@keyframes znd{from{height:630px}to{height:740px}}
+.zr{top:1330px;height:600px;animation:zrd 5s 30s both}
+@keyframes zrd{from{top:1330px}to{top:1440px}}
+.fk{position:absolute;top:-40px;color:#fff;font-size:34px;line-height:1;animation:fk linear infinite}
+@keyframes fk{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),780px) rotate(180deg)}}
+.dr{position:absolute;top:-60px;width:8px;height:38px;border-radius:8px;background:linear-gradient(transparent,#8fc0ff);animation:dr linear infinite}
+@keyframes dr{from{transform:translate(0,0)}to{transform:translate(-30px,640px)}}
+/* personajes */
+.ch{position:absolute}
+.bob{animation:bob 1.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+.cloud{left:330px;top:560px;width:420px}
+.thermo{left:120px;width:120px;animation:climb 5.6s cubic-bezier(.4,0,.2,1) 10.3s both}
+@keyframes climb{0%{top:1640px}100%{top:1000px}}
+.thfill{animation:thf 5.6s 10.3s both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes thf{from{transform:scaleY(1);fill:#ff6b5a}to{transform:scaleY(.25);fill:#4fa3ff}}
+.arrow{position:absolute;left:280px;top:1020px;font-family:R;font-weight:800;font-size:58px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.flk{left:440px;width:200px;animation:flfall 5.8s cubic-bezier(.45,0,.55,1) 16.6s both}
+@keyframes flfall{0%{top:880px}100%{top:1360px}}
+.flk .a{animation:melt 5.8s 16.6s both}
+@keyframes melt{0%,34%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+.flk .b{animation:drop 5.8s 16.6s both}
+@keyframes drop{0%,40%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.flk svg{position:absolute;left:0;top:0;width:200px;transform-origin:50% 50%}
+.tag{position:absolute;font-family:R;font-weight:800;font-size:46px;background:#fff;color:var(--navy);padding:14px 28px;border-radius:40px;white-space:nowrap}
+.tag:after{content:'';position:absolute;left:46px;bottom:-18px;border:12px solid transparent;border-top:14px solid #fff}
+.puff{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.55);animation:puff 1.4s ease-out infinite}
+@keyframes puff{from{transform:scale(.3);opacity:.9}to{transform:scale(2.4) translate(var(--px),-20px);opacity:0}}
+.dense .fk{font-size:44px}
+.cold{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(143,192,255,.35),transparent 60%);animation:vis 7s 23s none;opacity:0}
+/* final */
+.fin{background:linear-gradient(#0b1b36,#1a3a66)}
+.lvl{display:grid;gap:22px;width:760px;margin:60px auto 0}
+.lvl div{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:26px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:30px;padding:22px 34px;text-align:left}
+.lvl b{font-family:R;font-weight:800;font-size:58px}
+.lvl i{display:block;height:34px;border-radius:17px;background:var(--snowL)}
+.src{position:absolute;left:80px;right:110px;top:1500px;text-align:center;font-size:26px;color:var(--on2)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="v" class="dark">
+  <!-- montaña -->
+  <div class="mtn">
+    <svg viewBox="0 0 1080 1100"><path d="M0 1100 L0 700 L200 560 L330 620 L540 90 L700 380 L800 320 L1080 640 L1080 1100Z" fill="#4b6a93"/>
+      <path d="M540 90 L700 380 L800 320 L1080 640 L1080 1100 L640 1100 L600 520Z" fill="#3c5a82"/>
+      <path d="M0 1100 L0 900 L180 840 L330 880 L520 800 L700 880 L880 820 L1080 900 L1080 1100Z" fill="#2f8a5f"/></svg>
+    <div class="cap"><svg viewBox="0 0 1080 1100"><path d="M0 1100 L0 700 L200 560 L330 620 L540 90 L700 380 L800 320 L1080 640 L1080 1100Z" fill="#eef5fb"/>
+      <path d="M540 90 L700 380 L800 320 L1080 640 L1080 1100 L640 1100 L600 520Z" fill="#c9dcef"/></svg></div>
+  </div>
+  <div class="zona zn" id="zn"></div>
+  <div class="zona zr" id="zr"></div>
+  <div id="esc"></div>
+  <div class="flash" id="flash"></div>
+</div>
+<script>
+{
+  const G = window.GUION, T = G.textos;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const rich = s => esc(s).replace(/\*(.+?)\*/g, '<b>$1</b>');
+  let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  // copos y gotas de fondo (visibles hasta el final)
+  let n = '', r = '';
+  for (let i = 0; i < 60; i++) { const d = 4 + rnd() * 3; n += `<span class="fk" style="left:${rnd() * 1080}px;font-size:${22 + rnd() * 18}px;opacity:${.55 + rnd() * .45};animation-duration:${d}s;animation-delay:${-rnd() * d}s;--dx:${(rnd() - .5) * 120}px">❄</span>`; }
+  for (let i = 0; i < 50; i++) { const d = .9 + rnd() * .5; r += `<i class="dr" style="left:${rnd() * 1110}px;opacity:${.5 + rnd() * .5};animation-duration:${d}s;animation-delay:${-rnd() * d}s"></i>`; }
+  let dense = '';
+  for (let i = 0; i < 80; i++) { const d = 3 + rnd() * 2; dense += `<span class="fk" style="left:${rnd() * 1080}px;animation-duration:${d}s;animation-delay:${-rnd() * d}s;--dx:${(rnd() - .5) * 140}px">❄</span>`; }
+  document.getElementById('zn').innerHTML = n + `<div class="show dense" style="--s:30s;--d:5s;position:absolute;inset:0">${dense}</div>`;
+  document.getElementById('zr').innerHTML = r;
+  const face = (x, y, s = 1, mood = 'smile') => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-18" cy="0" r="7" fill="#0f2342"/><circle cx="18" cy="0" r="7" fill="#0f2342"/><circle cx="-15" cy="-3" r="2.4" fill="#fff"/><circle cx="21" cy="-3" r="2.4" fill="#fff"/>${mood === 'smile' ? '<path d="M-12 14 Q0 26 12 14" stroke="#0f2342" stroke-width="5" fill="none" stroke-linecap="round"/>' : mood === 'oh' ? '<ellipse cx="0" cy="18" rx="7" ry="9" fill="#0f2342"/>' : '<path d="M-12 20 Q0 10 12 20" stroke="#0f2342" stroke-width="5" fill="none" stroke-linecap="round"/>'}<circle cx="-30" cy="12" r="6" fill="#ff9aa8" opacity=".7"/><circle cx="30" cy="12" r="6" fill="#ff9aa8" opacity=".7"/></g>`;
+  const cloud = `<svg viewBox="0 0 420 220" style="width:100%;display:block"><path d="M90 200 Q20 200 25 145 Q30 95 90 100 Q100 30 180 35 Q245 10 280 70 Q350 55 375 115 Q415 135 395 175 Q385 200 340 200Z" fill="#fff"/><path d="M90 200 Q20 200 25 145 Q60 180 120 178 L340 180 Q380 180 395 175 Q385 200 340 200Z" fill="#d6e6f3"/>${face(210, 120, 1.3)}</svg>`;
+  const flake = mood => `<svg viewBox="-100 -100 200 200"><g stroke="#fff" stroke-width="14" stroke-linecap="round">${[0, 60, 120].map(a => `<line x1="0" y1="-88" x2="0" y2="88" transform="rotate(${a})"/>`).join('')}${[0, 60, 120, 180, 240, 300].map(a => `<path d="M-22 -66 L0 -48 L22 -66" fill="none" transform="rotate(${a})"/>`).join('')}</g><circle r="44" fill="#eef5fb"/>${face(0, -4, .9, mood)}</svg>`;
+  const drop = `<svg viewBox="-100 -100 200 200"><path d="M0 -80 Q52 0 52 30 A52 52 0 0 1 -52 30 Q-52 0 0 -80Z" fill="#8fc0ff"/><path d="M-26 0 Q-30 30 -10 46" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>${face(0, 26, .8, 'oh')}</svg>`;
+  const thermo = (label) => `<svg viewBox="0 0 120 300" style="width:100%;display:block;overflow:visible"><rect x="30" y="10" width="60" height="220" rx="30" fill="#fff"/><circle cx="60" cy="240" r="48" fill="#fff"/><rect class="thfill" x="44" y="40" width="32" height="190" rx="16" fill="#ff6b5a"/><circle cx="60" cy="240" r="34" fill="${label ? '#ff6b5a' : '#4fa3ff'}"/>${face(60, 120, .75)}</svg>`;
+  const sc = (s, d, inner) => `<div class="show lay" style="--s:${s}s;--d:${d}s">${inner}</div>`;
+  const txt = (s, x) => `<div class="txt">${x.k ? `<div class="k pop" style="--s:${s}s">${esc(x.k)}</div>` : ''}<div class="t pop" style="--s:${s + .25}s">${esc(x.t)}</div>${x.sb ? `<div class="sb pop" style="--s:${s + .7}s">${rich(x.sb)}</div>` : ''}</div>`;
+  const scenes = [
+    // 1 · gancho
+    sc(0, 4, txt(0, T[0]) + `<div class="ch cloud pop" style="--s:.3s"><div class="bob">${cloud}</div></div>`),
+    // 2 · la línea
+    sc(4, 6, txt(4, T[1]) + `<div class="ln pop lcota" style="--s:4.6s;transform-origin:0 0"><span>${esc(G.etiquetas.cota)}</span></div>
+       <div class="tag pop" style="--s:6s;left:120px;top:1190px">❄ ${esc(G.etiquetas.nieve)}</div><div class="tag pop" style="--s:6.5s;left:120px;top:1420px">💧 ${esc(G.etiquetas.lluvia)}</div>`),
+    // 3 · más alto, más frío
+    sc(10, 6, txt(10, T[2]) + `<div class="ln" style="top:1330px;opacity:.6"></div><div class="ch thermo">${thermo()}</div><div class="arrow pop" style="--s:12.5s">${esc(G.etiquetas.frio)}</div>`),
+    // 4 · los copos tardan en derretirse
+    sc(16, 7, txt(16, T[3]) + `<div class="ln z pop" style="--s:16.3s;top:1150px"><span>${esc(G.etiquetas.cero)}</span></div><div class="ln pop" style="--s:16.6s;top:1330px"><span>${esc(G.etiquetas.cota)}</span></div>
+       <div class="bra pop" style="--s:19.5s"></div><div class="bra-t pop" style="--s:19.8s">${esc(G.etiquetas.distancia)}</div>
+       <div class="ch flk"><div class="a" style="position:absolute;inset:0">${flake('smile')}</div><div class="b" style="position:absolute;inset:0">${drop}</div></div>`),
+    // 5 · nieve con temperatura positiva
+    sc(23, 7, txt(23, T[4]) + `<div class="cold"></div><div class="ch" style="left:110px;top:1080px;width:120px"><div class="bob">${thermo(true)}</div></div>
+       <div class="tag pop" style="--s:23.6s;left:90px;top:960px">${esc(G.etiquetas.mas2)}</div>
+       <div class="tag pop" style="--s:25.5s;left:600px;top:1200px">${esc(G.etiquetas.seco)}</div>
+       ${[[420, 1000], [560, 1110], [760, 1040], [880, 1150], [480, 1240]].map(([x, y], i) => `<span class="fk" style="position:absolute;left:${x}px;top:${y}px;font-size:60px;animation:bob 1s ${-i * .3}s ease-in-out infinite alternate">❄</span>${[0, 1, 2].map(j => `<i class="puff" style="left:${x + 20}px;top:${y + 10}px;--px:${(j - 1) * 26}px;animation-delay:${-(i * .4 + j * .45)}s"></i>`).join('')}`).join('')}`),
+    // 6 · curiosidad: si nieva fuerte, baja la cota
+    sc(30, 5, txt(30, T[5]) + `<div class="ln lcota"><span>${esc(G.etiquetas.cota)}</span></div><div class="ch cloud" style="left:300px;top:540px;width:480px"><div class="bob">${cloud}</div></div>
+       <div class="tag pop" style="--s:32s;left:120px;top:1560px">${esc(G.etiquetas.baja)}</div>`),
+    // 7 · Cota Pirineo
+    sc(35, 5.01, `<div class="lay fin"><div class="txt" style="top:230px">
+       <svg class="pop" style="--s:35s;width:170px;height:170px;display:block;margin:0 auto" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>
+       <div class="t pop" style="--s:35.3s;font-size:84px;margin-top:40px">${esc(T[6].t)}</div>
+       <div class="lvl">${G.niveles.map((l, i) => `<div class="pop" style="--s:${36 + i * .35}s"><b>${esc(l)}</b><i style="width:${100 - i * 30}%"></i></div>`).join('')}</div>
+       <div class="R pop" style="--s:37.4s;display:inline-block;margin-top:60px;background:var(--hot);color:var(--navy);font-size:66px;padding:26px 50px;border-radius:70px">Enlace en el perfil</div></div>
+       <p class="src">${esc(G.fuentes)}</p></div>`)];
+  document.getElementById('esc').innerHTML = scenes.join('');
+  const fl = document.getElementById('flash');
+  [4, 10, 16, 23, 30, 35].forEach(t => fl.animate([{opacity: .35}, {opacity: 0}], {duration: 220, delay: t * 1000}));
+  window.seek = t => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+  window.LISTO = {dur: 40, bpm: 100, golpes: [4, 16, 30, 35]};
+}
+</script>
+</body></html>
