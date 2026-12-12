@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-12T07:37:14+01:00",
+ "actualizado": "2026-12-12T11:40:00+01:00",
  "estadoFecha": "12 de diciembre",
  "estado": {
   "astun": false,
@@ -328,7 +328,11 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
+  "https://www.masella.com/webcam/view/17": "2026-12-12T11:36:30+01:00",
+  "https://www.masella.com/webcam/view/16": "2026-12-12T11:36:30+01:00",
+  "https://www.masella.com/webcam/view/22": "2026-12-12T11:36:30+01:00",
+  "https://www.masella.com/webcam/view/7": "2026-12-12T11:36:30+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-12",
@@ -372,10 +376,10 @@
    "portaine": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 6,
-    "pistas": 5,
+    "km": 7,
+    "pistas": 6,
     "pistasTot": 25,
-    "remontes": 4,
+    "remontes": 5,
     "remontesTot": 7,
     "espMin": 10,
     "espMax": 20,
@@ -397,12 +401,12 @@
     "abierta": true,
     "estado": "Abierta",
     "km": 2,
-    "pistas": 22,
+    "pistas": 2,
     "pistasTot": 22,
     "remontes": 3,
     "remontesTot": 5,
     "espMin": 10,
-    "espMax": 25,
+    "espMax": 20,
     "emitido": "12/12 a las 08:35"
    },
    "baqueira": {
@@ -415,20 +419,33 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:02 (ATUDEM)",
     "aviso": null
    },
    "masella": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 11,
-    "pistas": 6,
+    "km": 1,
+    "pistas": 1,
     "pistasTot": 65,
-    "remontes": 3,
+    "remontes": 2,
     "remontesTot": 17,
     "espMin": 20,
-    "espMax": 40,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "espMax": 30,
+    "emitido": "hoy a las 11:02 (ATUDEM)",
+    "aviso": null
+   },
+   "cerler": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 18,
+    "pistas": 12,
+    "pistasTot": 75,
+    "remontes": 9,
+    "remontesTot": 19,
+    "espMin": 25,
+    "espMax": 30,
+    "emitido": "a las 8:59 h del 12 de diciembre de 2026",
     "aviso": null
    }
   }
