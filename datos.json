@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-11T18:36:24+01:00",
- "estadoFecha": "11 de diciembre",
+ "actualizado": "2026-12-12T07:37:14+01:00",
+ "estadoFecha": "12 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -10,10 +10,10 @@
   "cerler": true,
   "baqueira": false,
   "masella": true,
-  "lamolina": false,
+  "lamolina": true,
   "boitaull": true,
-  "portaine": false,
-  "espot": false,
+  "portaine": true,
+  "espot": true,
   "vallter": false,
   "nuria": false,
   "portdelcomte": false
@@ -26,9 +26,15 @@
   "resumen": "Placas de viento recientes por encima de 2000 m, sobre todo en laderas muy inclinadas al sur y este y umbrías resguardadas; aludes medianos y fáciles de soltar. Sin cambios el domingo.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "11 de diciembre de 2026",
+ "noticiasFecha": "12 de diciembre de 2026",
  "noticias": {
   "astun": [
+   [
+    "2026-12-11",
+    "Las fuertes lluvias obligan a Astún y Candanchú a cerrar sus pistas hasta nuevo aviso",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/astun-candanchu-cierre-pistas-lluvias-diciembre-2026"
+   ],
    [
     "2026-12-04",
     "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
@@ -46,16 +52,16 @@
     "Astún y Candanchú abren la temporada de esquí este viernes con 43 kms esquiables",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71750/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kms-esquiables/"
-   ],
-   [
-    "2026-11-25",
-    "La gran novedad de la temporada: el telesilla Balsas desde Prado Blanco y el Sarrios Winter Lounge con actuaciones",
-    "I Love Ski",
-    "https://www.iloveski.org/es/2026/11/25/astun-novedades-2026-2027-telesilla-balsas/"
    ]
   ],
   "candanchu": [
    [
+    "2026-12-11",
+    "Las fuertes lluvias obligan a Astún y Candanchú a cerrar sus pistas hasta nuevo aviso",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/astun-candanchu-cierre-pistas-lluvias-diciembre-2026"
+   ],
+   [
     "2026-12-04",
     "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
     "Lugares de Nieve",
@@ -72,12 +78,6 @@
     "Astún y Candanchú abren la temporada de esquí este viernes con 43 kms esquiables",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71750/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kms-esquiables/"
-   ],
-   [
-    "2026-12-02",
-    "Astún y Candanchú arrancan la temporada el 4 de diciembre con 51 km y 26 remontes",
-    "Moncloa.com",
-    "https://www.moncloa.com/2026/12/02/formigal-astun-apertura-3479149/"
    ]
   ],
   "formigal": [
@@ -160,6 +160,18 @@
   ],
   "baqueira": [
    [
+    "2026-12-11",
+    "Baqueira Beret bate su récord de facturación con 76,2 millones de euros",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/baqueira-beret-record-facturacion-76-millones-beneficios-2025-2026"
+   ],
+   [
+    "2026-12-10",
+    "Baqueira Beret vuelve a aplazar la apertura de la temporada de esquí 2026-2027",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/baqueira-beret-nuevo-aplazamiento-apertura-temporada-esqui-diciembre-2026"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
@@ -170,12 +182,6 @@
     "Si pensabas esquiar en Baqueira Beret este puente, no abre pistas, pero estas estaciones sí te esperan mañana y el sábado",
     "Moncloa.com",
     "https://www.moncloa.com/2026/12/03/baqueira-beret-puente-3479734/"
-   ],
-   [
-    "2026-11-27",
-    "Spanish Pyrenees Ski Resort Delays Winter Opening Despite €24 Million Investment",
-    "Rus Tourism News",
-    "https://www.rustourismnews.com/2026/11/27/spanish-pyrenees-ski-resort-delays-winter-opening-despite-e24-million-investment/"
    ]
   ],
   "masella": [
@@ -194,6 +200,12 @@
   ],
   "lamolina": [
    [
+    "2026-12-11",
+    "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
@@ -207,6 +219,12 @@
    ]
   ],
   "boitaull": [
+   [
+    "2026-12-11",
+    "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
+   ],
    [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
@@ -222,6 +240,12 @@
   ],
   "portaine": [
    [
+    "2026-12-11",
+    "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
@@ -235,6 +259,12 @@
    ]
   ],
   "espot": [
+   [
+    "2026-12-11",
+    "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
+   ],
    [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
@@ -250,6 +280,12 @@
   ],
   "vallter": [
    [
+    "2026-12-11",
+    "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
@@ -263,6 +299,12 @@
    ]
   ],
   "nuria": [
+   [
+    "2026-12-11",
+    "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
+   ],
    [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
@@ -286,12 +328,10 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-11T18:36:24+01:00",
-  "https://ipcamlive.com/player/snapshot.php?alias=67a0c2da05960": "2026-12-11T18:36:24+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-12",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -299,23 +339,23 @@
     "km": 0,
     "pistas": 0,
     "pistasTot": 0,
-    "remontes": 0,
+    "remontes": 1,
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "11/12 a las 08:30"
+    "emitido": "12/12 a las 08:30"
    },
    "lamolina": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 5,
+    "pistas": 3,
     "pistasTot": 67,
-    "remontes": 0,
+    "remontes": 3,
     "remontesTot": 16,
-    "espMin": null,
-    "espMax": null,
-    "emitido": "11/12 a las 08:00"
+    "espMin": 20,
+    "espMax": 30,
+    "emitido": "12/12 a las 08:00"
    },
    "vallter": {
     "abierta": false,
@@ -327,101 +367,43 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "11/12 a las 08:00"
+    "emitido": "12/12 a las 09:09"
    },
    "portaine": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 6,
+    "pistas": 5,
     "pistasTot": 25,
-    "remontes": 0,
+    "remontes": 4,
     "remontesTot": 7,
-    "espMin": 2,
+    "espMin": 10,
     "espMax": 20,
-    "emitido": "11/12 a las 08:35"
+    "emitido": "12/12 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 6,
-    "pistas": 6,
+    "km": 9,
+    "pistas": 7,
     "pistasTot": 43,
-    "remontes": 4,
+    "remontes": 5,
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
-    "emitido": "11/12 a las 08:00"
+    "emitido": "12/12 a las 08:00"
    },
    "espot": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 2,
+    "pistas": 22,
     "pistasTot": 22,
-    "remontes": 0,
+    "remontes": 3,
     "remontesTot": 5,
-    "espMin": null,
-    "espMax": 7,
-    "emitido": "11/12 a las 08:35"
-   },
-   "formigal": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
-    "pistasTot": null,
-    "remontes": 0,
-    "remontesTot": null,
-    "espMin": 0,
-    "espMax": 0,
-    "emitido": "a las 12:54 h del 3 de diciembre de 2026",
-    "aviso": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/"
-   },
-   "panticosa": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
-    "pistasTot": null,
-    "remontes": 0,
-    "remontesTot": null,
-    "espMin": 0,
-    "espMax": 0,
-    "emitido": "a las 12:54 h del 3 de diciembre de 2026",
-    "aviso": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/"
-   },
-   "portdelcomte": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
-    "espMin": null,
-    "espMax": null,
-    "emitido": "06/12/26 (11:00 AM)"
-   },
-   "astun": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
-    "remontes": 0,
-    "espMin": 20,
-    "espMax": 20,
-    "nieve24": 0,
-    "emitido": "viernes, 11 diciembre 08:49",
-    "aviso": "Astún permanecerá cerrado de miércoles a viernes. El sábado 12 se abrirán de nuevo las instalaciones al público"
-   },
-   "candanchu": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
-    "remontes": 0,
-    "espMin": 0,
-    "espMax": 0,
-    "nieve24": 0,
-    "emitido": "viernes, 11 diciembre 08:49"
+    "espMin": 10,
+    "espMax": 25,
+    "emitido": "12/12 a las 08:35"
    },
    "baqueira": {
     "abierta": false,
@@ -433,33 +415,20 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 11:02 (ATUDEM)",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 1,
-    "pistas": 1,
+    "km": 11,
+    "pistas": 6,
     "pistasTot": 65,
-    "remontes": 1,
+    "remontes": 3,
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "hoy a las 11:02 (ATUDEM)",
-    "aviso": null
-   },
-   "cerler": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 14,
-    "pistas": 9,
-    "pistasTot": 75,
-    "remontes": 8,
-    "remontesTot": 19,
-    "espMin": 25,
-    "espMax": 30,
-    "emitido": "a las 8:11 h del 11 de diciembre de 2026",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    }
   }
