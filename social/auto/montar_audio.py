@@ -24,14 +24,28 @@ def leer(f):
     os.remove(tmp)
     return a
 
-voz = [leer(os.path.join(vd, f's{i}.wav')) for i in range(n)]
 ENTRADA, HUECO, FINAL = .45, .5, 1.6
-t, tiempos, inicios = 0.0, [], []
-for i, a in enumerate(voz):
-    tiempos.append(round(t, 3)); inicios.append(t + ENTRADA)
-    t += ENTRADA + len(a) / SR + (HUECO if i < n - 1 else FINAL)
-tiempos.append(round(t, 3))
-dur = t
+if os.path.isfile(vd):
+    # Una sola pista de voz (p. ej. de ElevenLabs) y "inicios_voz": segundo en que empieza a decirse cada escena
+    # dentro de esa pista (sale de las marcas de tiempo por palabra). La voz empieza a sonar a los ENTRADA segundos.
+    tmp = vd + '.44k.wav'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vd, '-ac', '1', '-ar', str(SR), tmp], check=True)
+    with wave.open(tmp) as w:
+        pista = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    os.remove(tmp)
+    iv = G['inicios_voz']
+    tiempos = [0.0] + [round(ENTRADA + x - .25, 3) for x in iv[1:]]
+    dur = ENTRADA + G.get('fin_voz', len(pista) / SR) + FINAL
+    tiempos.append(round(dur, 3))
+    voz, inicios = [pista], [ENTRADA]
+else:
+    voz = [leer(os.path.join(vd, f's{i}.wav')) for i in range(n)]
+    t, tiempos, inicios = 0.0, [], []
+    for i, a in enumerate(voz):
+        tiempos.append(round(t, 3)); inicios.append(t + ENTRADA)
+        t += ENTRADA + len(a) / SR + (HUECO if i < n - 1 else FINAL)
+    tiempos.append(round(t, 3))
+    dur = t
 
 def a_real(b):  # segundo de la animación base -> segundo real
     i = 0

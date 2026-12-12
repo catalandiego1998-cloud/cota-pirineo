@@ -184,6 +184,21 @@
    "campana"
   ]
  ],
+ "inicios_voz": [
+  0,
+  3.92,
+  9.52,
+  14.88,
+  23.92,
+  32.4,
+  39.28
+ ],
+ "fin_voz": 46.08,
+ "voz_elevenlabs": {
+  "voice_id": "RwzBDEn5f6FIgpAjH9YN",
+  "nombre": "Gabriel Blanco",
+  "model_id": "eleven_v4"
+ },
  "voz": [
   "¿Por qué en la misma montaña abajo llueve y arriba nieva?",
   "Esa frontera se llama cota de nieve: la altura a la que la lluvia se convierte en nieve.",
