@@ -6,17 +6,8 @@ const C = { bg: '#F6FAFD', ice: '#E2F3FD', ice2: '#BEE1F4', ice3: '#92C6E5', nav
   on: '#EFF6FB', on2: '#AEC8DC', snow: '#006AC0', sun: '#EFB146', white: '#FFFFFF', rockL: '#3A5A86', rockD: '#22406A' };
 const FD = 'Rethink', FB = 'Onest';
 
-const DN = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-const CAND = [0, 0, 6, 27, 7, 28, 57];
-const EST = [
-  { n: 'Candanchú', d: [0, 0, 6, 27, 7, 28, 57], cm: 125, t: 15.05, z: 'ara' },
-  { n: 'Formigal', d: [0, 0, 5, 25, 8, 24, 58], cm: 120, t: 18.89, z: 'ara' },
-  { n: 'Astún', d: [0, 0, 0, 7, 8, 20, 50], cm: 85, t: 20.73, z: 'ara' },
-  { n: 'Baqueira', d: [0, 0, 0, 1, 1, 2, 38], cm: 42, t: 25.53, z: 'cat' },
-  { n: 'Boí Taüll', d: [0, 0, 0, 7, 2, 8, 14], cm: 31, t: 28.85, z: 'cat' },
-  { n: 'Espot', d: [0, 0, 0, 4, 0, 4, 18], cm: 26, t: 30.57, z: 'cat' },
-];
-
+import { DN, EST, NOTA } from './datos.js';
+const CAND = EST[0].d;   // la primera estación es la de las tarjetas de la semana
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const pr = (a, b, t) => clamp((t - a) / (b - a));
@@ -26,6 +17,8 @@ const eo = x => 1 - Math.pow(1 - x, 4);
 const rnd = s => { let a = s | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 const w = word => PALABRAS.find(p => p[0].startsWith(word))[1] + V;   // momento en que suena una palabra
+// cuándo dice la voz la cifra de cada estación: la primera palabra con número tras el nombre
+for (const e of EST) { const first = e.n.split(' ')[0], i = PALABRAS.findIndex(p => p[0].startsWith(first)); const j = PALABRAS.findIndex((p, k) => k > i && /\d/.test(p[0])); e.t = PALABRAS[j][1]; }
 
 // ---------- línea de tiempo (atada a la voz) ----------
 const T = {
@@ -136,7 +129,7 @@ function sceneWeek(ctx, t, cy) {
   ctx.save(); ctx.globalAlpha = 1 - ex;
   const o = -cy - ex * 180, cw = 132, gap = 9, x0 = (W - 7 * cw - 6 * gap) / 2, y0 = 760 + o, ch = 470;
   popText(ctx, t, [['La semana', C.on]], { x: 540, y: 520 + o, size: 92, t0: T.week });
-  popText(ctx, t, [['Candanchú · cota alta · cm de nieve nueva', C.on2]], { x: 540, y: 590 + o, size: 30, weight: 600, font: FB, t0: T.week + .2, stagger: .008 });
+  popText(ctx, t, [[`${EST[0].n} · cota alta · cm de nieve nueva`, C.on2]], { x: 540, y: 590 + o, size: 30, weight: 600, font: FB, t0: T.week + .2, stagger: .008 });
   DN.forEach((d, i) => {
     const k = sp(t - T.week - .15 - i * .07); if (k <= 0) return;
     const x = x0 + i * (cw + gap), isDom = i === 6, hot = isDom ? sp(t - T.dom) : 0;
@@ -147,7 +140,7 @@ function sceneWeek(ctx, t, cy) {
     ctx.strokeStyle = isDom && hot > 0 ? C.sun : 'rgba(174,200,220,.28)'; ctx.lineWidth = isDom && hot > 0 ? 4 : 2; ctx.stroke();
     ctx.fillStyle = C.on; ctx.font = `700 32px ${FB}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(d, 0, -ch / 2 + 52);
     if (CAND[i] === 0) moon(ctx, 0, -ch / 2 + 112, 22); else flake(ctx, 0, -ch / 2 + 112, 24, isDom ? C.sun : C.on, t * .6 + i);
-    const bh = v / 57 * 250, by = ch / 2 - 70;
+    const bh = v / Math.max(...CAND, 1) * 250, by = ch / 2 - 70;
     if (bh > 1) { ctx.fillStyle = isDom ? C.sun : C.ice3; rr(ctx, -cw / 2 + 30, by - bh, cw - 60, bh, [10, 10, 0, 0]); ctx.fill(); }
     ctx.fillStyle = isDom ? C.sun : C.on; ctx.font = `800 ${isDom ? 44 : 36}px ${FD}`; ctx.fillText(Math.round(v), 0, ch / 2 - 22);
     ctx.restore();
@@ -187,7 +180,7 @@ function sceneChart(ctx, t, cy) {
       const e = EST[i0 + j], ry = zy + 30 + j * 128, ks = sp(t - (e.t + V) + .9); if (ks <= 0) continue;
       ctx.save(); ctx.globalAlpha = kc * clamp(ks * 2);
       ctx.fillStyle = C.navy; ctx.font = `700 36px ${FD}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(e.n, x + 40, ry + 46);
-      const g = eo(pr(e.t + V - .8, e.t + V + .1, t)), full = 860, sc = full / 125, bx = x + 40, by = ry + 66, bh = 44;
+      const g = eo(pr(e.t + V - .8, e.t + V + .1, t)), full = 860, sc = full / Math.max(...EST.map(x => x.cm), 1), bx = x + 40, by = ry + 66, bh = 44;
       ctx.fillStyle = C.ice; rr(ctx, bx, by, full, bh, 22); ctx.fill();
       const rest = (e.cm - e.d[6]) * sc * g, domW = e.d[6] * sc * g;
       if (rest > 1) { ctx.fillStyle = C.snow; rr(ctx, bx, by, rest + 22, bh, [22, 0, 0, 22]); ctx.fill(); }
@@ -195,14 +188,14 @@ function sceneChart(ctx, t, cy) {
       const val = Math.round(e.cm * g); ctx.fillStyle = C.navy; ctx.font = `800 48px ${FD}`; ctx.textAlign = 'right'; ctx.fillText(`${val}`, x + cw - 92, ry + 48);
       ctx.font = `700 28px ${FD}`; ctx.fillText('cm', x + cw - 40, ry + 48);
       // «casi todo el domingo»: se señala el tramo amarillo de Baqueira
-      if (e.n === 'Baqueira') { const kd = sp(t - T.casi); if (kd > 0) { ctx.save(); ctx.translate(bx + rest + domW + 24, by + bh / 2); ctx.scale(kd, kd);
-        ctx.font = `700 26px ${FB}`; const s = '38 cm, el domingo', tw = ctx.measureText(s).width + 32; ctx.fillStyle = C.sun; rr(ctx, 0, -24, tw, 48, 24); ctx.fill();
+      if (e.marca) { const kd = sp(t - T.casi); if (kd > 0) { ctx.save(); ctx.translate(bx + rest + domW + 24, by + bh / 2); ctx.scale(kd, kd);
+        ctx.font = `700 26px ${FB}`; const s = e.marca, tw = ctx.measureText(s).width + 32; ctx.fillStyle = C.sun; rr(ctx, 0, -24, tw, 48, 24); ctx.fill();
         ctx.fillStyle = C.navy; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, 16, 1); ctx.restore(); } }
       ctx.restore();
     }
   }
   ctx.restore();
-  popText(ctx, t, [['Previsión de cotapirineo.pages.dev del 13/12', C.muted]], { x: 540, y: y0 + chh - 22 + o, size: 24, weight: 500, font: FB, t0: T.pan2[1] + .4, stagger: .006, rise: 20 });
+  popText(ctx, t, [[NOTA, C.muted]], { x: 540, y: y0 + chh - 22 + o, size: 24, weight: 500, font: FB, t0: T.pan2[1] + .4, stagger: .006, rise: 20 });
 }
 function logo(ctx, t, cx, cy, s) {
   const k1 = sp(t - T.end - .55), k2 = sp(t - T.end - .75);
