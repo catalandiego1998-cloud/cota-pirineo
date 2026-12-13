@@ -86,14 +86,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   <div id="web" class="clip" data-start="20.8" data-duration="15.2">
     <div class="phone" id="ph" style="left:60px;top:330px;width:600px;height:1080px">
       <div class="scr" id="scr"><img id="pag" src="assets/pagina.jpg" style="position:absolute;left:0;top:0;width:564px"><div id="tabOv" style="position:absolute;overflow:hidden;background:#fff"><div id="tabDays" style="position:absolute;top:0;overflow:hidden"><img id="tabImg" src="assets/tabla-dias.jpg" style="position:absolute;left:0;top:0;height:100%"></div><img src="assets/tabla-lab.png" style="position:absolute;left:0;top:0;height:100%"></div></div>
-      <div id="tap" style="position:absolute;width:120px;height:120px;border-radius:50%;border:8px solid var(--hot);left:178px;top:35px;opacity:0"></div>
+      <div id="tap" style="position:absolute;width:120px;height:120px;border-radius:50%;border:8px solid var(--hot);left:178px;top:425px;opacity:0"></div>
     </div>
     <!-- columna derecha: tres alturas -->
-    <div id="cA" class="side" style="top:420px;background:#eef5fb;color:var(--navy)">Alta<small>2.400 m</small></div>
-    <div id="cM" class="side" style="top:580px;background:var(--snowL);color:var(--navy)">Media<small>1.970 m</small></div>
-    <div id="cB" class="side" style="top:740px;background:#2f6fd0;color:#fff">Base<small>1.530 m</small></div>
+    <div id="cA" class="side" style="top:420px;background:#eef5fb;color:var(--navy)">Alta<small>2.630 m</small></div>
+    <div id="cM" class="side" style="top:580px;background:var(--snowL);color:var(--navy)">Media<small>2.070 m</small></div>
+    <div id="cB" class="side" style="top:740px;background:#2f6fd0;color:#fff">Base<small>1.500 m</small></div>
     <div id="c16" style="position:absolute;left:690px;top:920px;width:350px;text-align:center"><div style="font-family:R;font-weight:800;font-size:170px;line-height:.9;color:var(--hot)"><span id="n16">15</span></div><div style="font-family:R;font-weight:800;font-size:48px">días</div></div>
-    <div id="ej" style="position:absolute;left:690px;top:1200px;width:350px;font-family:O;font-weight:500;font-size:22px;color:var(--on2)">Ejemplo real: Candanchú, cota alta, previsión del 13/12/2026</div>
+    <div id="ej" style="position:absolute;left:690px;top:1200px;width:350px;font-family:O;font-weight:500;font-size:22px;color:var(--on2)">Ejemplo real: Cerler, cota alta, previsión del 13/12/2026</div>
     <!-- columna derecha: todo en uno -->
     <div id="l1" class="side" style="top:420px;background:#fff;color:var(--navy)">✓ Parte oficial</div>
     <div id="l2" class="side" style="top:560px;background:#fff;color:var(--navy)">✓ Carreteras</div>
@@ -244,33 +244,34 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   const k = 564 / 390, Y = css => -css * k;
   tl.fromTo('#ph', { y: 260, autoAlpha: 0, rotationY: -38, rotationX: 10, transformPerspective: 1800 }, { y: 0, autoAlpha: 1, rotationY: 0, rotationX: 0, duration: 1.1, ease: 'expo.out' }, 20.8);
   titulo('#s4t .T', 20.85, 25.84); titulo('#s5t .T', 25.9, 32.573); titulo('#s6t .T', 32.62, 36); titulo('#s7 .T', 36.05, 41.35);
-  tl.set('#pag', { y: Y(1180) }, 0);
-  tl.to('#pag', { y: Y(1325), duration: 1.0, ease: 'power2.inOut' }, 21.0);
+  tl.set('#pag', { y: Y(1280) }, 0);
+  tl.to('#pag', { y: Y(1424), duration: 1.0, ease: 'power2.inOut' }, 21.0);
   // tabla de 15 días: capa encima de la captura, en el mismo sitio, para moverla de lado (columna izquierda fija)
-  const TL = 17, TT = 1505 - 1325, TW = 356, TH = 515, LAB = 92;
+  const TL = 17, TT = 1605 - 1424, TW = 356, TH = 515, LAB = 92;
   gsap.set('#tabOv', { left: TL * k, top: TT * k, width: TW * k, height: TH * k });
   gsap.set('#tabDays', { left: LAB * k, width: (TW - LAB) * k, height: TH * k });
   gsap.set('#tabImg', { width: 2702 * k });
-  tl.set('#tabImg', { x: -720 * k }, 0);
+  tl.set('#tabImg', { x: 0 }, 0);
+  tl.to('#tabImg', { x: -1090 * k, duration: 1.2, ease: 'power2.inOut' }, w(22.17));
   tl.set('#tabOv', { opacity: 0, y: 0 }, 0); tl.set('#tabOv', { opacity: 1 }, 22.1);
   tl.to('#tabImg', { x: -2438 * k, duration: 1.5, ease: 'power2.inOut' }, w(24.24));
-  tl.to('#tabOv', { y: (Y(2430) - Y(1325)), duration: .6, ease: 'power3.inOut' }, w(27.04) - .15);
+  tl.to('#tabOv', { y: (Y(2529) - Y(1424)), duration: .55, ease: 'power3.inOut' }, 26.95);
   tl.set('#tabOv', { opacity: 0 }, w(27.04) + .5);
   ['#cA', '#cM', '#cB'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w([21.289, 22.17, 22.899][i])); tl.to(s, { opacity: 0, x: 120, duration: .3 }, 25.75); });
   hide('#c16'); pop('#c16', w(24.585)); tl.to('#c16', { opacity: 0, duration: .3 }, 25.75);
   const n16 = { v: 0 }; tl.to(n16, { v: 15, snap: { v: 1 }, duration: .8, ease: 'power2.out', onUpdate: () => { $('n16').textContent = Math.round(n16.v); } }, w(24.585));
   hide('#ej'); up('#ej', 21.6, 20); tl.to('#ej', { opacity: 0, duration: .3 }, 25.75);
   // todo en uno: parte, carreteras, aludes… y vuelta arriba a las webcams
-  const paradas = [[27.04, 2430], [28.0, 2972], [28.96, 3313], [30.24, 940]];
+  const paradas = [[27.04, 2529], [28.0, 2950], [28.96, 3269], [30.24, 1040]];
   paradas.forEach(([t, css], i) => {
-    tl.to('#pag', { y: Y(css), duration: i === 3 ? .8 : .6, ease: 'power3.inOut' }, w(t) - .15);
+    tl.to('#pag', { y: Y(css), duration: i === 3 ? .8 : .55, ease: 'power3.inOut' }, i ? w(t) - .1 : 26.95);
     hide('#l' + (i + 1)); tl.fromTo('#l' + (i + 1), { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w(t));
   });
   const n68 = { v: 0 }; tl.to(n68, { v: 68, snap: { v: 1 }, duration: 1, ease: 'power2.out', onUpdate: () => { $('n68').textContent = Math.round(n68.v); } }, w(30.24));
   tl.to('#pag', { x: 0, duration: .1 }, 31.6);
   tl.to(['#l1', '#l2', '#l3', '#l4'], { opacity: 0, x: 140, duration: .3, stagger: .05 }, 32.4);
   // paquetón: subir a la campanita y pulsarla
-  tl.to('#pag', { y: Y(370), duration: .7, ease: 'power3.inOut' }, 32.6);
+  tl.to('#pag', { y: Y(200), duration: .7, ease: 'power3.inOut' }, 32.6);
   hide('#bellBig'); pop('#bellBig', 32.9);
   CustomWiggle.create('campana', { wiggles: 9, type: 'easeOut' });
   tl.to('#bellBig', { rotation: 26, duration: 1.3, ease: 'campana', transformOrigin: '50% 8%' }, w(33.84));
@@ -281,7 +282,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   // 7 · como una app
   let hm = '';
   for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { const x = 60 + c * 130, y = 80 + r * 160; if (!(r === 2 && c === 1)) hm += `<i style="position:absolute;left:${x}px;top:${y}px;width:100px;height:100px;border-radius:26px;background:rgba(255,255,255,${.1 + ((r * 4 + c) % 3) * .05})"></i>`; }
-  hm += `<div id="appOpen" style="position:absolute;inset:0;overflow:hidden;background:#eef5fb"><div style="position:absolute;left:0;top:0;width:564px;height:${Math.round(92 * 564 / 390)}px;overflow:hidden;z-index:2"><img src="assets/pagina.jpg" style="width:564px;display:block"></div><img src="assets/pagina.jpg" style="position:absolute;left:0;top:${Math.round(92 * 564 / 390) - Math.round(1325 * 564 / 390)}px;width:564px"></div>`;
+  hm += `<div id="appOpen" style="position:absolute;inset:0;overflow:hidden;background:#eef5fb"><div style="position:absolute;left:0;top:0;width:564px;height:${Math.round(92 * 564 / 390)}px;overflow:hidden;z-index:2"><img src="assets/pagina.jpg" style="width:564px;display:block"></div><img src="assets/pagina.jpg" style="position:absolute;left:0;top:${Math.round(92 * 564 / 390) - Math.round(1424 * 564 / 390)}px;width:564px"></div>`;
   $('home').innerHTML = hm;
   const sx = 258 + 60 + 130 - 25, sy = 358 + 80 + 2 * 160 - 25;
   tl.set('#appIcon', { x: 465, y: 600, scale: 2.2, opacity: 0 }, 0);
