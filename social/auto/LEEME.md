@@ -44,3 +44,14 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 - Voz: ElevenLabs (conector «Elevenlabs MCP»), voz «Gabriel Blanco» (`RwzBDEn5f6FIgpAjH9YN`), modelo `eleven_v4`. El audio se descarga de elevenlabsusercontent.com (dominio permitido).
 - **Una sola toma por vídeo** (`generations_count: 1`) para gastar menos créditos (Diego, 12/12/2026). Todo el guion en una sola generación; las marcas de tiempo por palabra dan `inicios_voz` para sincronizar las escenas.
 - Datos comprobados en fuentes fiables (AEMET…) y fuentes visibles en la última escena. Marcar `isAiGenerated: true` y poner «Voz: ElevenLabs» en el texto mientras la cuenta de ElevenLabs sea gratuita.
+- **Subtítulos siempre** en los reels con voz en off (Diego, 13/12/2026; el de Formigal vs Baqueira no los lleva): palabra a palabra, la que suena en amarillo, en grupos de hasta 4 palabras, en la franja de abajo (hacia y = 1430 px) que no tapa Instagram. Los tiempos salen de las marcas por palabra de ElevenLabs; las cifras se escriben con número (48, 1,5 km, 16).
+- **Plantilla y tipo** «cara a cara» (`plantillas/reel-vs.html`, guion en `guiones/vs-formigal-baqueira.json`): dos estaciones por rondas (kilómetros, altura, après-ski, ambiente) y pregunta final para comentar.
+
+## Reels con HyperFrames (desde el 13/12/2026, en pruebas)
+
+- HyperFrames (HeyGen, código abierto Apache 2.0) convierte una página HTML animada con GSAP en vídeo. Se instala con `npm install hyperframes@0.10.41` en una carpeta temporal (necesita Node ≥ 22.19 y ffmpeg; no hace falta cuenta de HeyGen). Cada proyecto vive en `social/hyperframes/<nombre>/`: `index.html` (composición), `assets/` (capturas, audio, `gsap.min.js` y fuentes en local, porque cdn.jsdelivr.net y Google Fonts están bloqueados) y `capturas.js` (cómo se sacaron las capturas de la web).
+- Comandos, desde la carpeta del proyecto: `npx hyperframes check` (sin errores antes de renderizar), `npx hyperframes snapshot --at 1,5,9` (fotogramas para revisar) y, para renderizar sin que se corte: `bash -c 'set -m; HYPERFRAMES_RENDER_DETACHED=1 npx hyperframes render -q standard -o salida.mp4 < /dev/null > render.log 2>&1 &'` (unos 2 minutos para 48 s).
+- No usar `hyperframes init` sin `--skip-skills` ni tocar variables de telemetría.
+- Capturas de la web: Playwright con `devices['iPhone 13']`, bloqueando wikimedia/Google Fonts/cloudflareinsights. Si Open-Meteo da «límite diario», se puede servir a la página una respuesta real descargada ese mismo día (ver `capturas.js`) e indicar en el vídeo «Ejemplo real: <estación>, previsión del <fecha>».
+- Audio: `montar_audio.py` (voz + efectos) con `base` = `tiempos` y efectos en segundos reales; la voz entra a los 0,45 s.
+- Primer reel: «Por qué mirar la nieve en Cota Pirineo» (`social/hyperframes/valor-cota-pirineo/`), guardado sin publicar en `social/borradores/2026-12-13-valor-cota-pirineo/reel.mp4`. Diego decide cuándo se publica.
