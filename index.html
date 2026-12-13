@@ -287,6 +287,7 @@ svg { display: block; }
       <p class="rec" id="rec" aria-live="polite">Calculando…</p>
       <a class="pick-go" id="pickGo" href="/" hidden>Ver la previsión</a>
       <p class="upd" id="upd" aria-live="polite">Cargando la previsión</p>
+      <button type="button" class="cam app-btn" id="homeApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 7v7M9 11l3 3 3-3M10 19h4"/></svg><span>Añadir a la pantalla de inicio</span></button>
     </div>
   </section>
   <div class="wrap">
@@ -336,6 +337,8 @@ svg { display: block; }
 button.cam { background: none; font: inherit; font-weight: 500; font-size: var(--text-sm); cursor: pointer; }
 .cam.bell { background: var(--color-ice); color: var(--color-navy); border-color: var(--color-ice); font-weight: 600; box-shadow: 0 0 0 4px oklch(89% 0.045 232 / 0.25); }
 .cam.bell:hover { background: var(--color-ice-2); }
+.app-btn { margin-top: var(--space-sm); background: none; font-family: inherit; cursor: pointer; }
+.st-tools .app-btn { margin-top: 0; }
 .cam.bell[aria-pressed="true"] { background: none; color: var(--color-on-navy); border-color: var(--color-on-navy-2); box-shadow: none; font-weight: 500; }
 @keyframes bellRing { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-16deg); } 20%, 40% { transform: rotate(16deg); } 50% { transform: rotate(0); } }
 .cam.bell[aria-pressed="false"] svg { transform-origin: 50% 15%; animation: bellRing 1.6s ease-in-out 0.8s 2; }
@@ -413,7 +416,7 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
         <p class="valley" id="stValley"></p>
         <div class="st-score"><p class="big" id="stScore" hidden></p><span class="state-b" id="stState"></span></div>
         <div class="say-list" id="say" aria-live="polite"></div>
-        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a><button type="button" class="cam bell" id="stBell" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span>¡Avísame si viene un paquetón!</span></button><p class="bell-note" id="bellNote" aria-live="polite"></p></div>
+        <div class="st-tools"><a class="cam" id="stCam" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams oficiales</span></a><button type="button" class="cam bell" id="stBell" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span>¡Avísame si viene un paquetón!</span></button><button type="button" class="cam app-btn" id="stApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 7v7M9 11l3 3 3-3M10 19h4"/></svg><span>Añadir a la pantalla de inicio</span></button><p class="bell-note" id="bellNote" aria-live="polite"></p></div>
       </div>
       <div>
         <div class="stack" id="stack" role="group" aria-label="Cota"></div>
@@ -673,6 +676,12 @@ footer a { color: var(--color-navy-2); }
 footer a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 40rem) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<dialog class="bellwin" id="appWin" aria-labelledby="appWinH">
+  <h3 id="appWinH">📲 Cota Pirineo en tu pantalla de inicio</h3>
+  <p>Tenla a mano como una app, sin descargar nada:</p>
+  <ol id="appSteps"></ol>
+  <form method="dialog"><button>Entendido</button></form>
+</dialog>
 <footer>
   <div class="wrap">
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></div>
@@ -1535,7 +1544,7 @@ function render(){
   renderNav();
   const home = view === 'inicio';
   $('view-home').hidden = !home; $('view-st').hidden = home;
-  document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión por cotas en Cota Pirineo`;
+  document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
   $('canon').href = 'https://cotapirineo.pages.dev/' + (home ? '' : view);
   if (home) renderHome(); else renderStation();
   if (!home && new URLSearchParams(location.search).has('campana')){
@@ -1628,6 +1637,24 @@ $('stBell').addEventListener('click', async () => {
   } catch (e) { bellRender('No se ha podido activar ahora mismo. Inténtalo de nuevo en un rato.'); }
   finally { b.disabled = false; }
 });
+/* ---- añadir a la pantalla de inicio ---- */
+let appPrompt = null;
+const ANDROID = /Android/i.test(navigator.userAgent);
+function appRender(){
+  const ver = !STANDALONE && (appPrompt || IOS || ANDROID);
+  for (const id of ['homeApp', 'stApp']) { const b = $(id); if (b) b.hidden = !ver; }
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); appPrompt = e; appRender(); });
+window.addEventListener('appinstalled', () => { appPrompt = null; for (const id of ['homeApp', 'stApp']) { const b = $(id); if (b) b.hidden = true; } });
+async function appClick(){
+  if (appPrompt){ const p = appPrompt; appPrompt = null; p.prompt(); try { await p.userChoice; } catch (_) {} appRender(); return; }
+  $('appSteps').innerHTML = IOS
+    ? '<li>Abre esta página en <b>Safari</b>.</li><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b> y pulsa <b>Añadir</b>.</li>'
+    : '<li>Abre esta página en <b>Chrome</b>.</li><li>Pulsa el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.</li>';
+  const w = $('appWin'); w.showModal ? w.showModal() : w.setAttribute('open', '');
+}
+for (const id of ['homeApp', 'stApp']) $(id)?.addEventListener('click', appClick);
+appRender();
 /* cada visita da un toque al detector de paquetones; el servidor solo revisa de verdad una vez por hora */
 if (!/^(localhost$|127\.|\[)/.test(location.hostname)) setTimeout(() => fetch('/api/avisos/revisar', {keepalive: true}).catch(() => {}), 4000);
 document.addEventListener('click', e => {
