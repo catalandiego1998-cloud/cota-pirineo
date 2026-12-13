@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Reel del lunes con voz en off (ElevenLabs) y subtítulos: la nieve de la semana por zonas (Aragón / Cataluña).
+   Guion (tipo semana-voz): semana (máximo por día), aragon/cataluna (3 estaciones con t = segundo en que se nombran),
+   dias_t, palabras [[texto, inicio, fin]] ya en tiempo de vídeo, tiempos (de montar_audio.py), audio, nota.
+   Todo se dibuja en función del segundo t (window.seek), sin animaciones CSS salvo los copos. */
+#v{width:1080px;height:1920px;position:relative;overflow:hidden}
+.mt{position:absolute;left:0;bottom:0;width:1080px;height:560px;transform-origin:50% 100%}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+.c{left:70px;right:110px;text-align:center}
+.kick{font-family:R;font-weight:700;font-size:44px;color:var(--snowL);letter-spacing:.06em;text-transform:uppercase}
+.strip{position:absolute;left:70px;right:110px;top:560px;height:640px;display:grid;grid-template-columns:repeat(7,1fr);gap:16px;align-items:end}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .cm{font-family:R;font-weight:800;font-size:46px;color:#fff;margin-bottom:12px;white-space:nowrap;opacity:0}
+.col .cm small{font-size:24px}
+.col .b{width:100%;border-radius:18px 18px 6px 6px;background:var(--snowL);transform-origin:bottom;transform:scaleY(0)}
+.col .b.cero{background:rgba(255,255,255,.18)}
+.col .dn{font-family:R;font-weight:700;font-size:36px;margin-top:16px;color:var(--on2)}
+.col.top .b{background:var(--hot)}
+.col.top .cm,.col.top .dn{color:var(--hot)}
+.col.on .dn{color:#fff}
+.cards{position:absolute;left:60px;right:100px;top:560px;display:grid;gap:26px}
+.card{display:grid;grid-template-columns:1fr 300px 250px;align-items:center;gap:24px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:34px;padding:26px 34px;height:230px;box-sizing:border-box;opacity:0}
+.card.top{border-color:var(--hot);background:rgba(255,207,63,.1)}
+.card .n{font-family:R;font-weight:800;font-size:62px;line-height:1}
+.card .n small{display:block;font-family:O;font-weight:500;font-size:28px;color:var(--on2);margin-top:10px}
+.spark{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:120px;align-items:end;position:relative}
+.spark i{display:block;background:var(--snowL);border-radius:6px 6px 2px 2px;transform-origin:bottom}
+.spark i.z{background:rgba(255,255,255,.22)}
+.spark i.d{background:var(--hot)}
+.sl{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;font-family:R;font-weight:700;font-size:22px;color:var(--on2);text-align:center;margin-top:8px}
+.card .v{font-family:R;font-weight:800;font-size:110px;text-align:right;white-space:nowrap;line-height:1}
+.card .v small{font-size:44px}
+.card.top .v{color:var(--hot)}
+.nota{left:70px;right:110px;top:1350px;text-align:center;font-size:26px;color:var(--on2)}
+#subs{position:absolute;left:60px;width:960px;top:1440px;height:150px;z-index:50}
+.sg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:960px;box-sizing:border-box;padding:12px 30px;background:rgba(15,35,66,.78);border-radius:30px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 22px;font-family:R;font-weight:800;font-size:64px;line-height:1.15;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.8);opacity:0}
+.sg span.on{color:var(--hot)}
+</style></head><body>
+<div id="v" class="dark">
+  <svg class="mt" id="mt" viewBox="0 0 1080 560" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 560 L0 360 L170 270 L300 320 L560 70 L700 200 L790 160 L1080 360 L1080 560Z" fill="#eef5fb"/>
+    <path d="M560 70 L700 200 L790 160 L1080 360 L1080 560 L640 560 L620 290Z" fill="#c9dcef"/>
+    <path d="M0 560 L0 450 L160 390 L300 430 L470 360 L640 440 L820 380 L1080 470 L1080 560Z" fill="#8fb4d8"/>
+  </svg>
+  <div id="snow"></div>
+  <div id="esc"></div>
+  <div id="subs"></div>
+</div>
+<script>
+{
+  const G = window.GUION;
+  const T = G.tiempos;                         // inicios de escena (s) y final
+  const DUR = T[T.length - 1];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const $ = id => document.getElementById(id);
+  let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let h = '';
+  for (let i = 0; i < 110; i++) { const z = 4 + rnd() * 12, d = 3 + rnd() * 4; h += `<div class="flake" style="left:${rnd() * 1080}px;width:${z}px;height:${z}px;opacity:${.35 + rnd() * .5};animation-duration:${d}s;animation-delay:${-rnd() * d}s;--dx:${(rnd() - .5) * 200}px"></div>`; }
+  $('snow').innerHTML = h;
+
+  const mxS = Math.max(10, ...G.semana);
+  const topD = G.semana.indexOf(Math.max(...G.semana));
+  const zona = (L, k, kick, tit, t0) => {
+    const mx = Math.max(10, ...L.flatMap(e => e.dias));
+    return `<div class="a c" id="${k}k" style="top:230px"><div class="kick">${esc(kick)}</div><div class="R" style="font-size:${tit.length > 22 ? 84 : 100}px;margin-top:14px;line-height:1.02">${esc(tit)}</div></div>
+      <div class="cards">${L.map((e, i) => `<div class="card ${i === 0 ? 'top' : ''}" id="${k}c${i}"><span class="n">${esc(e.n)}<small>${esc(kick)}</small></span>
+        <div><div class="spark">${e.dias.map((c, j) => `<i class="${c < 1 ? 'z' : j === e.dias.indexOf(Math.max(...e.dias)) ? 'd' : ''}" style="height:${c < 1 ? 4 : Math.max(8, 100 * c / mx)}%"></i>`).join('')}</div><div class="sl">${G.dn.map(d => `<span>${esc(({'Mié': 'X'})[d] || d[0])}</span>`).join('')}</div></div>
+        <span class="v"><b id="${k}v${i}">0</b><small> cm</small></span></div>`).join('')}</div>`;
+  };
+  $('esc').innerHTML = `
+    <div class="a c" id="g1" style="top:440px;font-family:R;font-weight:800;font-size:120px">¿Viene</div>
+    <div class="a c" id="g2" style="top:590px;font-family:R;font-weight:800;font-size:290px;color:var(--snowL)">NIEVE</div>
+    <div class="a c" id="g3" style="top:910px;font-family:R;font-weight:800;font-size:110px">esta semana?</div>
+    <div class="a c" id="ag" style="top:620px;font-family:R;font-weight:800;font-size:190px;color:var(--hot)">Agárrate</div>
+    <div class="a c" id="sk" style="top:230px"><div class="kick">Esta semana</div><div class="R" style="font-size:100px;margin-top:14px">Así llega la nieve</div></div>
+    <div class="strip" id="strip">${G.semana.map((c, i) => `<div class="col ${i === topD ? 'top' : ''}" id="col${i}"><span class="cm">${c < 1 ? '–' : esc(c) + '<small>cm</small>'}</span><div class="b ${c < 1 ? 'cero' : ''}" style="height:${Math.max(3, 80 * c / mxS)}%"></div><span class="dn">${esc(G.dn[i])}</span></div>`).join('')}</div>
+    <p class="a nota" id="sn">Máximo de las 14 estaciones cada día, cm de nieve nueva en cota alta</p>
+    ${zona(G.aragon, 'A', 'Aragón', 'Más de un metro arriba')}
+    ${zona(G.cataluna, 'C', 'Cataluña', 'Llega menos, pero llega')}
+    <p class="a nota" id="zn">${esc(G.nota)}</p>
+    <div class="a c" id="f1" style="top:300px"><div class="R" style="font-size:96px;line-height:1.05">El domingo<br>aún puede cambiar</div><div style="font-size:44px;color:var(--snowL);margin-top:24px;font-family:R;font-weight:700">Míralo cada día</div></div>
+    <div class="a c" id="f2" style="top:720px"><svg style="width:180px;height:180px;display:block;margin:0 auto" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg><div class="R" style="font-size:130px;margin-top:26px">Cota Pirineo</div></div>
+    <div class="a c" id="f3" style="top:1150px"><span class="R" style="display:inline-block;background:var(--hot);color:var(--navy);font-size:66px;padding:26px 48px;border-radius:70px">Enlace en el perfil</span></div>`;
+
+  // subtítulos: grupos de hasta 4 palabras, cortando en puntuación
+  const W = G.palabras, grupos = []; let g = [];
+  W.forEach((w, i) => { g.push(i); if (g.length === 4 || /[.,:?…]$/.test(w[0]) || i === W.length - 1) { grupos.push(g); g = []; } });
+  $('subs').innerHTML = grupos.map((g, k) => `<div class="sg" id="sg${k}">${g.map(i => `<span id="sw${i}">${esc(W[i][0])}</span>`).join(' ')}</div>`).join('');
+
+  const cl = x => Math.max(0, Math.min(1, x));
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  // aparece en t0 (pop), desaparece en t1 (sube y se va)
+  const show = (el, t, t0, t1, d = .4) => {
+    if (!el) return;
+    const i = (t - t0) / d, o = t1 == null ? 0 : (t - t1) / .3;
+    const op = t < t0 ? 0 : cl(i * 1.6) * (1 - cl(o));
+    const sc = .6 + .4 * back(i);
+    el.style.opacity = op;
+    el.style.transform = `translateY(${-60 * eo(o)}px) scale(${sc})`;
+  };
+  const T1 = T[1], T2 = T[2], T3 = T[3], T4 = T[4];
+  const fade = (el, t, t0, t1) => { el.style.opacity = t < t0 || t > t1 + .3 ? 0 : cl((t - t0) / .3) * (1 - cl((t - t1) / .3)); };
+
+  window.seek = t => {
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
+    $('mt').style.transform = `scale(${1.15 - .15 * t / DUR})`;
+    // escena 0: gancho
+    const w = i => W[i][1];
+    show($('g1'), t, 0, T1 - .3); show($('g2'), t, w(1) - .1, T1 - .3); show($('g3'), t, w(2), T1 - .3);
+    // escena 1: agárrate + semana
+    show($('ag'), t, T1, T1 + 1.05, .35);
+    show($('sk'), t, T1 + 1.0, T2 - .3);
+    $('strip').style.opacity = t < T1 + 1 ? 0 : 1 - cl((t - (T2 - .3)) / .3);
+    const td = G.dias_t;
+    G.semana.forEach((c, i) => {
+      const t0 = i < 2 ? td.lunmar + i * .25 : i === 2 ? td.mie : i === 6 ? td.dom : td.mie + .9 + (i - 3) * .35;
+      const col = $('col' + i), b = col.querySelector('.b'), cm = col.querySelector('.cm');
+      b.style.transform = `scaleY(${t < t0 ? 0 : (c < 1 ? 1 : back((t - t0) / .7))})`;
+      cm.style.opacity = cl((t - t0 - .3) / .3);
+      col.classList.toggle('on', t >= t0);
+      col.style.opacity = t < T1 + 1.2 ? 0 : t < t0 ? .45 : 1;
+    });
+    fade($('sn'), t, T1 + 1.2, T2 - .3);
+    // escenas 2 y 3: zonas
+    for (const [k, L, a, b] of [['A', G.aragon, T2, T3], ['C', G.cataluna, T3, T4]]) {
+      show($(k + 'k'), t, a, b - .3);
+      L.forEach((e, i) => {
+        const c = $(k + 'c' + i), t0 = e.t - .15;
+        show(c, t, t0, b - .3, .45);
+        $(k + 'v' + i).textContent = Math.round(e.cm * eo((t - t0) / .8));
+        c.querySelectorAll('.spark i').forEach((x, j) => x.style.transform = `scaleY(${eo((t - t0 - .15 - j * .06) / .4)})`);
+      });
+    }
+    fade($('zn'), t, T2 + .3, T4 - .3);
+    // escena 4: cierre
+    show($('f1'), t, T4, null); show($('f2'), t, W[W.length - 6][1] - .1, null); show($('f3'), t, W[W.length - 4][1], null);
+    // subtítulos
+    grupos.forEach((g, k) => {
+      const a = W[g[0]][1] - .05, b = k + 1 < grupos.length ? W[grupos[k + 1][0]][1] - .05 : DUR;
+      const on = t >= a && t < b && t < W[g[g.length - 1]][2] + 1.2;
+      $('sg' + k).style.opacity = on ? 1 : 0;
+      g.forEach(i => $('sw' + i).classList.toggle('on', t >= W[i][1] && t < W[i][2] + .08));
+    });
+  };
+  window.seek(0);
+  window.LISTO = {dur: DUR, bpm: 100, golpes: T.slice(1, -1)};
+}
+</script>
+</body></html>
