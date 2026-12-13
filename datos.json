@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-13T11:50:00+01:00",
+ "actualizado": "2026-12-13T18:33:21+01:00",
  "estadoFecha": "13 de diciembre",
  "estado": {
   "astun": false,
@@ -20,13 +20,13 @@
  },
  "forzar": {},
  "aludes": {
-  "nivel": 2,
-  "nombre": "Limitado",
-  "emitido": "el 12 de diciembre a las 17:00, válido para el 13 de diciembre",
-  "resumen": "Placas de viento por encima de 2200 m, sobre todo en umbrías muy inclinadas orientadas al norte; aludes medianos, a veces fáciles de soltar. Tendencia a la baja el lunes.",
+  "nivel": 1,
+  "nombre": "Débil",
+  "emitido": "el 13 de diciembre a las 17:00, válido para el 14 de diciembre",
+  "resumen": "Pequeñas placas de viento por encima de 2200 m en umbrías muy inclinadas, a veces fáciles de soltar; en nieve dura, riesgo de resbalar. Sin cambios el martes.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "12 de diciembre de 2026",
+ "noticiasFecha": "13 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -36,22 +36,22 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/astun-candanchu-cierre-pistas-lluvias-diciembre-2026"
    ],
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-04",
     "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
-   ],
-   [
-    "2026-12-04",
-    "Astún y Candanchú abren con 43 kilómetros esquiables",
-    "Onda Aragonesa",
-    "https://www.ondaaragonesa.com/noticias/astun-candanchu-abren-43-kilometros-esquiables/20261204113125013381.html"
-   ],
-   [
-    "2026-12-03",
-    "Astún y Candanchú abren la temporada de esquí este viernes con 43 kms esquiables",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/71750/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kms-esquiables/"
    ]
   ],
   "candanchu": [
@@ -62,22 +62,22 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/astun-candanchu-cierre-pistas-lluvias-diciembre-2026"
    ],
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-04",
     "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
-   ],
-   [
-    "2026-12-04",
-    "Astún y Candanchú abren con 43 kilómetros esquiables",
-    "Onda Aragonesa",
-    "https://www.ondaaragonesa.com/noticias/astun-candanchu-abren-43-kilometros-esquiables/20261204113125013381.html"
-   ],
-   [
-    "2026-12-03",
-    "Astún y Candanchú abren la temporada de esquí este viernes con 43 kms esquiables",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/71750/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kms-esquiables/"
    ]
   ],
   "formigal": [
@@ -134,6 +134,18 @@
   ],
   "cerler": [
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-04",
     "Cerler prevé abrir sus pistas el sábado 5 de diciembre",
     "Zaragozalá",
@@ -144,18 +156,6 @@
     "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
-   ],
-   [
-    "2026-12-02",
-    "Aramón abrirá 25 kilómetros de pistas entre Formigal y Cerler durante el puente de la Purísima",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
-   ],
-   [
-    "2026-11-29",
-    "Aramón prepara el inicio de la temporada de esquí en Aragón con nuevas pistas y una inversión de 29,8 millones",
-    "Zaragozalá",
-    "https://zaragozala.com/aragon/aramon-temporada-esqui-2026-2027/"
    ]
   ],
   "baqueira": [
@@ -164,6 +164,12 @@
     "Baqueira Beret bate su récord de facturación con 76,2 millones de euros",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es/noticia/baqueira-beret-record-facturacion-76-millones-beneficios-2025-2026"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
    ],
    [
     "2026-12-10",
@@ -176,15 +182,21 @@
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
-   ],
-   [
-    "2026-12-03",
-    "Si pensabas esquiar en Baqueira Beret este puente, no abre pistas, pero estas estaciones sí te esperan mañana y el sábado",
-    "Moncloa.com",
-    "https://www.moncloa.com/2026/12/03/baqueira-beret-puente-3479734/"
    ]
   ],
   "masella": [
+   [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
    [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
@@ -206,16 +218,22 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
    ],
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
-   ],
-   [
-    "2026-12-03",
-    "Boí Taüll y La Molina serán las primeras estaciones en estrenar la temporada de esquí este puente",
-    "Diari de Tarragona",
-    "https://www.diaridetarragona.com/ocio/277296/boi-taull-molina-seran-primeras-estaciones-estrenar-temporada-esqui-puente.html"
    ]
   ],
   "boitaull": [
@@ -226,16 +244,22 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
    ],
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
-   ],
-   [
-    "2026-12-03",
-    "Boí Taüll y La Molina serán las primeras estaciones en estrenar la temporada de esquí este puente",
-    "Diari de Tarragona",
-    "https://www.diaridetarragona.com/ocio/277296/boi-taull-molina-seran-primeras-estaciones-estrenar-temporada-esqui-puente.html"
    ]
   ],
   "portaine": [
@@ -246,16 +270,22 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
    ],
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
-   ],
-   [
-    "2026-12-03",
-    "Boí Taüll y La Molina serán las primeras estaciones en estrenar la temporada de esquí este puente",
-    "Diari de Tarragona",
-    "https://www.diaridetarragona.com/ocio/277296/boi-taull-molina-seran-primeras-estaciones-estrenar-temporada-esqui-puente.html"
    ]
   ],
   "espot": [
@@ -266,16 +296,22 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026"
    ],
    [
+    "2026-12-11",
+    "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71816/Parte-de-nieve-de-contrastes-unas-estaciones-de-esqui-abren-y-otras-cierran/"
+   ],
+   [
+    "2026-12-11",
+    "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
+   ],
+   [
     "2026-12-10",
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
-   ],
-   [
-    "2026-12-03",
-    "Boí Taüll y La Molina serán las primeras estaciones en estrenar la temporada de esquí este puente",
-    "Diari de Tarragona",
-    "https://www.diaridetarragona.com/ocio/277296/boi-taull-molina-seran-primeras-estaciones-estrenar-temporada-esqui-puente.html"
    ]
   ],
   "vallter": [
