@@ -14,16 +14,17 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 1. **Datos:** `node datos.js /tmp/datos.json`. Abre la web (cotapirineo.pages.dev) y lee, para las 14 estaciones, los cm de nieve por día en cota alta, media y base, la nieve de las últimas 48 h, el parte (abierta, km, espesor) y la última revisión del detector de paquetones. Tarda menos de un minuto.
 2. **Guion:** `python3 guion.py /tmp/datos.json TIPO /tmp/guion.json`, con TIPO:
-   - `finde`: carrusel del jueves (sábado y domingo). Si no se espera nieve, cambia solo a «Finde para disfrutar la nieve que hay», con el espesor y las estaciones abiertas.
+   - `finde-reel`: reel del jueves (sábado y domingo), plantilla `reel-finde.html`. Desde el 13/12/2026 sustituye al carrusel del jueves. Tarjetas de sábado y domingo y lista de hasta 7 estaciones con las abiertas primero (con su espesor); si no hay ninguna abierta, el título pasa a «Cómo viene cada estación».
+   - `finde`: el antiguo carrusel del jueves (ya no se usa en la tarea diaria).
    - `semana`: reel del lunes (los próximos 7 días).
-   - `nieve`: carrusel «Nieve a la vista» (próximos 3 días).
+   - `nieve`: carrusel «Nieve a la vista» (próximos 3 días). Diego lo quitó de la tarea diaria el 13/12/2026.
    - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h).
    - `paqueton ID`: reel de paquetón de la estación ID (astun, formigal…).
    El guion es un JSON con textos y cifras. Los textos se pueden retocar a mano; las cifras no se tocan.
    Para una historia, se escribe el guion a mano: `{"kicker", "titulo", "texto", "dato": {"valor", "unidad", "texto"}, "color": "hot", "nota", "boton"}`.
 3. **Dibujar:**
    - Carrusel: `node render.js plantillas/carrusel.html /tmp/guion.json SALIDA/` → `1.png`, `2.png`…
-   - Reels: `node render.js plantillas/reel-semana.html /tmp/guion.json SALIDA/ --video` (o `reel-paqueton.html`) → `reel.mp4`, con música propia (musica.py, sin derechos de terceros).
+   - Reels: `node render.js plantillas/reel-semana.html /tmp/guion.json SALIDA/ --video` (o `reel-finde.html`, `reel-paqueton.html`) → `reel.mp4`, con música propia (musica.py, sin derechos de terceros).
    - Historia: `node render.js plantillas/historia.html /tmp/guion.json SALIDA/` → `1.png`.
    - Revisar fotogramas sueltos de un reel: `--fotos 2,6,11`.
 4. **Subir:** copiar los archivos a `social/publicaciones/AAAA-MM-DD-tipo/`, hacer commit y push a `main`. A los 1-2 minutos están en `https://cotapirineo.pages.dev/social/publicaciones/...`, que es la dirección que se pasa a Metricool.
@@ -31,6 +32,8 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 6. **Apuntar** lo publicado en `historial.json` para no repetir.
 
 ## Normas de contenido
+
+- Paquetón solo de estaciones abiertas (`parte.abierta: true`), ni reel ni historia de una estación cerrada (Diego, 13/12/2026).
 
 - Solo cifras de la web. A partir del día 8 la previsión es una tendencia, y así se dice.
 - Hablar de nieve y en positivo; no abrir con lluvia ni mal tiempo. Si no va a nevar, decirlo con honestidad («finde tranquilo, la nieve que hay se mantiene»).

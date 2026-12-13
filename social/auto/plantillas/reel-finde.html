@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Reel del jueves: ¿cómo viene el finde? 1080x1920, 15,6 s a 100 ppm. Dibujado desde window.GUION (tipo finde-reel). */
+#v{width:1080px;height:1920px;position:relative;overflow:hidden}
+.mt{position:absolute;left:0;bottom:0;width:1080px;height:560px;animation:mtz 15.6s linear both}
+@keyframes mtz{from{transform:scale(1.15);transform-origin:50% 100%}to{transform:scale(1);transform-origin:50% 100%}}
+.c{position:absolute;left:70px;right:110px;text-align:center}
+.show{opacity:0;animation:vis var(--d) var(--s) none}
+@keyframes vis{from,to{opacity:1}}
+.pop{animation:pop .4s cubic-bezier(.2,1.4,.4,1) var(--s) both}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.dd{position:absolute;left:70px;right:110px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.dc{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:44px;padding:44px 20px 40px;text-align:center}
+.dc .dn{font-family:R;font-weight:800;font-size:64px}
+.dc .dn small{display:block;font-family:O;font-weight:500;font-size:32px;color:var(--on2);margin-top:6px}
+.dc .ic{width:220px;height:220px;margin:26px auto 10px;display:block}
+.dc .ic.spin{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.dc .cm{font-family:R;font-weight:800;font-size:92px;white-space:nowrap}
+.dc .cm small{font-size:40px}
+.dc.top{border-color:var(--hot);background:rgba(255,207,63,.12)}
+.dc.top .cm{color:var(--hot)}
+.est{position:absolute;left:50px;right:90px;display:grid;gap:12px}
+.eh,.ef{display:grid;grid-template-columns:1fr 170px 170px;align-items:center;gap:14px}
+.eh b{font-family:R;font-weight:700;font-size:30px;color:var(--on2);text-align:center}
+.ef{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:26px;padding:12px 24px;height:112px}
+.ef.ab{border-color:rgba(120,220,150,.55)}
+.ef .n{font-family:R;font-weight:800;font-size:44px;text-align:left;line-height:1}
+.ef .n small{display:block;font-family:O;font-weight:500;font-size:24px;color:var(--on2);margin-top:6px}
+.ef .n small.ok{color:#8be3a6}
+.ef .d{display:flex;align-items:center;justify-content:center;gap:8px;font-family:R;font-weight:800;font-size:40px;white-space:nowrap}
+.ef .d svg{width:54px;height:54px;flex:none}
+.ef .d.nv{color:var(--hot)}
+.nota{position:absolute;left:70px;right:110px;text-align:center;font-size:26px;color:var(--on2)}
+</style></head><body>
+<div id="v" class="dark">
+  <svg class="mt" viewBox="0 0 1080 560" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 560 L0 360 L170 270 L300 320 L560 70 L700 200 L790 160 L1080 360 L1080 560Z" fill="#eef5fb"/>
+    <path d="M560 70 L700 200 L790 160 L1080 360 L1080 560 L640 560 L620 290Z" fill="#c9dcef"/>
+    <path d="M0 560 L0 450 L160 390 L300 430 L470 360 L640 440 L820 380 L1080 470 L1080 560Z" fill="#8fb4d8"/>
+  </svg>
+  <div id="snow"></div>
+  <div id="esc"></div>
+  <div class="flash" id="flash"></div>
+</div>
+<script>
+{
+  const G = window.GUION;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const IC = {
+    sol: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffcf3f"/><g stroke="#ffcf3f" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>',
+    nube: '<svg viewBox="0 0 24 24"><path d="M7 19h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11.5 3.8 3.8 0 0 0 7 19z" fill="#d6e6f3"/></svg>',
+    solnube: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="#ffcf3f"/><path d="M8 20h9a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8 12.6 3.7 3.7 0 0 0 8 20z" fill="#d6e6f3"/></svg>',
+    nieve: '<svg viewBox="0 0 24 24"><g stroke="#8fc0ff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g></svg>',
+    niebla: '<svg viewBox="0 0 24 24"><g stroke="#b9cbe0" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h18M5 12h14M3 16h18M7 20h10"/></g></svg>'};
+  const ic = (k, cls = '') => (IC[k] || IC.nube).replace('<svg', `<svg class="${cls}"`);
+  let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let h = '';
+  for (let i = 0; i < 110; i++) { const z = 4 + rnd() * 12, d = 3 + rnd() * 4; h += `<div class="flake" style="left:${rnd() * 1080}px;width:${z}px;height:${z}px;opacity:${.35 + rnd() * .5};animation-duration:${d}s;animation-delay:${-rnd() * d}s;--dx:${(rnd() - .5) * 200}px"></div>`; }
+  document.getElementById('snow').innerHTML = h;
+  const [g1, g2, g3] = G.gancho;
+  const top = G.dias[0].cm >= G.dias[1].cm ? 0 : 1;
+  const hayNieve = G.dias.some(d => d.cm >= 1);
+  const tarjeta = (d, i) => `<div class="dc pop ${hayNieve && i === top && d.cm >= 3 ? 'top' : ''}" style="--s:${3.4 + i * .5}s">
+      <div class="dn">${esc(d.dn)}<small>${esc(d.num)}</small></div>${ic(d.icon, 'ic spin')}
+      <div class="cm">${d.cm >= 1 ? esc(d.cm) + '<small> cm</small>' : (d.icon === 'sol' || d.icon === 'solnube' ? 'Sol' : 'Sin nieve')}</div></div>`;
+  const celda = v => typeof v === 'object' && v ? `<span class="d ${esc(v.cls || '')}">${ic(v.icon)}${esc(v.txt)}</span>` : `<span class="d">${esc(v)}</span>`;
+  const E = G.estaciones || [];
+  const y0 = E.length > 6 ? 470 : 500;
+  const scenes = [
+    `<div class="show" style="--s:0s;--d:2.4s;position:absolute;inset:0"><div class="c" style="top:440px">
+       <div class="R pop" style="--s:0s;font-size:120px">${esc(g1)}</div>
+       <div class="R pop" style="--s:.6s;font-size:250px;color:var(--snowL);margin-top:10px;white-space:nowrap">${esc(g2)}</div>
+       <div class="R pop" style="--s:1.2s;font-size:110px;margin-top:16px">${esc(g3)}</div></div></div>`,
+    `<div class="show" style="--s:2.4s;--d:4.8s;position:absolute;inset:0">
+       <div class="c" style="top:230px"><div class="R pop" style="--s:2.4s;font-size:72px;color:var(--on2)">Este fin de semana</div>
+       <div class="R pop" style="--s:2.9s;font-size:${G.veredicto.length > 20 ? 100 : 120}px;margin-top:22px;line-height:1.02">${esc(G.veredicto)}</div></div>
+       <div class="dd">${G.dias.map(tarjeta).join('')}</div>
+       <div class="c" style="top:1290px"><div class="R pop" style="--s:4.8s;font-size:58px;color:var(--snowL)">${esc(G.sub)}</div></div>
+       <p class="nota" style="top:1385px">Máximo de las 14 estaciones, cota alta</p></div>`,
+    `<div class="show" style="--s:7.2s;--d:4.8s;position:absolute;inset:0">
+       <div class="c" style="top:190px"><div class="R pop" style="--s:7.2s;font-size:${G.titulo_est.length > 22 ? 92 : 104}px">${esc(G.titulo_est)}</div><div class="R pop" style="--s:7.5s;font-size:46px;color:var(--snowL);margin-top:16px">${esc(G.sub_est)}</div></div>
+       <div class="est" style="top:${y0}px"><div class="eh"><span></span>${G.dias.map(d => `<b>${esc(d.dn.slice(0, 3))}</b>`).join('')}</div>${E.map((f, i) => `<div class="ef pop ${f.estado === 'abierta' ? 'ab' : ''}" style="--s:${7.8 + i * .3}s"><span class="n">${esc(f.n)}<small class="${f.estado === 'abierta' ? 'ok' : ''}">${f.estado === 'abierta' ? 'Abierta' + (f.esp && f.esp !== '–' ? ' · ' + esc(f.esp) : '') : f.estado === 'cerrada' ? 'Cerrada' : esc(f.zona)}</small></span>${f.dias.map(celda).join('')}</div>`).join('')}</div>
+       <p class="nota" style="top:${y0 + 56 + E.length * 124 + 14}px">${esc(G.nota)}</p></div>`,
+    `<div class="show" style="--s:12s;--d:3.61s;position:absolute;inset:0"><div class="c" style="top:330px">
+       <svg class="pop" style="--s:12s;width:200px;height:200px;display:block;margin:0 auto" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>
+       <div class="R pop" style="--s:12.3s;font-size:150px;margin-top:40px">Cota Pirineo</div>
+       <div class="R pop" style="--s:12.6s;font-size:62px;margin-top:34px;line-height:1.08">La previsión de nieve<br>del Pirineo español</div>
+       <div class="R pop" style="--s:13.2s;display:inline-block;margin-top:50px;background:var(--hot);color:var(--navy);font-size:70px;padding:28px 50px;border-radius:70px">Enlace en el perfil</div></div></div>`];
+  document.getElementById('esc').innerHTML = scenes.join('');
+  const fl = document.getElementById('flash');
+  [0, 2.4, 7.2, 12].forEach(t => fl.animate([{opacity: .6}, {opacity: 0}], {duration: 200, delay: t * 1000}));
+  window.seek = t => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+  window.LISTO = {dur: 15.6, bpm: 100, golpes: [2.4, 7.2, 12]};
+}
+</script>
+</body></html>

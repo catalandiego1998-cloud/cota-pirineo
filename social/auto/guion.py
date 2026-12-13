@@ -1,7 +1,7 @@
 """Prepara el guion (textos y cifras) de una publicación a partir de datos.json.
 
 Uso: python3 guion.py datos.json TIPO salida.json
-TIPO: finde (carrusel del jueves), semana (reel del lunes), nieve (carrusel «nieve a la vista»),
+TIPO: finde-reel (reel del jueves), finde (carrusel del finde, ya no se usa el jueves), semana (reel del lunes), nieve (carrusel «nieve a la vista»),
       caida (carrusel «así ha quedado»), paqueton ID (reel de paquetón de la estación ID)
 
 Las cifras salen tal cual de la web (cm por día en cota alta). Los textos son una base: quien publica puede retocarlos
@@ -131,6 +131,35 @@ elif tipo == 'semana':
               'veredicto': (f"La gran nevada, el {nom_dia(mejor['d'])}" if mejor['cm'] >= 15 else f"Algo de nieve el {nom_dia(mejor['d'])}" if mejor['cm'] >= 3 else 'Semana tranquila'),
               'sub': ('Hasta ' + str(tot) + ' cm arriba en ' + rk[0]['n']) if rk and tot >= 3 else 'Sin nevadas importantes a la vista',
               'nota': nota(dias)})
+
+elif tipo == 'finde-reel':
+    # Reel del jueves (desde el 13/12/2026 sustituye al carrusel): sábado y domingo, estaciones abiertas primero.
+    sab = next(d for d in rango(8) if f(d).weekday() == 5); dias = [sab, (f(sab) + dt.timedelta(days=1)).isoformat()]
+    def celda(e, d):
+        c = cm(e, [d])
+        if c >= 1: return {'icon': 'nieve', 'txt': f'{c} cm', 'cls': 'nv'}
+        return dia_celda(e, d)
+    def cielo_dia(d):
+        ics = [celda(e, d) for e in EST]; ics = [x['icon'] for x in ics if isinstance(x, dict)]
+        return max(set(ics), key=ics.count) if ics else 'nube'
+    porDia = [{'d': d, 'dn': nom_dia(d).capitalize(), 'num': f(d).day, 'cm': max(cm(e, [d]) for e in EST), 'icon': cielo_dia(d)} for d in dias]
+    rk = ranking(dias); tot = rk[0]['cm'] if rk else 0
+    abiertas = [e for e in EST if estado(e) == 'abierta']
+    orden = sorted(EST, key=lambda e: (estado(e) != 'abierta', -cm(e, dias)))[:7]
+    filas = [{'n': CORTO.get(e['n'], e['n']), 'zona': ZONA[e['zona']], 'estado': estado(e), 'esp': esp(e) if estado(e) == 'abierta' else '',
+              'dias': [celda(e, d) for d in dias], 'cm': cm(e, dias)} for e in orden]
+    n1, n2 = porDia[0]['cm'], porDia[1]['cm']
+    if tot >= 5:
+        veredicto = 'Nieve todo el finde' if min(n1, n2) >= 5 else f"Nieve el {'sábado' if n1 >= n2 else 'domingo'}"
+    else:
+        sol = all(x['icon'] in ('sol', 'solnube') for x in porDia)
+        veredicto = 'Finde de sol en la nieve' if sol else 'Finde tranquilo'
+    G.update({'gancho': ['¿Cómo viene', 'EL FINDE', 'en la nieve?'], 'dias': porDia, 'veredicto': veredicto,
+              'sub': (f"Hasta {tot} cm arriba en {rk[0]['n']}" if tot >= 3 else 'La nieve que hay se mantiene'),
+              'titulo_est': 'Dónde esquiar este finde' if abiertas else 'Cómo viene cada estación',
+              'sub_est': (f"{len(abiertas)} {'estación abierta' if len(abiertas) == 1 else 'estaciones abiertas'} · tiempo de la tarde" if abiertas else 'Tiempo de la tarde y nieve nueva'),
+              'estaciones': filas,
+              'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media, nieve en cota alta'})
 
 elif tipo == 'paqueton':
     sid = sys.argv[4] if len(sys.argv) > 4 else None
