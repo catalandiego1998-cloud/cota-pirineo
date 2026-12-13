@@ -16,21 +16,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#0b1b36,#1a3a66);font-family:O,sans-serif;color:var(--ice)}
 .clip{position:absolute;inset:0}
 .flk{position:absolute;top:0;border-radius:50%;background:#fff}
-.T{position:absolute;left:70px;right:70px;text-align:center;font-family:R;font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#fff}
+.T{position:absolute;left:60px;right:60px;text-align:center;font-family:R;font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#fff}
 .T b{color:var(--hot)}
 .K{position:absolute;left:70px;right:70px;text-align:center;font-family:R;font-weight:700;font-size:44px;color:var(--snowL);letter-spacing:.02em}
 .chip{position:absolute;font-family:R;font-weight:800;border-radius:60px;white-space:nowrap}
 .tag{position:absolute;left:0;right:0;text-align:center;font-family:O;font-weight:500;font-size:28px;color:var(--on2)}
 .phone{position:absolute;border-radius:64px;background:#060d1c;padding:18px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .phone .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;background:var(--ice);position:relative}
-.phone .scr img{width:100%;display:block}
-.card{position:absolute;left:100px;width:880px;border-radius:36px;overflow:hidden;background:#f6f9fc;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.card img{width:100%;display:block}
-.card .lab{position:absolute;right:22px;top:20px;background:var(--navy);color:#fff;font-family:R;font-weight:800;font-size:38px;padding:8px 26px;border-radius:40px}
-#subs{position:absolute;left:60px;width:960px;top:1430px;height:150px;z-index:50}
+.side{position:absolute;left:690px;width:350px;font-family:R;font-weight:800;border-radius:30px;padding:18px 24px;font-size:42px;line-height:1.05}
+.side small{display:block;font-family:O;font-weight:600;font-size:24px;margin-top:6px;opacity:.85}
+#subs{position:absolute;left:60px;width:960px;top:1440px;height:150px;z-index:50}
 .sg{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0}
 .sg span{display:inline-block;font-family:R;font-weight:800;font-size:66px;letter-spacing:-.02em;color:#fff;margin:0 9px;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 26px rgba(0,0,0,.55)}
-.sg span.on{color:var(--hot)}
 </style>
 </head>
 <body>
@@ -38,6 +35,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   <audio id="voz" src="assets/audio.wav" data-start="0" data-duration="47.81"></audio>
   <div id="snow" class="clip" data-start="0" data-duration="47.81"></div>
 
+  <!-- 1 · gancho -->
   <div id="s1" class="clip" data-start="0" data-duration="4.2">
     <div class="T" id="s1t" style="top:300px;font-size:104px">¿Miras la nieve en <b>cualquier app</b>?</div>
     <div id="s1apps" style="position:absolute;left:190px;top:700px;width:700px;height:200px;display:flex;justify-content:space-between"></div>
@@ -48,6 +46,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
     </div>
   </div>
 
+  <!-- 2 · cinco modelos -->
   <div id="s2" class="clip" data-start="4.2" data-duration="9.31">
     <div class="T" style="top:240px;font-size:86px">No se fía de <b>un solo modelo</b></div>
     <svg id="chart" viewBox="0 0 940 620" style="position:absolute;left:70px;top:560px;width:940px;height:620px;overflow:visible"></svg>
@@ -55,53 +54,62 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
     <div id="medlab" class="chip" style="left:170px;top:1220px;background:var(--hot);color:var(--navy);font-size:52px;padding:16px 40px">✓ Se queda con el del medio</div>
   </div>
 
+  <!-- 3 · AROME: relieve pixelado que se afina -->
   <div id="s3" class="clip" data-start="13.507" data-duration="7.293">
-    <div class="K" style="top:250px">En las primeras 48 horas manda</div>
-    <div class="T" style="top:310px;font-size:120px">AROME</div>
-    <div class="tag" style="top:450px;font-size:34px">Météo-France</div>
-    <div id="grid" style="position:absolute;left:60px;top:560px;width:960px;height:640px;border-radius:30px;overflow:hidden;background:#13284a"></div>
-    <div id="c48" class="chip" style="left:90px;top:590px;background:#fff;color:var(--navy);font-size:46px;padding:12px 30px">48 h</div>
-    <div id="c15" class="chip" style="right:90px;top:590px;background:var(--hot);color:var(--navy);font-size:46px;padding:12px 30px">1,5 km</div>
-    <div id="gcap" class="tag" style="top:1225px;font-size:34px;color:#fff">Ve mucho mejor el relieve del Pirineo</div>
+    <div class="K" style="top:220px">En las primeras 48 horas manda</div>
+    <div class="T" style="top:280px;font-size:120px">AROME</div>
+    <div class="tag" style="top:420px;font-size:32px">Météo-France</div>
+    <div id="mapa" style="position:absolute;left:60px;top:520px;width:960px;height:720px;border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+      <canvas id="cvG" width="960" height="720" style="position:absolute;inset:0"></canvas>
+      <canvas id="cvF" width="960" height="720" style="position:absolute;inset:0"></canvas>
+      <div id="scan" style="position:absolute;top:0;bottom:0;left:0;width:8px;background:var(--hot);box-shadow:0 0 30px 10px rgba(255,207,63,.6)"></div>
+      <div id="lG" class="chip" style="left:24px;bottom:24px;background:rgba(15,35,66,.85);color:#fff;font-size:34px;padding:10px 24px">Rejilla gruesa</div>
+      <div id="lF" class="chip" style="right:24px;bottom:24px;background:var(--hot);color:var(--navy);font-size:34px;padding:10px 24px">AROME · 1,5 km</div>
+      <div id="c48" class="chip" style="left:24px;top:24px;background:#fff;color:var(--navy);font-size:40px;padding:10px 26px">48 h</div>
+    </div>
+    <div class="tag" style="top:1260px;font-size:22px">Ilustración</div>
   </div>
 
-  <div id="s4" class="clip" data-start="20.8" data-duration="5.04">
-    <div class="T" style="top:200px;font-size:84px">La nieve en <b>tres alturas</b></div>
-    <div class="phone" id="ph4" style="left:60px;top:380px;width:580px;height:860px"><div class="scr"><img src="assets/tabla3.png"></div></div>
-    <div id="cA" class="chip" style="left:680px;top:450px;background:#eef5fb;color:var(--navy);font-size:48px;padding:18px 30px;width:340px;line-height:1.05">Alta<br><small style="font-size:30px;font-weight:700">2.400 m</small></div>
-    <div id="cM" class="chip" style="left:680px;top:640px;background:var(--snowL);color:var(--navy);font-size:48px;padding:18px 30px;width:340px;line-height:1.05">Media<br><small style="font-size:30px;font-weight:700">1.970 m</small></div>
-    <div id="cB" class="chip" style="left:680px;top:830px;background:#2f6fd0;color:#fff;font-size:48px;padding:18px 30px;width:340px;line-height:1.05">Base<br><small style="font-size:30px;font-weight:700">1.530 m</small></div>
-    <div id="c16" style="position:absolute;left:680px;top:1030px;width:340px;text-align:center"><div style="font-family:R;font-weight:800;font-size:170px;line-height:.9;color:var(--hot)"><span id="n16">16</span></div><div style="font-family:R;font-weight:800;font-size:48px">días</div></div>
-    <div class="tag" style="top:1340px;font-size:24px">Ejemplo real: Candanchú, cota alta, previsión del 13/12/2026</div>
-  </div>
+  <!-- 4-6 · el móvil con la web, haciendo scroll -->
+  <div id="s4t" class="clip" data-start="20.8" data-duration="5.04"><div class="T" style="top:170px;font-size:80px">La nieve en <b>tres alturas</b></div></div>
+  <div id="s5t" class="clip" data-start="25.84" data-duration="6.733"><div class="T" style="top:170px;font-size:80px">Todo en <b>la misma pantalla</b></div></div>
+  <div id="s6t" class="clip" data-start="32.573" data-duration="3.427"><div class="T" style="top:170px;font-size:90px">¿Viene un <b>paquetón</b>?</div></div>
 
-  <div id="s5" class="clip" data-start="25.84" data-duration="6.733">
-    <div class="T" style="top:190px;font-size:80px">Todo en <b>la misma pantalla</b></div>
-    <div class="card" id="k1" style="top:520px"><img src="assets/parte-cerler.png"><div class="lab">Parte oficial</div></div>
-    <div class="card" id="k2" style="top:520px"><img src="assets/carreteras.png"><div class="lab">Carreteras</div></div>
-    <div class="card" id="k3" style="top:520px"><img src="assets/aludes.png"><div class="lab">Aludes</div></div>
-    <div class="card" id="k4" style="top:520px"><img src="assets/webcams.png"><div class="lab"><span id="n68">68</span> webcams</div></div>
-  </div>
-
-  <div id="s6" class="clip" data-start="32.573" data-duration="3.427">
-    <div class="T" style="top:250px;font-size:100px">¿Viene un <b>paquetón</b>?</div>
-    <div id="bellBig" style="position:absolute;left:390px;top:500px;width:300px;height:300px"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><path fill="#ffcf3f" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg></div>
-    <img id="campBtn" src="assets/campana.png" style="position:absolute;left:132px;top:860px;width:816px;border-radius:70px">
-    <div id="notif" style="position:absolute;left:70px;top:1060px;width:940px;background:rgba(238,245,251,.97);border-radius:40px;padding:28px 34px;display:flex;gap:26px;align-items:center;color:var(--navy);box-shadow:0 30px 70px rgba(0,0,0,.45)">
+  <div id="web" class="clip" data-start="20.8" data-duration="15.2">
+    <div class="phone" id="ph" style="left:60px;top:330px;width:600px;height:1080px">
+      <div class="scr" id="scr"><img id="pag" src="assets/pagina.jpg" style="position:absolute;left:0;top:0;width:564px"></div>
+      <div id="tap" style="position:absolute;width:120px;height:120px;border-radius:50%;border:8px solid var(--hot);left:178px;top:35px;opacity:0"></div>
+    </div>
+    <!-- columna derecha: tres alturas -->
+    <div id="cA" class="side" style="top:420px;background:#eef5fb;color:var(--navy)">Alta<small>2.400 m</small></div>
+    <div id="cM" class="side" style="top:580px;background:var(--snowL);color:var(--navy)">Media<small>1.970 m</small></div>
+    <div id="cB" class="side" style="top:740px;background:#2f6fd0;color:#fff">Base<small>1.530 m</small></div>
+    <div id="c16" style="position:absolute;left:690px;top:920px;width:350px;text-align:center"><div style="font-family:R;font-weight:800;font-size:170px;line-height:.9;color:var(--hot)"><span id="n16">16</span></div><div style="font-family:R;font-weight:800;font-size:48px">días</div></div>
+    <div id="ej" style="position:absolute;left:690px;top:1200px;width:350px;font-family:O;font-weight:500;font-size:22px;color:var(--on2)">Ejemplo real: Candanchú, cota alta, previsión del 13/12/2026</div>
+    <!-- columna derecha: todo en uno -->
+    <div id="l1" class="side" style="top:420px;background:#fff;color:var(--navy)">✓ Parte oficial</div>
+    <div id="l2" class="side" style="top:560px;background:#fff;color:var(--navy)">✓ Carreteras</div>
+    <div id="l3" class="side" style="top:700px;background:#fff;color:var(--navy)">✓ Aludes</div>
+    <div id="l4" class="side" style="top:840px;background:var(--hot);color:var(--navy)">✓ <span id="n68">68</span> webcams</div>
+    <!-- paquetón -->
+    <div id="bellBig" style="position:absolute;left:740px;top:440px;width:250px;height:250px"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><path fill="#ffcf3f" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg></div>
+    <div id="notif" style="position:absolute;left:70px;top:350px;width:940px;background:rgba(238,245,251,.97);border-radius:40px;padding:28px 34px;display:flex;gap:26px;align-items:center;color:var(--navy);box-shadow:0 30px 70px rgba(0,0,0,.5);z-index:5">
       <img src="assets/icon-512.png" style="width:110px;height:110px;border-radius:26px">
       <div><div style="font-family:R;font-weight:800;font-size:44px">❄ Aviso de paquetón</div><div style="font-family:O;font-weight:500;font-size:32px;margin-top:6px">Más de 30 cm en 24 h en tu estación</div><div style="font-family:O;font-weight:500;font-size:22px;color:#5a6b85;margin-top:6px">Ejemplo de aviso</div></div>
     </div>
   </div>
 
+  <!-- 7 · como una app -->
   <div id="s7" class="clip" data-start="36" data-duration="4.88">
-    <div class="T" style="top:200px;font-size:92px">Tenla <b>como una app</b></div>
-    <div class="phone" style="left:240px;top:380px;width:600px;height:940px"><div class="scr" id="home" style="background:linear-gradient(160deg,#2a4570,#0b1b36)"></div></div>
-    <div id="appIcon" style="position:absolute;left:0;top:0;width:150px;height:150px"><img src="assets/icon-512.png" style="width:100%;height:100%;border-radius:36px;box-shadow:0 14px 40px rgba(0,0,0,.5)"></div>
+    <div class="T" style="top:190px;font-size:92px">Tenla <b>como una app</b></div>
+    <div class="phone" style="left:240px;top:340px;width:600px;height:1000px"><div class="scr" id="home" style="background:linear-gradient(160deg,#2a4570,#0b1b36)"></div></div>
+    <div id="appIcon" style="position:absolute;left:0;top:0;width:150px;height:150px;z-index:3"><img src="assets/icon-512.png" style="width:100%;height:100%;border-radius:36px;box-shadow:0 14px 40px rgba(0,0,0,.5)"></div>
     <div id="appName" style="position:absolute;left:0;top:0;width:200px;text-align:center;font-family:O;font-weight:600;font-size:26px;color:#fff">Cota Pirineo</div>
-    <div id="st1" class="chip" style="left:60px;top:1150px;background:var(--hot);color:var(--navy);font-size:60px;padding:16px 40px;rotate:-6deg">Gratis</div>
-    <div id="st2" class="chip" style="right:50px;top:1180px;background:#fff;color:var(--navy);font-size:60px;padding:16px 40px;rotate:5deg">Sin anuncios</div>
+    <div id="st1" class="chip" style="left:50px;top:1230px;background:var(--hot);color:var(--navy);font-size:60px;padding:16px 40px;rotate:-6deg;z-index:4">Gratis</div>
+    <div id="st2" class="chip" style="right:40px;top:1250px;background:#fff;color:var(--navy);font-size:60px;padding:16px 40px;rotate:5deg;z-index:4">Sin anuncios</div>
   </div>
 
+  <!-- 8 · cierre -->
   <div id="s8" class="clip" data-start="40.88" data-duration="6.93">
     <div style="position:absolute;left:0;right:0;top:260px;display:flex;flex-direction:column;align-items:center;gap:24px">
       <img id="s8logo" src="assets/icon-512.png" style="width:220px;height:220px;border-radius:52px">
@@ -126,19 +134,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   const $ = id => document.getElementById(id);
   const pop = (sel, t, extra = {}) => tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)', ...extra }, t);
   const up = (sel, t, y = 60) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, t);
+  const hide = (sel) => tl.set(sel, { opacity: 0 }, 0);
 
+  // nieve
   let f = '';
   for (let i = 0; i < 55; i++) { const z = 5 + rnd() * 10; f += `<i class="flk" id="fk${i}" style="left:${rnd() * 1080}px;width:${z}px;height:${z}px;opacity:${.25 + rnd() * .45}"></i>`; }
   $('snow').innerHTML = f;
   for (let i = 0; i < 55; i++) { const d = 7 + rnd() * 6, o = rnd() * d; tl.fromTo('#fk' + i, { y: -40 - o * 150, x: 0 }, { y: 1960, x: (rnd() - .5) * 160, duration: d, ease: 'none', repeat: Math.ceil(50 / d) }, 0); }
 
+  // 1 · gancho
   $('s1apps').innerHTML = [0, 1, 2].map(i => `<div style="width:190px;height:190px;border-radius:46px;background:#4b5d78;display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:110px"><circle cx="${i === 1 ? 9 : 12}" cy="10" r="${i === 2 ? 0 : 5}" fill="#c9d3e0"/><path d="M5 18h12a4 4 0 0 0 0-8 6 6 0 0 0-11 2 3 3 0 0 0-1 6Z" fill="${i ? '#e2e8f0' : 'none'}"/></svg></div>`).join('');
   up('#s1t', .2); pop('#s1apps > div', .6, { stagger: .12 });
   tl.fromTo('#s1x', { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power2.out' }, w(1.84));
   tl.to(['#s1apps', '#s1x'], { opacity: 0, y: 40, duration: .3 }, w(2.6));
-  tl.set('#s1logo', { opacity: 0 }, 0); pop('#s1logo', w(2.84));
+  hide('#s1logo'); pop('#s1logo', w(2.84));
   tl.to('#s1t', { opacity: .25, duration: .3 }, w(2.84));
 
+  // 2 · modelos
   const N = 12, curves = [[2, 4, 7, 9, 6, 3, 2, 5, 8, 6, 3, 1], [1, 3, 5, 6, 4, 2, 1, 3, 5, 4, 2, 1], [3, 6, 10, 12, 9, 5, 3, 7, 11, 9, 5, 2], [2, 3, 6, 8, 5, 3, 2, 4, 7, 5, 2, 1], [1, 2, 4, 5, 4, 2, 1, 2, 4, 3, 2, 0]];
   const med = [...Array(N)].map((_, i) => curves.map(c => c[i]).sort((a, b) => a - b)[2]);
   const P = c => c.map((v, i) => `${i ? 'L' : 'M'}${(i * 940 / (N - 1)).toFixed(1)} ${(600 - v * 45).toFixed(1)}`).join(' ');
@@ -148,52 +160,104 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
     curves.map((c, i) => `<path id="cv${i}" d="${P(c)}" fill="none" stroke="${cols[i]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('') +
     `<path id="cvm" d="${P(med)}" fill="none" stroke="#ffcf3f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
   $('mlabs').innerHTML = names.map((n, i) => `<div id="ml${i}" class="chip" style="left:${[0, 190, 350, 560, 760][i]}px;top:${i % 2 ? 50 : -20}px;background:${cols[i]};color:#0f2342;font-size:32px;padding:8px 20px">${n[0]}<span style="font-family:O;font-weight:600;font-size:22px;margin-left:8px">${n[1]}</span></div>`).join('');
-  [7.72, 8.48, 9.2, 10.0, 10.84].forEach((t, i) => { tl.set('#ml' + i, { opacity: 0 }, 0); tl.to('#cv' + i, { strokeDashoffset: 0, duration: .7, ease: 'power2.out' }, w(t)); pop('#ml' + i, w(t)); });
+  [7.72, 8.48, 9.2, 10.0, 10.84].forEach((t, i) => { hide('#ml' + i); tl.to('#cv' + i, { strokeDashoffset: 0, duration: .7, ease: 'power2.out' }, w(t)); pop('#ml' + i, w(t)); });
   tl.to('#chart path:not(#cvm)', { opacity: .28, duration: .4 }, w(11.76));
   tl.to('#cvm', { strokeDashoffset: 0, duration: .8, ease: 'power2.out' }, w(11.76));
-  tl.set('#medlab', { opacity: 0 }, 0); pop('#medlab', w(12.04));
+  hide('#medlab'); pop('#medlab', w(12.04));
 
-  const H = x => 560 - (Math.max(0, 470 - Math.abs(x - 480) * .9) + Math.max(0, 300 - Math.abs(x - 170) * 1.1) + Math.max(0, 260 - Math.abs(x - 800) * 1.2)) * .95;
-  const cells = (s, id) => { let h = `<div id="${id}" style="position:absolute;inset:0">`; for (let y = 0; y < 640; y += s) for (let x = 0; x < 960; x += s) { const top = H(x + s / 2); const inM = y + s / 2 > top; const snow = inM && y + s / 2 < top + 140; h += `<i style="position:absolute;left:${x}px;top:${y}px;width:${s - 2}px;height:${s - 2}px;background:${snow ? '#eef5fb' : inM ? '#4b6a93' : '#1c3459'}"></i>`; } return h + '</div>'; };
-  $('grid').innerHTML = cells(160, 'gC') + cells(32, 'gF');
-  tl.set('#gF', { opacity: 0 }, 0);
-  tl.set('#c48', { opacity: 0 }, 0); pop('#c48', w(14.32)); tl.set('#c15', { opacity: 0 }, 0);
-  tl.to('#gF', { opacity: 1, duration: .9, ease: 'power2.inOut' }, w(17.12)); pop('#c15', w(17.12));
-  tl.set('#gcap', { opacity: 0 }, 0); up('#gcap', w(18.24), 30);
+  // 3 · AROME: relieve inventado (ilustración), dibujado una vez con ruido determinista
+  const MW = 960, MH = 720;
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const sm = t => t * t * (3 - 2 * t);
+  const vnoise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * sm(xf) + (c - a) * sm(yf) + (a - b - c + d) * sm(xf) * sm(yf); };
+  const ridge = (x, y) => { let v = 0, amp = .55, fr = 1 / 170; for (let o = 0; o < 5; o++) { const n = 1 - Math.abs(vnoise(x * fr, y * fr) * 2 - 1); v += n * n * amp; amp *= .5; fr *= 2.1; } return v; };
+  const Hm = new Float32Array(MW * MH);
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const band = Math.exp(-Math.pow((y - MH * .45) / (MH * .42), 2)); Hm[y * MW + x] = ridge(x + 40, y + 900) * (.35 + .75 * band); }
+  const colorOf = (h, shade) => { let c; if (h > .62) c = [238, 245, 251]; else if (h > .5) c = [170, 186, 206]; else if (h > .36) c = [104, 122, 148]; else if (h > .24) c = [74, 112, 96]; else c = [52, 86, 72]; return c.map(v => Math.max(0, Math.min(255, v * shade))); };
+  const draw = (id, bs) => {
+    const ctx = $(id).getContext('2d'), img = ctx.createImageData(MW, MH);
+    for (let by = 0; by < MH; by += bs) for (let bx = 0; bx < MW; bx += bs) {
+      let s = 0, n = 0; for (let y = by; y < Math.min(by + bs, MH); y += Math.max(1, bs >> 2)) for (let x = bx; x < Math.min(bx + bs, MW); x += Math.max(1, bs >> 2)) { s += Hm[y * MW + x]; n++; }
+      const hAvg = s / n;
+      for (let y = by; y < Math.min(by + bs, MH); y++) for (let x = bx; x < Math.min(bx + bs, MW); x++) {
+        const h = bs > 1 ? hAvg : Hm[y * MW + x];
+        const xr = Math.min(MW - 1, x + bs), yr = Math.min(MH - 1, y + bs);
+        const dh = bs > 1 ? 0 : (Hm[y * MW + x] - Hm[y * MW + Math.min(MW - 1, x + 3)]) * 6 + (Hm[y * MW + x] - Hm[Math.min(MH - 1, y + 3) * MW + x]) * 4;
+        const c = colorOf(h, 1 + dh);
+        const k = (y * MW + x) * 4; img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    if (bs > 1) { ctx.strokeStyle = 'rgba(15,35,66,.35)'; ctx.lineWidth = 2; for (let x = 0; x <= MW; x += bs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, MH); ctx.stroke(); } for (let y = 0; y <= MH; y += bs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(MW, y); ctx.stroke(); } }
+  };
+  draw('cvG', 80); draw('cvF', 1);
+  tl.set('#cvF', { clipPath: 'inset(0 100% 0 0)' }, 0); tl.set('#scan', { x: 0, opacity: 0 }, 0);
+  hide('#lF'); hide('#c48');
+  tl.fromTo('#mapa', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, 13.55);
+  pop('#c48', w(14.32));
+  // barrido: de la rejilla gruesa a AROME
+  tl.set('#scan', { opacity: 1 }, w(15.36));
+  tl.to('#cvF', { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power2.inOut' }, w(15.36));
+  tl.to('#scan', { x: 952, duration: 1.6, ease: 'power2.inOut' }, w(15.36));
+  tl.to('#scan', { opacity: 0, duration: .2 }, w(16.96));
+  tl.to('#lG', { opacity: 0, duration: .3 }, w(16.4));
+  pop('#lF', w(17.12));
+  // acercamiento a las montañas y comparación mitad y mitad
+  tl.to(['#cvG', '#cvF'], { scale: 1.5, transformOrigin: '50% 45%', duration: 1.8, ease: 'power2.inOut' }, w(18.24));
+  tl.to('#cvF', { clipPath: 'inset(0 0% 0 50%)', duration: .9, ease: 'power2.inOut' }, w(19.2));
+  tl.to('#scan', { x: 476, opacity: 1, duration: .9, ease: 'power2.inOut' }, w(19.2));
+  tl.to('#lG', { opacity: 1, duration: .3 }, w(19.4));
 
-  tl.fromTo('#ph4', { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' }, 20.85);
-  tl.fromTo('#ph4 img', { y: 0 }, { y: -20, duration: 4.5, ease: 'none' }, 21.2);
-  ['#cA', '#cM', '#cB'].forEach((s, i) => { tl.set(s, { opacity: 0 }, 0); tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w([21.28, 22.08, 22.8][i])); });
-  tl.set('#c16', { opacity: 0 }, 0); pop('#c16', w(24.32));
+  // 4-6 · móvil con scroll por la web (posiciones en px CSS de la página, escala 564/390)
+  const k = 564 / 390, Y = css => -css * k;
+  tl.fromTo('#ph', { y: 500, opacity: 0, rotate: -4 }, { y: 0, opacity: 1, rotate: 0, duration: .7, ease: 'power3.out' }, 20.8);
+  tl.set('#pag', { y: Y(1180) }, 0);
+  tl.to('#pag', { y: Y(1325), duration: 1.0, ease: 'power2.inOut' }, 21.0);
+  tl.to('#pag', { y: Y(1390), duration: 3.6, ease: 'none' }, 22.0);
+  ['#cA', '#cM', '#cB'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w([21.28, 22.08, 22.8][i])); tl.to(s, { opacity: 0, x: 120, duration: .3 }, 25.75); });
+  hide('#c16'); pop('#c16', w(24.32)); tl.to('#c16', { opacity: 0, duration: .3 }, 25.75);
   const n16 = { v: 0 }; tl.to(n16, { v: 16, duration: .7, ease: 'power2.out', onUpdate: () => { $('n16').textContent = Math.round(n16.v); } }, w(24.32));
-
-  [27.04, 28.0, 28.96, 30.24].forEach((t, i) => {
-    tl.set('#k' + (i + 1), { opacity: 0 }, 0);
-    tl.fromTo('#k' + (i + 1), { opacity: 0, x: 700, rotate: 8 }, { opacity: 1, x: 0, rotate: (i % 2 ? 1.5 : -1.5), duration: .55, ease: 'power3.out' }, w(t));
-    if (i) tl.to('#k' + i, { x: -760, rotate: -6, opacity: 0, duration: .45, ease: 'power2.in' }, w(t));
+  hide('#ej'); up('#ej', 21.6, 20); tl.to('#ej', { opacity: 0, duration: .3 }, 25.75);
+  // todo en uno: parte, carreteras, aludes… y vuelta arriba a las webcams
+  const paradas = [[27.04, 2430], [28.0, 2972], [28.96, 3313], [30.24, 940]];
+  paradas.forEach(([t, css], i) => {
+    tl.to('#pag', { y: Y(css), duration: i === 3 ? .8 : .6, ease: 'power3.inOut' }, w(t) - .15);
+    hide('#l' + (i + 1)); tl.fromTo('#l' + (i + 1), { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w(t));
   });
   const n68 = { v: 0 }; tl.to(n68, { v: 68, duration: .9, ease: 'power2.out', onUpdate: () => { $('n68').textContent = Math.round(n68.v); } }, w(30.24));
-
-  tl.set('#bellBig', { opacity: 0 }, 0); pop('#bellBig', 32.65);
+  tl.to('#pag', { x: 0, duration: .1 }, 31.6);
+  tl.to(['#l1', '#l2', '#l3', '#l4'], { opacity: 0, x: 140, duration: .3, stagger: .05 }, 32.4);
+  // paquetón: subir a la campanita y pulsarla
+  tl.to('#pag', { y: Y(370), duration: .7, ease: 'power3.inOut' }, 32.6);
+  hide('#bellBig'); pop('#bellBig', 32.9);
   tl.to('#bellBig', { rotate: 18, duration: .09, yoyo: true, repeat: 9, ease: 'sine.inOut', transformOrigin: '50% 10%' }, w(33.84));
-  tl.set('#campBtn', { opacity: 0 }, 0); up('#campBtn', 32.9);
-  tl.set('#notif', { opacity: 0 }, 0);
-  tl.fromTo('#notif', { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.4)' }, w(33.9));
+  hide('#tap'); tl.fromTo('#tap', { opacity: .9, scale: .3 }, { opacity: 0, scale: 1.6, duration: .6, ease: 'power2.out', immediateRender: false }, w(33.84));
+  hide('#notif'); tl.fromTo('#notif', { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.4)' }, w(34.3));
+  tl.to('#ph', { y: 300, opacity: 0, duration: .4, ease: 'power2.in' }, 35.6);
 
+  // 7 · como una app
   let hm = '';
   for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { const x = 60 + c * 130, y = 80 + r * 160; if (!(r === 2 && c === 1)) hm += `<i style="position:absolute;left:${x}px;top:${y}px;width:100px;height:100px;border-radius:26px;background:rgba(255,255,255,${.1 + ((r * 4 + c) % 3) * .05})"></i>`; }
+  hm += `<div id="appOpen" style="position:absolute;inset:0;overflow:hidden;background:#eef5fb"><div style="position:absolute;left:0;top:0;width:564px;height:${Math.round(92 * 564 / 390)}px;overflow:hidden;z-index:2"><img src="assets/pagina.jpg" style="width:564px;display:block"></div><img src="assets/pagina.jpg" style="position:absolute;left:0;top:${Math.round(92 * 564 / 390) - Math.round(1325 * 564 / 390)}px;width:564px"></div>`;
   $('home').innerHTML = hm;
-  const sx = 258 + 60 + 130 - 25, sy = 398 + 80 + 2 * 160 - 25;
-  tl.set('#appIcon', { x: 465, y: 640, scale: 2.2, opacity: 0 }, 0);
+  const sx = 258 + 60 + 130 - 25, sy = 358 + 80 + 2 * 160 - 25;
+  tl.set('#appIcon', { x: 465, y: 600, scale: 2.2, opacity: 0 }, 0);
   tl.to('#appIcon', { opacity: 1, duration: .3 }, w(35.92));
   tl.to('#appIcon', { x: sx, y: sy, scale: 1, duration: 1.1, ease: 'power3.inOut' }, w(36.2));
   tl.set('#appName', { x: sx - 25, y: sy + 158, opacity: 0 }, 0); tl.to('#appName', { opacity: 1, duration: .3 }, w(37.3));
-  tl.set(['#st1', '#st2'], { opacity: 0 }, 0); pop('#st1', w(39.28)); pop('#st2', w(39.84));
+  // pulsar el icono: se abre la web a pantalla completa
+  tl.set('#appOpen', { opacity: 0, scale: .15, transformOrigin: '43% 43%' }, 0);
+  tl.to('#appIcon', { scale: .88, duration: .12, yoyo: true, repeat: 1 }, w(38.2));
+  tl.to('#appOpen', { opacity: 1, scale: 1, duration: .55, ease: 'power3.out' }, w(38.45));
+  tl.to(['#appIcon', '#appName'], { opacity: 0, duration: .2 }, w(38.5));
+  hide(['#st1', '#st2']); pop('#st1', w(39.28)); pop('#st2', w(39.84));
 
-  tl.set(['#s8logo', '#s8name', '#s8n', '#s8z', '#s8b'], { opacity: 0 }, 0);
+  // 8 · cierre
+  hide(['#s8logo', '#s8name', '#s8n', '#s8z', '#s8b']);
   pop('#s8logo', 40.95); up('#s8name', 41.1);
   pop('#s8n', w(40.68)); up('#s8z', w(41.96)); pop('#s8b', w(44.56));
 
+  // subtítulos palabra a palabra
   const W = window.PALABRAS, grupos = []; let g = [];
   W.forEach((p, i) => { g.push(i); if (g.length >= 4 || /[.,:?…]$/.test(p[0]) || i === W.length - 1) { grupos.push(g); g = []; } });
   $('subs').innerHTML = grupos.map((g, k) => `<div class="sg" id="sg${k}">${g.map(i => `<span id="sw${i}">${W[i][0]}</span>`).join(' ')}</div>`).join('');
