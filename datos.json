@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-12T18:45:00+01:00",
- "estadoFecha": "12 de diciembre",
+ "actualizado": "2026-12-13T07:50:00+01:00",
+ "estadoFecha": "13 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -332,7 +332,7 @@
   "https://www.masella.com/webcam/view/22": "2026-12-12T11:36:30+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-12",
+  "fecha": "2026-12-13",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -344,7 +344,7 @@
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "12/12 a las 08:30"
+    "emitido": "13/12 a las 08:30"
    },
    "lamolina": {
     "abierta": true,
@@ -356,7 +356,7 @@
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "12/12 a las 08:00"
+    "emitido": "13/12 a las 08:00"
    },
    "vallter": {
     "abierta": false,
@@ -368,7 +368,7 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "12/12 a las 09:09"
+    "emitido": "13/12 a las 09:09"
    },
    "portaine": {
     "abierta": true,
@@ -376,11 +376,23 @@
     "km": 7,
     "pistas": 6,
     "pistasTot": 25,
-    "remontes": 5,
+    "remontes": 6,
     "remontesTot": 7,
     "espMin": 10,
     "espMax": 20,
-    "emitido": "12/12 a las 08:35"
+    "emitido": "13/12 a las 08:35"
+   },
+   "espot": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 2,
+    "pistas": 2,
+    "pistasTot": 22,
+    "remontes": 3,
+    "remontesTot": 5,
+    "espMin": 10,
+    "espMax": 25,
+    "emitido": "13/12 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
@@ -392,19 +404,7 @@
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
-    "emitido": "12/12 a las 08:00"
-   },
-   "espot": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 2,
-    "pistas": 2,
-    "pistasTot": 22,
-    "remontes": 3,
-    "remontesTot": 5,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "12/12 a las 08:35"
+    "emitido": "13/12 a las 08:00"
    },
    "baqueira": {
     "abierta": false,
@@ -416,33 +416,20 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 11:02 (ATUDEM)",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 1,
-    "pistas": 1,
+    "km": 11,
+    "pistas": 6,
     "pistasTot": 65,
-    "remontes": 2,
+    "remontes": 3,
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 11:02 (ATUDEM)",
-    "aviso": null
-   },
-   "cerler": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 18,
-    "pistas": 12,
-    "pistasTot": 75,
-    "remontes": 9,
-    "remontesTot": 19,
-    "espMin": 25,
-    "espMax": 30,
-    "emitido": "a las 8:59 h del 12 de diciembre de 2026",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    }
   }
