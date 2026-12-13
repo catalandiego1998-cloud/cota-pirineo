@@ -51,6 +51,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
     <div class="T" style="top:240px;font-size:86px">No se fía de <b>un solo modelo</b></div>
     <svg id="chart" viewBox="0 0 940 620" style="position:absolute;left:70px;top:560px;width:940px;height:620px;overflow:visible"></svg>
     <div id="mlabs" style="position:absolute;left:70px;top:440px;width:940px;height:90px"></div>
+    <div id="lonelab" class="chip" style="left:340px;top:470px;background:#c9d3e0;color:var(--navy);font-size:40px;padding:10px 28px">Un solo modelo</div>
+    <div id="loneX" style="position:absolute;left:390px;top:640px;width:300px;height:300px"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><path d="M15 15 L85 85 M85 15 L15 85" stroke="#ff6b5a" stroke-width="12" stroke-linecap="round"/></svg></div>
+    <div id="x5" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-family:R;font-weight:800;font-size:300px;line-height:1;color:var(--hot);letter-spacing:-.04em">×5</div>
     <div id="medlab" class="chip" style="left:170px;top:1220px;background:var(--hot);color:var(--navy);font-size:52px;padding:16px 40px">✓ Se queda con el del medio</div>
   </div>
 
@@ -77,14 +80,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
 
   <div id="web" class="clip" data-start="20.8" data-duration="15.2">
     <div class="phone" id="ph" style="left:60px;top:330px;width:600px;height:1080px">
-      <div class="scr" id="scr"><img id="pag" src="assets/pagina.jpg" style="position:absolute;left:0;top:0;width:564px"></div>
+      <div class="scr" id="scr"><img id="pag" src="assets/pagina.jpg" style="position:absolute;left:0;top:0;width:564px"><div id="tabOv" style="position:absolute;overflow:hidden;background:#fff"><div id="tabDays" style="position:absolute;top:0;overflow:hidden"><img id="tabImg" src="assets/tabla-dias.jpg" style="position:absolute;left:0;top:0;height:100%"></div><img src="assets/tabla-lab.png" style="position:absolute;left:0;top:0;height:100%"></div></div>
       <div id="tap" style="position:absolute;width:120px;height:120px;border-radius:50%;border:8px solid var(--hot);left:178px;top:35px;opacity:0"></div>
     </div>
     <!-- columna derecha: tres alturas -->
     <div id="cA" class="side" style="top:420px;background:#eef5fb;color:var(--navy)">Alta<small>2.400 m</small></div>
     <div id="cM" class="side" style="top:580px;background:var(--snowL);color:var(--navy)">Media<small>1.970 m</small></div>
     <div id="cB" class="side" style="top:740px;background:#2f6fd0;color:#fff">Base<small>1.530 m</small></div>
-    <div id="c16" style="position:absolute;left:690px;top:920px;width:350px;text-align:center"><div style="font-family:R;font-weight:800;font-size:170px;line-height:.9;color:var(--hot)"><span id="n16">16</span></div><div style="font-family:R;font-weight:800;font-size:48px">días</div></div>
+    <div id="c16" style="position:absolute;left:690px;top:920px;width:350px;text-align:center"><div style="font-family:R;font-weight:800;font-size:170px;line-height:.9;color:var(--hot)"><span id="n16">15</span></div><div style="font-family:R;font-weight:800;font-size:48px">días</div></div>
     <div id="ej" style="position:absolute;left:690px;top:1200px;width:350px;font-family:O;font-weight:500;font-size:22px;color:var(--on2)">Ejemplo real: Candanchú, cota alta, previsión del 13/12/2026</div>
     <!-- columna derecha: todo en uno -->
     <div id="l1" class="side" style="top:420px;background:#fff;color:var(--navy)">✓ Parte oficial</div>
@@ -159,7 +162,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   $('chart').innerHTML = `<line x1="0" y1="600" x2="940" y2="600" stroke="rgba(255,255,255,.25)" stroke-width="3"/>` +
     curves.map((c, i) => `<path id="cv${i}" d="${P(c)}" fill="none" stroke="${cols[i]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('') +
     `<path id="cvm" d="${P(med)}" fill="none" stroke="#ffcf3f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
+  $('chart').innerHTML += `<path id="lone" d="${P([2, 5, 3, 8, 4, 9, 3, 6, 10, 4, 7, 2])}" fill="none" stroke="#c9d3e0" stroke-width="10" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1" stroke-linecap="round" stroke-linejoin="round"/>`;
   $('mlabs').innerHTML = names.map((n, i) => `<div id="ml${i}" class="chip" style="left:${[0, 190, 350, 560, 760][i]}px;top:${i % 2 ? 50 : -20}px;background:${cols[i]};color:#0f2342;font-size:32px;padding:8px 20px">${n[0]}<span style="font-family:O;font-weight:600;font-size:22px;margin-left:8px">${n[1]}</span></div>`).join('');
+  tl.to('#lone', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.out' }, w(4.1));
+  hide(['#lonelab', '#loneX', '#x5']); pop('#lonelab', w(5.44));
+  tl.fromTo('#loneX', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2)', immediateRender: false }, w(5.9));
+  tl.to(['#lone', '#lonelab', '#loneX'], { opacity: 0, duration: .3 }, w(6.44));
+  tl.fromTo('#x5', { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.2)', immediateRender: false }, w(6.6));
+  tl.to('#x5', { opacity: 0, scale: 1.3, duration: .35 }, w(7.5));
   [7.72, 8.48, 9.2, 10.0, 10.84].forEach((t, i) => { hide('#ml' + i); tl.to('#cv' + i, { strokeDashoffset: 0, duration: .7, ease: 'power2.out' }, w(t)); pop('#ml' + i, w(t)); });
   tl.to('#chart path:not(#cvm)', { opacity: .28, duration: .4 }, w(11.76));
   tl.to('#cvm', { strokeDashoffset: 0, duration: .8, ease: 'power2.out' }, w(11.76));
@@ -213,10 +223,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   tl.fromTo('#ph', { y: 500, opacity: 0, rotate: -4 }, { y: 0, opacity: 1, rotate: 0, duration: .7, ease: 'power3.out' }, 20.8);
   tl.set('#pag', { y: Y(1180) }, 0);
   tl.to('#pag', { y: Y(1325), duration: 1.0, ease: 'power2.inOut' }, 21.0);
-  tl.to('#pag', { y: Y(1390), duration: 3.6, ease: 'none' }, 22.0);
-  ['#cA', '#cM', '#cB'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w([21.28, 22.08, 22.8][i])); tl.to(s, { opacity: 0, x: 120, duration: .3 }, 25.75); });
-  hide('#c16'); pop('#c16', w(24.32)); tl.to('#c16', { opacity: 0, duration: .3 }, 25.75);
-  const n16 = { v: 0 }; tl.to(n16, { v: 16, duration: .7, ease: 'power2.out', onUpdate: () => { $('n16').textContent = Math.round(n16.v); } }, w(24.32));
+  // tabla de 15 días: capa encima de la captura, en el mismo sitio, para moverla de lado (columna izquierda fija)
+  const TL = 17, TT = 1505 - 1325, TW = 356, TH = 515, LAB = 92;
+  gsap.set('#tabOv', { left: TL * k, top: TT * k, width: TW * k, height: TH * k });
+  gsap.set('#tabDays', { left: LAB * k, width: (TW - LAB) * k, height: TH * k });
+  gsap.set('#tabImg', { width: 2702 * k });
+  tl.set('#tabImg', { x: -720 * k }, 0);
+  tl.set('#tabOv', { opacity: 0, y: 0 }, 0); tl.set('#tabOv', { opacity: 1 }, 22.1);
+  tl.to('#tabImg', { x: -2438 * k, duration: 1.5, ease: 'power2.inOut' }, w(24.24));
+  tl.to('#tabOv', { y: (Y(2430) - Y(1325)), duration: .6, ease: 'power3.inOut' }, w(27.04) - .15);
+  tl.set('#tabOv', { opacity: 0 }, w(27.04) + .5);
+  ['#cA', '#cM', '#cB'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w([21.289, 22.17, 22.899][i])); tl.to(s, { opacity: 0, x: 120, duration: .3 }, 25.75); });
+  hide('#c16'); pop('#c16', w(24.585)); tl.to('#c16', { opacity: 0, duration: .3 }, 25.75);
+  const n16 = { v: 0 }; tl.to(n16, { v: 15, duration: .7, ease: 'power2.out', onUpdate: () => { $('n16').textContent = Math.round(n16.v); } }, w(24.585));
   hide('#ej'); up('#ej', 21.6, 20); tl.to('#ej', { opacity: 0, duration: .3 }, 25.75);
   // todo en uno: parte, carreteras, aludes… y vuelta arriba a las webcams
   const paradas = [[27.04, 2430], [28.0, 2972], [28.96, 3313], [30.24, 940]];

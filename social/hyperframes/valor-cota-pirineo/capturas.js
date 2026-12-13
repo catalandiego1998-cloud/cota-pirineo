@@ -24,3 +24,4 @@ const om = fs.readFileSync('/tmp/claude-0/w/om1.json', 'utf8');
   await p.screenshot({ path: '/tmp/claude-0/hf/shots/pagina.png', fullPage: true });
   await b.close();
 })();
+// Tabla de 15 días por tramos (scroll lateral): ver capturas-tabla.js
