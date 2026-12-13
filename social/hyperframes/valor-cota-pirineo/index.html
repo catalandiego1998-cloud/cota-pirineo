@@ -4,6 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
 <script src="assets/gsap.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
+<script src="assets/DrawSVGPlugin.min.js"></script>
+<script src="assets/ScrambleTextPlugin.min.js"></script>
+<script src="assets/CustomEase.min.js"></script>
+<script src="assets/CustomWiggle.min.js"></script>
 <script src="assets/palabras.js"></script>
 <style>
 @font-face{font-family:R;font-weight:700;src:url(assets/rethink-sans-latin-700-normal.woff2)}
@@ -60,7 +65,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   <!-- 3 · AROME: relieve pixelado que se afina -->
   <div id="s3" class="clip" data-start="13.507" data-duration="7.293">
     <div class="K" style="top:220px">En las primeras 48 horas manda</div>
-    <div class="T" style="top:280px;font-size:120px">AROME</div>
+    <div class="T" id="arome" style="top:280px;font-size:120px">AROME</div>
     <div class="tag" style="top:420px;font-size:32px">Météo-France</div>
     <div id="mapa" style="position:absolute;left:60px;top:520px;width:960px;height:720px;border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)">
       <canvas id="cvG" width="960" height="720" style="position:absolute;inset:0"></canvas>
@@ -103,7 +108,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   </div>
 
   <!-- 7 · como una app -->
-  <div id="s7" class="clip" data-start="36" data-duration="4.88">
+  <div id="s7" class="clip" data-start="36" data-duration="5.35">
     <div class="T" style="top:190px;font-size:92px">Tenla <b>como una app</b></div>
     <div class="phone" style="left:240px;top:340px;width:600px;height:1000px"><div class="scr" id="home" style="background:linear-gradient(160deg,#2a4570,#0b1b36)"></div></div>
     <div id="appIcon" style="position:absolute;left:0;top:0;width:150px;height:150px;z-index:3"><img src="assets/icon-512.png" style="width:100%;height:100%;border-radius:36px;box-shadow:0 14px 40px rgba(0,0,0,.5)"></div>
@@ -132,12 +137,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
 <script>
 {
   const V = 0.45, w = t => V + t;
-  const tl = gsap.timeline({ paused: true });
+  gsap.registerPlugin(SplitText, DrawSVGPlugin, ScrambleTextPlugin, CustomEase, CustomWiggle);
+  const tl = gsap.timeline({ paused: true, defaults: { duration: .5, ease: 'power3.out' } });
+  ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach((l, i) => tl.addLabel(l, [0, 4.2, 13.507, 20.8, 25.84, 32.573, 36, 40.88][i]));
   let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
   const $ = id => document.getElementById(id);
-  const pop = (sel, t, extra = {}) => tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)', ...extra }, t);
-  const up = (sel, t, y = 60) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, t);
-  const hide = (sel) => tl.set(sel, { opacity: 0 }, 0);
+  const pop = (sel, t, extra = {}) => tl.fromTo(sel, { autoAlpha: 0, scale: .6 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'back.out(2)', immediateRender: false, ...extra }, t);
+  const up = (sel, t, y = 60) => tl.fromTo(sel, { autoAlpha: 0, y }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out', immediateRender: false }, t);
+  const hide = (sel) => tl.set(sel, { autoAlpha: 0 }, 0);
+  // títulos: entran letra a letra con máscara y salen antes del cambio de escena (SplitText)
+  const titulo = (sel, t, fin) => {
+    const sp = SplitText.create(sel, { type: 'words,chars', mask: 'words' });
+    tl.fromTo(sp.chars, { yPercent: 115 }, { yPercent: 0, duration: .6, ease: 'expo.out', stagger: .016, immediateRender: true }, t);
+    if (fin) tl.to(sp.words, { yPercent: -115, duration: .32, ease: 'power2.in', stagger: .02 }, fin - .38);
+    return sp;
+  };
 
   // nieve
   let f = '';
@@ -147,7 +161,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
 
   // 1 · gancho
   $('s1apps').innerHTML = [0, 1, 2].map(i => `<div style="width:190px;height:190px;border-radius:46px;background:#4b5d78;display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:110px"><circle cx="${i === 1 ? 9 : 12}" cy="10" r="${i === 2 ? 0 : 5}" fill="#c9d3e0"/><path d="M5 18h12a4 4 0 0 0 0-8 6 6 0 0 0-11 2 3 3 0 0 0-1 6Z" fill="${i ? '#e2e8f0' : 'none'}"/></svg></div>`).join('');
-  up('#s1t', .2); pop('#s1apps > div', .6, { stagger: .12 });
+  titulo('#s1t', .15, 4.2); hide('#s1apps > div'); pop('#s1apps > div', .7, { stagger: .12 });
+  tl.to('#s1logo', { autoAlpha: 0, scale: .9, duration: .3, ease: 'power2.in' }, 3.85);
   tl.fromTo('#s1x', { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power2.out' }, w(1.84));
   tl.to(['#s1apps', '#s1x'], { opacity: 0, y: 40, duration: .3 }, w(2.6));
   hide('#s1logo'); pop('#s1logo', w(2.84));
@@ -160,19 +175,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   const cols = ['#8fc0ff', '#ff8a7a', '#b8f2c8', '#c9a7ff', '#ffd8a8'];
   const names = [['Europeo', 'ECMWF'], ['Alemán', 'ICON'], ['Americano', 'GFS'], ['Francés', 'Météo-France'], ['Británico', 'UKMO']];
   $('chart').innerHTML = `<line x1="0" y1="600" x2="940" y2="600" stroke="rgba(255,255,255,.25)" stroke-width="3"/>` +
-    curves.map((c, i) => `<path id="cv${i}" d="${P(c)}" fill="none" stroke="${cols[i]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('') +
-    `<path id="cvm" d="${P(med)}" fill="none" stroke="#ffcf3f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
-  $('chart').innerHTML += `<path id="lone" d="${P([2, 5, 3, 8, 4, 9, 3, 6, 10, 4, 7, 2])}" fill="none" stroke="#c9d3e0" stroke-width="10" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1" stroke-linecap="round" stroke-linejoin="round"/>`;
+    curves.map((c, i) => `<path id="cv${i}" d="${P(c)}" fill="none" stroke="${cols[i]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`).join('') +
+    `<path id="cvm" d="${P(med)}" fill="none" stroke="#ffcf3f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>`;
+  $('chart').innerHTML += `<path id="lone" d="${P([2, 5, 3, 8, 4, 9, 3, 6, 10, 4, 7, 2])}" fill="none" stroke="#c9d3e0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
   $('mlabs').innerHTML = names.map((n, i) => `<div id="ml${i}" class="chip" style="left:${[0, 190, 350, 560, 760][i]}px;top:${i % 2 ? 50 : -20}px;background:${cols[i]};color:#0f2342;font-size:32px;padding:8px 20px">${n[0]}<span style="font-family:O;font-weight:600;font-size:22px;margin-left:8px">${n[1]}</span></div>`).join('');
-  tl.to('#lone', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.out' }, w(4.1));
+  tl.set('#chart path', { drawSVG: '0%' }, 0);
+  titulo('#s2 .T', 4.25, 13.507);
+  tl.to('#lone', { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut' }, w(4.1));
   hide(['#lonelab', '#loneX', '#x5']); pop('#lonelab', w(5.44));
   tl.fromTo('#loneX', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2)', immediateRender: false }, w(5.9));
   tl.to(['#lone', '#lonelab', '#loneX'], { opacity: 0, duration: .3 }, w(6.44));
   tl.fromTo('#x5', { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.2)', immediateRender: false }, w(6.6));
   tl.to('#x5', { opacity: 0, scale: 1.3, duration: .35 }, w(7.5));
-  [7.72, 8.48, 9.2, 10.0, 10.84].forEach((t, i) => { hide('#ml' + i); tl.to('#cv' + i, { strokeDashoffset: 0, duration: .7, ease: 'power2.out' }, w(t)); pop('#ml' + i, w(t)); });
+  [7.72, 8.48, 9.2, 10.0, 10.84].forEach((t, i) => { hide('#ml' + i); tl.to('#cv' + i, { drawSVG: '100%', duration: .8, ease: 'power2.inOut' }, w(t)); pop('#ml' + i, w(t)); });
   tl.to('#chart path:not(#cvm)', { opacity: .28, duration: .4 }, w(11.76));
-  tl.to('#cvm', { strokeDashoffset: 0, duration: .8, ease: 'power2.out' }, w(11.76));
+  tl.to('#cvm', { drawSVG: '100%', duration: .9, ease: 'power3.inOut' }, w(11.76));
+  tl.to(['#chart', '#mlabs', '#medlab'], { autoAlpha: 0, y: -50, duration: .3, ease: 'power2.in', stagger: .04 }, 13.507 - .4);
   hide('#medlab'); pop('#medlab', w(12.04));
 
   // 3 · AROME: relieve inventado (ilustración), dibujado una vez con ruido determinista
@@ -205,6 +223,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   hide('#lF'); hide('#c48');
   tl.fromTo('#mapa', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, 13.55);
   pop('#c48', w(14.32));
+  titulo('#s3 .K', 13.55, 20.8); hide('#arome'); tl.set('#arome', { autoAlpha: 1 }, w(15.2));
+  tl.to('#arome', { scrambleText: { text: 'AROME', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', revealDelay: .25, speed: .6 }, duration: .9, ease: 'none' }, w(15.2));
+  tl.to('#mapa', { autoAlpha: 0, scale: .92, duration: .35, ease: 'power2.in' }, 20.8 - .42);
+  tl.to(['#arome', '#s3 .tag'], { autoAlpha: 0, y: -40, duration: .3, ease: 'power2.in' }, 20.8 - .38);
   // barrido: de la rejilla gruesa a AROME
   tl.set('#scan', { opacity: 1 }, w(15.36));
   tl.to('#cvF', { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power2.inOut' }, w(15.36));
@@ -220,7 +242,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
 
   // 4-6 · móvil con scroll por la web (posiciones en px CSS de la página, escala 564/390)
   const k = 564 / 390, Y = css => -css * k;
-  tl.fromTo('#ph', { y: 500, opacity: 0, rotate: -4 }, { y: 0, opacity: 1, rotate: 0, duration: .7, ease: 'power3.out' }, 20.8);
+  tl.fromTo('#ph', { y: 260, autoAlpha: 0, rotationY: -38, rotationX: 10, transformPerspective: 1800 }, { y: 0, autoAlpha: 1, rotationY: 0, rotationX: 0, duration: 1.1, ease: 'expo.out' }, 20.8);
+  titulo('#s4t .T', 20.85, 25.84); titulo('#s5t .T', 25.9, 32.573); titulo('#s6t .T', 32.62, 36); titulo('#s7 .T', 36.05, 41.35);
   tl.set('#pag', { y: Y(1180) }, 0);
   tl.to('#pag', { y: Y(1325), duration: 1.0, ease: 'power2.inOut' }, 21.0);
   // tabla de 15 días: capa encima de la captura, en el mismo sitio, para moverla de lado (columna izquierda fija)
@@ -235,7 +258,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   tl.set('#tabOv', { opacity: 0 }, w(27.04) + .5);
   ['#cA', '#cM', '#cB'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w([21.289, 22.17, 22.899][i])); tl.to(s, { opacity: 0, x: 120, duration: .3 }, 25.75); });
   hide('#c16'); pop('#c16', w(24.585)); tl.to('#c16', { opacity: 0, duration: .3 }, 25.75);
-  const n16 = { v: 0 }; tl.to(n16, { v: 15, duration: .7, ease: 'power2.out', onUpdate: () => { $('n16').textContent = Math.round(n16.v); } }, w(24.585));
+  const n16 = { v: 0 }; tl.to(n16, { v: 15, snap: { v: 1 }, duration: .8, ease: 'power2.out', onUpdate: () => { $('n16').textContent = Math.round(n16.v); } }, w(24.585));
   hide('#ej'); up('#ej', 21.6, 20); tl.to('#ej', { opacity: 0, duration: .3 }, 25.75);
   // todo en uno: parte, carreteras, aludes… y vuelta arriba a las webcams
   const paradas = [[27.04, 2430], [28.0, 2972], [28.96, 3313], [30.24, 940]];
@@ -243,13 +266,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
     tl.to('#pag', { y: Y(css), duration: i === 3 ? .8 : .6, ease: 'power3.inOut' }, w(t) - .15);
     hide('#l' + (i + 1)); tl.fromTo('#l' + (i + 1), { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: .45, ease: 'back.out(1.6)' }, w(t));
   });
-  const n68 = { v: 0 }; tl.to(n68, { v: 68, duration: .9, ease: 'power2.out', onUpdate: () => { $('n68').textContent = Math.round(n68.v); } }, w(30.24));
+  const n68 = { v: 0 }; tl.to(n68, { v: 68, snap: { v: 1 }, duration: 1, ease: 'power2.out', onUpdate: () => { $('n68').textContent = Math.round(n68.v); } }, w(30.24));
   tl.to('#pag', { x: 0, duration: .1 }, 31.6);
   tl.to(['#l1', '#l2', '#l3', '#l4'], { opacity: 0, x: 140, duration: .3, stagger: .05 }, 32.4);
   // paquetón: subir a la campanita y pulsarla
   tl.to('#pag', { y: Y(370), duration: .7, ease: 'power3.inOut' }, 32.6);
   hide('#bellBig'); pop('#bellBig', 32.9);
-  tl.to('#bellBig', { rotate: 18, duration: .09, yoyo: true, repeat: 9, ease: 'sine.inOut', transformOrigin: '50% 10%' }, w(33.84));
+  CustomWiggle.create('campana', { wiggles: 9, type: 'easeOut' });
+  tl.to('#bellBig', { rotation: 26, duration: 1.3, ease: 'campana', transformOrigin: '50% 8%' }, w(33.84));
   hide('#tap'); tl.fromTo('#tap', { opacity: .9, scale: .3 }, { opacity: 0, scale: 1.6, duration: .6, ease: 'power2.out', immediateRender: false }, w(33.84));
   hide('#notif'); tl.fromTo('#notif', { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.4)' }, w(34.3));
   tl.to('#ph', { y: 300, opacity: 0, duration: .4, ease: 'power2.in' }, 35.6);
@@ -270,10 +294,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1b36}
   tl.to('#appOpen', { opacity: 1, scale: 1, duration: .55, ease: 'power3.out' }, w(38.45));
   tl.to(['#appIcon', '#appName'], { opacity: 0, duration: .2 }, w(38.5));
   hide(['#st1', '#st2']); pop('#st1', w(39.28)); pop('#st2', w(39.84));
+  tl.to(['#s7 .phone', '#st1', '#st2', '#appOpen'], { autoAlpha: 0, y: 60, duration: .35, ease: 'power2.in' }, 40.95);
 
   // 8 · cierre
   hide(['#s8logo', '#s8name', '#s8n', '#s8z', '#s8b']);
-  pop('#s8logo', 40.95); up('#s8name', 41.1);
+  pop('#s8logo', 41.2); up('#s8name', 41.35);
   pop('#s8n', w(40.68)); up('#s8z', w(41.96)); pop('#s8b', w(44.56));
 
   // subtítulos palabra a palabra
