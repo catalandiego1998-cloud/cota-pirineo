@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Reel de cara a cara entre dos estaciones (p. ej. Formigal vs Baqueira), con voz en off. 1080x1920.
+   window.GUION (tipo vs): {a, b, sub, rondas:[{k, va, ua, vb, ub, gana?}], nieve:{t, sb}, pregunta:{t, sb}, fuentes,
+   tiempos:[inicio de cada escena…, final]}. Escenas: gancho, una por ronda, nieve, pregunta. */
+#v{width:1080px;height:1920px;position:relative;overflow:hidden}
+.show{opacity:0;animation:vis var(--d) var(--s) none}
+@keyframes vis{from,to{opacity:1}}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) var(--s) both}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.lay{position:absolute;inset:0}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(170deg,#6b4a0a,#1a2238 85%)}
+.bot{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(10deg,#0d3b7a,#1a2238 85%)}
+.flake{position:absolute;top:-30px;border-radius:50%;background:#fff;animation:fall linear infinite;opacity:.45}
+/* gancho */
+.name{position:absolute;left:60px;right:90px;text-align:center;font-family:R;font-weight:800;letter-spacing:-.04em;line-height:.9;font-size:170px}
+.na{top:430px;color:var(--hot);animation:inl .6s cubic-bezier(.2,1.2,.4,1) var(--s) both}
+.nb{top:1290px;color:var(--snowL);animation:inr .6s cubic-bezier(.2,1.2,.4,1) var(--s) both}
+@keyframes inl{from{transform:translateX(-1100px)}to{transform:none}}
+@keyframes inr{from{transform:translateX(1100px)}to{transform:none}}
+.vs{position:absolute;left:375px;top:810px;width:300px;height:300px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-family:R;font-weight:800;font-size:130px;box-shadow:0 0 0 18px rgba(255,255,255,.15),0 20px 60px rgba(0,0,0,.5)}
+.shake{animation:sh .5s ease-in-out infinite alternate}
+@keyframes sh{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.06)}}
+.sub{position:absolute;left:80px;right:110px;text-align:center;font-family:O;font-weight:600;font-size:54px;line-height:1.2;color:#fff}
+.sub b{color:var(--hot);white-space:nowrap}
+/* rondas */
+.rk{position:absolute;left:80px;right:110px;top:150px;text-align:center}
+.rk span{display:inline-block;font-family:R;font-weight:800;font-size:44px;color:var(--navy);background:#fff;border-radius:40px;padding:10px 32px;letter-spacing:.02em}
+.rk div{font-family:R;font-weight:800;letter-spacing:-.03em;font-size:110px;color:#fff;margin-top:20px;line-height:1}
+.card{position:absolute;left:80px;right:110px;border-radius:44px;padding:40px 46px;display:grid;grid-template-columns:1fr;gap:4px}
+.ca{top:520px;background:#3a3420;border:4px solid var(--hot)}
+.cb{top:1160px;background:#1d3560;border:4px solid var(--snowL)}
+.card .who{font-family:R;font-weight:800;font-size:52px}
+.ca .who{color:var(--hot)} .cb .who{color:var(--snowL)}
+.card .val{font-family:R;font-weight:800;letter-spacing:-.04em;font-size:150px;line-height:1;color:#fff;white-space:nowrap}
+.card .val small{font-size:64px;letter-spacing:-.02em}
+.card .txt{font-family:R;font-weight:800;letter-spacing:-.03em;font-size:78px;line-height:1.02;color:#fff}
+.card .note{font-family:O;font-weight:500;font-size:40px;color:var(--on2);margin-top:6px}
+.win{position:absolute;right:34px;top:-36px;background:#fff;color:var(--navy);font-family:R;font-weight:800;font-size:44px;padding:10px 28px;border-radius:40px;transform:rotate(4deg)}
+.vsm{position:absolute;left:465px;top:925px;width:120px;height:120px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-family:R;font-weight:800;font-size:52px}
+/* nieve y pregunta */
+.big{position:absolute;left:70px;right:100px;text-align:center;font-family:R;font-weight:800;letter-spacing:-.04em;line-height:.98;font-size:140px;color:#fff}
+.big b{color:var(--hot)} .big i{font-style:normal;color:var(--snowL)}
+.fin{background:linear-gradient(#0b1b36,#1a3a66)}
+.logo{position:absolute;left:0;right:30px;display:flex;justify-content:center}
+.btn{position:absolute;left:0;right:30px;text-align:center}
+.btn div{display:inline-block;background:var(--hot);color:var(--navy);font-family:R;font-weight:800;font-size:62px;padding:24px 48px;border-radius:70px}
+.src{position:absolute;left:80px;right:110px;bottom:120px;text-align:center;font-size:24px;line-height:1.35;color:var(--on2)}
+.chip{position:absolute;font-family:R;font-weight:800;font-size:60px;padding:20px 40px;border-radius:60px;color:var(--navy)}
+.bounce{animation:bb .6s ease-in-out infinite alternate}
+@keyframes bb{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+</style></head><body>
+<div id="v" class="dark">
+  <div class="top"></div><div class="bot"></div>
+  <div id="fk"></div>
+  <div id="esc"></div>
+  <div class="flash" id="flash"></div>
+</div>
+<script>
+{
+  const G = window.GUION, T = G.tiempos;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const rich = s => esc(s).replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/_(.+?)_/g, '<i>$1</i>');
+  let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  let f = ''; for (let i = 0; i < 45; i++) { const d = 6 + rnd() * 5, z = 6 + rnd() * 10; f += `<i class="flake" style="left:${rnd() * 1080}px;width:${z}px;height:${z}px;animation-duration:${d}s;animation-delay:${-rnd() * d}s;--dx:${(rnd() - .5) * 200}px"></i>`; }
+  document.getElementById('fk').innerHTML = f;
+  const sc = (i, inner, cls = '') => `<div class="show lay ${cls}" style="--s:${T[i]}s;--d:${(T[i + 1] - T[i]) + (i === T.length - 2 ? .01 : 0)}s">${inner}</div>`;
+  const val = (v, u) => u ? `<div class="val">${esc(v)}<small> ${esc(u)}</small></div>` : `<div class="txt">${esc(v)}</div>`;
+  const scenes = [];
+  // gancho
+  scenes.push(sc(0, `<div class="name na" style="--s:.1s">${esc(G.a)}</div><div class="name nb" style="--s:.35s">${esc(G.b)}</div>
+     <div class="vs pop" style="--s:.8s"><div class="shake">vs</div></div><div class="sub pop" style="--s:1.6s;top:1700px">${rich(G.sub)}</div>`));
+  // rondas: la tarjeta de cada estación aparece cuando la voz la nombra (ta, tb: segundos desde el inicio de la escena)
+  G.rondas.forEach((r, j) => {
+    const i = j + 1, s = T[i], ta = s + (r.ta ?? .6), tb = s + (r.tb ?? 2.5), tg = s + (r.tg ?? 4.5);
+    scenes.push(sc(i, `<div class="rk"><span class="pop" style="--s:${s}s">Ronda ${i} de ${G.rondas.length}</span><div class="pop" style="--s:${s + .15}s">${esc(r.k)}</div></div>
+      <div class="card ca pop" style="--s:${ta}s"><div class="who">${esc(G.a)}</div>${val(r.va, r.ua)}${r.na ? `<div class="note">${esc(r.na)}</div>` : ''}${r.gana === 'a' ? `<div class="win pop" style="--s:${tg}s">🏆 Esta ronda</div>` : ''}</div>
+      <div class="vsm pop" style="--s:${ta + .2}s">vs</div>
+      <div class="card cb pop" style="--s:${tb}s"><div class="who">${esc(G.b)}</div>${val(r.vb, r.ub)}${r.nb ? `<div class="note">${esc(r.nb)}</div>` : ''}${r.gana === 'b' ? `<div class="win pop" style="--s:${tg}s">🏆 Esta ronda</div>` : ''}</div>`));
+  });
+  // nieve
+  const iN = G.rondas.length + 1, sN = T[iN];
+  scenes.push(sc(iN, `<div class="big pop" style="--s:${sN}s;top:330px">${rich(G.nieve.t)}</div>
+     <div class="chip pop bounce" style="--s:${sN + .5}s;left:150px;top:860px;background:var(--hot)">❄ ${esc(G.a)}</div>
+     <div class="chip pop bounce" style="--s:${sN + .7}s;left:470px;top:1060px;background:var(--snowL);animation-delay:-.3s">❄ ${esc(G.b)}</div>
+     <div class="logo pop" style="--s:${sN + 1.6}s;top:1330px"><svg style="width:130px;height:130px" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg></div>
+     <div class="sub pop" style="--s:${sN + 1.8}s;top:1500px">${rich(G.nieve.sb)}</div>`, 'fin'));
+  // pregunta
+  const iP = iN + 1, sP = T[iP];
+  scenes.push(sc(iP, `<div class="big pop" style="--s:${sP}s;top:300px;font-size:120px">${rich(G.pregunta.t)}</div>
+     <div class="sub pop" style="--s:${sP + 1.2}s;top:900px;font-size:64px">${rich(G.pregunta.sb)}</div>
+     <div class="sub pop" style="--s:${sP + 2.6}s;top:1130px">${rich(G.pregunta.sb2)}</div>
+     <div class="btn pop" style="--s:${sP + 3.4}s;top:1400px"><div>Enlace en el perfil</div></div>
+     <p class="src">${esc(G.fuentes)}</p>`, 'fin'));
+  document.getElementById('esc').innerHTML = scenes.join('');
+  const fl = document.getElementById('flash');
+  T.slice(1, -1).forEach(t => fl.animate([{opacity: .35}, {opacity: 0}], {duration: 220, delay: t * 1000}));
+  window.seek = t => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+  window.LISTO = {dur: T[T.length - 1], bpm: 100, golpes: T.slice(0, -1)};
+}
+</script>
+</body></html>

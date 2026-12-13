@@ -1,0 +1,180 @@
+{
+ "tipo": "vs",
+ "a": "Formigal",
+ "b": "Baqueira",
+ "sub": "Las dos grandes del Pirineo, *cara a cara*",
+ "rondas": [
+  {
+   "k": "Kilómetros",
+   "va": "182",
+   "vb": "171",
+   "ta": 1.23,
+   "tb": 4.55,
+   "ua": "km",
+   "ub": "km",
+   "na": "contando Panticosa",
+   "nb": "en una sola estación"
+  },
+  {
+   "k": "Altura",
+   "va": "2.265",
+   "vb": "2.610",
+   "ta": 1.07,
+   "tb": 4.15,
+   "ua": "m",
+   "ub": "m",
+   "na": "su punto más alto",
+   "nb": "su punto más alto",
+   "gana": "b",
+   "tg": 6.91
+  },
+  {
+   "k": "Après-ski",
+   "va": "Marchica",
+   "vb": "Tardeo y champán",
+   "ta": 1.15,
+   "tb": 7.51,
+   "na": "fiesta a pie de pistas desde 2009 · campanadas en Nochevieja",
+   "nb": "tardeo en Salardú · champán en pistas"
+  },
+  {
+   "k": "Ambiente",
+   "va": "Fiesta con las botas puestas",
+   "vb": "Brindis con estilo",
+   "ta": 1.19,
+   "tb": 4.15
+  }
+ ],
+ "nieve": {
+  "t": "¿Y la *nieve*?",
+  "sb": "Cambia cada semana: la de las dos, en *Cota Pirineo*"
+ },
+ "pregunta": {
+  "t": "¿*Formigal* o _Baqueira_?",
+  "sb": "Te leemos en comentarios",
+  "sb2": "Y etiqueta a ese amigo que *siempre elige la otra*"
+ },
+ "fuentes": "Datos: La Maleta Inquieta (Formigal-Panticosa, dic. 2026) · parte de ATUDEM (Baqueira, 13/12/2026) · Infobae · Estiber · Nevasport. Voz: ElevenLabs",
+ "base": [
+  0.0,
+  4.76,
+  12.84,
+  21.72,
+  33.0,
+  39.32,
+  44.44,
+  52.21
+ ],
+ "tiempos": [
+  0.0,
+  4.76,
+  12.84,
+  21.72,
+  33.0,
+  39.32,
+  44.44,
+  52.21
+ ],
+ "efectos": [
+  [
+   0.1,
+   "whoosh"
+  ],
+  [
+   0.8,
+   "pop"
+  ],
+  [
+   4.76,
+   "whoosh"
+  ],
+  [
+   5.99,
+   "pop"
+  ],
+  [
+   9.31,
+   "pop"
+  ],
+  [
+   12.84,
+   "whoosh"
+  ],
+  [
+   13.91,
+   "pop"
+  ],
+  [
+   16.99,
+   "pop"
+  ],
+  [
+   19.75,
+   "campana"
+  ],
+  [
+   21.72,
+   "whoosh"
+  ],
+  [
+   22.87,
+   "pop"
+  ],
+  [
+   29.23,
+   "pop"
+  ],
+  [
+   33.0,
+   "whoosh"
+  ],
+  [
+   34.19,
+   "pop"
+  ],
+  [
+   37.15,
+   "pop"
+  ],
+  [
+   39.32,
+   "whoosh"
+  ],
+  [
+   39.82,
+   "pop"
+  ],
+  [
+   40.02,
+   "pop"
+  ],
+  [
+   44.44,
+   "whoosh"
+  ],
+  [
+   44.49,
+   "campana"
+  ],
+  [
+   47.84,
+   "pop"
+  ]
+ ],
+ "inicios_voz": [
+  0,
+  4.56,
+  12.64,
+  21.52,
+  32.8,
+  39.12,
+  44.24
+ ],
+ "fin_voz": 50.16,
+ "voz_elevenlabs": {
+  "voice_id": "RwzBDEn5f6FIgpAjH9YN",
+  "nombre": "Gabriel Blanco",
+  "model_id": "eleven_v4"
+ },
+ "audio": "audio.wav"
+}
