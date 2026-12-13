@@ -161,6 +161,40 @@ elif tipo == 'finde-reel':
               'estaciones': filas,
               'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media, nieve en cota alta'})
 
+elif tipo == 'abiertas':
+    # Carrusel del jueves (Diego, 13/12/2026): una imagen por estación abierta, siempre con la misma estructura.
+    VALLE = {'astun': 'Valle del Aragón', 'candanchu': 'Valle del Aragón', 'formigal': 'Valle de Tena', 'panticosa': 'Valle de Tena', 'cerler': 'Valle de Benasque',
+             'baqueira': "Val d'Aran", 'masella': 'La Cerdanya', 'lamolina': 'La Cerdanya', 'boitaull': 'Vall de Boí', 'portaine': 'Pallars Sobirà',
+             'espot': 'Pallars Sobirà', 'vallter': 'Ripollès', 'nuria': 'Ripollès', 'portdelcomte': 'Solsonès'}
+    PROV = {'astun': 'Huesca', 'candanchu': 'Huesca', 'formigal': 'Huesca', 'panticosa': 'Huesca', 'cerler': 'Huesca', 'portdelcomte': 'Lleida',
+            'baqueira': 'Lleida', 'boitaull': 'Lleida', 'portaine': 'Lleida', 'espot': 'Lleida', 'masella': 'Girona', 'lamolina': 'Girona', 'vallter': 'Girona', 'nuria': 'Girona'}
+    sab = next(d for d in rango(8) if f(d).weekday() == 5); dias = [sab, (f(sab) + dt.timedelta(days=1)).isoformat()]
+    ab = [e for e in EST if estado(e) == 'abierta' and not any(w in ((e.get('parte') or {}).get('aviso') or '').lower() for w in ('cierr', 'cerrad'))]
+    if len(ab) > 8: ab = sorted(ab, key=lambda e: -((e.get('parte') or {}).get('km') or 0))[:8]
+    ab = sorted(ab, key=lambda e: (-cm(e, dias), -((e.get('parte') or {}).get('km') or 0)))
+    def dia_f(e, d):
+        x = next((y for y in e['dias'] if y['d'] == d), {}); t = x.get('tiempo') or {}
+        cielo = (t.get('cielo') or [None, None])[1]; temp = (t.get('temp') or [None, None])[1]; racha = (t.get('racha') or [None, None])[1]
+        c = cm(e, [d])
+        return {'dn': nom_dia(d).capitalize(), 'num': f(d).day, 'icon': 'nieve' if c >= 1 else icono(cielo), 'cielo': cielo,
+                'temp': None if temp is None else round(temp), 'racha': None if racha is None else round(racha), 'cm': c}
+    fichas = []
+    for e in ab:
+        p = e.get('parte') or {}; ds = [dia_f(e, d) for d in dias]; tot = sum(x['cm'] for x in ds)
+        if tot >= 10 and min(x['cm'] for x in ds) >= 5: frase = 'Nieve fresca todo el fin de semana'
+        elif tot >= 5: frase = f"Nieve fresca el {max(ds, key=lambda x: x['cm'])['dn'].lower()}"
+        elif tot >= 1: frase = 'Algo de nieve nueva'
+        elif all(x['icon'] in ('sol', 'solnube') for x in ds): frase = 'Fin de semana de sol'
+        else: frase = 'Sin nevadas a la vista'
+        fichas.append({'id': e['id'], 'n': e['n'], 'valle': VALLE.get(e['id'], ''), 'prov': PROV.get(e['id'], ''), 'km': p.get('km'), 'pistas': p.get('pistas'),
+                       'esp': esp(e), 'dias': ds, 'frase': frase})
+    G.update({'vacio': not fichas,
+              'portada': {'kicker': f"Sábado {f(dias[0]).day} y domingo {f(dias[1]).day}", 'titulo': 'El fin de semana en las estaciones abiertas',
+                          'sub': f"{len(ab)} {'estación abierta' if len(ab) == 1 else 'estaciones abiertas'} según los partes de hoy. Desliza y busca la tuya."},
+              'fichas': fichas,
+              'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media y nieve nueva en cota alta. Estado, km y espesor: parte oficial de hoy.',
+              'cierre': CIERRE})
+
 elif tipo == 'paqueton':
     sid = sys.argv[4] if len(sys.argv) > 4 else None
     A = D.get('avisos') or {}

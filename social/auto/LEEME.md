@@ -1,6 +1,6 @@
 # Publicaciones automáticas de Instagram (@cotapirineo)
 
-Todo lo que hay aquí sirve para preparar publicaciones con los datos reales de la web. Las historias (las de la tarea diaria y las de avisos de los partes, como aperturas y cierres) se publican solas (`autoPublish: true`). Los carruseles y reels se dejan en Metricool en modo aviso y Diego los aprueba desde la app de Metricool.
+Todo lo que hay aquí sirve para preparar publicaciones con los datos reales de la web. Las historias y el carrusel del jueves de las estaciones abiertas (las de la tarea diaria y las de avisos de los partes, como aperturas y cierres) se publican solas (`autoPublish: true`). Los demás carruseles y los reels se dejan en Metricool en modo aviso y Diego los aprueba desde la app de Metricool.
 
 ## Preparar el entorno (una vez por sesión)
 
@@ -14,8 +14,9 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 1. **Datos:** `node datos.js /tmp/datos.json`. Abre la web (cotapirineo.pages.dev) y lee, para las 14 estaciones, los cm de nieve por día en cota alta, media y base, la nieve de las últimas 48 h, el parte (abierta, km, espesor) y la última revisión del detector de paquetones. Tarda menos de un minuto.
 2. **Guion:** `python3 guion.py /tmp/datos.json TIPO /tmp/guion.json`, con TIPO:
-   - `finde-reel`: reel del jueves (sábado y domingo), plantilla `reel-finde.html`. Desde el 13/12/2026 sustituye al carrusel del jueves. Tarjetas de sábado y domingo y lista de hasta 7 estaciones con las abiertas primero (con su espesor); si no hay ninguna abierta, el título pasa a «Cómo viene cada estación».
-   - `finde`: el antiguo carrusel del jueves (ya no se usa en la tarea diaria).
+   - `abiertas`: carrusel del jueves (desde el 13/12/2026), plantilla `carrusel.html`, **se publica solo** (`autoPublish: true`, Diego no quiere autorizarlo). Estructura fija: portada, una imagen por estación abierta hoy (km, pistas y espesor del parte; sábado y domingo con cielo y temperatura de la tarde, nieve nueva y rachas; una frase), ordenadas por nieve nueva, como mucho 8 (las de más km), y cierre. Si no hay ninguna abierta, sale `"vacio": true` y no se publica.
+   - `finde-reel`: reel del fin de semana, plantilla `reel-finde.html` (probado el 13/12/2026, de momento no se usa).
+   - `finde`: el antiguo carrusel del jueves (ya no se usa).
    - `semana`: reel del lunes (los próximos 7 días).
    - `nieve`: carrusel «Nieve a la vista» (próximos 3 días). Diego lo quitó de la tarea diaria el 13/12/2026.
    - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h).

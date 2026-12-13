@@ -47,6 +47,21 @@ h2{font-size:84px}
 .cta{position:absolute;left:84px;right:84px;top:520px}
 .bell{width:150px;height:150px;border-radius:38px;background:var(--hot);display:grid;place-items:center;margin-bottom:46px}
 .btn{display:inline-block;margin-top:50px;background:var(--hot);color:var(--navy);font-family:R;font-weight:800;font-size:52px;padding:24px 44px;border-radius:60px}
+.fi .st{position:absolute;left:84px;right:84px;top:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fi .st div{background:rgba(255,255,255,.08);border:2px solid var(--navy3);border-radius:26px;padding:22px 10px;text-align:center}
+.fi .st b{display:block;font-family:R;font-weight:800;font-size:58px;color:#fff;white-space:nowrap}
+.fi .st span{font-size:26px;color:var(--on2)}
+.fi .dd{position:absolute;left:84px;right:84px;top:610px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fi .dc{background:rgba(255,255,255,.08);border:2px solid var(--navy3);border-radius:32px;padding:26px 20px;text-align:center}
+.fi .dc.nv{border-color:var(--snowL)}
+.fi .dc .dn{font-family:R;font-weight:800;font-size:46px}
+.fi .dc .dn small{font-family:O;font-weight:500;font-size:30px;color:var(--on2);margin-left:8px}
+.fi .dc .ic{width:120px;height:120px;display:block;margin:14px auto 6px}
+.fi .dc .t{font-family:R;font-weight:800;font-size:56px}
+.fi .dc .c{font-family:R;font-weight:800;font-size:40px;color:var(--snowL);margin-top:8px}
+.fi .dc .c.no{color:var(--on2);font-weight:700;font-size:32px}
+.fi .dc .r{font-size:26px;color:var(--on2);margin-top:10px}
+.fi .fr{position:absolute;left:84px;right:84px;top:1060px;font-family:R;font-weight:800;font-size:52px;color:var(--hot)}
 </style></head><body>
 <div id="out"></div>
 <script>
@@ -70,6 +85,10 @@ h2{font-size:84px}
   if (P) slides.push(d => `<section class="s dark">${MT}<div class="pad">${P.kicker ? `<div class="kick">${esc(P.kicker)}</div>` : ''}<h1 class="R">${esc(P.titulo)}</h1>${P.sub ? `<p class="lead">${esc(P.sub)}</p>` : ''}${P.dato ? `<div class="hero"><span class="v">${esc(P.dato.valor)}</span><span class="u">${esc(P.dato.unidad || 'cm')}</span><span class="t">${esc(P.dato.texto)}</span></div>` : ''}</div>${d}</section>`);
   const K = G.ranking;
   if (K) slides.push(d => { const mx = Math.max(1, ...K.filas.map(f => f.cm)); return `<section class="s light"><div class="pad">${K.kicker ? `<div class="kick">${esc(K.kicker)}</div>` : ''}<h2 class="R">${esc(K.titulo)}</h2>${K.sub ? `<p class="lead">${esc(K.sub)}</p>` : ''}</div><div class="rk">${K.filas.map((f, i) => `<div class="f"><span class="pos">${i + 1}</span><span class="n">${esc(f.n)}${f.nota ? `<small>${esc(f.nota)}</small>` : ''}</span><div class="bar"><i style="width:${Math.max(3, 100 * f.cm / mx)}%"></i></div><span class="v">${esc(f.cm)}<small> cm</small></span></div>`).join('')}</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}${d}</section>`; });
+  for (const F of G.fichas || []) slides.push(d => `<section class="s dark fi"><div class="pad"><div class="kick">${esc([F.valle, F.prov].filter(Boolean).join(' · '))}</div><h2 class="R">${esc(F.n)}<span class="chip ab">Abierta hoy</span></h2></div>
+    <div class="st"><div><b>${F.km != null ? esc(F.km) : '–'}</b><span>km abiertos</span></div><div><b>${F.pistas != null ? esc(F.pistas) : '–'}</b><span>pistas</span></div><div><b>${esc(F.esp)}</b><span>de espesor</span></div></div>
+    <div class="dd">${F.dias.map(x => `<div class="dc ${x.cm >= 1 ? 'nv' : ''}"><div class="dn">${esc(x.dn)}<small>${esc(x.num)}</small></div>${IC[x.icon] || IC.nube}<div class="t">${x.temp != null ? esc(x.temp) + '°' : '–'}</div><div class="c ${x.cm >= 1 ? '' : 'no'}">${x.cm >= 1 ? '+' + esc(x.cm) + ' cm nieve nueva' : 'Sin nieve nueva'}</div>${x.racha != null ? `<div class="r">Rachas de ${esc(x.racha)} km/h</div>` : ''}</div>`).join('')}</div>
+    <div class="fr">${esc(F.frase)}</div>${G.nota ? `<p class="nota" style="color:#b9cbe0">${esc(G.nota)}</p>` : ''}${d}</section>`);
   for (const Z of G.zonas || []) slides.push(d => `<section class="s dark"><div class="pad"><div class="kick">${esc(Z.kicker || 'Estación a estación')}</div><h2 class="R">${esc(Z.titulo)}</h2></div><div class="zt ${Z.filas.length > 6 ? 'apr' : ''}"><table><thead><tr><th>${esc(Z.cabecera || 'cm arriba')}</th>${Z.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${Z.filas.map(f => `<tr><td>${esc(f.n)}${f.estado === 'abierta' ? '<span class="chip ab">Abierta hoy</span>' : f.estado === 'cerrada' ? '<span class="chip ce">Cerrada hoy</span>' : ''}</td>${f.v.map(celda).join('')}</tr>`).join('')}</tbody></table></div>${Z.nota || G.nota ? `<p class="nota" style="color:#b9cbe0">${esc(Z.nota || G.nota)}</p>` : ''}${d}</section>`);
   const C = G.cierre;
   if (C) slides.push(d => `<section class="s light"><div class="cta">${C.icono === 'campana' ? '<div class="bell"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#0f2342" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>' : `<div style="width:150px;height:150px;margin-bottom:46px">${LOGO_L.replace('<svg', '<svg width="150" height="150"')}</div>`}<h2 class="R">${esc(C.titulo).replace(/\? /, '?<br>').replace(/\. /, '.<br>')}</h2><p class="lead">${esc(C.texto)}</p><div class="btn">${esc(C.boton || 'Enlace en el perfil')}</div></div>${d}</section>`);
