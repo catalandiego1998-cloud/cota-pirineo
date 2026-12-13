@@ -19,7 +19,16 @@ const EST = {
   portdelcomte: ['Port del Comte', 'Solsonès', 'Lleida', 42.173, 1.562],
 };
 
+// Las carpetas ocultas del repositorio (.claude con las referencias de animación, etc.) no son parte de la web:
+// cualquier ruta con un tramo que empiece por «.» da 404, salvo /.well-known (estándar para verificaciones).
+function oculta(pathname) {
+  let p = pathname;
+  try { p = decodeURIComponent(pathname); } catch (err) {}
+  return p.split('/').some((s) => s.startsWith('.') && s !== '.well-known');
+}
+
 export async function onRequest(ctx) {
+  if (oculta(new URL(ctx.request.url).pathname)) return new Response('No encontrado', { status: 404 });
   const res = await ctx.next();
   try {
     const id = new URL(ctx.request.url).pathname.replace(/^\/+|\/+$/g, '');
