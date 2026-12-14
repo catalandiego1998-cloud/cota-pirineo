@@ -1,14 +1,14 @@
-// Puente privado con la API oficial de Instagram (graph.instagram.com) para responder comentarios de @cotapirineo.
+// Puente privado con la API oficial de Meta (Graph API, cuenta de Instagram profesional) para responder comentarios de @cotapirineo.
 // Lo usan las tareas programadas de Claude, que no pueden llegar a Meta directamente.
-// Secretos en Cloudflare Pages: IG_TOKEN (token de larga duración de Instagram) e IG_PUENTE_KEY (clave de este puente).
-// El token se renueva solo cada ~30 días y la copia renovada se guarda en el almacén AVISOS (clave `ig:token`).
+// Secretos en Cloudflare Pages: IG_TOKEN (token de usuario del sistema del porfolio Cota Pirineo · Nieve, no caduca)
+// e IG_PUENTE_KEY (clave de este puente). Opcional: IG_USER_ID (por defecto, el de @cotapirineo).
 //   GET  /api/ig/estado                    -> cuenta, seguidores y días del token (nunca el token)
 //   GET  /api/ig/comentarios?n=10          -> comentarios de las n últimas publicaciones, marcando los que no tienen respuesta de la cuenta
 //   POST /api/ig/responder {comentario, texto}  -> responde a un comentario (una sola vez por comentario)
 //   POST /api/ig/ocultar   {comentario}         -> oculta un comentario
 // Todas piden la cabecera  x-clave: <IG_PUENTE_KEY>.
-const API = 'https://graph.instagram.com';
-const RENOVAR = 30 * 86400e3;
+const API = 'https://graph.facebook.com/v21.0';
+const IG_ID = '17841413600287462';            // @cotapirineo (identificador público de la cuenta, no es secreto)
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
 function igual(a, b) {                       // comparación en tiempo constante
@@ -16,25 +16,10 @@ function igual(a, b) {                       // comparación en tiempo constante
   let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0;
 }
 
-async function token(env) {
-  const K = env.AVISOS;
-  let g = K ? await K.get('ig:token', 'json') : null;
-  if (!g || (env.IG_TOKEN && g.semilla !== env.IG_TOKEN.slice(-12))) g = { token: env.IG_TOKEN, renovado: null, semilla: env.IG_TOKEN.slice(-12) };
-  const edad = g.renovado ? Date.now() - Date.parse(g.renovado) : Infinity;
-  if (K && edad > RENOVAR) {
-    const u = new URL(API + '/refresh_access_token'); u.searchParams.set('grant_type', 'ig_refresh_token'); u.searchParams.set('access_token', g.token);
-    const r = await fetch(u); const d = await r.json().catch(() => ({}));
-    if (d.access_token) { g = { token: d.access_token, renovado: new Date().toISOString(), caduca: d.expires_in ? new Date(Date.now() + d.expires_in * 1000).toISOString() : null, semilla: g.semilla }; await K.put('ig:token', JSON.stringify(g)); }
-    else { g = { ...g, renovado: new Date(Date.now() - RENOVAR + 86400e3).toISOString() }; await K.put('ig:token', JSON.stringify(g)); }   // si no se puede renovar aún, se reintenta mañana
-  }
-  return g;
-}
-
 async function ig(env, ruta, params = {}, metodo = 'GET') {
-  const g = await token(env);
-  const u = new URL(API + ruta);
+  const u = new URL(API + ruta.replace('/me', '/' + (env.IG_USER_ID || IG_ID)));
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-  u.searchParams.set('access_token', g.token);
+  u.searchParams.set('access_token', env.IG_TOKEN);
   const r = await fetch(u, { method: metodo });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || d.error) { const e = new Error(d.error?.message || ('HTTP ' + r.status)); e.codigo = d.error?.code; throw e; }
@@ -47,9 +32,8 @@ export async function onRequest({ request, env, params }) {
   const ruta = (params.ruta || []).join('/'), u = new URL(request.url), m = request.method;
   try {
     if (m === 'GET' && ruta === 'estado') {
-      const me = await ig(env, '/me', { fields: 'user_id,username,account_type,followers_count,media_count' });
-      const g = await token(env);
-      return json({ cuenta: me.username, tipo: me.account_type, seguidores: me.followers_count, publicaciones: me.media_count, tokenRenovado: g.renovado, tokenCaduca: g.caduca || null });
+      const me = await ig(env, '/me', { fields: 'id,username,followers_count,media_count' });
+      return json({ cuenta: me.username, seguidores: me.followers_count, publicaciones: me.media_count });
     }
     if (m === 'GET' && ruta === 'comentarios') {
       const n = Math.min(Math.max(parseInt(u.searchParams.get('n') || '10', 10) || 10, 1), 25);
