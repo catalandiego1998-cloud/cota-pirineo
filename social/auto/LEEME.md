@@ -34,7 +34,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 ## Normas de contenido
 
-- Paquetón solo de estaciones abiertas (`parte.abierta: true`), ni reel ni historia de una estación cerrada (Diego, 13/12/2026).
+- Paquetón de estaciones abiertas y cerradas (Diego, 14/12/2026; del 13 al 14/12 fue solo de abiertas). Si la estación está cerrada, la pieza habla de la nevada que le llega y nunca invita a ir a esquiar allí.
 
 - Solo cifras de la web. A partir del día 8 la previsión es una tendencia, y así se dice.
 - Hablar de nieve y en positivo; no abrir con lluvia ni mal tiempo. Si no va a nevar, decirlo con honestidad («finde tranquilo, la nieve que hay se mantiene»).
