@@ -34,7 +34,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 ## Normas de contenido
 
-- Paquetón de estaciones abiertas y cerradas (Diego, 14/12/2026). Lo hace la tarea «Cota Pirineo: reel de paquetón» (6:41) con la plantilla `social/animacion/reel-paqueton`, con voz, y SE PUBLICA SOLO (reel 10:30 e historia 8:30). Si la estación está cerrada, la pieza habla de la nevada que le llega y nunca invita a ir a esquiar allí. La tarea diaria de las 7:35 ya no hace piezas de paquetón.
+- Paquetón de estaciones abiertas y cerradas (Diego, 14/12/2026). Lo hace la tarea «Cota Pirineo: reel de paquetón» (6:41) con la plantilla `social/animacion/reel-paqueton`, con voz, y SE PUBLICA SOLO (reel 9:00 e historia 9:30, siempre después del reel y anunciándolo). Si la estación está cerrada, la pieza habla de la nevada que le llega y nunca invita a ir a esquiar allí. La tarea diaria de las 7:35 ya no hace piezas de paquetón.
 
 - Solo cifras de la web. A partir del día 8 la previsión es una tendencia, y así se dice.
 - Hablar de nieve y en positivo; no abrir con lluvia ni mal tiempo. Si no va a nevar, decirlo con honestidad («finde tranquilo, la nieve que hay se mantiene»).
