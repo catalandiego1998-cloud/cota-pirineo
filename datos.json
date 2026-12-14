@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-13T18:33:21+01:00",
- "estadoFecha": "13 de diciembre",
+ "actualizado": "2026-12-14T07:37:38+01:00",
+ "estadoFecha": "14 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -26,7 +26,7 @@
   "resumen": "Pequeñas placas de viento por encima de 2200 m en umbrías muy inclinadas, a veces fáciles de soltar; en nieve dura, riesgo de resbalar. Sin cambios el martes.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "13 de diciembre de 2026",
+ "noticiasFecha": "14 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -48,10 +48,10 @@
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
    ],
    [
-    "2026-12-04",
-    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+    "2026-12-11",
+    "Astún y Candanchú cierran sus pistas de esquí a la espera de nuevas nevadas",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71814/astun-y-candanchu-cierran-sus-pistas-de-esqui-a-la-espera-de-nuevas-nevadas"
    ]
   ],
   "candanchu": [
@@ -74,10 +74,10 @@
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
    ],
    [
-    "2026-12-04",
-    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
+    "2026-12-11",
+    "Astún y Candanchú cierran sus pistas de esquí a la espera de nuevas nevadas",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71814/astun-y-candanchu-cierran-sus-pistas-de-esqui-a-la-espera-de-nuevas-nevadas"
    ]
   ],
   "formigal": [
@@ -146,16 +146,16 @@
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
    ],
    [
+    "2026-12-09",
+    "El esquí se refugia en siete estaciones tras el Puente y espera nuevas aperturas para el sábado",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-tras-puente"
+   ],
+   [
     "2026-12-04",
     "Cerler prevé abrir sus pistas el sábado 5 de diciembre",
     "Zaragozalá",
     "https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/"
-   ],
-   [
-    "2026-12-04",
-    "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
    ]
   ],
   "baqueira": [
@@ -204,10 +204,10 @@
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
    ],
    [
-    "2026-12-03",
-    "Boí Taüll y La Molina serán las primeras estaciones en estrenar la temporada de esquí este puente",
-    "Diari de Tarragona",
-    "https://www.diaridetarragona.com/ocio/277296/boi-taull-molina-seran-primeras-estaciones-estrenar-temporada-esqui-puente.html"
+    "2026-12-09",
+    "El esquí se refugia en siete estaciones tras el Puente y espera nuevas aperturas para el sábado",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-tras-puente"
    ]
   ],
   "lamolina": [
@@ -328,6 +328,12 @@
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
    ],
    [
+    "2026-12-09",
+    "El esquí se refugia en siete estaciones tras el Puente y espera nuevas aperturas para el sábado",
+    "Lugares de Nieve",
+    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-tras-puente"
+   ],
+   [
     "2026-12-03",
     "Boí Taüll y La Molina serán las primeras estaciones en estrenar la temporada de esquí este puente",
     "Diari de Tarragona",
@@ -367,7 +373,7 @@
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-13",
+  "fecha": "2026-12-14",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -379,43 +385,19 @@
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "13/12 a las 08:30"
+    "emitido": "14/12 a las 08:30"
    },
    "lamolina": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 5,
-    "pistas": 3,
+    "km": 10,
+    "pistas": 6,
     "pistasTot": 67,
     "remontes": 3,
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "13/12 a las 08:00"
-   },
-   "vallter": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
-    "pistasTot": 14,
-    "remontes": 0,
-    "remontesTot": 0,
-    "espMin": null,
-    "espMax": null,
-    "emitido": "13/12 a las 09:09"
-   },
-   "portaine": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 7,
-    "pistas": 6,
-    "pistasTot": 25,
-    "remontes": 6,
-    "remontesTot": 7,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "13/12 a las 08:35"
+    "emitido": "14/12 a las 08:00"
    },
    "espot": {
     "abierta": true,
@@ -427,7 +409,19 @@
     "remontesTot": 5,
     "espMin": 10,
     "espMax": 25,
-    "emitido": "13/12 a las 08:35"
+    "emitido": "14/12 a las 08:35"
+   },
+   "portaine": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 7,
+    "pistas": 6,
+    "pistasTot": 25,
+    "remontes": 6,
+    "remontesTot": 7,
+    "espMin": 10,
+    "espMax": 20,
+    "emitido": "14/12 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
@@ -439,7 +433,19 @@
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
-    "emitido": "13/12 a las 08:00"
+    "emitido": "14/12 a las 08:00"
+   },
+   "vallter": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "pistasTot": 14,
+    "remontes": 0,
+    "remontesTot": 0,
+    "espMin": null,
+    "espMax": null,
+    "emitido": "14/12 a las 08:16"
    },
    "baqueira": {
     "abierta": false,
@@ -451,7 +457,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -464,20 +470,7 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
-    "aviso": null
-   },
-   "cerler": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 22,
-    "pistas": 14,
-    "pistasTot": 75,
-    "remontes": 9,
-    "remontesTot": 19,
-    "espMin": 25,
-    "espMax": 30,
-    "emitido": "a las 10:57 h del 13 de diciembre de 2026",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    }
   }
