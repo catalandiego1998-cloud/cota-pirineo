@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-14T07:37:38+01:00",
+ "actualizado": "2026-12-14T11:34:55+01:00",
  "estadoFecha": "14 de diciembre",
  "estado": {
   "astun": false,
@@ -186,6 +186,12 @@
   ],
   "masella": [
    [
+    "2026-12-12",
+    "Para esta nueva temporada de esquí el túnel del Cadí supera la barrera de los 30 €",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71825/para-esta-nueva-temporada-de-esqui-el-tunel-del-cadi-supera-la-barrera-de-los-30-euros/"
+   ],
+   [
     "2026-12-11",
     "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
     "Nevasport",
@@ -202,15 +208,15 @@
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
-   ],
-   [
-    "2026-12-09",
-    "El esquí se refugia en siete estaciones tras el Puente y espera nuevas aperturas para el sábado",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-tras-puente"
    ]
   ],
   "lamolina": [
+   [
+    "2026-12-12",
+    "Para esta nueva temporada de esquí el túnel del Cadí supera la barrera de los 30 €",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71825/para-esta-nueva-temporada-de-esqui-el-tunel-del-cadi-supera-la-barrera-de-los-30-euros/"
+   ],
    [
     "2026-12-11",
     "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
@@ -228,12 +234,6 @@
     "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
-   ],
-   [
-    "2026-12-10",
-    "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
-    "Periodista Digital",
-    "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
    ]
   ],
   "boitaull": [
@@ -393,7 +393,7 @@
     "km": 10,
     "pistas": 6,
     "pistasTot": 67,
-    "remontes": 3,
+    "remontes": 4,
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 30,
@@ -408,7 +408,7 @@
     "remontes": 3,
     "remontesTot": 5,
     "espMin": 10,
-    "espMax": 25,
+    "espMax": 20,
     "emitido": "14/12 a las 08:35"
    },
    "portaine": {
@@ -433,7 +433,7 @@
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
-    "emitido": "14/12 a las 08:00"
+    "emitido": "14/12 a las 08:19"
    },
    "vallter": {
     "abierta": false,
@@ -457,7 +457,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -470,7 +470,20 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "aviso": null
+   },
+   "cerler": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 22,
+    "pistas": 15,
+    "pistasTot": 75,
+    "remontes": 10,
+    "remontesTot": 19,
+    "espMin": 25,
+    "espMax": 30,
+    "emitido": "a las 8:09 h del 14 de diciembre de 2026",
     "aviso": null
    }
   }
