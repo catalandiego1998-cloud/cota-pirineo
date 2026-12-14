@@ -111,6 +111,28 @@ function wind(ctx, t, cy) {
 
 // ---------- iconos y piezas ----------
 function cloudIcon(ctx, x, y, s, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x - 18 * s, y + 4 * s, 16 * s, 0, 7); ctx.arc(x + 4 * s, y - 8 * s, 22 * s, 0, 7); ctx.arc(x + 22 * s, y + 6 * s, 14 * s, 0, 7); ctx.fill(); ctx.fillRect(x - 18 * s, y + 4 * s, 40 * s, 16 * s); }
+// tres apps del tiempo genéricas (ninguna marca real): sol y nube en azul, copo en rojo, nube con lluvia en morado
+function appIcon(ctx, i) {
+  const bgs = [['#3FA2F7', '#1766C9'], ['#F0524A', '#C2231E'], ['#6E5BD6', '#3B2C8F']];
+  const g = ctx.createLinearGradient(0, -80, 0, 80); g.addColorStop(0, bgs[i][0]); g.addColorStop(1, bgs[i][1]);
+  ctx.fillStyle = g; rr(ctx, -80, -80, 160, 160, 38); ctx.fill();
+  if (i === 0) {
+    ctx.fillStyle = '#FFD84A'; ctx.beginPath(); ctx.arc(-20, -22, 30, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#FFD84A'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    for (let a = 0; a < 8; a++) { const r = a * Math.PI / 4; ctx.beginPath(); ctx.moveTo(-20 + Math.cos(r) * 40, -22 + Math.sin(r) * 40); ctx.lineTo(-20 + Math.cos(r) * 50, -22 + Math.sin(r) * 50); ctx.stroke(); }
+    cloudIcon(ctx, 12, 16, 1.25, '#FFFFFF');
+  } else if (i === 1) {
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    for (let a = 0; a < 6; a++) { const r = a * Math.PI / 3 - Math.PI / 2, cx = Math.cos(r), sy = Math.sin(r);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(cx * 52, sy * 52); ctx.stroke();
+      for (const sg of [-1, 1]) { const r2 = r + sg * .7; ctx.beginPath(); ctx.moveTo(cx * 30, sy * 30); ctx.lineTo(cx * 30 + Math.cos(r2) * 18, sy * 30 + Math.sin(r2) * 18); ctx.stroke(); } }
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 7); ctx.fill();
+  } else {
+    cloudIcon(ctx, 0, -18, 1.35, '#FFFFFF');
+    ctx.strokeStyle = '#9FD4FF'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    [-30, 0, 30].forEach((x, k) => { ctx.beginPath(); ctx.moveTo(x + 6, 30 + (k % 2) * 8); ctx.lineTo(x - 4, 52 + (k % 2) * 8); ctx.stroke(); });
+  }
+}
 function logoShape(ctx, cx, cy, s, k1 = 1, k2 = 1) {
   if (k1 > 0) { ctx.fillStyle = C.on; ctx.beginPath(); const y = cy + (1 - k1) * 260; ctx.moveTo(cx - 131 * s, y + 52 * s); ctx.lineTo(cx + 131 * s, y + 52 * s); ctx.lineTo(cx + 73 * s, y - 52 * s); ctx.lineTo(cx - 73 * s, y - 52 * s); ctx.closePath(); ctx.fill(); }
   if (k2 > 0) { ctx.fillStyle = C.ice3; ctx.beginPath(); const y = cy - (1 - k2) * 300; ctx.moveTo(cx, y - 178 * s); ctx.lineTo(cx + 64 * s, y - 66 * s); ctx.lineTo(cx - 64 * s, y - 66 * s); ctx.closePath(); ctx.fill(); }
@@ -141,9 +163,9 @@ function scene1(ctx, t, cy) {
   const ex = eio(pr(T.mejor - .1, T.mejor + .3, t));
   [-1, 0, 1].forEach((d, i) => { const k = sp(t - T.apps - i * .12); if (k <= 0 || ex >= 1) return;
     ctx.save(); ctx.translate(540 + d * 200, 880 + ex * 60); ctx.scale(k * (1 - ex), k * (1 - ex)); ctx.globalAlpha = 1 - ex;
-    ctx.fillStyle = 'rgba(30,59,97,.9)'; rr(ctx, -80, -80, 160, 160, 38); ctx.fill(); cloudIcon(ctx, 0, -6, 1.4, '#7F93AD'); ctx.restore(); });
+    appIcon(ctx, i); ctx.restore(); });
   const kx = eo(pr(T.cruz, T.cruz + .35, t));
-  if (kx > 0 && ex < 1) { ctx.save(); ctx.globalAlpha = 1 - ex; ctx.strokeStyle = '#E8553D'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(300, 930); ctx.lineTo(300 + 480 * kx, 830); ctx.stroke(); ctx.restore(); }
+  if (kx > 0 && ex < 1) { ctx.save(); ctx.globalAlpha = 1 - ex; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(300, 930); ctx.lineTo(300 + 480 * kx, 830); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 26; ctx.stroke(); ctx.strokeStyle = '#E8553D'; ctx.lineWidth = 13; ctx.stroke(); ctx.restore(); }
   // «hay algo mejor»: el logo se monta
   const k1 = sp(t - T.mejor - .05), k2 = sp(t - T.mejor - .25), lo = eio(pr(out, out + .4, t));
   if (k1 > 0 && lo < 1) { ctx.save(); ctx.globalAlpha = 1 - lo; logoShape(ctx, 540, 950 - lo * 100, .9, k1, k2); ctx.restore(); }
