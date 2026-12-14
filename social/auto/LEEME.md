@@ -22,7 +22,16 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
    - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h).
    - `paqueton ID`: reel de paquetón de la estación ID (astun, formigal…).
    El guion es un JSON con textos y cifras. Los textos se pueden retocar a mano; las cifras no se tocan.
-   Para una historia, se escribe el guion a mano: `{"kicker", "titulo", "texto", "dato": {"valor", "unidad", "texto"}, "color": "hot", "nota", "boton"}`.
+   Para una historia (diseño de Diego del 14/12/2026), se escribe el guion a mano: `{"etiqueta", "kicker", "estacion", "titulo", "fecha", "texto", "datos": [{"valor", "unidad", "texto"}], "nota", "boton"}`.
+   - `etiqueta`: `apertura` (verde), `cierre` (rojo), `temporal` (amarillo), `nieve` (azul), `aviso` o `noticia`. Da la pastilla de arriba y el color.
+   - `kicker`: comarca o valle y provincia («Val d'Aran · Lleida»). `estacion`: el nombre, que sale en grande (o «Port Ainé y Espot»).
+   - `titulo`: la noticia en 2 a 4 palabras, sin repetir la estación: «Arranca la temporada», «Ya se esquía», «Cerrada hoy por viento», «Llegan 40 cm».
+   - `fecha`: `["SÁB","19","DIC"]` solo si la noticia es para un día concreto que no es hoy.
+   - `texto`: como mucho dos frases cortas (unas 20 palabras) que respondan a «¿y a mí qué?». Nunca «ha anunciado que», «según sus partes oficiales» ni la fuente: eso va en `nota`.
+   - `datos`: de 0 a 3 cifras con su unidad y 2-4 palabras de texto («6 km · en Port Ainé»). Una sola cifra sale más grande.
+   - `nota`: solo la fuente, corta («Fuente: parte oficial de Astún»). La web ya sale sola abajo; no la repitas.
+   - `boton`: «Enlace en el perfil» salvo que haya algo mejor y corto («Nuevo reel en el perfil»).
+   Los guiones antiguos (`dato`, `color: "hot"`) siguen funcionando, pero ya no se usan.
 3. **Dibujar:**
    - Carrusel: `node render.js plantillas/carrusel.html /tmp/guion.json SALIDA/` → `1.png`, `2.png`…
    - Reels: `node render.js plantillas/reel-semana.html /tmp/guion.json SALIDA/ --video` (o `reel-finde.html`, `reel-paqueton.html`) → `reel.mp4`, con música propia (musica.py, sin derechos de terceros).
