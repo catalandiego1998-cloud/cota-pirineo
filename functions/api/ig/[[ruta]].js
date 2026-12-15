@@ -6,6 +6,7 @@
 //   GET  /api/ig/comentarios?n=10          -> comentarios de las n últimas publicaciones, marcando los que no tienen respuesta de la cuenta
 //   POST /api/ig/responder {comentario, texto}  -> responde a un comentario (una sola vez por comentario)
 //   POST /api/ig/ocultar   {comentario}         -> oculta un comentario
+//   POST /api/ig/rehacer   {comentario, texto}  -> borra la respuesta que dio el puente a ese comentario y responde de nuevo
 // Todas piden la cabecera  x-clave: <IG_PUENTE_KEY>.
 const API = 'https://graph.facebook.com/v21.0';
 const IG_ID = '17841413600287462';            // @cotapirineo (identificador público de la cuenta, no es secreto)
@@ -51,14 +52,19 @@ export async function onRequest({ request, env, params }) {
       }
       return json({ cuenta: me.username, publicaciones: out });
     }
-    if (m === 'POST' && (ruta === 'responder' || ruta === 'ocultar')) {
+    if (m === 'POST' && (ruta === 'responder' || ruta === 'ocultar' || ruta === 'rehacer')) {
       const b = await request.json().catch(() => ({}));
       if (!/^\d{5,30}$/.test(String(b.comentario || ''))) return json({ error: 'Falta el id del comentario' }, 400);
       if (ruta === 'ocultar') { await ig(env, `/${b.comentario}`, { hide: 'true' }, 'POST'); return json({ ok: true, ocultado: b.comentario }); }
       const texto = String(b.texto || '').trim();
       if (!texto || texto.length > 600) return json({ error: 'El texto tiene que tener entre 1 y 600 caracteres' }, 400);
       const K = env.AVISOS, marca = `ig:resp:${b.comentario}`;
-      if (K && await K.get(marca)) return json({ error: 'Ese comentario ya tiene respuesta del puente' }, 409);
+      if (ruta === 'rehacer') {
+        const prev = K && JSON.parse(await K.get(marca) || 'null');
+        if (!prev?.respuesta) return json({ error: 'Ese comentario no tiene una respuesta del puente que se pueda cambiar' }, 404);
+        await ig(env, `/${prev.respuesta}`, {}, 'DELETE');
+        await K.delete(marca);
+      } else if (K && await K.get(marca)) return json({ error: 'Ese comentario ya tiene respuesta del puente' }, 409);
       const d = await ig(env, `/${b.comentario}/replies`, { message: texto }, 'POST');
       if (K) await K.put(marca, JSON.stringify({ en: new Date().toISOString(), respuesta: d.id }), { expirationTtl: 180 * 86400 });
       return json({ ok: true, respuesta: d.id });
