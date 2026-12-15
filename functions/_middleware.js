@@ -27,6 +27,7 @@ const EST = {
 function oculta(pathname) {
   let p = pathname;
   try { p = decodeURIComponent(pathname); } catch (err) {}
+  if (/^\/estadisticas(\/|$)/i.test(p)) return true; // histórico privado de estadísticas (estadisticas/historico.json)
   return p.split('/').some((s) => s.startsWith('.') && s !== '.well-known');
 }
 
