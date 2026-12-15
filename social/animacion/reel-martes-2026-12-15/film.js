@@ -26,9 +26,9 @@ const T = {
   apps: w('cualquier'), cruz: w('Para'), mejor: w('mejor'), s2: w('Cota') - .3, solo: w('solo'), cinco: w('cinco'),
   models: MODELS.map(m => w(m[3])), medio: w('queda'), pan1: [w('Y', idx('medio')) - .35, w('Y', idx('medio')) + .45],
   h48: w('48'), arome: w('AROME'), km: w('1,5'), montes: w('montañas'), lines: [w('arriba'), w('medio', idx('arriba')), w('base')], d15: w('15'),
-  pan2: [w('cada') - .15, w('cada') + .7], hasta: w('hasta'), misma: w('misma'), parte: w('parte'), carr: w('carreteras'), alud: w('aludes'), cams: w('68'),
+  pan2: [w('cada') - .15, w('cada') + .7], hasta: w('hasta'), misma: w('misma'), parte: w('parte'), carr: w('carreteras'), alud: w('aludes'), cams: w('82'),
   paq: w('paquetón'), campana: w('campanita'), movil: w('móvil'), inicio: w('pantalla', idx('añádela')), app: w('app.'), gratis: w('Gratis'), anuncios: w('anuncios'),
-  end: w('14') - .3, cota: w('Cota', idx('Cataluña')), dur: 47.6,
+  end: w('17') - .3, cota: w('Cota', idx('Andorra.')), dur: 48.9,
 };
 const EV = [{ t: 0, type: 'voz', at: V }, { t: 0, type: 'wind', dur: T.pan1[1] }];
 [T.pan1, T.pan2].forEach(p => EV.push({ t: p[0], type: 'whoosh', dur: p[1] - p[0] })); EV.push({ t: T.end, type: 'whoosh', dur: .7 });
@@ -306,7 +306,7 @@ function scene4(ctx, t, cy) {
   // 68 webcams: velo azul sobre la web con la cifra (sin imágenes de webcams)
   const kc = eo(pr(T.cams - .2, T.cams + .3, t));
   if (kc > 0) { ctx.fillStyle = `rgba(12,33,64,${.92 * kc})`; ctx.fillRect(x, py, w, h);
-    const n = Math.round(68 * eo(pr(T.cams, T.cams + 1, t))), k = sp(t - T.cams);
+    const n = Math.round(82 * eo(pr(T.cams, T.cams + 1, t))), k = sp(t - T.cams);
     ctx.save(); ctx.translate(x + w / 2, py + h / 2 - 40); ctx.scale(k, k); ctx.fillStyle = C.on;
     ctx.strokeStyle = C.on; ctx.lineWidth = 8; rr(ctx, -70, -150, 110, 76, 14); ctx.stroke(); ctx.beginPath(); ctx.moveTo(40, -130); ctx.lineTo(80, -150); ctx.lineTo(80, -74); ctx.lineTo(40, -94); ctx.closePath(); ctx.stroke();
     ctx.fillStyle = C.sun; ctx.font = `800 200px ${FD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(n, 0, 110);
@@ -352,12 +352,12 @@ function scene5(ctx, t) {
   ctx.fillStyle = C.ice3; poly(ctx, [[-20, 1920], [-20, 1640], [160, 1500], [300, 1600], [470, 1430], [640, 1590], [820, 1470], [1100, 1620], [1100, 1920]], -top * .2); ctx.fill();
   ctx.fillStyle = C.on; poly(ctx, [[-20, 1920], [-20, 1740], [220, 1610], [420, 1720], [700, 1580], [900, 1690], [1100, 1650], [1100, 1920]], -top * .1); ctx.fill();
   flakes(ctx, t, 0, .8);
-  popText(ctx, t, [['14 estaciones', C.sun]], { x: 540, y: 330 + top, size: 90, t0: T.end + .3 });
-  popText(ctx, t, [['de Aragón y Cataluña', C.on2]], { x: 540, y: 400 + top, size: 44, weight: 600, font: FB, t0: w('Aragón', idx('14')) - .1, stagger: .012 });
+  popText(ctx, t, [['17 estaciones', C.sun]], { x: 540, y: 330 + top, size: 90, t0: T.end + .3 });
+  popText(ctx, t, [['de Aragón, Cataluña y Andorra', C.on2]], { x: 540, y: 400 + top, size: 44, weight: 600, font: FB, t0: w('Aragón', idx('17')) - .1, stagger: .012 });
   logoShape(ctx, 540, 700 + top, 1.05, sp(t - T.cota + .5), sp(t - T.cota + .3));
   popText(ctx, t, [['Cota Pirineo', C.on]], { x: 540, y: 920 + top, size: 120, t0: T.cota - .1, stagger: .03 });
   const ku = sp(t - T.cota - .6);
-  if (ku > 0) pill(ctx, 540, 1070 + top, ku, 'cotapirineo.pages.dev', C.sun, C.navy, 46, FD, 800);
+  if (ku > 0) pill(ctx, 540, 1070 + top, ku, 'cotapirineo.com', C.sun, C.navy, 46, FD, 800);
   ctx.restore();
 }
 // subtítulos: palabra a palabra, la que suena en amarillo, grupos de hasta 4 palabras, abajo (y ≈ 1450)
