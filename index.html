@@ -1205,10 +1205,13 @@ function renderParte(s){
       x.accesos ? cell(esc(x.accesos), 'Accesos') : ''
     ].join('');
     const pIso = x.prevision ? isoDe(x.prevision) : null;
-    $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${pIso ? REL(pIso) : x.prevision}` : 'Parte del día') + (x.emitido ? ` · publicado ${emitTxt(x.emitido)}` : '');
-    const av = [x.aviso && !/^Comunicado/.test(x.aviso) ? esc(x.aviso) : '', x.aviso && /^Comunicado/.test(x.aviso) ? `La estación ha publicado un <a href="${safeUrl(x.aviso.replace(/^Comunicado oficial: /, ''))}" target="_blank" rel="noopener">comunicado oficial</a>.` : ''].filter(Boolean).join(' ');
+    /* parte viejo: con la estación cerrada, algunas no publican parte nuevo en días (100K, 11/12/2026); que se vea de cuándo es */
+    const eIso = x.emitido ? isoDe(x.emitido) : null, viejo = !x.prevision && eIso && eIso < dkey(new Date());
+    const cuando = x.emitido ? emitTxt(x.emitido) : '', elCuando = /^(hoy|ayer|mañana)\b/.test(cuando) ? cuando : 'el ' + cuando;
+    $('parteWhen').textContent = (x.prevision ? `Previsión de apertura para ${pIso ? REL(pIso) : x.prevision}` : viejo ? 'Último parte publicado' : 'Parte del día') + (x.emitido ? ` · ${viejo ? elCuando : 'publicado ' + cuando}` : '');
+    const av = [x.aviso && !/^Comunicado/.test(x.aviso) ? (viejo ? `<b>Aviso publicado ${esc(elCuando)}:</b> ` : '') + esc(x.aviso) : '', x.aviso && /^Comunicado/.test(x.aviso) ? `La estación ha publicado un <a href="${safeUrl(x.aviso.replace(/^Comunicado oficial: /, ''))}" target="_blank" rel="noopener">comunicado oficial</a>.` : ''].filter(Boolean).join(' ');
     $('parteAviso').hidden = !av; $('parteAviso').innerHTML = av;
-    $('parteNote').innerHTML = (x.conjunto ? 'Formigal y Panticosa publican un parte conjunto: las cifras son del dominio completo. ' : '') + `Datos leídos del ${src} hace unos minutos.`;
+    $('parteNote').innerHTML = (x.conjunto ? 'Formigal y Panticosa publican un parte conjunto: las cifras son del dominio completo. ' : '') + (viejo ? `La estación no ha publicado un parte nuevo desde ${esc(elCuando)}. Lo comprobamos cada pocos minutos en el ${src}.` : `Datos leídos del ${src} hace unos minutos.`);
   }
   /* carreteras: DGT en Aragón (provincia de Huesca) y Servei Català de Trànsit en Cataluña */
   const roads = (VIAS?.accesos?.[s.id]) || ACCESOS[s.id] || [];
