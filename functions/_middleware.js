@@ -39,7 +39,7 @@ export async function onRequest(ctx) {
     if (!e || !(res.headers.get('content-type') || '').includes('text/html')) return res;
     const [n, v, prov, lat, lon, pais = 'ES'] = e, url = BASE + id;
     const title = `${n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
-    const desc = `Previsión de nieve en ${n} (${v}, ${prov}) a 15 días en cota alta, media y base, con el parte oficial de hoy, carreteras, peligro de aludes y ${pais === 'AD' ? 'enlace a las webcams' : 'webcams en directo'}. Gratis y sin anuncios.`;
+    const desc = `Previsión de nieve en ${n} (${v}, ${prov}) a 15 días en cota alta, media y base, con el parte oficial de hoy, carreteras, peligro de aludes y webcams en directo. Gratis y sin anuncios.`;
     const ld = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'es',
       isPartOf: { '@type': 'WebSite', name: 'Cota Pirineo', url: BASE },
