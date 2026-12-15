@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-15T07:35:26+01:00",
+ "actualizado": "2026-12-15T11:35:36+01:00",
  "estadoFecha": "15 de diciembre",
  "estado": {
   "astun": false,
@@ -23,7 +23,7 @@
   "nivel": 1,
   "nombre": "Débil",
   "emitido": "el 14 de diciembre a las 17:00, válido para el 15 de diciembre",
-  "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2100 m, fáciles de soltar; en nieve dura, riesgo de resbalar. Sin cambios el miércoles.",
+  "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2100 m; en nieve dura, riesgo de resbalar. El miércoles, ligero aumento con las precipitaciones.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "15 de diciembre de 2026",
@@ -370,8 +370,7 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-15T07:35:26+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-15",
@@ -427,14 +426,14 @@
    "boitaull": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 11,
-    "pistas": 9,
+    "km": 13,
+    "pistas": 10,
     "pistasTot": 43,
     "remontes": 6,
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
-    "emitido": "15/12 a las 08:00"
+    "emitido": "15/12 a las 09:03"
    },
    "espot": {
     "abierta": true,
@@ -458,7 +457,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -471,7 +470,20 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "aviso": null
+   },
+   "cerler": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 22,
+    "pistas": 15,
+    "pistasTot": 75,
+    "remontes": 10,
+    "remontesTot": 19,
+    "espMin": 25,
+    "espMax": 45,
+    "emitido": "a las 8:15 h del 15 de diciembre de 2026",
     "aviso": null
    }
   }
