@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-14T11:34:55+01:00",
- "estadoFecha": "14 de diciembre",
+ "actualizado": "2026-12-15T07:35:26+01:00",
+ "estadoFecha": "15 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -22,11 +22,11 @@
  "aludes": {
   "nivel": 1,
   "nombre": "Débil",
-  "emitido": "el 13 de diciembre a las 17:00, válido para el 14 de diciembre",
-  "resumen": "Pequeñas placas de viento por encima de 2200 m en umbrías muy inclinadas, a veces fáciles de soltar; en nieve dura, riesgo de resbalar. Sin cambios el martes.",
+  "emitido": "el 14 de diciembre a las 17:00, válido para el 15 de diciembre",
+  "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2100 m, fáciles de soltar; en nieve dura, riesgo de resbalar. Sin cambios el miércoles.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "14 de diciembre de 2026",
+ "noticiasFecha": "15 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -108,6 +108,12 @@
   ],
   "panticosa": [
    [
+    "2026-12-14",
+    "Panticosa montará un biplaza a ninguna parte para hacerse fotos",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71841/panticosa-montara-un-biplaza-a-ninguna-parte-para-hacerse-fotos/"
+   ],
+   [
     "2026-12-04",
     "Panticosa abre su telecabina durante el puente de diciembre",
     "Zaragozalá",
@@ -124,12 +130,6 @@
     "Aramón abrirá 25 kilómetros de pistas entre Formigal y Cerler durante el puente de la Purísima",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
-   ],
-   [
-    "2026-12-02",
-    "Aramón presenta la temporada 2026-2027 tras nevadas de 45 a 65 cm en el valle de Tena",
-    "Moncloa.com",
-    "https://www.moncloa.com/2026/12/02/formigal-astun-apertura-3479149/"
    ]
   ],
   "cerler": [
@@ -160,6 +160,12 @@
   ],
   "baqueira": [
    [
+    "2026-12-14",
+    "Baqueira Beret abre su temporada de esquí con sus tres areas esquiables",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71839/baqueira-beret-abre-su-temporada-de-esqui/"
+   ],
+   [
     "2026-12-11",
     "Baqueira Beret bate su récord de facturación con 76,2 millones de euros",
     "Lugares de Nieve",
@@ -176,12 +182,6 @@
     "Baqueira Beret vuelve a aplazar la apertura de la temporada de esquí 2026-2027",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es/noticia/baqueira-beret-nuevo-aplazamiento-apertura-temporada-esqui-diciembre-2026"
-   ],
-   [
-    "2026-12-10",
-    "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
-    "Periodista Digital",
-    "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
    ]
   ],
   "masella": [
@@ -370,10 +370,11 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
+  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-15T07:35:26+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-14",
+  "fecha": "2026-12-15",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -385,7 +386,7 @@
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "14/12 a las 08:30"
+    "emitido": "15/12 a las 08:30"
    },
    "lamolina": {
     "abierta": true,
@@ -397,43 +398,7 @@
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "14/12 a las 08:00"
-   },
-   "espot": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 2,
-    "pistas": 2,
-    "pistasTot": 22,
-    "remontes": 3,
-    "remontesTot": 5,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "14/12 a las 08:35"
-   },
-   "portaine": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 7,
-    "pistas": 6,
-    "pistasTot": 25,
-    "remontes": 6,
-    "remontesTot": 7,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "14/12 a las 08:35"
-   },
-   "boitaull": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 11,
-    "pistas": 9,
-    "pistasTot": 43,
-    "remontes": 6,
-    "remontesTot": 10,
-    "espMin": 20,
-    "espMax": 25,
-    "emitido": "14/12 a las 08:19"
+    "emitido": "15/12 a las 08:00"
    },
    "vallter": {
     "abierta": false,
@@ -445,7 +410,43 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "14/12 a las 08:16"
+    "emitido": "15/12 a las 08:16"
+   },
+   "portaine": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 7,
+    "pistas": 6,
+    "pistasTot": 25,
+    "remontes": 6,
+    "remontesTot": 7,
+    "espMin": 10,
+    "espMax": 20,
+    "emitido": "15/12 a las 08:35"
+   },
+   "boitaull": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 11,
+    "pistas": 9,
+    "pistasTot": 43,
+    "remontes": 6,
+    "remontesTot": 10,
+    "espMin": 20,
+    "espMax": 25,
+    "emitido": "15/12 a las 08:00"
+   },
+   "espot": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 2,
+    "pistas": 2,
+    "pistasTot": 22,
+    "remontes": 3,
+    "remontesTot": 5,
+    "espMin": 10,
+    "espMax": 20,
+    "emitido": "15/12 a las 08:35"
    },
    "baqueira": {
     "abierta": false,
@@ -457,7 +458,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -470,20 +471,7 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
-    "aviso": null
-   },
-   "cerler": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 22,
-    "pistas": 15,
-    "pistasTot": 75,
-    "remontes": 10,
-    "remontesTot": 19,
-    "espMin": 25,
-    "espMax": 30,
-    "emitido": "a las 8:09 h del 14 de diciembre de 2026",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    }
   }
