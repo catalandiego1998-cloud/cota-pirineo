@@ -12,7 +12,8 @@ for e in ev['ev']:
     d = e.get('dur', 0); t = np.arange(int(d * SR)) / SR
     if e['type'] == 'voz' and os.path.exists('voz.mp3'):
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'voz.mp3', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
-        put(V, np.frombuffer(raw, np.int16).astype(float) / 32768, e['at'], 1)
+        x = np.frombuffer(raw, np.int16).astype(float) / 32768; i0 = int(e.get('desde', 0) * SR); i1 = int(e['hasta'] * SR) if 'hasta' in e else len(x)
+        put(V, x[i0:i1], e['at'], 1)
     elif e['type'] == 'wind': put(fx, filt(rng.standard_normal(len(t)), 500, 'lowpass') * (.6 + .4 * np.sin(2 * np.pi * .3 * t)) * np.minimum(1, t / 1.0) * np.minimum(1, (d - t) / 1.2).clip(0), e['t'], 1)
     elif e['type'] == 'thud':
         tt = np.arange(int(.35 * SR)) / SR; put(fx, np.sin(2 * np.pi * 55 * tt * (1 + .8 * np.exp(-tt / .04))) * np.exp(-tt / .09), e['t'], 2.2)

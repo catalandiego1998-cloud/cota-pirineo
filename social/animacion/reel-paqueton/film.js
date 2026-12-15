@@ -20,6 +20,11 @@ const w = word => PALABRAS.find(p => p[0].startsWith(word))[1] + V;   // momento
 
 // ---------- línea de tiempo (atada a los subtítulos) ----------
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+// Modo «copo» (D.copon, solo para nevadas muy gordas): la frase 0 es «¡Alerta! ¡Viene un paquetón!», en pantalla «VIENE UN PAQUETÓN DEL…»
+// y cae un copo de nieve gigante que tapa la pantalla. Se deja una pausa de PAUSA s tras la frase 0 para que se vea el copo.
+const PAUSA = D.copon ? 1.6 : 0; let CUT = null;
+if (PAUSA) { const f1 = norm(D.frases[1].split(/\s+/)[0]); const k = PALABRAS.findIndex((p, i) => i > 0 && norm(p[0]) === f1);
+  if (k > 0) { CUT = (PALABRAS[k - 1][2] + PALABRAS[k][1]) / 2; for (let i = k; i < PALABRAS.length; i++) { PALABRAS[i][1] += PAUSA; PALABRAS[i][2] += PAUSA; } } }
 const START = (() => { const out = []; let k = 0;   // inicio de cada frase del guion: su primera palabra, en orden
   for (const f of D.frases) { const first = norm(f.split(/\s+/)[0]); while (k < PALABRAS.length && norm(PALABRAS[k][0]) !== first) k++; out.push(k < PALABRAS.length ? k : out.length ? out[out.length - 1] : 0); k++; } return out; })();
 const L0 = i => PALABRAS[START[i]][1] + V;
@@ -29,7 +34,7 @@ const wIn = (word, i, extra = .4) => { const a = START[i], b = i + 1 < START.len
 const T = { hook: L0(0), dias: L0(1), baq: L0(2), ara: L0(3), cota: L0(4), campana: L0(5), end: L0(6) - .3, dur: PALABRAS[PALABRAS.length - 1][2] + V + 2.2,
   pan1: [L0(2) - .6, L0(2) + .2], pan2: [L0(3) - .5, L0(3) + .3] };
 T.snow = [T.baq + .3, T.baq + 2.6]; T.agarrate = T.hook;
-const EV = [{ t: 0, type: 'wind', dur: T.cota }, ...(D.voz ? [{ t: 0, type: 'voz', at: V }] : [])];
+const EV = [{ t: 0, type: 'wind', dur: T.cota }, ...(D.voz ? (CUT == null ? [{ t: 0, type: 'voz', at: V }] : [{ t: 0, type: 'voz', at: V, hasta: CUT }, { t: 0, type: 'voz', at: V + CUT + PAUSA, desde: CUT }]) : [])];
 [T.dias, T.baq, T.ara, T.cota, T.campana - .3].forEach(t0 => EV.push({ t: t0 - .12, type: 'whoosh', dur: .4 })); EV.push({ t: T.end, type: 'whoosh', dur: .7 });
 
 const CAM1 = 900, CAM2 = 3100;
@@ -151,7 +156,32 @@ function hazard(ctx, t, y, k) {
   for (let x = -900 + off; x < 900; x += tw) ctx.fillText(txt, x, 3);
   ctx.letterSpacing = '0px'; ctx.restore();
 }
+// tiempos del copo
+const TC = (() => { if (!D.copon) return null; const p = wIn('paquetón', 0, .9); const del = p + .55, cae = del + .45; return { viene: wIn('viene', 0, .3), paq: p, del, cae, toca: cae + .42, sale: T.dias - .3 }; })();
+function sceneCopo(ctx, t) {
+  if (t < T.hook - .1 || t > T.dias + .3) return;
+  hazard(ctx, t, 300, pr(T.hook + .05, T.hook + .5, t)); hazard(ctx, t + 3, 1250, pr(T.hook + .2, T.hook + .65, t));
+  const fuera = pr(TC.sale, TC.sale + .35, t);
+  ctx.save(); ctx.globalAlpha = (1 - fuera) * (1 - .8 * pr(TC.toca - .1, TC.toca + .1, t)); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  const linea = (txt, y, size, col, t0, glow) => { const k = sp(t - t0); if (k <= 0) return; ctx.save(); ctx.translate(540, y); const s = lerp(1.8, 1, Math.min(1, eo(pr(t0, t0 + .18, t)))) * Math.min(k, 1.15); ctx.scale(s, s);
+    ctx.font = `800 ${size}px ${FD}`; ctx.fillStyle = col; if (glow) { ctx.shadowColor = 'rgba(239,177,70,.6)'; ctx.shadowBlur = 40; } ctx.fillText(txt, 0, 0); ctx.restore(); };
+  linea('VIENE UN', 720, 96, C.on, TC.viene, false);
+  linea('PAQUETÓN', 890, 168, C.sun, TC.paq, true);
+  linea('DEL…', 1060, 168, C.on, TC.del, false);
+  ctx.restore();
+  // el copo gigante: cae desde arriba girando, golpea, se queda y sale hacia la cámara
+  if (t > TC.cae) {
+    const kf = eio(pr(TC.cae, TC.toca, t)), y = lerp(-900, 960, kf), rot = (t - TC.cae) * .5 + (1 - kf) * 1.4;
+    const zoom = 1 + 2.2 * eio(fuera), a = 1 - fuera;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, y); ctx.scale(zoom, zoom);
+    ctx.shadowColor = 'rgba(146,198,229,.9)'; ctx.shadowBlur = 80;
+    flake(ctx, 0, 0, 860, C.white, rot);
+    ctx.shadowBlur = 0; ctx.fillStyle = C.white; ctx.beginPath(); ctx.arc(0, 0, 120, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+}
 function sceneHook(ctx, t) {
+  if (D.copon) return sceneCopo(ctx, t);
   const v = vis('hook', t); if (!v.on || v.a <= 0) return; ctx.save(); ctx.globalAlpha = v.a; ctx.translate(0, v.dy);
   for (let k = 0; k < 3; k++) { if (t < T.hook) break; const ph = ((t - T.hook) * .9 + k / 3) % 1; ctx.strokeStyle = `rgba(232,85,61,${.6 * (1 - ph)})`; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(540, 560, 120 + ph * 300, 0, 7); ctx.stroke(); }
   const kb = sp(t - T.hook), wig = Math.sin((t - T.hook) * 26) * .45 * Math.exp(-(t - T.hook - .2) * 1.2) * (t > T.hook + .2 ? 1 : 0);
@@ -297,6 +327,7 @@ function sceneEnd(ctx, t) {
 const GROUPS = (() => { const g = []; let cur = [];
   PALABRAS.forEach((p, i) => { cur.push(p); const end = /[.,:?!…]$/.test(p[0]), next = PALABRAS[i + 1]; if (cur.length === 4 || end || !next || next[1] - p[2] > .45) { g.push(cur); cur = []; } }); return g; })();
 function subs(ctx, t) {
+  if (D.copon && t < T.dias) return;   // en el copo, el texto grande ya es el titular
   const tv = t - V, gi = GROUPS.findIndex((gr, i) => tv >= gr[0][1] - .05 && tv < (GROUPS[i + 1]?.[0][1] ?? gr[gr.length - 1][2] + .6) - .05);
   if (gi < 0) return; const g = GROUPS[gi]; if (tv > g[g.length - 1][2] + .6) return;
   ctx.font = `800 52px ${FD}`; ctx.letterSpacing = '0px'; const sp_ = ctx.measureText(' ').width, ws = g.map(p => ctx.measureText(p[0]).width), tot = ws.reduce((a, b) => a + b, 0) + sp_ * (g.length - 1);
@@ -309,7 +340,7 @@ function subs(ctx, t) {
 }
 export function setup(canvas) {
   const ctx = canvas.getContext('2d');
-  HITS.push(T.hook, T.hook + .95, ...D.dias.map(([d, n], i) => wIn(n, 1, .6 + i * .8)), T.baq + 3.0); HITS.forEach(h => EV.push({ t: h, type: 'thud' }));
+  HITS.push(...(D.copon ? [T.hook, TC.toca, TC.toca + .08] : [T.hook, T.hook + .95]), ...D.dias.map(([d, n], i) => wIn(n, 1, .6 + i * .8)), T.baq + 3.0); HITS.forEach(h => EV.push({ t: h, type: 'thud' }));
   function render(t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const [sx, sy] = shake(t); ctx.translate(sx, sy);
