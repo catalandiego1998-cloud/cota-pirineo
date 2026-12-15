@@ -1,0 +1,13 @@
+# Reel de paquetón (plantilla, desde el 14/12/2026)
+
+Diego aprobó este estilo el 14/12/2026 (versión `ejemplo-prueba-2026-12-14.mp4`, sin voz). En automático va **con voz** (ElevenLabs, «Gabriel Blanco», `RwzBDEn5f6FIgpAjH9YN`, `eleven_v4`, una sola toma) y **se publica solo**. Escenas: alerta (campana, bandas, «¡PAQUETÓN!» o «¡ALERTA!») → los días a golpe → la estación protagonista con la estaca de medir y una persona de 1,75 m para la escala → mapa del temporal con etiquetas grandes de cm en cada estación (posiciones reales) → carrera de barras con la cota de nieve → aviso al móvil y campana → cierre. Sonido: voz, viento suave, barridos y golpes graves; nada de tintineos.
+
+## Archivos
+- `datos.js`: TODO lo que cambia. `nivel` ('vista' o 'alerta'), `dias` (1 o 2 tarjetas), `ventana`, `ranking` (hasta 6: [id de la web, nombre, cm en cota alta en la ventana del paquetón, 'ara'|'cat'], de más a menos), `cota`, `notif`, `faltan`, `voz` y `frases`: el guion en 7 frases, en este orden fijo (cada escena arranca cuando empieza su frase): 0 enganche · 1 días · 2 protagonista y sus cm · 3 las demás estaciones · 4 cota de nieve · 5 cuánto falta + campana · 6 «Cota Pirineo. Enlace en el perfil.» En `frases` las cifras van en número («113»); el nombre de cada estación de `ranking` tiene que salir en la frase 3 (o 2 si es la protagonista) para que su etiqueta del mapa aparezca cuando se nombra.
+- `palabras.js`: palabras con su inicio y fin. Con voz: `python3 -I palabras.py words.json` a partir de la transcripción (ElevenLabs Scribe); junta «ciento trece» en «113».
+- `film.js`, `index.html`, `render.mjs`, `audio.py`: animación, página, render y mezcla. `assets/`: fuentes de la web (OFL) e icono.
+
+## Hacerlo (con voz)
+1. Rellena `datos.js` con la previsión del día (cotapirineo.pages.dev, `node social/auto/datos.js`): ventana del paquetón, cm en cota alta por estación en esa ventana, la cota de nieve (sale en la tabla de cada estación), nivel según el detector.
+2. Voz: el texto de `frases` con las cifras escritas como se dicen, todo en una generación (creative_generate_speech, generations_count 1). Descarga el mp3 como `voz.mp3`. Transcríbelo con creative_transcribe_audio (eleven_scribe_v1, connect_from el nodo de la voz, mismo flow) y lee `words` con creative_get_flow_run_status; guárdalo como `words.json` y ejecuta `python3 -I palabras.py words.json`. Pon `voz: true`.
+3. `python3 -m http.server 8770 --bind 127.0.0.1 &` en esta carpeta; `NODE_PATH=$(npm root -g) node render.mjs stills 2,5,9,14,17,21,24` y mira los fotogramas (nada cortado ni solapado, cifras = datos); `node render.mjs video`; `python3 audio.py events.json audio.wav`; `ffmpeg -i video.mp4 -i audio.wav -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest reel.mp4`.

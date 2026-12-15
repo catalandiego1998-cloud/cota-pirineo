@@ -4,7 +4,7 @@ número del guion («113»). Uso: python3 palabras.py words.json   (lee datos.js
 import json, re, sys, unicodedata
 norm = lambda x: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode())
 src = open('datos.js', encoding='utf-8').read()
-frases = re.findall(r"'((?:[^'\\]|\\.)*)'", src[src.index('frases:'):])
+frases = re.findall(r"'((?:[^'\\]|\\.)*)'", src[src.index('frases: ['):])
 guion = ' '.join(frases).split()
 d = json.load(open(sys.argv[1], encoding='utf-8')); ws = d['words'] if isinstance(d, dict) else d
 ws = [w for w in ws if w.get('type', 'word') == 'word']

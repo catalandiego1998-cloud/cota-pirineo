@@ -250,7 +250,7 @@ function sceneMap(ctx, t) {
 function sceneBars(ctx, t) {
   const v = vis('bars', t); if (!v.on || v.a <= 0) return; ctx.save(); ctx.globalAlpha = v.a; ctx.translate(0, v.dy);
   popText(ctx, t, [[D.titulo48 || 'Nieve en 48 h', C.on]], { x: 540, y: 300, size: 84, t0: T.cota - .05 });
-  RANK.forEach(([id, n, cm, z], i) => { const y = 400 + i * 120, g = eo(pr(T.cota + .05 * i, T.cota + .9 + .05 * i, t)), wmax = 780, wv = Math.max(120, cm / MAXCM * wmax * g);
+  RANK.forEach(([id, n, cm, z], i) => { const y = 400 + i * 120, g = eo(pr(T.cota + .05 * i, T.cota + .9 + .05 * i, t)), wmax = 780; ctx.font = `800 36px ${FD}`; const wmin = 32 + ctx.measureText(n).width + 24 + 70 + 28, wv = Math.max(wmin, cm / MAXCM * wmax * g);
     const gr = ctx.createLinearGradient(80, 0, 80 + wv, 0); gr.addColorStop(0, i ? '#0B5CA8' : '#C98A1E'); gr.addColorStop(1, i ? '#2E8BFF' : C.sun);
     ctx.fillStyle = gr; rr(ctx, 80, y, wv, 92, 46); ctx.fill();
     ctx.fillStyle = C.white; ctx.font = `800 36px ${FD}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(n, 112, y + 48);
