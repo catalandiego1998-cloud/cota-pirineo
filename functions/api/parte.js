@@ -155,12 +155,15 @@ export const ANDORRA = {
   palarinsal: 'https://www.palarinsal.com/es/estacion/parte-nieve',
   ordinoarcalis: 'https://www.ordinoarcalis.com/es/estacion/estado-pistas'
 };
-export function parseNevasa(html, fuente){
+/* Pal Arinsal y Ordino Arcalís no publican km abiertos: se estiman con la proporción de pistas abiertas (se marca como aproximado) */
+const KM_TOTAL = {palarinsal: 63, ordinoarcalis: 30.5};
+export function parseNevasa(html, fuente, id){
   const prog = id => { const m = html.match(new RegExp('<progress id="' + id + '"[^>]*max="(\\d+)"[^>]*value="(\\d+)"')); return m ? [+m[2], +m[1]] : [null, null]; };
   const [pistas, pistasTot] = prog('slopes-progress');
   if (pistasTot == null) return null;
   const [remontes, remontesTot] = prog('facilities-progress');
-  const [km, kmTot] = prog('skiable-kms-progress');
+  let [km, kmTot] = prog('skiable-kms-progress'), kmAprox = false;
+  if (km == null && KM_TOTAL[id] && pistas != null){ kmTot = KM_TOTAL[id]; km = Math.round(kmTot * pistas / pistasTot); kmAprox = true; }
   /* pares «Mín. / Máx.»: los de cm son el espesor y los de ºC la temperatura */
   const vals = [...html.matchAll(/<span class="label">\s*(M[íá]n|M[áa]x)\.?\s*<\/span>\s*<span class="value">([^<]*)<\/span>/g)].map(m => [m[1].toLowerCase(), clean(m[2])]);
   const cm = vals.filter(([, v]) => /cm/i.test(v)).map(([k, v]) => [k, toNum(v)]);
@@ -174,7 +177,7 @@ export function parseNevasa(html, fuente){
   const abierta = (pistas || 0) > 0 || (km || 0) > 0;
   return {
     abierta, estado: abierta ? 'Abierta' : 'Cerrada',
-    km, kmTot, pistas, pistasTot, remontes, remontesTot,
+    km, kmTot, kmAprox, pistas, pistasTot, remontes, remontesTot,
     espMin: espMin || null, espMax: espMax || null,
     accesos, aviso: accesoCerrado ? 'Según la estación, ahora mismo está cerrado: ' + acc.filter(([, e]) => e === 'cerrada').map(([n]) => n.replace(/^Frontera /, 'frontera con ').replace(/^Carretera /, 'carretera de ')).join(', ') + '.' : null,
     emitido: upd ? clean(upd).replace(/^\w+,\s*/, '').replace(' - ', ' a las ') : null, prevision: null,
@@ -211,7 +214,7 @@ export async function onRequestGet(ctx){
     get(ATUDEM_URL).then(h => { atu = parseAtudem(h); if (!Object.keys(atu).length) throw new Error('ATUDEM: no se reconoce ninguna estación'); }),
     ...Object.entries(FGC).map(([id, [n, slug]]) => get(FGC_API(n)).then(t => { const r = parseFgc(JSON.parse(t), slug); if (!r) throw new Error(`FGC ${id}: parte no reconocido`); out.estaciones[id] = r; })),
     get(PDC_URL).then(h => { const r = parsePortDelComte(h); if (!r) throw new Error('Port del Comte: no se reconoce el parte'); out.estaciones.portdelcomte = r; }),
-    ...Object.entries(ANDORRA).map(([id, u]) => get(u).then(h => { const r = parseNevasa(h, u); if (!r) throw new Error(`${id}: no se reconoce el parte`); out.estaciones[id] = r; }))
+    ...Object.entries(ANDORRA).map(([id, u]) => get(u).then(h => { const r = parseNevasa(h, u, id); if (!r) throw new Error(`${id}: no se reconoce el parte`); out.estaciones[id] = r; }))
   ];
   (await Promise.allSettled(jobs)).forEach(j => { if (j.status === 'rejected') out.errores.push(String(j.reason && j.reason.message || j.reason)); });
   /* ATUDEM para Baqueira y Masella, y de respaldo para las de FGC si su servicio falla */

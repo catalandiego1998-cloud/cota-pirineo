@@ -1090,7 +1090,7 @@ function score(id, w){
 }
 function reasons(r){
   const pos = [], neg = [];
-  if (r.raw.km != null){ if (r.raw.km >= 30) pos.push(`${fmt(r.raw.km)} km abiertos`); else if (r.raw.km < 12) neg.push(`solo ${fmt(r.raw.km)} km abiertos`); }
+  if (r.raw.km != null){ const ap = PARTE[r.id]?.kmAprox ? 'unos ' : ''; if (r.raw.km >= 30) pos.push(`${ap}${fmt(r.raw.km)} km abiertos`); else if (r.raw.km < 12) neg.push(`solo ${ap}${fmt(r.raw.km)} km abiertos`); }
   if (r.raw.fresh >= 5) pos.push(`${fmt(r.raw.fresh)} cm de nieve nueva`); else if (r.raw.fresh >= 1) pos.push('algo de nieve nueva');
   if (r.raw.g != null){ if (r.raw.g < 30) pos.push('viento flojo'); else if (r.raw.g >= 55) neg.push(`rachas de ${fmt(r.raw.g)} km/h arriba`); }
   if (r.f.vis != null){ if (r.f.vis >= 7) pos.push('buena visibilidad'); else if (r.f.vis <= 3.5) neg.push(r.raw.fogH >= 3 ? 'niebla en buena parte del día' : 'cielos muy cubiertos'); }
@@ -1189,7 +1189,7 @@ function renderParte(s){
     const of = (a, t) => a == null ? '–' : t ? `${fmt(a)} <small>de ${fmt(t)}</small>` : fmt(a);
     const esp = x.espMin == null ? '–' : x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`;
     $('parte').innerHTML = [
-      cell(x.km == null ? '–' : `${fmt(x.km)} km`, 'Kilómetros esquiables'),
+      cell(x.km == null ? '–' : `${x.kmAprox ? '≈' : ''}${fmt(x.km)} km`, x.kmAprox ? 'Kilómetros esquiables (aprox., según las pistas abiertas)' : 'Kilómetros esquiables'),
       cell(of(x.pistas, x.pistasTot), 'Pistas abiertas'),
       cell(of(x.remontes, x.remontesTot), 'Remontes abiertos'),
       cell(esp, 'Espesor de nieve'),
@@ -1327,7 +1327,7 @@ function renderHome(){
     const best = open[0], r = reasons(sc[best.id]);
     setPhoto($('pickImg'), $('pickMedia'), $('pickCredit'), best);
     const px = PARTE[best.id], base = [];
-    if (px?.km) base.push(`${fmt(px.km)} km abiertos`);
+    if (px?.km) base.push(`${px.kmAprox ? "unos " : ""}${fmt(px.km)} km abiertos`);
     if (px?.espMax) base.push(`${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor`);
     const pros = [...base, ...r.pos.filter(t => !/km abiertos/.test(t))].slice(0, 3), cons = r.neg.filter(t => !(base.length && /km abiertos/.test(t))).slice(0, 1);
     const only = open.length === 1 ? ' Es la única abierta.' : '';
@@ -1349,7 +1349,7 @@ function renderHome(){
     const pist = !x ? cell('Pistas', '–', 'sin parte')
       : !on ? cerr(ft ? esc(ft) + (fut?.km ? ` (${fmt(fut.km)} km previstos)` : '') : x.aviso && !/^Comunicado/.test(x.aviso) ? esc(avisoCorto(x.aviso)) : '')
       : fut ? (fut.abierta && fut.km ? cell('Pistas', `${fmt(fut.km)} km`, `previstos ${esc(REL(fut.fecha))}`) : cell('Pistas', 'Abierta', esc(ft)))
-      : cell('Pistas', x.km != null ? `${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '');
+      : cell('Pistas', x.km != null ? `${x.kmAprox ? '≈' : ''}${fmt(x.km)} km` : '–', x.pistas != null ? `${fmt(x.pistas)}${x.pistasTot ? ' de ' + fmt(x.pistasTot) : ''} pistas` : '');
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
     const fresh = r ? cell(`Nieve ${wt}`, `${r.raw.fresh < 1 ? '0' : fmt(r.raw.fresh)} cm`, n72 != null ? `${n72 < 1 ? '0' : fmt(n72)} cm en 72 h arriba` : '') : cell(`Nieve ${wt}`, '–', S ? '' : 'cargando');
     const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 60 ? 'warn' : '') : cell('Viento arriba', '–', '');
@@ -1390,7 +1390,7 @@ function renderStation(){
     const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');
     $('stScore').innerHTML = prev
       ? `<b>${fmt(px.km)}</b><span><span class="of">km previstos ${esc(REL(prev.fecha))}</span><span class="lbl">${sub}</span></span>`
-      : `<b>${fmt(px.km)}</b><span><span class="of">km abiertos</span><span class="lbl">${sub}</span></span>`;
+      : `<b>${px.kmAprox ? '≈' : ''}${fmt(px.km)}</b><span><span class="of">km abiertos${px.kmAprox ? ' (aprox.)' : ''}</span><span class="lbl">${sub}</span></span>`;
   }
   const nk = nowKey();
   $('stack').innerHTML = COTAS.map(([k,l]) => {
