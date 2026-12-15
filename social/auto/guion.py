@@ -29,7 +29,7 @@ def estado(e):
 def rango(n): return [(HOY + dt.timedelta(days=i)).isoformat() for i in range(n)]
 def nota(dias):
     lejos = any((f(d) - HOY).days >= 7 for d in dias)
-    return 'Previsión de cotapirineo.pages.dev, cm en cota alta' + (' · a más de 7 días es solo una tendencia' if lejos else '')
+    return 'Previsión de cotapirineo.com, cm en cota alta' + (' · a más de 7 días es solo una tendencia' if lejos else '')
 CIERRE = {'titulo': 'Toda la previsión, estación a estación', 'texto': 'Nieve, tiempo, partes y carreteras de las 14 estaciones, a 15 días: mañana, tarde y noche.', 'boton': 'Enlace en el perfil', 'icono': 'logo'}
 CIERRE_PAQ = {'titulo': '¿Viene un paquetón? Te avisamos', 'texto': 'Activa la campana de tu estación en la web y te llega un aviso al móvil cuando se espere una gran nevada.', 'boton': 'Enlace en el perfil', 'icono': 'campana'}
 
@@ -68,7 +68,7 @@ def zonas(dias, cols, nieve=True):
         else:
             filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [dia_celda(e, d) for d in dias] + [nueva(e, dias)]} for e in EST if e['zona'] == z]
             out.append({'kicker': 'El fin de semana, estación a estación', 'titulo': ZONA[z], 'cols': cols + ['Nieve nueva'], 'cabecera': 'Tiempo por la tarde', 'filas': filas,
-                        'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media; nieve nueva del fin de semana en cota alta'})
+                        'nota': 'Previsión de cotapirineo.com: tiempo de la tarde en zona media; nieve nueva del fin de semana en cota alta'})
     return out
 
 def ranking(dias, n=5):
@@ -92,7 +92,7 @@ if tipo in ('finde', 'nieve', 'caida'):
                         'dato': {'valor': str(round(top['cotas']['alta']['nieve48'])), 'unidad': 'cm', 'texto': f"en {CORTO.get(top['n'], top['n'])}, arriba"}}
         G['ranking'] = {'kicker': 'Lo que ha caído', 'titulo': 'Dónde ha nevado más', 'sub': 'Nieve nueva estimada en las últimas 48 horas, cota alta.', 'filas': filas}
         G['zonas'] = []
-        G['nota'] = 'Estimación de cotapirineo.pages.dev con los modelos meteorológicos, no medida en pista'
+        G['nota'] = 'Estimación de cotapirineo.com con los modelos meteorológicos, no medida en pista'
     else:
         rk = ranking(dias); top = rk[0] if rk else None
         hay = bool(top and top['cm'] >= 5)
@@ -159,7 +159,7 @@ elif tipo == 'finde-reel':
               'titulo_est': 'Dónde esquiar este finde' if abiertas else 'Cómo viene cada estación',
               'sub_est': (f"{len(abiertas)} {'estación abierta' if len(abiertas) == 1 else 'estaciones abiertas'} · tiempo de la tarde" if abiertas else 'Tiempo de la tarde y nieve nueva'),
               'estaciones': filas,
-              'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media, nieve en cota alta'})
+              'nota': 'Previsión de cotapirineo.com: tiempo de la tarde en zona media, nieve en cota alta'})
 
 elif tipo == 'abiertas':
     # Carrusel del jueves (Diego, 13/12/2026): una imagen por estación abierta, siempre con la misma estructura.
@@ -192,7 +192,7 @@ elif tipo == 'abiertas':
               'portada': {'kicker': f"Sábado {f(dias[0]).day} y domingo {f(dias[1]).day}", 'titulo': 'El fin de semana en las estaciones abiertas',
                           'sub': f"{len(ab)} {'estación abierta' if len(ab) == 1 else 'estaciones abiertas'} según los partes de hoy. Desliza y busca la tuya."},
               'fichas': fichas,
-              'nota': 'Previsión de cotapirineo.pages.dev: tiempo de la tarde en zona media y nieve nueva en cota alta. Estado, km y espesor: parte oficial de hoy.',
+              'nota': 'Previsión de cotapirineo.com: tiempo de la tarde en zona media y nieve nueva en cota alta. Estado, km y espesor: parte oficial de hoy.',
               'cierre': CIERRE})
 
 elif tipo == 'paqueton':

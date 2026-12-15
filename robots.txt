@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /informe
 
-Sitemap: https://cotapirineo.pages.dev/sitemap.xml
+Sitemap: https://cotapirineo.com/sitemap.xml

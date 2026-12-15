@@ -1,6 +1,6 @@
 // Parte de nieve oficial de las cinco estaciones, leído de las webs de 100K (Astún y Candanchú)
 // y de Aramón (Formigal-Panticosa y Cerler). Se guarda 15 minutos en caché para no cargar sus webs.
-const UA = 'Mozilla/5.0 (compatible; CotaPirineo/1.0; +https://cotapirineo.pages.dev)';
+const UA = 'Mozilla/5.0 (compatible; CotaPirineo/1.0; +https://cotapirineo.com)';
 const TTL = 900;
 
 const clean = s => (s || '').replace(/&nbsp;/g, ' ').replace(/&aacute;/g, 'á').replace(/&eacute;/g, 'é').replace(/&iacute;/g, 'í')

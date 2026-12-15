@@ -4,6 +4,8 @@
 // Uso: /api/estadisticas?dias=7 (de 1 a 31). Solo devuelve totales agregados, nada de visitantes concretos.
 const GQL = 'https://api.cloudflare.com/client/v4/graphql';
 const HOST = 'cotapirineo.pages.dev';
+// Visitas de todas las direcciones de la web (cotapirineo.com desde el 15/12/2026; la de pages.dev sigue funcionando).
+const HOSTS = ['cotapirineo.com', 'www.cotapirineo.com', 'cotapirineo.pages.dev'];
 const TTL = 600;
 
 const grupo = (alias, dim, orden, limite) =>
@@ -36,7 +38,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (hit && !env.STATS_KEY) return hit;
 
   const hasta = new Date(), desde = new Date(hasta.getTime() - dias * 86400000);
-  const f = { AND: [{ datetime_geq: desde.toISOString(), datetime_leq: hasta.toISOString() }, { requestHost: HOST }] };
+  const f = { AND: [{ datetime_geq: desde.toISOString(), datetime_leq: hasta.toISOString() }, { requestHost_in: HOSTS }] };
 
   const muestreo = filas => Math.max(1, ...filas.map(x => x.avg?.sampleInterval || 1));
   /* cada apartado se pide por separado y se repite (hasta 3 veces) si sale muestreado; se queda con el de menor muestreo */

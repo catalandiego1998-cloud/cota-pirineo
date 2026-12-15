@@ -290,7 +290,7 @@ function sceneEnd(ctx, t) {
   flakes(ctx, t, 0, 1.2);
   logo(ctx, t, 540, 620 + top, 1.1);
   popText(ctx, t, [['Cota Pirineo', C.on]], { x: 540, y: 880 + top, size: 120, t0: T.end + .5, stagger: .03 });
-  const ku = sp(t - T.end - 1.2); if (ku > 0) pill(ctx, 540, 1020 + top, ku, 'cotapirineo.pages.dev', C.sun, C.navy, 46, FD, 800);
+  const ku = sp(t - T.end - 1.2); if (ku > 0) pill(ctx, 540, 1020 + top, ku, 'cotapirineo.com', C.sun, C.navy, 46, FD, 800);
   ctx.restore();
 }
 // subtítulos (mismo estilo que los reels con voz)

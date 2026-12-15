@@ -80,7 +80,7 @@
     +   (sub ? `<div class="tit">${esc(sub)}</div>` : '')
     +   ((G.fecha || G.texto) ? `<div class="fila">${G.fecha ? `<div class="cal"><div class="d">${esc(G.fecha[0])}</div><div class="n">${esc(G.fecha[1])}</div><div class="m">${esc(G.fecha[2])}</div></div>` : ''}${G.texto ? `<p class="txt">${esc(G.texto)}</p>` : ''}</div>` : '')
     +   (datos.length ? `<div class="datos${datos.length === 1 ? ' solo' : ''}">${datos.map(d => `<div class="c"><div><span class="v">${esc(d.valor)}</span><span class="u">${esc(d.unidad || '')}</span></div>${d.texto ? `<div class="t">${esc(d.texto)}</div>` : ''}</div>`).join('')}</div>` : '')
-    + `<div class="pie"><div class="btn">${esc(G.boton || 'Enlace en el perfil')}${flecha}</div><div class="web">Previsión de nieve gratis · cotapirineo.pages.dev</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}</div></div>`;
+    + `<div class="pie"><div class="btn">${esc(G.boton || 'Enlace en el perfil')}${flecha}</div><div class="web">Previsión de nieve gratis · cotapirineo.com</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}</div></div>`;
   window.LISTO = 1;
 }
 </script>

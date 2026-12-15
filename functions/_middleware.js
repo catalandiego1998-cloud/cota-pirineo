@@ -1,7 +1,7 @@
 // Títulos, descripciones y datos estructurados propios para cada ficha de estación (/formigal, /baqueira…),
 // para que Google vea cada página como la respuesta a «nieve <estación>». Solo toca las páginas HTML de las
 // estaciones; todo lo demás (portada, /api/…, archivos) pasa tal cual. Si algo falla, se sirve la página original.
-const BASE = 'https://cotapirineo.pages.dev/';
+const BASE = 'https://cotapirineo.com/';
 const EST = {
   astun: ['Astún', 'Valle del Aragón', 'Huesca', 42.809, -0.506],
   candanchu: ['Candanchú', 'Valle del Aragón', 'Huesca', 42.788, -0.528],
