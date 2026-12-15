@@ -11,8 +11,8 @@ import json, sys, datetime as dt
 
 DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-ZONA = {'ara': 'Aragón', 'cat': 'Cataluña'}
-CORTO = {'Baqueira Beret': 'Baqueira', 'Vall de Núria': 'Núria'}
+ZONA = {'ara': 'Aragón', 'cat': 'Cataluña', 'and': 'Andorra'}
+CORTO = {'Baqueira Beret': 'Baqueira', 'Vall de Núria': 'Núria', 'Ordino Arcalís': 'Arcalís'}
 
 D = json.load(open(sys.argv[1]))
 tipo = sys.argv[2]
@@ -61,7 +61,7 @@ def esp(e):
 
 def zonas(dias, cols, nieve=True):
     out = []
-    for z in ('ara', 'cat'):
+    for z in ('ara', 'cat', 'and'):
         if nieve:
             filas = [{'n': CORTO.get(e['n'], e['n']), 'v': [cm(e, [d]) for d in dias]} for e in EST if e['zona'] == z]
             out.append({'kicker': 'Estación a estación', 'titulo': ZONA[z], 'cols': cols, 'cabecera': 'cm arriba', 'filas': filas})
@@ -165,9 +165,11 @@ elif tipo == 'abiertas':
     # Carrusel del jueves (Diego, 13/12/2026): una imagen por estación abierta, siempre con la misma estructura.
     VALLE = {'astun': 'Valle del Aragón', 'candanchu': 'Valle del Aragón', 'formigal': 'Valle de Tena', 'panticosa': 'Valle de Tena', 'cerler': 'Valle de Benasque',
              'baqueira': "Val d'Aran", 'masella': 'La Cerdanya', 'lamolina': 'La Cerdanya', 'boitaull': 'Vall de Boí', 'portaine': 'Pallars Sobirà',
-             'espot': 'Pallars Sobirà', 'vallter': 'Ripollès', 'nuria': 'Ripollès', 'portdelcomte': 'Solsonès'}
+             'espot': 'Pallars Sobirà', 'vallter': 'Ripollès', 'nuria': 'Ripollès', 'portdelcomte': 'Solsonès',
+             'grandvalira': 'Canillo y Encamp', 'palarinsal': 'La Massana', 'ordinoarcalis': 'Ordino'}
     PROV = {'astun': 'Huesca', 'candanchu': 'Huesca', 'formigal': 'Huesca', 'panticosa': 'Huesca', 'cerler': 'Huesca', 'portdelcomte': 'Lleida',
-            'baqueira': 'Lleida', 'boitaull': 'Lleida', 'portaine': 'Lleida', 'espot': 'Lleida', 'masella': 'Girona', 'lamolina': 'Girona', 'vallter': 'Girona', 'nuria': 'Girona'}
+            'baqueira': 'Lleida', 'boitaull': 'Lleida', 'portaine': 'Lleida', 'espot': 'Lleida', 'masella': 'Girona', 'lamolina': 'Girona', 'vallter': 'Girona', 'nuria': 'Girona',
+            'grandvalira': 'Andorra', 'palarinsal': 'Andorra', 'ordinoarcalis': 'Andorra'}
     sab = next(d for d in rango(8) if f(d).weekday() == 5); dias = [sab, (f(sab) + dt.timedelta(days=1)).isoformat()]
     ab = [e for e in EST if estado(e) == 'abierta' and not any(w in ((e.get('parte') or {}).get('aviso') or '').lower() for w in ('cierr', 'cerrad'))]
     if len(ab) > 8: ab = sorted(ab, key=lambda e: -((e.get('parte') or {}).get('km') or 0))[:8]

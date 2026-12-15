@@ -12,7 +12,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 ## Pasos
 
-1. **Datos:** `node datos.js /tmp/datos.json`. Abre la web (cotapirineo.pages.dev) y lee, para las 14 estaciones, los cm de nieve por día en cota alta, media y base, la nieve de las últimas 48 h, el parte (abierta, km, espesor) y la última revisión del detector de paquetones. Tarda menos de un minuto.
+1. **Datos:** `node datos.js /tmp/datos.json`. Abre la web (cotapirineo.pages.dev) y lee, para las 17 estaciones (14 españolas y 3 de Andorra: Grandvalira, Pal Arinsal y Ordino Arcalís, zona «and»), los cm de nieve por día en cota alta, media y base, la nieve de las últimas 48 h, el parte (abierta, km, espesor) y la última revisión del detector de paquetones. Tarda menos de un minuto.
 2. **Guion:** `python3 guion.py /tmp/datos.json TIPO /tmp/guion.json`, con TIPO:
    - `abiertas`: carrusel del jueves (desde el 13/12/2026), plantilla `carrusel.html`, **se publica solo** (`autoPublish: true`, Diego no quiere autorizarlo). Estructura fija: portada, una imagen por estación abierta hoy (km, pistas y espesor del parte; sábado y domingo con cielo y temperatura de la tarde, nieve nueva y rachas; una frase), ordenadas por nieve nueva, como mucho 8 (las de más km), y cierre. Si no hay ninguna abierta, sale `"vacio": true` y no se publica.
    - `finde-reel`: reel del fin de semana, plantilla `reel-finde.html` (probado el 13/12/2026, de momento no se usa).

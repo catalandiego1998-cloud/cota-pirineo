@@ -1,4 +1,4 @@
-// Lee de la propia web (cotapirineo.pages.dev) la previsión de nieve de las 14 estaciones, tal como la muestra la página:
+// Lee de la propia web (cotapirineo.pages.dev) la previsión de nieve de las 17 estaciones, tal como la muestra la página:
 // cm por día en cota alta, media y base, nieve de las últimas 48 h, estado del parte y avisos de paquetón.
 // Uso: node datos.js salida.json   (necesita playwright y @fontsource no; las fuentes no hacen falta para leer datos)
 const { chromium } = require('playwright');
@@ -7,7 +7,8 @@ const WEB = 'https://cotapirineo.pages.dev';
 const ST = [
   ['astun','Astún','ara'],['candanchu','Candanchú','ara'],['formigal','Formigal','ara'],['panticosa','Panticosa','ara'],['cerler','Cerler','ara'],
   ['baqueira','Baqueira Beret','cat'],['masella','Masella','cat'],['lamolina','La Molina','cat'],['boitaull','Boí Taüll','cat'],['portaine','Port Ainé','cat'],
-  ['espot','Espot','cat'],['vallter','Vallter','cat'],['nuria','Vall de Núria','cat'],['portdelcomte','Port del Comte','cat']];
+  ['espot','Espot','cat'],['vallter','Vallter','cat'],['nuria','Vall de Núria','cat'],['portdelcomte','Port del Comte','cat'],
+  ['grandvalira','Grandvalira','and'],['palarinsal','Pal Arinsal','and'],['ordinoarcalis','Ordino Arcalís','and']];
 async function leer(ctx, [id, n, zona]) {
   const p = await ctx.newPage();
   for (let intento = 0; intento < 2; intento++) {

@@ -236,7 +236,7 @@ function sceneGauge(ctx, t) {
   ctx.restore();
 }
 // 4) mapa del temporal: el frente cruza de oeste a este y las estaciones se encienden
-const GEO = { astun: [42.809, -0.506], candanchu: [42.788, -0.528], formigal: [42.775, -0.372], panticosa: [42.722, -0.285], cerler: [42.575, 0.555], baqueira: [42.699, 0.947], boitaull: [42.478, 0.871], espot: [42.551, 1.081], portaine: [42.428, 1.212], masella: [42.351, 1.902], lamolina: [42.344, 1.956], vallter: [42.427, 2.265], nuria: [42.398, 2.156], portdelcomte: [42.173, 1.562] };
+const GEO = { astun: [42.809, -0.506], candanchu: [42.788, -0.528], formigal: [42.775, -0.372], panticosa: [42.722, -0.285], cerler: [42.575, 0.555], baqueira: [42.699, 0.947], boitaull: [42.478, 0.871], espot: [42.551, 1.081], portaine: [42.428, 1.212], masella: [42.351, 1.902], lamolina: [42.344, 1.956], vallter: [42.427, 2.265], nuria: [42.398, 2.156], portdelcomte: [42.173, 1.562], grandvalira: [42.578, 1.668], palarinsal: [42.548, 1.487], ordinoarcalis: [42.630, 1.497] };
 const MAP = [40, 330, 1000, 900], LON = [Math.min(...RANK.map(r => GEO[r[0]][1])) - .3, Math.max(...RANK.map(r => GEO[r[0]][1])) + .25], LAT = [Math.max(...RANK.map(r => GEO[r[0]][0])) + .1, Math.min(...RANK.map(r => GEO[r[0]][0])) - .2],
   proj = (la, lo) => [MAP[0] + 60 + (lo - LON[0]) / (LON[1] - LON[0]) * (MAP[2] - 120), MAP[1] + 90 + (LAT[0] - la) / (LAT[0] - LAT[1]) * (MAP[3] - 180)];
 const BUB = RANK.map(([id, n, cm], i) => [id, n, cm, i ? wIn(n, 3, .5 + i * .45) : 0]);

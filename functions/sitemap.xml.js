@@ -1,5 +1,5 @@
 // Mapa del sitio para Google, con la fecha de hoy: la previsión de cada estación cambia cada día.
-const IDS = ['astun', 'candanchu', 'formigal', 'panticosa', 'cerler', 'baqueira', 'masella', 'lamolina', 'boitaull', 'portaine', 'espot', 'vallter', 'nuria', 'portdelcomte'];
+const IDS = ['astun', 'candanchu', 'formigal', 'panticosa', 'cerler', 'baqueira', 'masella', 'lamolina', 'boitaull', 'portaine', 'espot', 'vallter', 'nuria', 'portdelcomte', 'grandvalira', 'palarinsal', 'ordinoarcalis'];
 export async function onRequestGet() {
   const hoy = new Date().toISOString().slice(0, 10);
   const url = (ruta, pri) => `  <url><loc>https://cotapirineo.com/${ruta}</loc><lastmod>${hoy}</lastmod><changefreq>daily</changefreq><priority>${pri}</priority></url>`;

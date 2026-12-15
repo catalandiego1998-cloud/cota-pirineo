@@ -17,6 +17,9 @@ const EST = {
   vallter: ['Vallter', 'Ripollès', 'Girona', 42.427, 2.265],
   nuria: ['Vall de Núria', 'Ripollès', 'Girona', 42.398, 2.156],
   portdelcomte: ['Port del Comte', 'Solsonès', 'Lleida', 42.173, 1.562],
+  grandvalira: ['Grandvalira', 'Canillo y Encamp', 'Andorra', 42.578, 1.668, 'AD'],
+  palarinsal: ['Pal Arinsal', 'La Massana', 'Andorra', 42.548, 1.487, 'AD'],
+  ordinoarcalis: ['Ordino Arcalís', 'Ordino', 'Andorra', 42.630, 1.497, 'AD'],
 };
 
 // Las carpetas ocultas del repositorio (.claude con las referencias de animación, etc.) no son parte de la web:
@@ -34,14 +37,14 @@ export async function onRequest(ctx) {
     const id = new URL(ctx.request.url).pathname.replace(/^\/+|\/+$/g, '');
     const e = EST[id];
     if (!e || !(res.headers.get('content-type') || '').includes('text/html')) return res;
-    const [n, v, prov, lat, lon] = e, url = BASE + id;
+    const [n, v, prov, lat, lon, pais = 'ES'] = e, url = BASE + id;
     const title = `${n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
-    const desc = `Previsión de nieve en ${n} (${v}, ${prov}) a 15 días en cota alta, media y base, con el parte oficial de hoy, carreteras, peligro de aludes y webcams en directo. Gratis y sin anuncios.`;
+    const desc = `Previsión de nieve en ${n} (${v}, ${prov}) a 15 días en cota alta, media y base, con el parte oficial de hoy, carreteras, peligro de aludes y ${pais === 'AD' ? 'enlace a las webcams' : 'webcams en directo'}. Gratis y sin anuncios.`;
     const ld = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'es',
       isPartOf: { '@type': 'WebSite', name: 'Cota Pirineo', url: BASE },
       about: { '@type': 'SkiResort', name: n, geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon },
-        address: { '@type': 'PostalAddress', addressRegion: prov, addressCountry: 'ES' } },
+        address: { '@type': 'PostalAddress', addressRegion: prov, addressCountry: pais } },
     }).replace(/</g, '\\u003c');
     return new HTMLRewriter()
       .on('title', { element(el) { el.setInnerContent(title); } })

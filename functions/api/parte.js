@@ -149,6 +149,39 @@ export function parsePortDelComte(html){
     emitido: upd, prevision: null, fuente: PDC_URL, fuenteNombre: 'Port del Comte'};
 }
 
+/* ---------- Grandvalira Resorts (Andorra): Grandvalira, Pal Arinsal y Ordino Arcalís, misma plataforma ---------- */
+export const ANDORRA = {
+  grandvalira: 'https://www.grandvalira.com/es/estacion/estado-pistas',
+  palarinsal: 'https://www.palarinsal.com/es/estacion/parte-nieve',
+  ordinoarcalis: 'https://www.ordinoarcalis.com/es/estacion/estado-pistas'
+};
+export function parseNevasa(html, fuente){
+  const prog = id => { const m = html.match(new RegExp('<progress id="' + id + '"[^>]*max="(\\d+)"[^>]*value="(\\d+)"')); return m ? [+m[2], +m[1]] : [null, null]; };
+  const [pistas, pistasTot] = prog('slopes-progress');
+  if (pistasTot == null) return null;
+  const [remontes, remontesTot] = prog('facilities-progress');
+  const [km, kmTot] = prog('skiable-kms-progress');
+  /* pares «Mín. / Máx.»: los de cm son el espesor y los de ºC la temperatura */
+  const vals = [...html.matchAll(/<span class="label">\s*(M[íá]n|M[áa]x)\.?\s*<\/span>\s*<span class="value">([^<]*)<\/span>/g)].map(m => [m[1].toLowerCase(), clean(m[2])]);
+  const cm = vals.filter(([, v]) => /cm/i.test(v)).map(([k, v]) => [k, toNum(v)]);
+  const espMin = (cm.find(([k]) => k.startsWith('mí') || k.startsWith('mi')) || [])[1] ?? null, espMax = (cm.find(([k]) => k.startsWith('má') || k.startsWith('ma')) || [])[1] ?? null;
+  /* carreteras de la estación y fronteras: «Carretera Pal = Abierto», «Frontera España = Abierto» */
+  const acc = [...html.matchAll(/badge__label">\s*((?:Carretera|Frontera)[^<]*?)\s*<\/span>\s*<span class="badge__icon[^"]*"[^>]*aria-label="([^"]*)"/g)]
+    .map(m => [clean(m[1]), /abiert|open/i.test(m[2]) ? 'abierta' : /cerrad|close/i.test(m[2]) ? 'cerrada' : clean(m[2]).toLowerCase()]);
+  const accesos = acc.length ? [...new Map(acc).entries()].map(([n, e]) => `${n.replace(/^Frontera /, 'Frontera con ')}: ${e}`).join(' · ') : null;
+  const accesoCerrado = acc.some(([, e]) => e === 'cerrada');
+  const upd = (html.match(/ltima actualizaci[oó]n:?\s*([^<]*)</i) || [])[1];
+  const abierta = (pistas || 0) > 0 || (km || 0) > 0;
+  return {
+    abierta, estado: abierta ? 'Abierta' : 'Cerrada',
+    km, kmTot, pistas, pistasTot, remontes, remontesTot,
+    espMin: espMin || null, espMax: espMax || null,
+    accesos, aviso: accesoCerrado ? 'Según la estación, ahora mismo está cerrado: ' + acc.filter(([, e]) => e === 'cerrada').map(([n]) => n.replace(/^Frontera /, 'frontera con ').replace(/^Carretera /, 'carretera de ')).join(', ') + '.' : null,
+    emitido: upd ? clean(upd).replace(/^\w+,\s*/, '').replace(' - ', ' a las ') : null, prevision: null,
+    fuente, fuenteNombre: 'Grandvalira Resorts'
+  };
+}
+
 async function get(url){
   const r = await fetch(url, {headers: {'User-Agent': UA, 'Accept-Language': 'es-ES,es;q=0.9'}, cf: {cacheTtl: 300}, signal: AbortSignal.timeout(10000)});
   if (!r.ok) throw new Error(url + ' → HTTP ' + r.status);
@@ -177,7 +210,8 @@ export async function onRequestGet(ctx){
     get(CE).then(h => { out.estaciones.cerler = parseAramon(h, CE); }),
     get(ATUDEM_URL).then(h => { atu = parseAtudem(h); if (!Object.keys(atu).length) throw new Error('ATUDEM: no se reconoce ninguna estación'); }),
     ...Object.entries(FGC).map(([id, [n, slug]]) => get(FGC_API(n)).then(t => { const r = parseFgc(JSON.parse(t), slug); if (!r) throw new Error(`FGC ${id}: parte no reconocido`); out.estaciones[id] = r; })),
-    get(PDC_URL).then(h => { const r = parsePortDelComte(h); if (!r) throw new Error('Port del Comte: no se reconoce el parte'); out.estaciones.portdelcomte = r; })
+    get(PDC_URL).then(h => { const r = parsePortDelComte(h); if (!r) throw new Error('Port del Comte: no se reconoce el parte'); out.estaciones.portdelcomte = r; }),
+    ...Object.entries(ANDORRA).map(([id, u]) => get(u).then(h => { const r = parseNevasa(h, u); if (!r) throw new Error(`${id}: no se reconoce el parte`); out.estaciones[id] = r; }))
   ];
   (await Promise.allSettled(jobs)).forEach(j => { if (j.status === 'rejected') out.errores.push(String(j.reason && j.reason.message || j.reason)); });
   /* ATUDEM para Baqueira y Masella, y de respaldo para las de FGC si su servicio falla */

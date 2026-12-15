@@ -27,7 +27,11 @@ export const ACCESOS_CAT = {
   lamolina: {lat: 42.344, lon: 1.956, vias: ['N-152', 'C-16', 'N-260', 'GIV-4033']},
   vallter: {lat: 42.427, lon: 2.265, vias: ['C-38', 'C-26', 'N-260', 'C-17', 'GIV-5264']},
   nuria: {lat: 42.398, lon: 2.156, vias: ['N-260', 'N-152', 'C-17', 'C-26']},
-  portdelcomte: {lat: 42.173, lon: 1.562, vias: ['C-26', 'C-462', 'LV-4241', 'C-55']}
+  portdelcomte: {lat: 42.173, lon: 1.562, vias: ['C-26', 'C-462', 'LV-4241', 'C-55']},
+  /* Andorra: dentro del país no hay datos abiertos (Mobilitat); se mira el acceso desde España por La Seu d'Urgell */
+  grandvalira: {lat: 42.578, lon: 1.668, vias: ['N-145', 'N-260', 'C-14']},
+  palarinsal: {lat: 42.548, lon: 1.487, vias: ['N-145', 'N-260', 'C-14']},
+  ordinoarcalis: {lat: 42.630, lon: 1.497, vias: ['N-145', 'N-260', 'C-14']}
 };
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.sqrt(x * x + y * y) * 6371; };
 const TIPO_SCT = {MaintenanceWorks: 'Obras', ConstructionWorks: 'Obras', PoorEnvironmentConditions: 'Meteorología adversa', AbnormalTraffic: 'Tráfico denso',
