@@ -45,6 +45,7 @@ export async function onRequest(ctx) {
     }).replace(/</g, '\\u003c');
     return new HTMLRewriter()
       .on('title', { element(el) { el.setInnerContent(title); } })
+      .on('h1#stName', { element(el) { el.setInnerContent(n); } })
       .on('meta[name="description"]', { element(el) { el.setAttribute('content', desc); } })
       .on('meta[property="og:title"]', { element(el) { el.setAttribute('content', title); } })
       .on('meta[property="og:description"]', { element(el) { el.setAttribute('content', desc); } })

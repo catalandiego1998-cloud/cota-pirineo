@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cota Pirineo</title>
+<title>Previsión de nieve en el Pirineo a 15 días | Cota Pirineo</title>
 <meta name="description" content="Previsión de nieve a 15 días por cotas para las estaciones de esquí del Pirineo español: Formigal, Candanchú, Astún, Panticosa, Cerler, Baqueira, La Molina, Masella, Boí Taüll y más, con el parte oficial, carreteras y peligro de aludes.">
 <meta name="theme-color" content="#0c2140">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -17,6 +17,7 @@
 <meta property="og:title" content="Cota Pirineo · Nieve y tiempo por cotas en el Pirineo español">
 <meta property="og:description" content="Dónde esquiar hoy y mañana en el Pirineo español: previsión a 15 días por cotas, parte oficial, carreteras y aludes.">
 <meta name="google-site-verification" content="ng_GtgDNfuDJrsGNoYfXPMpi6kMQOnPyXv26fSUtjk4" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Cota Pirineo","url":"https://cotapirineo.com/","inLanguage":"es","description":"Previsión de nieve a 15 días por cotas para las 14 estaciones de esquí del Pirineo español, con el parte oficial, carreteras y aludes."},{"@type":"Organization","name":"Cota Pirineo","url":"https://cotapirineo.com/","logo":"https://cotapirineo.com/icon-512.png","sameAs":["https://www.instagram.com/cotapirineo/"]}]}</script>
 <link rel="canonical" id="canon" href="https://cotapirineo.com/">
 <meta property="og:url" content="https://cotapirineo.com/">
 <meta property="og:image" content="https://cotapirineo.com/og.jpg?v=2">
@@ -281,7 +282,7 @@ svg { display: block; }
   <section class="pick" aria-labelledby="pickTitle">
     <div class="pick-media" id="pickMedia"><img id="pickImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"><span class="credit" id="pickCredit"></span></div>
     <div class="wrap pick-in">
-      <h1 class="intro" id="intro">Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés.</h1>
+      <h1 class="intro" id="intro">Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés y catalán.</h1>
       <div class="seg" id="seg" role="group" aria-label="Cuándo quieres esquiar"></div>
       <h2 class="pick-q" id="pickTitle">¿Dónde esquiar?</h2>
       <p class="rec" id="rec" aria-live="polite">Calculando…</p>
@@ -678,6 +679,7 @@ footer a:hover { text-decoration-thickness: 2px; }
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>Cota <b>Pirineo</b></span></div>
     <div>
       <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adaptados por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. En las primeras 48 horas manda el modelo AROME de Météo-France, de 1,5 km de resolución, que ve mejor el relieve del Pirineo: pesa un 70 % y la mediana de los cinco modelos el 30 % restante. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p>
+      <nav class="pie-est" aria-label="Previsión de nieve por estación"><p><b>Previsión de nieve por estación.</b> Aragón: <a href="/astun">Astún</a>, <a href="/candanchu">Candanchú</a>, <a href="/formigal">Formigal</a>, <a href="/panticosa">Panticosa</a>, <a href="/cerler">Cerler</a>. Cataluña: <a href="/baqueira">Baqueira Beret</a>, <a href="/masella">Masella</a>, <a href="/lamolina">La Molina</a>, <a href="/boitaull">Boí Taüll</a>, <a href="/portaine">Port Ainé</a>, <a href="/espot">Espot</a>, <a href="/vallter">Vallter</a>, <a href="/nuria">Vall de Núria</a>, <a href="/portdelcomte">Port del Comte</a>.</p></nav>
       <p>Proyecto no comercial e independiente de las estaciones.</p>
     </div>
   </div>
@@ -1535,7 +1537,7 @@ function render(){
   renderNav();
   const home = view === 'inicio';
   $('view-home').hidden = !home; $('view-st').hidden = home;
-  document.title = home ? 'Cota Pirineo' : `${st(view).n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
+  document.title = home ? 'Previsión de nieve en el Pirineo a 15 días | Cota Pirineo' : `${st(view).n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
   $('canon').href = 'https://cotapirineo.com/' + (home ? '' : view);
   if (home) renderHome(); else renderStation();
   if (!home && new URLSearchParams(location.search).has('campana')){
