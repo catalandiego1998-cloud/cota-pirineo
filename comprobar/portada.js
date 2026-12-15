@@ -1,6 +1,6 @@
 /* Comprueba lo que ve un visitante en la portada de Cota Pirineo:
    qué estación recomienda «¿Dónde esquiar…?» y qué estaciones marca como abiertas,
-   en Aragón y Cataluña, para «Hoy» y «Mañana».
+   en Aragón, Cataluña y Andorra, para «Hoy» y «Mañana».
    Uso: node comprobar/portada.js [url]   → imprime JSON
    Necesita Playwright (preinstalado en el entorno). */
 const {chromium, devices} = require('playwright');
@@ -8,7 +8,7 @@ const URL = process.argv[2] || 'https://cotapirineo.pages.dev/';
 (async () => {
   const b = await chromium.launch();
   const out = {};
-  for (const z of ['ara', 'cat']) {
+  for (const z of ['ara', 'cat', 'and']) {
     const ctx = await b.newContext({...devices['Pixel 7']});
     await ctx.addInitScript(z => { try { localStorage.setItem('cp:zona', z); } catch (_) {} }, z);
     const p = await ctx.newPage();
