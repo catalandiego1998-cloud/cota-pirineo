@@ -2,7 +2,7 @@
 
 Previsión del tiempo y de la nieve, por cotas y a 15 días, para las estaciones de esquí del Pirineo aragonés: Astún, Candanchú, Formigal, Panticosa y Cerler.
 
-Web: https://cotapirineo.pages.dev
+Web: https://cotapirineo.com (también https://cotapirineo.pages.dev, que usan las tareas automáticas)
 
 ## Cómo está hecha
 
