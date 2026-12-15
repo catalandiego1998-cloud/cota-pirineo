@@ -83,7 +83,8 @@ svg { display: block; }
 .bar .wrap { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
 .brand { display: flex; align-items: center; gap: var(--space-xs); text-decoration: none; flex: none; min-height: 44px; }
 .brand svg { width: 30px; height: 30px; }
-.brand span { font: 800 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; }
+/* marca: «Cota» encima de «Pirineo», junto al logo (Diego, 15/12/2026) */
+.brand span { display: flex; flex-direction: column; font: 800 1.0625rem/0.95 var(--font-display); letter-spacing: -0.02em; }
 .brand span b { font-weight: 500; }
 .stations { display: flex; gap: var(--space-2xs); overflow-x: auto; margin-left: auto; scrollbar-width: none; }
 .stations a { flex: none; display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm); border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--color-muted); transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
@@ -137,7 +138,9 @@ svg { display: block; }
 .zsel button:hover { background: var(--color-surface); }
 .zsel button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
 .zsel button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@media (max-width: 52rem) { .zsel { margin-left: auto; } }
+@media (max-width: 52rem) { .zsel { margin-left: auto; } .bar .wrap { column-gap: var(--space-xs); } }
+/* móviles estrechos: las tres regiones caben en la misma línea que la marca */
+@media (max-width: 24.5rem) { .zsel { padding: 2px; } .zsel button { padding: 0 8px; font-size: 0.78rem; } .brand { gap: 6px; } .brand svg { width: 28px; height: 28px; } }
 .seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-on-navy-line); border-radius: 999px; justify-self: start; }
 .seg button { appearance: none; border: 0; background: none; color: var(--color-on-navy); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font-weight: 500; cursor: pointer; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
 .seg button:hover { background: var(--color-on-navy-line); }
