@@ -80,6 +80,28 @@
       "estacion": "baqueira",
       "nota": "Anuncio: Baqueira abre el sábado 19 (Diego lo vio en Instagram). El día 19 sí toca la historia de apertura de temporada.",
       "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-2864040961728429659"
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "paqueton",
+      "formato": "reel",
+      "estacion": "candanchu",
+      "hora": "09:00",
+      "autoPublish": true,
+      "nivel": "vista",
+      "ventana": "2026-12-20/2026-12-21",
+      "ranking": "Candanchú 85, Astún 82, Formigal 63, Panticosa 45, Baqueira 44, Espot 16",
+      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=3104208748601953667"
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "paqueton",
+      "formato": "historia",
+      "estacion": "candanchu",
+      "hora": "09:30",
+      "autoPublish": true,
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=2790730195609209423"
     }
   ],
   "aperturasTemporada": [
