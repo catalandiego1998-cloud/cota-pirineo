@@ -1,0 +1,84 @@
+{
+ "_info": "Histórico de estadísticas de Cota Pirineo (lo rellena estadisticas/foto.py). Seguidores de Instagram, visitas, campanitas y reparto por zona y estación.",
+ "dias": [
+  {
+   "fecha": "2026-12-14",
+   "seguidores": 171,
+   "nota": "cifra de las 22:14; esa mañana eran unos 50 según Diego (+120 por la tarde con los primeros reels)",
+   "visitasAyer": 32
+  },
+  {
+   "fecha": "2026-12-15",
+   "seguidores": 268,
+   "nota": "cifra de las 9:55",
+   "visitasAyer": 124
+  },
+  {
+   "fecha": "2026-12-15",
+   "seguidores": 398,
+   "nota": "cifra de las 15:20",
+   "visitasAyer": 124,
+   "campanitas": {
+    "total": 10,
+    "porEstacion": {
+     "astun": 3,
+     "candanchu": 4,
+     "formigal": 4,
+     "cerler": 1,
+     "baqueira": 1
+    }
+   }
+  }
+ ],
+ "semanas": [
+  {
+   "semana": "2026-12-08/2026-12-15",
+   "guardado": "2026-12-15",
+   "seguidores": null,
+   "campanitas": {
+    "total": 10,
+    "porEstacion": {
+     "astun": 3,
+     "candanchu": 4,
+     "formigal": 4,
+     "cerler": 1,
+     "baqueira": 1
+    }
+   },
+   "visitas": 908,
+   "paginas": 1751,
+   "movilPct": 82,
+   "origen": {
+    "directo": 755,
+    "instagram": 130,
+    "facebook": 15,
+    "otras": 7,
+    "google": 1
+   },
+   "paises": {
+    "ES": 801,
+    "US": 60,
+    "NL": 9,
+    "IE": 7,
+    "AD": 7,
+    "SE": 6
+   },
+   "porZona": {
+    "Aragón": 178,
+    "Cataluña": 14,
+    "Andorra": 2
+   },
+   "porEstacion": {
+    "candanchu": 100,
+    "astun": 46,
+    "formigal": 25,
+    "baqueira": 8,
+    "cerler": 7,
+    "masella": 6,
+    "palarinsal": 2
+   },
+   "aproximado": false,
+   "nota": "primeros días: la web se publicó el 9/12 y Andorra se añadió el 15/12; seguidores de Instagram en «dias»"
+  }
+ ]
+}
