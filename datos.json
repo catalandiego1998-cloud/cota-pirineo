@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-15T11:35:36+01:00",
+ "actualizado": "2026-12-15T18:37:24+01:00",
  "estadoFecha": "15 de diciembre",
  "estado": {
   "astun": false,
@@ -16,14 +16,17 @@
   "espot": true,
   "vallter": false,
   "nuria": false,
-  "portdelcomte": false
+  "portdelcomte": false,
+  "grandvalira": true,
+  "palarinsal": true,
+  "ordinoarcalis": true
  },
  "forzar": {},
  "aludes": {
   "nivel": 1,
   "nombre": "Débil",
-  "emitido": "el 14 de diciembre a las 17:00, válido para el 15 de diciembre",
-  "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2100 m; en nieve dura, riesgo de resbalar. El miércoles, ligero aumento con las precipitaciones.",
+  "emitido": "el 15 de diciembre a las 17:00, válido para el 16 de diciembre",
+  "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2500 m; nieve dura con riesgo de resbalar. El jueves, peligro en aumento con las precipitaciones.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "15 de diciembre de 2026",
@@ -366,6 +369,36 @@
     "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
     "Periodista Digital",
     "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
+   ]
+  ],
+  "grandvalira": [
+   [
+    "2026-12-09",
+    "Grandvalira estrena la temporada de esquí con más de 19.000 esquiadores",
+    "Vozpópuli",
+    "https://www.vozpopuli.com/economia/empresas/grandvalira-estrena-la-temporada-de-esqui-con-mas-de-19000-esquiadores.html"
+   ],
+   [
+    "2026-12-07",
+    "Grandvalira Resorts mantiene hasta el miércoles la venta de forfaits de temporada a precio reducido",
+    "Vozpópuli",
+    "https://www.vozpopuli.com/economia/empresas/grandvalira-resorts-mantiene-hasta-el-miercoles-la-venta-de-forfaits-de-temporada-a-precio-reducido.html"
+   ]
+  ],
+  "palarinsal": [
+   [
+    "2026-12-09",
+    "Grandvalira estrena la temporada de esquí con más de 19.000 esquiadores",
+    "Vozpópuli",
+    "https://www.vozpopuli.com/economia/empresas/grandvalira-estrena-la-temporada-de-esqui-con-mas-de-19000-esquiadores.html"
+   ]
+  ],
+  "ordinoarcalis": [
+   [
+    "2026-12-09",
+    "Grandvalira estrena la temporada de esquí con más de 19.000 esquiadores",
+    "Vozpópuli",
+    "https://www.vozpopuli.com/economia/empresas/grandvalira-estrena-la-temporada-de-esqui-con-mas-de-19000-esquiadores.html"
    ]
   ]
  },
