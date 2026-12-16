@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-15T18:37:24+01:00",
- "estadoFecha": "15 de diciembre",
+ "actualizado": "2026-12-16T07:35:49+01:00",
+ "estadoFecha": "16 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -29,7 +29,7 @@
   "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2500 m; nieve dura con riesgo de resbalar. El jueves, peligro en aumento con las precipitaciones.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "15 de diciembre de 2026",
+ "noticiasFecha": "16 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -137,6 +137,12 @@
   ],
   "cerler": [
    [
+    "2026-12-15",
+    "Un recurso impide abrir el telecabina de Benasque y propone subirlo a Cerler",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71845/sos-ribagorza-frena-el-estreno-del-telecabina-de-benasque-y-propone-trasladarlo-a-cerler/"
+   ],
+   [
     "2026-12-11",
     "Parte de nieve de contrastes: unas estaciones de esquí abren y otras cierran",
     "Nevasport",
@@ -153,12 +159,6 @@
     "El esquí se refugia en siete estaciones tras el Puente y espera nuevas aperturas para el sábado",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-tras-puente"
-   ],
-   [
-    "2026-12-04",
-    "Cerler prevé abrir sus pistas el sábado 5 de diciembre",
-    "Zaragozalá",
-    "https://zaragozala.com/aragon/estaciones-esqui-abiertas-aragon-puente-diciembre-2026/"
    ]
   ],
   "baqueira": [
@@ -373,19 +373,49 @@
   ],
   "grandvalira": [
    [
-    "2026-12-09",
-    "Grandvalira estrena la temporada de esquí con más de 19.000 esquiadores",
-    "Vozpópuli",
-    "https://www.vozpopuli.com/economia/empresas/grandvalira-estrena-la-temporada-de-esqui-con-mas-de-19000-esquiadores.html"
+    "2026-12-15",
+    "Así será el nuevo parking soterrado El Tarter con 110 viviendas de lujo",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71852/el-tarter-enterrara-su-gran-parking-y-levantara-110-viviendas-de-lujo/"
    ],
    [
-    "2026-12-07",
-    "Grandvalira Resorts mantiene hasta el miércoles la venta de forfaits de temporada a precio reducido",
-    "Vozpópuli",
-    "https://www.vozpopuli.com/economia/empresas/grandvalira-resorts-mantiene-hasta-el-miercoles-la-venta-de-forfaits-de-temporada-a-precio-reducido.html"
+    "2026-12-15",
+    "Grandvalira inicia la venta del Forfait Plus+ con un 15% desde el segundo día",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71846/grandvalira-resorts-activa-la-venta-del-forfait-plus-la-opcion-mas-flexible-para-disfrutar-del-esqui-en-las-estaciones-de-andorra/"
+   ],
+   [
+    "2026-12-13",
+    "La falta de nieve frena las reservas para esquiar en Andorra esta Navidad",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71833/la-falta-de-nieve-frena-las-reservas-para-esquiar-en-andorra-esta-navidad/"
+   ],
+   [
+    "2026-12-12",
+    "Ya están a la venta las entradas para la Copa del Mundo de esqui Andorra 2027",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71822/grandvalira-pone-a-la-venta-las-entradas-para-la-audi-fis-ski-world-cup-andorra-2027/"
    ]
   ],
   "palarinsal": [
+   [
+    "2026-12-15",
+    "Grandvalira inicia la venta del Forfait Plus+ con un 15% desde el segundo día",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71846/grandvalira-resorts-activa-la-venta-del-forfait-plus-la-opcion-mas-flexible-para-disfrutar-del-esqui-en-las-estaciones-de-andorra/"
+   ],
+   [
+    "2026-12-13",
+    "La falta de nieve frena las reservas para esquiar en Andorra esta Navidad",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71833/la-falta-de-nieve-frena-las-reservas-para-esquiar-en-andorra-esta-navidad/"
+   ],
+   [
+    "2026-12-10",
+    "Pal Arinsal y Ordino Arcalís abren su temporada de esquí. Grandvalira abrirá más pistas",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71802/pal-arinsal-y-ordino-arcalis-comenzaran-la-temporada-de-esqui-este-sabado-y-grandvalira-ampliara-la-oferta-hasta-los-41-km-esquiable/"
+   ],
    [
     "2026-12-09",
     "Grandvalira estrena la temporada de esquí con más de 19.000 esquiadores",
@@ -395,6 +425,24 @@
   ],
   "ordinoarcalis": [
    [
+    "2026-12-15",
+    "Grandvalira inicia la venta del Forfait Plus+ con un 15% desde el segundo día",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71846/grandvalira-resorts-activa-la-venta-del-forfait-plus-la-opcion-mas-flexible-para-disfrutar-del-esqui-en-las-estaciones-de-andorra/"
+   ],
+   [
+    "2026-12-13",
+    "La falta de nieve frena las reservas para esquiar en Andorra esta Navidad",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71833/la-falta-de-nieve-frena-las-reservas-para-esquiar-en-andorra-esta-navidad/"
+   ],
+   [
+    "2026-12-10",
+    "Pal Arinsal y Ordino Arcalís abren su temporada de esquí. Grandvalira abrirá más pistas",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71802/pal-arinsal-y-ordino-arcalis-comenzaran-la-temporada-de-esqui-este-sabado-y-grandvalira-ampliara-la-oferta-hasta-los-41-km-esquiable/"
+   ],
+   [
     "2026-12-09",
     "Grandvalira estrena la temporada de esquí con más de 19.000 esquiadores",
     "Vozpópuli",
@@ -403,10 +451,11 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
+  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-16T07:35:49+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-16",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -418,19 +467,7 @@
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "15/12 a las 08:30"
-   },
-   "lamolina": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 10,
-    "pistas": 6,
-    "pistasTot": 67,
-    "remontes": 4,
-    "remontesTot": 16,
-    "espMin": 20,
-    "espMax": 30,
-    "emitido": "15/12 a las 08:00"
+    "emitido": "16/12 a las 08:30"
    },
    "vallter": {
     "abierta": false,
@@ -442,31 +479,19 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "15/12 a las 08:16"
+    "emitido": "16/12 a las 08:16"
    },
-   "portaine": {
+   "lamolina": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 7,
+    "km": 10,
     "pistas": 6,
-    "pistasTot": 25,
-    "remontes": 6,
-    "remontesTot": 7,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "15/12 a las 08:35"
-   },
-   "boitaull": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 13,
-    "pistas": 10,
-    "pistasTot": 43,
-    "remontes": 6,
-    "remontesTot": 10,
+    "pistasTot": 67,
+    "remontes": 4,
+    "remontesTot": 16,
     "espMin": 20,
-    "espMax": 25,
-    "emitido": "15/12 a las 09:03"
+    "espMax": 30,
+    "emitido": "16/12 a las 08:00"
    },
    "espot": {
     "abierta": true,
@@ -478,7 +503,31 @@
     "remontesTot": 5,
     "espMin": 10,
     "espMax": 20,
-    "emitido": "15/12 a las 08:35"
+    "emitido": "16/12 a las 08:35"
+   },
+   "boitaull": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 11,
+    "pistas": 9,
+    "pistasTot": 43,
+    "remontes": 6,
+    "remontesTot": 10,
+    "espMin": 20,
+    "espMax": 25,
+    "emitido": "16/12 a las 08:00"
+   },
+   "portaine": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 7,
+    "pistas": 6,
+    "pistasTot": 25,
+    "remontes": 6,
+    "remontesTot": 7,
+    "espMin": 10,
+    "espMax": 20,
+    "emitido": "16/12 a las 08:35"
    },
    "baqueira": {
     "abierta": false,
@@ -490,7 +539,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "emitido": "hoy a las 07:00 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -503,20 +552,7 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
-    "aviso": null
-   },
-   "cerler": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 22,
-    "pistas": 15,
-    "pistasTot": 75,
-    "remontes": 10,
-    "remontesTot": 19,
-    "espMin": 25,
-    "espMax": 45,
-    "emitido": "a las 8:15 h del 15 de diciembre de 2026",
+    "emitido": "hoy a las 07:00 (ATUDEM)",
     "aviso": null
    }
   }
