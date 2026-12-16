@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-16T11:36:42+01:00",
+ "actualizado": "2026-12-16T18:45:00+01:00",
  "estadoFecha": "16 de diciembre",
  "estado": {
   "astun": false,
@@ -23,10 +23,10 @@
  },
  "forzar": {},
  "aludes": {
-  "nivel": 1,
-  "nombre": "Débil",
-  "emitido": "el 15 de diciembre a las 17:00, válido para el 16 de diciembre",
-  "resumen": "Pequeñas placas de viento en canales y cubetas de umbrías muy inclinadas por encima de 2500 m; nieve dura con riesgo de resbalar. El jueves, peligro en aumento con las precipitaciones.",
+  "nivel": 2,
+  "nombre": "Limitado",
+  "emitido": "el 16 de diciembre a las 17:00, válido para el 17 de diciembre",
+  "resumen": "Nuevas placas de viento con la nevada, sobre todo en canales y cubetas de umbrías por encima de 2200-2300 m. El viernes, peligro en aumento.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "16 de diciembre de 2026",
@@ -452,7 +452,8 @@
  },
  "_webcamsFallando": {
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://wtvhspt.feratel.com/hotspot/35/15031/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign": "2026-12-16T11:36:42+01:00"
+  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-16T18:45:00+01:00",
+  "https://ipcamlive.com/player/snapshot.php?alias=679383b68931d": "2026-12-16T18:45:00+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-16",
