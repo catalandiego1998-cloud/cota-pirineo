@@ -73,7 +73,7 @@
   v.innerHTML =
     `<div class="glow"></div><svg class="grano" viewBox="0 0 1080 1920">${copos}</svg>`
     + `<svg class="mt" viewBox="0 0 1080 430" preserveAspectRatio="none"><path d="M0 430 L0 250 L190 160 L330 215 L590 20 L740 150 L840 105 L1080 260 L1080 430Z" fill="#eef5fb" opacity=".92"/><path d="M590 20 L650 72 L620 70 L590 98 L560 66 L532 72Z" fill="#fff"/><path d="M0 430 L0 345 L170 300 L320 340 L500 270 L680 340 L860 290 L1080 360 L1080 430Z" fill="#8fb4d8"/></svg>`
-    + `<div class="top"><div class="brand">${logo}Cota Pirineo</div><div class="tag">${esc(tipo.txt)}</div></div>`
+    + `<div class="top"><div class="brand">${logo}Cota Pirineo</div><div class="tag">${esc((G.pill||tipo.txt))}</div></div>`
     + `<div class="box">`
     +   (G.kicker ? `<div class="kick">${esc(G.kicker)}</div>` : '')
     +   `<h1 class="R est" style="font-size:${tam}px">${esc(grande)}</h1>`
