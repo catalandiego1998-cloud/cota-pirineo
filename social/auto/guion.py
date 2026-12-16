@@ -87,12 +87,31 @@ if tipo in ('finde', 'nieve', 'caida'):
     if tipo == 'caida':
         r = sorted(EST, key=lambda e: -e['cotas']['alta']['nieve48'])
         top = r[0]
-        filas = [{'n': CORTO.get(e['n'], e['n']), 'cm': round(e['cotas']['alta']['nieve48']), 'nota': ZONA[e['zona']]} for e in r[:5] if e['cotas']['alta']['nieve48'] >= 1]
+        # Espesor MEDIDO en los partes oficiales (Diego, 16/12/2026): antes de la nevada (el más bajo de los 7 días anteriores,
+        # guardado cada día por estadisticas/foto.py) y ahora. Solo se da si el parte de hoy es nuevo y el espesor ha subido.
+        try: HIS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'estadisticas', 'historico.json'), encoding='utf-8')).get('dias') or []
+        except Exception: HIS = []
+        lim = (HOY - dt.timedelta(days=7)).isoformat()
+        def medido(e):
+            p = e.get('parte') or {}; ahora = p.get('espMax')
+            if ahora is None: return None
+            prev = [x['espesor'][e['id']] for x in HIS if lim <= x.get('fecha', '') < HOY.isoformat() and e['id'] in (x.get('espesor') or {})]
+            antes = min((v[1] for v in prev if v[1] is not None), default=None)
+            nuevo = all(v[2] != p.get('emitido') for v in prev) if prev else True
+            if antes is None or not nuevo or ahora <= antes: return None
+            return {'antes': antes, 'ahora': ahora}
+        filas = []
+        for e in r[:5]:
+            if e['cotas']['alta']['nieve48'] < 1: continue
+            m = medido(e)
+            nota = ZONA[e['zona']] + (f" · espesor {m['antes']} → {m['ahora']} cm" if m else '')
+            filas.append({'n': CORTO.get(e['n'], e['n']), 'cm': round(e['cotas']['alta']['nieve48']), 'nota': nota, 'medido': m})
+        G['medidos'] = {CORTO.get(e['n'], e['n']): medido(e) for e in r[:8] if medido(e)}
         G['portada'] = {'kicker': 'Nieve de las últimas 48 horas', 'titulo': 'Así ha quedado el Pirineo', 'sub': 'La nevada de estos días, estación a estación.',
                         'dato': {'valor': str(round(top['cotas']['alta']['nieve48'])), 'unidad': 'cm', 'texto': f"en {CORTO.get(top['n'], top['n'])}, arriba"}}
         G['ranking'] = {'kicker': 'Lo que ha caído', 'titulo': 'Dónde ha nevado más', 'sub': 'Nieve nueva estimada en las últimas 48 horas, cota alta.', 'filas': filas}
         G['zonas'] = []
-        G['nota'] = 'Estimación de cotapirineo.com con los modelos meteorológicos, no medida en pista'
+        G['nota'] = 'Barras: estimación de cotapirineo.com con los modelos meteorológicos. Espesor: medido por cada estación en su parte oficial.' if G['medidos'] else 'Estimación de cotapirineo.com con los modelos meteorológicos, no medida en pista'
     else:
         rk = ranking(dias); top = rk[0] if rk else None
         hay = bool(top and top['cm'] >= 5)

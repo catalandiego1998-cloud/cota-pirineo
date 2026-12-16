@@ -87,3 +87,6 @@ Diego aprobó el reel del copo para el episodio que empieza el domingo 20/12/202
 
 ## Aperturas anunciadas (16/12/2026)
 El carrusel del jueves es la previsión del FIN DE SEMANA: una estación cerrada hoy que abre el sábado o el domingo sale como abierta, con la etiqueta «Abre el sábado 19» y la fecha de apertura en vez de km y pistas. Para eso, `historial.json` tiene `aperturasAnunciadas` ({"id": "AAAA-MM-DD"}). Cuando un parte oficial o una noticia comprobada anuncie la fecha de apertura de temporada de una estación, cualquier tarea que lo vea (avisos, Instagram diario) la apunta ahí. Ahora: Baqueira, 2026-12-19.
+
+## Espesor medido en «Así ha quedado el Pirineo» (16/12/2026)
+La foto diaria de estadísticas (`estadisticas/foto.py diario`, la lanza cada mañana la tarea de comentarios) guarda también el espesor de los partes oficiales de cada estación. El carrusel `caida` compara el espesor de hoy con el más bajo de los 7 días anteriores y, si el parte es nuevo y ha subido, lo pone bajo cada estación («Aragón · espesor 0 → 180 cm»): es nieve MEDIDA por la estación, no estimada. En el texto de la publicación, si hay espesores medidos, dalos como dato principal («Candanchú pasa de 0 a 180 cm de espesor según su parte»). Las barras siguen siendo la estimación de los modelos.

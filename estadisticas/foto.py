@@ -82,6 +82,12 @@ def main():
         e = leer('/api/estadisticas?dias=2')
         dia = next((d for d in e.get('porDia') or [] if d.get('fecha') == ayer), {})
         fila = {'fecha': hoy.isoformat(), 'seguidores': seguidores, 'visitasAyer': dia.get('visitas'), 'campanitas': campanitas}
+        # Espesor de los partes oficiales (16/12/2026): sirve al carrusel «Así ha quedado el Pirineo» para comparar antes y después de una nevada.
+        try:
+            pe = (leer('/api/parte').get('estaciones') or {})
+            fila['espesor'] = {k: [v.get('espMin'), v.get('espMax'), v.get('emitido')] for k, v in pe.items() if v.get('espMax') is not None}
+        except Exception as ex:
+            print('Aviso: no he podido leer el espesor de los partes:', ex)
         h['dias'] = [d for d in h['dias'] if d['fecha'] != fila['fecha']] + [fila]
     elif modo == 'semanal':
         e = leer('/api/estadisticas?dias=7')
