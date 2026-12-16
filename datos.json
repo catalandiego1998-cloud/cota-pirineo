@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-16T07:35:49+01:00",
+ "actualizado": "2026-12-16T11:36:42+01:00",
  "estadoFecha": "16 de diciembre",
  "estado": {
   "astun": false,
@@ -452,7 +452,7 @@
  },
  "_webcamsFallando": {
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-16T07:35:49+01:00"
+  "https://wtvhspt.feratel.com/hotspot/35/15031/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign": "2026-12-16T11:36:42+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-16",
@@ -508,8 +508,8 @@
    "boitaull": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 11,
-    "pistas": 9,
+    "km": 13,
+    "pistas": 10,
     "pistasTot": 43,
     "remontes": 6,
     "remontesTot": 10,
@@ -520,12 +520,12 @@
    "portaine": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 7,
-    "pistas": 6,
+    "km": 8,
+    "pistas": 7,
     "pistasTot": 25,
     "remontes": 6,
     "remontesTot": 7,
-    "espMin": 10,
+    "espMin": 2,
     "espMax": 20,
     "emitido": "16/12 a las 08:35"
    },
@@ -539,7 +539,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 07:00 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -552,7 +552,59 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 07:00 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "aviso": null
+   },
+   "cerler": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 23,
+    "pistas": 16,
+    "pistasTot": 75,
+    "remontes": 10,
+    "remontesTot": 19,
+    "espMin": 25,
+    "espMax": 45,
+    "emitido": "a las 8:14 h del 16 de diciembre de 2026",
+    "aviso": null
+   },
+   "grandvalira": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 33,
+    "pistas": 26,
+    "pistasTot": 140,
+    "remontes": 29,
+    "remontesTot": 73,
+    "espMin": 5,
+    "espMax": 50,
+    "emitido": "Mié, 16/12/2026 a las 08:57",
+    "aviso": null
+   },
+   "palarinsal": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 11,
+    "pistas": 8,
+    "pistasTot": 47,
+    "remontes": 10,
+    "remontesTot": 25,
+    "espMin": 20,
+    "espMax": 40,
+    "emitido": "Mié, 16/12/2026 a las 10:24",
+    "aviso": null
+   },
+   "ordinoarcalis": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 6,
+    "pistas": 5,
+    "pistasTot": 27,
+    "remontes": 5,
+    "remontesTot": 16,
+    "espMin": 5,
+    "espMax": 30,
+    "emitido": "Mié, 16/12/2026 a las 08:23",
     "aviso": null
    }
   }
