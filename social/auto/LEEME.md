@@ -19,7 +19,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
    - `finde`: el antiguo carrusel del jueves (ya no se usa).
    - `semana`: reel del lunes (los próximos 7 días).
    - `nieve`: carrusel «Nieve a la vista» (próximos 3 días). Diego lo quitó de la tarea diaria el 13/12/2026.
-   - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h).
+   - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h). No es semanal: sale solo después de CADA nevada, sea mucha o poca (≥5 cm arriba), el día que para de nevar, uno por nevada y con `autoPublish: true` (Diego, 16/12/2026).
    - `paqueton ID`: reel de paquetón de la estación ID (astun, formigal…).
    El guion es un JSON con textos y cifras. Los textos se pueden retocar a mano; las cifras no se tocan.
    Para una historia (diseño de Diego del 14/12/2026), se escribe el guion a mano: `{"etiqueta", "kicker", "estacion", "titulo", "fecha", "texto", "datos": [{"valor", "unidad", "texto"}], "nota", "boton"}`.
@@ -80,3 +80,7 @@ Para las historias de «actualización del paquetón» se usa `plantillas/seguim
 Guion: `{"pill": "Actualización del paquetón", "titulo": "La previsión", "palabra": "sube" | "baja" | "se mantiene", "flecha": "sube" | "baja" | "", "sub": "Domingo 20 · cota alta · <b>ayer → hoy</b>", "filas": [["Formigal", "Aragón", 34, 65], …] (hasta 4; ayer puede ser null), "nota": "una frase con <b>cifras</b>"}`.
 Cuando ya ha nevado: `palabra` «ha caído», `flecha` "", `sub` «Nieve caída en 48 h · cota alta» y `filas` con ayer null.
 Diego quiere que llame la atención: titular enorme y cifras grandes, en positivo. El 16/12 se publicó el primero (Formigal 34→65, Baqueira 22→60, Astún 49→72, Candanchú 56→69, domingo 20, cota alta).
+
+
+## Estilo «copo» aprobado (16/12/2026)
+Diego aprobó el reel del copo para el episodio que empieza el domingo 20/12/2026 (hasta el 22-23/12; en Candanchú pueden caer más de 2 m arriba). La tarea del reel de paquetón lo activa sola (`copon: true`) si el reel es de ese episodio. Para cualquier otro episodio, el copo sigue necesitando el visto bueno de Diego.
