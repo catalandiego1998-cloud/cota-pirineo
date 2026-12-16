@@ -1,6 +1,1 @@
-{
-  "version": 1,
-  "description": "Las funciones (SEO de las fichas, bloqueo de carpetas ocultas y /api) solo se ejecutan donde hacen falta; imágenes, vídeos y demás archivos se sirven directamente y no gastan del cupo diario de Cloudflare.",
-  "include": ["/*"],
-  "exclude": ["/social/*", "/logos/*", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/badge.png", "/og.jpg", "/sw.js", "/manifest.webmanifest", "/datos.json", "/robots.txt"]
-}
+{"version": 1, "description": "Las funciones (SEO de las fichas, bloqueo de carpetas ocultas y /api) solo se ejecutan donde hacen falta; im\u00e1genes, v\u00eddeos y dem\u00e1s archivos se sirven directamente y no gastan del cupo diario de Cloudflare.", "include": ["/*"], "exclude": ["/social/*", "/logos/*", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/badge.png", "/og.jpg", "/sw.js", "/manifest.webmanifest", "/datos.json", "/robots.txt", "/img/*"]}
