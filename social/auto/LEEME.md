@@ -90,3 +90,6 @@ El carrusel del jueves es la previsión del FIN DE SEMANA: una estación cerrada
 
 ## Espesor medido en «Así ha quedado el Pirineo» (16/12/2026)
 La foto diaria de estadísticas (`estadisticas/foto.py diario`, la lanza cada mañana la tarea de comentarios) guarda también el espesor de los partes oficiales de cada estación. El carrusel `caida` compara el espesor de hoy con el más bajo de los 7 días anteriores y, si el parte es nuevo y ha subido, lo pone bajo cada estación («Aragón · espesor 0 → 180 cm»): es nieve MEDIDA por la estación, no estimada. En el texto de la publicación, si hay espesores medidos, dalos como dato principal («Candanchú pasa de 0 a 180 cm de espesor según su parte»). Las barras siguen siendo la estimación de los modelos.
+
+## Historias a mano (16/12/2026, hasta nuevo aviso)
+Queda poco cupo en Metricool: NINGUNA historia se programa en Metricool. Las tareas la preparan, la suben como `historia.png` a su carpeta de `social/publicaciones/` y mandan a Diego una notificación con el enlace y la hora; él la sube a mano. Carruseles y reels siguen yendo por Metricool.
