@@ -28,6 +28,31 @@
      "baqueira": 1
     }
    }
+  },
+  {
+   "fecha": "2026-12-16",
+   "seguidores": 909,
+   "visitasAyer": 585,
+   "campanitas": {
+    "total": 35,
+    "porEstacion": {
+     "astun": 6,
+     "candanchu": 6,
+     "formigal": 10,
+     "cerler": 3,
+     "baqueira": 8,
+     "masella": 1,
+     "lamolina": 2,
+     "boitaull": 2,
+     "portaine": 3,
+     "espot": 1,
+     "vallter": 3,
+     "portdelcomte": 1,
+     "nuria": 1,
+     "grandvalira": 5,
+     "ordinoarcalis": 1
+    }
+   }
   }
  ],
  "semanas": [
