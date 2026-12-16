@@ -84,3 +84,6 @@ Diego quiere que llame la atención: titular enorme y cifras grandes, en positiv
 
 ## Estilo «copo» aprobado (16/12/2026)
 Diego aprobó el reel del copo para el episodio que empieza el domingo 20/12/2026 (hasta el 22-23/12; en Candanchú pueden caer más de 2 m arriba). La tarea del reel de paquetón lo activa sola (`copon: true`) si el reel es de ese episodio. Para cualquier otro episodio, el copo sigue necesitando el visto bueno de Diego.
+
+## Aperturas anunciadas (16/12/2026)
+El carrusel del jueves es la previsión del FIN DE SEMANA: una estación cerrada hoy que abre el sábado o el domingo sale como abierta, con la etiqueta «Abre el sábado 19» y la fecha de apertura en vez de km y pistas. Para eso, `historial.json` tiene `aperturasAnunciadas` ({"id": "AAAA-MM-DD"}). Cuando un parte oficial o una noticia comprobada anuncie la fecha de apertura de temporada de una estación, cualquier tarea que lo vea (avisos, Instagram diario) la apunta ahí. Ahora: Baqueira, 2026-12-19.

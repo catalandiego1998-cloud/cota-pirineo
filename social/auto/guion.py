@@ -7,7 +7,7 @@ TIPO: finde-reel (reel del jueves), finde (carrusel del finde, ya no se usa el j
 Las cifras salen tal cual de la web (cm por día en cota alta). Los textos son una base: quien publica puede retocarlos
 en el JSON antes de dibujar, sin cambiar las cifras.
 """
-import json, sys, datetime as dt
+import json, os, sys, datetime as dt
 
 DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -172,7 +172,15 @@ elif tipo == 'abiertas':
             'grandvalira': 'Andorra', 'palarinsal': 'Andorra', 'ordinoarcalis': 'Andorra'}
     sab = next(d for d in rango(8) if f(d).weekday() == 5); dias = [sab, (f(sab) + dt.timedelta(days=1)).isoformat()]
     ab = [e for e in EST if estado(e) == 'abierta' and not any(w in ((e.get('parte') or {}).get('aviso') or '').lower() for w in ('cierr', 'cerrad'))]
-    if len(ab) > 8: ab = sorted(ab, key=lambda e: -((e.get('parte') or {}).get('km') or 0))[:8]
+    # Aperturas anunciadas para el fin de semana (Diego, 16/12/2026): salen como abiertas, con «Abre el sábado 19».
+    # Se leen de `aperturasAnunciadas` de historial.json ({id: 'AAAA-MM-DD'}) y de la variable ABREN («id:AAAA-MM-DD,…»).
+    try: AN = dict((json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'historial.json'), encoding='utf-8')).get('aperturasAnunciadas') or {}))
+    except Exception: AN = {}
+    for x in filter(None, os.environ.get('ABREN', '').split(',')): k, _, v = x.partition(':'); AN[k.strip()] = v.strip()
+    abre = {e['id']: AN[e['id']] for e in EST if e not in ab and AN.get(e['id']) and AN[e['id']] <= dias[1] and AN[e['id']] >= HOY.isoformat()}
+    nab = 8 - len(abre)
+    if len(ab) > nab: ab = sorted(ab, key=lambda e: -((e.get('parte') or {}).get('km') or 0))[:nab]
+    ab += [e for e in EST if e['id'] in abre]
     ab = sorted(ab, key=lambda e: (-cm(e, dias), -((e.get('parte') or {}).get('km') or 0)))
     def dia_f(e, d):
         x = next((y for y in e['dias'] if y['d'] == d), {}); t = x.get('tiempo') or {}
@@ -188,10 +196,14 @@ elif tipo == 'abiertas':
         elif tot >= 1: frase = 'Algo de nieve nueva'
         elif all(x['icon'] in ('sol', 'solnube') for x in ds): frase = 'Fin de semana de sol'
         else: frase = 'Sin nevadas a la vista'
+        if e['id'] in abre:
+            fa = abre[e['id']]; txt = f"Abre el {nom_dia(fa)} {f(fa).day}"
+            fichas.append({'id': e['id'], 'n': e['n'], 'valle': VALLE.get(e['id'], ''), 'prov': PROV.get(e['id'], ''), 'abre': txt,
+                           'km': None, 'pistas': None, 'esp': '–', 'dias': ds, 'frase': frase}); continue
         fichas.append({'id': e['id'], 'n': e['n'], 'valle': VALLE.get(e['id'], ''), 'prov': PROV.get(e['id'], ''), 'km': p.get('km'), 'pistas': p.get('pistas'),
                        'esp': esp(e), 'dias': ds, 'frase': frase})
     # Cerradas a las que les llega nieve el fin de semana (Diego, 16/12/2026): una diapositiva al final, sin invitar a ir.
-    ce = [e for e in EST if e not in ab and cm(e, dias) >= 5]
+    ce = [e for e in EST if e not in ab and e['id'] not in abre and estado(e) != 'abierta' and cm(e, dias) >= 5]
     ce = sorted(ce, key=lambda e: -cm(e, dias))[:8]
     cerr = [{'kicker': 'Cerradas hoy', 'titulo': 'Les llega nieve', 'cabecera': 'cm arriba',
              'cols': [f"{nom_dia(d)[:3].capitalize()} {f(d).day}" for d in dias],
@@ -199,7 +211,7 @@ elif tipo == 'abiertas':
              'nota': 'Nieve nueva prevista en cota alta (cotapirineo.com). Estado: parte oficial de hoy.'}] if ce else []
     G.update({'vacio': not fichas and not ce, 'zonas': cerr,
               'portada': {'kicker': f"Sábado {f(dias[0]).day} y domingo {f(dias[1]).day}", 'titulo': 'El fin de semana en las estaciones abiertas',
-                          'sub': f"{len(ab)} {'estación abierta' if len(ab) == 1 else 'estaciones abiertas'} según los partes de hoy. Desliza y busca la tuya."},
+                          'sub': f"{len(ab)} {'estación abierta' if len(ab) == 1 else 'estaciones abiertas'} el fin de semana según los partes oficiales. Desliza y busca la tuya."},
               'fichas': fichas,
               'nota': 'Previsión de cotapirineo.com: tiempo de la tarde en zona media y nieve nueva en cota alta. Estado, km y espesor: parte oficial de hoy.',
               'cierre': CIERRE})
