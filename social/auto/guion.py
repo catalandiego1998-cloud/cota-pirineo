@@ -190,7 +190,14 @@ elif tipo == 'abiertas':
         else: frase = 'Sin nevadas a la vista'
         fichas.append({'id': e['id'], 'n': e['n'], 'valle': VALLE.get(e['id'], ''), 'prov': PROV.get(e['id'], ''), 'km': p.get('km'), 'pistas': p.get('pistas'),
                        'esp': esp(e), 'dias': ds, 'frase': frase})
-    G.update({'vacio': not fichas,
+    # Cerradas a las que les llega nieve el fin de semana (Diego, 16/12/2026): una diapositiva al final, sin invitar a ir.
+    ce = [e for e in EST if e not in ab and cm(e, dias) >= 5]
+    ce = sorted(ce, key=lambda e: -cm(e, dias))[:8]
+    cerr = [{'kicker': 'Cerradas hoy', 'titulo': 'Les llega nieve', 'cabecera': 'cm arriba',
+             'cols': [f"{nom_dia(d)[:3].capitalize()} {f(d).day}" for d in dias],
+             'filas': [{'n': CORTO.get(e['n'], e['n']), 'estado': 'cerrada', 'v': [cm(e, [d]) for d in dias]} for e in ce],
+             'nota': 'Nieve nueva prevista en cota alta (cotapirineo.com). Estado: parte oficial de hoy.'}] if ce else []
+    G.update({'vacio': not fichas and not ce, 'zonas': cerr,
               'portada': {'kicker': f"Sábado {f(dias[0]).day} y domingo {f(dias[1]).day}", 'titulo': 'El fin de semana en las estaciones abiertas',
                           'sub': f"{len(ab)} {'estación abierta' if len(ab) == 1 else 'estaciones abiertas'} según los partes de hoy. Desliza y busca la tuya."},
               'fichas': fichas,
