@@ -32,16 +32,21 @@ h1 svg{width:118px;height:130px}
 <span class="flk" style="left:860px;top:120px">❄</span><span class="flk" style="left:960px;top:330px;font-size:40px">❄</span><span class="flk" style="left:780px;top:520px;font-size:90px">❄</span><span class="flk" style="left:60px;top:1380px;font-size:44px">❄</span>
 <svg class="mt" viewBox="0 0 1080 420" preserveAspectRatio="none"><path d="M0 260 L170 120 L300 220 L470 60 L640 230 L790 130 L1080 300 L1080 420 L0 420Z" fill="#8fc0ff" opacity=".35"/><path d="M0 330 L210 210 L380 300 L560 170 L760 320 L930 230 L1080 320 L1080 420 L0 420Z" fill="#e3f1fc"/></svg>
 <div class="top">
-  <div class="pill"><i></i>Actualización del paquetón</div>
-  <h1>La previsión<span>sube <svg viewBox="0 0 118 130"><path d="M59 0 L118 64 H80 V130 H38 V64 H0Z" fill="#EFB146"/></svg></span></h1>
-  <div class="sub">Domingo 20 · cota alta · <b>ayer → hoy</b></div>
+  <div class="pill"><i></i><span id="pill"></span></div>
+  <h1 id="t1"></h1>
+  <div class="sub" id="sub"></div>
 </div>
 <div class="rows" id="rows"></div>
-<div class="nota">Y el <b>martes 22</b> llega otra tanda: hasta <b>91 cm</b> arriba en Astún.</div>
+<div class="nota" id="nota"></div>
 <div class="pie"><span>Mira tu estación en cotapirineo.com</span></div>
 </div>
 <script>
-const R=[['Formigal','Aragón',34,65],['Baqueira','Cataluña',22,60],['Astún','Aragón',49,72],['Candanchú','Aragón',56,69]];
-document.getElementById('rows').innerHTML=R.map(([n,z,a,h])=>`<div class="r"><div class="n">${n}<span class="z">${z}</span></div><div class="a">${a} cm</div><div class="h">${h}<small>cm</small><span class="up">+${h-a}</span></div></div>`).join('');
+/* GUION: {pill, titulo, palabra, flecha: "sube"|"baja"|"", sub (html con <b>), filas: [[estación, zona, ayer|null, hoy]], nota (html con <b>)} */
+const G=(window.GUION&&window.GUION.filas)?window.GUION:{pill:'Actualización del paquetón',titulo:'La previsión',palabra:'sube',flecha:'sube',sub:'Domingo 20 · cota alta · <b>ayer → hoy</b>',
+  filas:[['Formigal','Aragón',34,65],['Baqueira','Cataluña',22,60],['Astún','Aragón',49,72],['Candanchú','Aragón',56,69]],nota:'Y el <b>martes 22</b> llega otra tanda: hasta <b>91 cm</b> arriba en Astún.'};
+const FL={sube:'<svg viewBox="0 0 118 130"><path d="M59 0 L118 64 H80 V130 H38 V64 H0Z" fill="#EFB146"/></svg>',baja:'<svg viewBox="0 0 118 130"><path d="M59 130 L118 66 H80 V0 H38 V66 H0Z" fill="#EFB146"/></svg>'};
+document.getElementById('pill').textContent=G.pill; document.getElementById('sub').innerHTML=G.sub; document.getElementById('nota').innerHTML=G.nota||'';
+document.getElementById('t1').innerHTML=`${G.titulo}<span>${G.palabra} ${FL[G.flecha]||''}</span>`;
+document.getElementById('rows').innerHTML=G.filas.slice(0,4).map(([n,z,a,h])=>{const d=a==null?'':h-a; return `<div class="r"><div class="n">${n}<span class="z">${z}</span></div><div class="a">${a==null?'':a+' cm'}</div><div class="h">${h}<small>cm</small>${d===''?'':`<span class="up" style="background:${d>=0?'#2e9e6b':'#d9544a'}">${d>=0?'+':''}${d}</span>`}</div></div>`}).join('');
 window.LISTO=1;
 </script></body></html>

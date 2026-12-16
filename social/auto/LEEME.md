@@ -73,3 +73,10 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 ## Comentarios de Instagram (desde el 14/12/2026)
 - Puente privado en la web: `functions/api/ig/[[ruta]].js` (`/api/ig/estado`, `/api/ig/comentarios`, `/api/ig/responder`, `/api/ig/ocultar`). Va contra la API oficial de Meta con el token del usuario del sistema «Cota Pirineo comentarios» del porfolio Cota Pirineo · Nieve (no caduca; solo comentarios y estadísticas de @cotapirineo). Secretos en Cloudflare: `IG_TOKEN` e `IG_PUENTE_KEY`. La clave del puente vive solo en Cloudflare y en la tarea programada, nunca en el repositorio.
 - Tarea «Cota Pirineo: respuestas a comentarios» (cada 2 h, de 9 a 23 h): contesta sola a TODOS los comentarios (Diego, 14/12/2026) con un tono distinto según el caso (elogio, deseo de nieve, emojis, pregunta, escéptico, crítica, colaboración), salvo los que solo mencionan a un amigo y el spam o los insultos (estos se avisan a Diego). Nunca escribe «enlace en el perfil». La API no permite dar «me gusta» a comentarios.
+
+
+## Historia de seguimiento del paquetón (diseño del 16/12/2026)
+Para las historias de «actualización del paquetón» se usa `plantillas/seguimiento.html` (no `historia.html`): `node render.js plantillas/seguimiento.html guion.json salida/`.
+Guion: `{"pill": "Actualización del paquetón", "titulo": "La previsión", "palabra": "sube" | "baja" | "se mantiene", "flecha": "sube" | "baja" | "", "sub": "Domingo 20 · cota alta · <b>ayer → hoy</b>", "filas": [["Formigal", "Aragón", 34, 65], …] (hasta 4; ayer puede ser null), "nota": "una frase con <b>cifras</b>"}`.
+Cuando ya ha nevado: `palabra` «ha caído», `flecha` "", `sub` «Nieve caída en 48 h · cota alta» y `filas` con ayer null.
+Diego quiere que llame la atención: titular enorme y cifras grandes, en positivo. El 16/12 se publicó el primero (Formigal 34→65, Baqueira 22→60, Astún 49→72, Candanchú 56→69, domingo 20, cota alta).

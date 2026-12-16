@@ -110,6 +110,26 @@
    "hora": "13:20",
    "autoPublish": true,
    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8375136309802976249"
+  },
+  {
+   "fecha": "2026-12-16",
+   "tipo": "seguimiento-paqueton",
+   "formato": "historia",
+   "hora": "09:30",
+   "autoPublish": true,
+   "dia": "2026-12-20",
+   "cota": "alta",
+   "cifras": {
+    "astun": 72,
+    "candanchu": 69,
+    "formigal": 65,
+    "panticosa": 56,
+    "baqueira": 60,
+    "cerler": 33,
+    "grandvalira": 35,
+    "ordinoarcalis": 45
+   },
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=127882678075673175"
   }
  ],
  "aperturasTemporada": [
