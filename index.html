@@ -764,13 +764,13 @@ const ST = [
     cam:'https://portdelcomte.net/webcams-i-meteo/', logo:'https://portdelcomte.net/wp-content/uploads/2025/10/Logo-port-del-comte-e1763558958997.png', hero:['Pistes','https://app.projecte4estacions.com/snapshots/portdelcomte1-data.jpg'], camBy:'Port del Comte',
     cams:[['Pistes','https://app.projecte4estacions.com/snapshots/portdelcomte1-data.jpg'],['Zona de debutants','https://app.projecte4estacions.com/snapshots/portdelcomte-debutants-data.jpg']]},
   {id:'grandvalira', zona:'and', n:'Grandvalira', v:'Canillo y Encamp', lat:42.578, lon:1.668, base:1710, alta:2640,
-    cam:'https://www.grandvalira.com/es/estacion/webcams', foto:'Grandvalira ski resort, Andorra5.jpg', autor:'Christof Damian', lic:'CC BY-SA 2.0', camBy:'Grandvalira', hero:['Grau Roig','https://wtvhspt.feratel.com/hotspot/35/15050/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],
+    cam:'https://www.grandvalira.com/es/estacion/webcams', foto:'Grandvalira ski resort, Andorra5.jpg', autor:'Christof Damian', lic:'CC BY-SA 2.0', camBy:'Grandvalira', hero:['Grau Roig','https://wtvhspt.feratel.com/hotspot/35/15050/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'], heroMovil:['Soldeu · Estadi','https://wtvhspt.feratel.com/hotspot/35/15061/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],
     cams:[['Grau Roig','https://wtvhspt.feratel.com/hotspot/35/15050/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Pas de la Casa · 2.540 m','https://wtvhspt.feratel.com/hotspot/35/15056/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Pas de la Casa · 2.100 m','https://wtvhspt.feratel.com/hotspot/35/15055/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Soldeu · Estadi','https://wtvhspt.feratel.com/hotspot/35/15061/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Soldeu · Espiolets','https://wtvhspt.feratel.com/hotspot/35/15060/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['El Tarter','https://wtvhspt.feratel.com/hotspot/35/15045/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Canillo','https://wtvhspt.feratel.com/hotspot/35/15065/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Encamp','https://wtvhspt.feratel.com/hotspot/35/15090/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign']]},
   {id:'palarinsal', zona:'and', n:'Pal Arinsal', v:'La Massana', lat:42.548, lon:1.487, base:1550, alta:2560,
     cam:'https://www.palarinsal.com/es/estacion/webcams', foto:'Pal view down to Seturia Bar Andorra 2011.JPG', autor:'Terence wiki', lic:'CC BY-SA 3.0', camBy:'Pal Arinsal', hero:['Arinsal','https://wtvhspt.feratel.com/hotspot/35/15035/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],
     cams:[['Arinsal · pistas','https://wtvhspt.feratel.com/hotspot/35/15035/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Arinsal · remonte','https://wtvhspt.feratel.com/hotspot/35/15035/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Arinsal · valle','https://wtvhspt.feratel.com/hotspot/35/15035/3.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign']]},
   {id:'ordinoarcalis', zona:'and', n:'Ordino Arcalís', corto:'Arcalís', v:'Ordino', lat:42.630, lon:1.497, base:1940, alta:2625,
-    cam:'https://www.ordinoarcalis.com/es/estacion/webcams', camBy:'Ordino Arcalís', hero:['Pistas','https://wtvhspt.feratel.com/hotspot/35/15031/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],
+    cam:'https://www.ordinoarcalis.com/es/estacion/webcams', camBy:'Ordino Arcalís', hero:['Pistas','https://wtvhspt.feratel.com/hotspot/35/15031/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'], heroMovil:['Zona baja','https://wtvhspt.feratel.com/hotspot/35/15031/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],
     cams:[['Pistas','https://wtvhspt.feratel.com/hotspot/35/15031/1.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Remonte','https://wtvhspt.feratel.com/hotspot/35/15031/0.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign'],['Zona baja','https://wtvhspt.feratel.com/hotspot/35/15031/2.jpeg?xdesign=v5&dcsdesign=feratel4&design=noxdesign']]}
 ];
 ST.forEach(s => { s.media = Math.round((s.base + s.alta) / 2 / 10) * 10; s.zona ??= 'ara'; });
@@ -1116,9 +1116,11 @@ function setPhoto(img, box, credit, s){
     credit.innerHTML = `Foto: ${s.autor ? esc(s.autor) + ', ' : ''}<a href="${photoPage(s)}" target="_blank" rel="noopener">Wikimedia Commons</a>${s.lic ? ', ' + esc(s.lic) : ''}`;
     img.onerror = () => box.classList.add('media-off'); img.src = photo(s);
   };
-  if (s.hero){
-    credit.innerHTML = `Imagen en directo: webcam ${esc(s.hero[0])}, <a href="${s.cam}" target="_blank" rel="noopener">${esc(s.n)}</a>`;
-    img.onerror = s.foto ? commons : () => box.classList.add('media-off'); img.src = s.hero[1] + (s.hero[1].includes('?') ? '&' : '?') + '_=' + Date.now();
+  /* en el móvil la cabecera es vertical y de la webcam solo se ve el tercio central: algunas estaciones usan otra cámara con pista en el centro */
+  const h = (s.heroMovil && matchMedia('(max-width: 52rem)').matches) ? s.heroMovil : s.hero;
+  if (h){
+    credit.innerHTML = `Imagen en directo: webcam ${esc(h[0])}, <a href="${s.cam}" target="_blank" rel="noopener">${esc(s.n)}</a>`;
+    img.onerror = s.foto ? commons : () => box.classList.add('media-off'); img.src = h[1] + (h[1].includes('?') ? '&' : '?') + '_=' + Date.now();
   } else commons();
 }
 let when = new Date().getHours() < 12 ? 'hoy' : 'man';
