@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-17T07:35:06+01:00",
+ "actualizado": "2026-12-17T11:33:22+01:00",
  "estadoFecha": "17 de diciembre",
  "estado": {
   "astun": false,
@@ -451,8 +451,7 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://ipcamlive.com/player/snapshot.php?alias=67a0c2da05960": "2026-12-17T07:35:06+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
  },
  "parteHoy": {
   "fecha": "2026-12-17",
@@ -496,8 +495,8 @@
    "portaine": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 7,
-    "pistas": 6,
+    "km": 8,
+    "pistas": 7,
     "pistasTot": 25,
     "remontes": 6,
     "remontesTot": 7,
@@ -539,7 +538,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -552,7 +551,83 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "aviso": null
+   },
+   "astun": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "remontes": 0,
+    "espMin": 10,
+    "espMax": 10,
+    "nieve24": 0,
+    "emitido": "jueves, 17 diciembre 10:30",
+    "aviso": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías. EL DIA 21 SE PUBLICARA LA FECHA DE APERTURA DE LA ESTACION"
+   },
+   "candanchu": {
+    "abierta": false,
+    "estado": "Cerrada",
+    "km": 0,
+    "pistas": 0,
+    "remontes": 0,
+    "espMin": 0,
+    "espMax": 0,
+    "nieve24": 0,
+    "emitido": "jueves, 17 diciembre 10:30",
+    "aviso": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación. La nieve acumulada estas semanas ha perdido calidad y espesor de forma importante en buena parte del dominio esquiable."
+   },
+   "cerler": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 23,
+    "pistas": 16,
+    "pistasTot": 75,
+    "remontes": 10,
+    "remontesTot": 19,
+    "espMin": 25,
+    "espMax": 45,
+    "emitido": "a las 10:05 h del 17 de diciembre de 2026",
+    "aviso": null
+   },
+   "grandvalira": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 32,
+    "pistas": 26,
+    "pistasTot": 140,
+    "remontes": 29,
+    "remontesTot": 73,
+    "espMin": 5,
+    "espMax": 50,
+    "emitido": "17/12/2026 a las 08:27",
+    "aviso": null
+   },
+   "palarinsal": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 11,
+    "pistas": 8,
+    "pistasTot": 47,
+    "remontes": 10,
+    "remontesTot": 25,
+    "espMin": 20,
+    "espMax": 40,
+    "emitido": "17/12/2026 a las 09:16",
+    "aviso": "Según la estación, ahora mismo está cerrado: carretera de Arinsal."
+   },
+   "ordinoarcalis": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 6,
+    "pistas": 5,
+    "pistasTot": 27,
+    "remontes": 5,
+    "remontesTot": 16,
+    "espMin": 5,
+    "espMax": 30,
+    "emitido": "17/12/2026 a las 08:20",
     "aviso": null
    }
   }
