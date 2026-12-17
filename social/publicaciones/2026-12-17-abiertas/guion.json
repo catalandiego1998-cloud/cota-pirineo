@@ -1,0 +1,330 @@
+{
+ "tipo": "abiertas",
+ "hoy": "2026-12-17",
+ "vacio": false,
+ "zonas": [
+  {
+   "kicker": "Cerradas hoy",
+   "titulo": "Les llega nieve",
+   "cabecera": "cm arriba",
+   "cols": [
+    "Sáb 19",
+    "Dom 20"
+   ],
+   "filas": [
+    {
+     "n": "Astún",
+     "estado": "cerrada",
+     "v": [
+      20,
+      66
+     ]
+    },
+    {
+     "n": "Formigal",
+     "estado": "cerrada",
+     "v": [
+      17,
+      69
+     ]
+    },
+    {
+     "n": "Candanchú",
+     "estado": "cerrada",
+     "v": [
+      24,
+      58
+     ]
+    },
+    {
+     "n": "Panticosa",
+     "estado": "cerrada",
+     "v": [
+      17,
+      55
+     ]
+    },
+    {
+     "n": "Vallter",
+     "estado": "cerrada",
+     "v": [
+      2,
+      7
+     ]
+    },
+    {
+     "n": "Núria",
+     "estado": "cerrada",
+     "v": [
+      2,
+      6
+     ]
+    },
+    {
+     "n": "Port del Comte",
+     "estado": "cerrada",
+     "v": [
+      6,
+      1
+     ]
+    }
+   ],
+   "nota": "Nieve nueva prevista en cota alta (cotapirineo.com). Estado: parte oficial de hoy."
+  }
+ ],
+ "portada": {
+  "kicker": "Sábado 19 y domingo 20",
+  "titulo": "El fin de semana en las estaciones abiertas",
+  "sub": "10 estaciones abiertas el fin de semana, con Baqueira, que abre el sábado. Aquí van 8: desliza y busca la tuya."
+ },
+ "fichas": [
+  {
+   "id": "grandvalira",
+   "n": "Grandvalira",
+   "valle": "Canillo y Encamp",
+   "prov": "Andorra",
+   "km": 33,
+   "pistas": 26,
+   "esp": "5–50 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": 1,
+     "racha": 74,
+     "cm": 5
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": -2,
+     "racha": 47,
+     "cm": 46
+    }
+   ],
+   "frase": "Nieve fresca todo el fin de semana"
+  },
+  {
+   "id": "baqueira",
+   "n": "Baqueira Beret",
+   "valle": "Val d'Aran",
+   "prov": "Lleida",
+   "abre": "Abre el sábado 19",
+   "km": null,
+   "pistas": null,
+   "esp": "–",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Aguanieve",
+     "temp": 3,
+     "racha": 50,
+     "cm": 3
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nevada fuerte",
+     "temp": -1,
+     "racha": 48,
+     "cm": 48
+    }
+   ],
+   "frase": "Nieve fresca el domingo"
+  },
+  {
+   "id": "palarinsal",
+   "n": "Pal Arinsal",
+   "valle": "La Massana",
+   "prov": "Andorra",
+   "km": "≈11",
+   "pistas": 8,
+   "esp": "20–40 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Aguanieve",
+     "temp": 2,
+     "racha": 52,
+     "cm": 6
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": -1,
+     "racha": 47,
+     "cm": 41
+    }
+   ],
+   "frase": "Nieve fresca todo el fin de semana"
+  },
+  {
+   "id": "cerler",
+   "n": "Cerler",
+   "valle": "Valle de Benasque",
+   "prov": "Huesca",
+   "km": 23,
+   "pistas": 16,
+   "esp": "25–45 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": 0,
+     "racha": 59,
+     "cm": 13
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": -1,
+     "racha": 43,
+     "cm": 28
+    }
+   ],
+   "frase": "Nieve fresca todo el fin de semana"
+  },
+  {
+   "id": "boitaull",
+   "n": "Boí Taüll",
+   "valle": "Vall de Boí",
+   "prov": "Lleida",
+   "km": 13,
+   "pistas": 10,
+   "esp": "20–25 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Nevada fuerte",
+     "temp": -2,
+     "racha": 58,
+     "cm": 16
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": -4,
+     "racha": 48,
+     "cm": 25
+    }
+   ],
+   "frase": "Nieve fresca todo el fin de semana"
+  },
+  {
+   "id": "portaine",
+   "n": "Port Ainé",
+   "valle": "Pallars Sobirà",
+   "prov": "Lleida",
+   "km": 7,
+   "pistas": 6,
+   "esp": "10–20 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": 1,
+     "racha": 59,
+     "cm": 8
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": -1,
+     "racha": 23,
+     "cm": 14
+    }
+   ],
+   "frase": "Nieve fresca todo el fin de semana"
+  },
+  {
+   "id": "masella",
+   "n": "Masella",
+   "valle": "La Cerdanya",
+   "prov": "Girona",
+   "km": 12,
+   "pistas": 8,
+   "esp": "20–30 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Aguanieve",
+     "temp": 2,
+     "racha": 58,
+     "cm": 4
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve débil",
+     "temp": -1,
+     "racha": 47,
+     "cm": 11
+    }
+   ],
+   "frase": "Nieve fresca el domingo"
+  },
+  {
+   "id": "lamolina",
+   "n": "La Molina",
+   "valle": "La Cerdanya",
+   "prov": "Girona",
+   "km": 10,
+   "pistas": 6,
+   "esp": "20–35 cm",
+   "dias": [
+    {
+     "dn": "Sábado",
+     "num": 19,
+     "icon": "nieve",
+     "cielo": "Nieve",
+     "temp": 1,
+     "racha": 34,
+     "cm": 3
+    },
+    {
+     "dn": "Domingo",
+     "num": 20,
+     "icon": "nieve",
+     "cielo": "Nieve débil",
+     "temp": 0,
+     "racha": 17,
+     "cm": 5
+    }
+   ],
+   "frase": "Nieve fresca el domingo"
+  }
+ ],
+ "nota": "Previsión de cotapirineo.com: tiempo de la tarde en zona media y nieve nueva en cota alta. Estado, km y espesor: parte oficial de hoy.",
+ "cierre": {
+  "titulo": "Toda la previsión, estación a estación",
+  "texto": "Nieve, tiempo, partes y carreteras de las 17 estaciones, a 15 días: mañana, tarde y noche.",
+  "boton": "Enlace en el perfil",
+  "icono": "logo"
+ }
+}
