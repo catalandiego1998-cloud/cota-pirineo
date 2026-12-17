@@ -130,6 +130,30 @@
     "ordinoarcalis": 45
    },
    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=127882678075673175"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "paqueton",
+   "formato": "reel",
+   "estacion": "ordinoarcalis",
+   "hora": "09:00",
+   "autoPublish": true,
+   "nivel": "alerta",
+   "ventana": "2026-12-20/2026-12-22",
+   "ranking": "Ordino Arcalís 109, Astún 171, Formigal 170, Candanchú 157, Panticosa 134, Baqueira 116",
+   "cota": "entre 700 y 1.800 m",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/reel.mp4",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=1369124695597596738"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "paqueton",
+   "formato": "historia",
+   "estacion": "ordinoarcalis",
+   "hora": "09:30",
+   "manual": true,
+   "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/historia.png"
   }
  ],
  "aperturasTemporada": [
