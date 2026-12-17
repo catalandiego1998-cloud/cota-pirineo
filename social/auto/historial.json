@@ -154,6 +154,26 @@
    "hora": "09:30",
    "manual": true,
    "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/historia.png"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "abiertas",
+   "formato": "carrusel",
+   "hora": "19:30",
+   "autoPublish": true,
+   "estacion": "grandvalira,baqueira,palarinsal,cerler,boitaull,portaine,masella,lamolina",
+   "cifras": {
+    "grandvalira": 51,
+    "baqueira": 51,
+    "palarinsal": 47,
+    "cerler": 41,
+    "boitaull": 41,
+    "portaine": 22,
+    "masella": 15,
+    "lamolina": 8
+   },
+   "nota": "10 abiertas el fin de semana (9 hoy + Baqueira el sábado); fuera por límite de 8: Ordino Arcalís y Espot. Pal Arinsal con ≈km.",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-8896942721776464861"
   }
  ],
  "aperturasTemporada": [
