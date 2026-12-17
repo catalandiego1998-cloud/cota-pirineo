@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-16T18:45:00+01:00",
- "estadoFecha": "16 de diciembre",
+ "actualizado": "2026-12-17T07:35:06+01:00",
+ "estadoFecha": "17 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -29,7 +29,7 @@
   "resumen": "Nuevas placas de viento con la nevada, sobre todo en canales y cubetas de umbrías por encima de 2200-2300 m. El viernes, peligro en aumento.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "16 de diciembre de 2026",
+ "noticiasFecha": "17 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -111,6 +111,12 @@
   ],
   "panticosa": [
    [
+    "2026-12-16",
+    "El Balneario de Panticosa estrena Bus de la Nieve y refuerza el après-ski",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71854/el-balneario-de-panticosa-refuerza-el-apres-ski-tras-esquiar-en-panticosa/"
+   ],
+   [
     "2026-12-14",
     "Panticosa montará un biplaza a ninguna parte para hacerse fotos",
     "Nevasport",
@@ -127,12 +133,6 @@
     "Dónde se podrá esquiar este puente de diciembre y qué alternativas ofrecen las estaciones",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Fpuente-diciembre-2026-estaciones-esqui-abiertas-actividades"
-   ],
-   [
-    "2026-12-02",
-    "Aramón abrirá 25 kilómetros de pistas entre Formigal y Cerler durante el puente de la Purísima",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/noticia/aramon-apertura-formigal-cerler-25-kilometros-esqui-puente-diciembre-2026"
    ]
   ],
   "cerler": [
@@ -267,6 +267,12 @@
   ],
   "portaine": [
    [
+    "2026-12-16",
+    "Port Ainé abrirá su telesilla Jet Cim en verano y recuperará el JET Bar",
+    "Nevasport",
+    "https://www.nevasport.com/noticias/art/71855/port-aine-preve-abrir-su-telesilla-jet-cim-en-verano-y-recuperar-el-jet-bar/"
+   ],
+   [
     "2026-12-11",
     "Pirineu365 amplía al 24 de diciembre la promoción de los forfaits de temporada de sus 6 estaciones",
     "Lugares de Nieve",
@@ -283,12 +289,6 @@
     "¿Dónde esquiar este fin de semana? Aperturas y cierres en España, Andorra y Francia",
     "Lugares de Nieve",
     "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Festaciones-esqui-abiertas-diciembre"
-   ],
-   [
-    "2026-12-10",
-    "Esquí en el Pirineo catalán en 2026-2027, las novedades de la temporada",
-    "Periodista Digital",
-    "https://www.periodistadigital.com/por-todo-lo-alto/20261210/esqui-pirineo-catalan-invierno-2026-2027-689405275095/"
    ]
   ],
   "espot": [
@@ -452,11 +452,10 @@
  },
  "_webcamsFallando": {
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-16T18:45:00+01:00",
-  "https://ipcamlive.com/player/snapshot.php?alias=679383b68931d": "2026-12-16T18:45:00+01:00"
+  "https://ipcamlive.com/player/snapshot.php?alias=67a0c2da05960": "2026-12-17T07:35:06+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -468,7 +467,19 @@
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "16/12 a las 08:30"
+    "emitido": "17/12 a las 08:30"
+   },
+   "lamolina": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 10,
+    "pistas": 6,
+    "pistasTot": 67,
+    "remontes": 4,
+    "remontesTot": 16,
+    "espMin": 20,
+    "espMax": 35,
+    "emitido": "17/12 a las 08:00"
    },
    "vallter": {
     "abierta": false,
@@ -480,31 +491,19 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "16/12 a las 08:16"
+    "emitido": "17/12 a las 08:16"
    },
-   "lamolina": {
+   "portaine": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 10,
+    "km": 7,
     "pistas": 6,
-    "pistasTot": 67,
-    "remontes": 4,
-    "remontesTot": 16,
-    "espMin": 20,
-    "espMax": 30,
-    "emitido": "16/12 a las 08:00"
-   },
-   "espot": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 2,
-    "pistas": 2,
-    "pistasTot": 22,
-    "remontes": 3,
-    "remontesTot": 5,
+    "pistasTot": 25,
+    "remontes": 6,
+    "remontesTot": 7,
     "espMin": 10,
     "espMax": 20,
-    "emitido": "16/12 a las 08:35"
+    "emitido": "17/12 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
@@ -516,19 +515,19 @@
     "remontesTot": 10,
     "espMin": 20,
     "espMax": 25,
-    "emitido": "16/12 a las 08:00"
+    "emitido": "17/12 a las 08:00"
    },
-   "portaine": {
+   "espot": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 8,
-    "pistas": 7,
-    "pistasTot": 25,
-    "remontes": 6,
-    "remontesTot": 7,
-    "espMin": 2,
+    "km": 2,
+    "pistas": 2,
+    "pistasTot": 22,
+    "remontes": 3,
+    "remontesTot": 5,
+    "espMin": 10,
     "espMax": 20,
-    "emitido": "16/12 a las 08:35"
+    "emitido": "17/12 a las 08:35"
    },
    "baqueira": {
     "abierta": false,
@@ -540,7 +539,7 @@
     "remontesTot": 36,
     "espMin": null,
     "espMax": null,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
@@ -553,59 +552,7 @@
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "hoy a las 11:30 (ATUDEM)",
-    "aviso": null
-   },
-   "cerler": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 23,
-    "pistas": 16,
-    "pistasTot": 75,
-    "remontes": 10,
-    "remontesTot": 19,
-    "espMin": 25,
-    "espMax": 45,
-    "emitido": "a las 8:14 h del 16 de diciembre de 2026",
-    "aviso": null
-   },
-   "grandvalira": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 33,
-    "pistas": 26,
-    "pistasTot": 140,
-    "remontes": 29,
-    "remontesTot": 73,
-    "espMin": 5,
-    "espMax": 50,
-    "emitido": "Mié, 16/12/2026 a las 08:57",
-    "aviso": null
-   },
-   "palarinsal": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 11,
-    "pistas": 8,
-    "pistasTot": 47,
-    "remontes": 10,
-    "remontesTot": 25,
-    "espMin": 20,
-    "espMax": 40,
-    "emitido": "Mié, 16/12/2026 a las 10:24",
-    "aviso": null
-   },
-   "ordinoarcalis": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 6,
-    "pistas": 5,
-    "pistasTot": 27,
-    "remontes": 5,
-    "remontesTot": 16,
-    "espMin": 5,
-    "espMax": 30,
-    "emitido": "Mié, 16/12/2026 a las 08:23",
+    "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    }
   }
