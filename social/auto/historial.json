@@ -1,218 +1,218 @@
 {
-  "publicaciones": [
-    {
-      "fecha": "2026-12-11",
-      "tipo": "presentacion",
-      "formato": "carrusel",
-      "url": "https://www.instagram.com/p/DgzVSOuJYNz/"
-    },
-    {
-      "fecha": "2026-12-11",
-      "tipo": "presentacion",
-      "formato": "reel",
-      "url": "https://www.instagram.com/reel/DgzeXEriEg8/"
-    },
-    {
-      "fecha": "2026-12-11",
-      "tipo": "aviso-parte",
-      "formato": "historia",
-      "estacion": "astun,candanchu",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8463569825468075857"
-    },
-    {
-      "fecha": "2026-12-12",
-      "tipo": "apertura",
-      "formato": "historia",
-      "estacion": "portaine,espot",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5123063002102282265"
-    },
-    {
-      "fecha": "2026-12-12",
-      "tipo": "explica",
-      "tema": "cota de nieve",
-      "formato": "reel",
-      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-535649211595731927",
-      "url": "https://www.instagram.com/reel/Dg2mr-OBx8Z/"
-    },
-    {
-      "fecha": "2026-12-13",
-      "tipo": "noticia",
-      "formato": "historia",
-      "tema": "Pirineu365 amplía al 24/12 la promoción de forfaits de temporada",
-      "fuente": "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=7764664149619197252"
-    },
-    {
-      "fecha": "2026-12-13",
-      "tipo": "vs",
-      "tema": "Formigal vs Baqueira",
-      "formato": "reel",
-      "estacion": "formigal,baqueira",
-      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5881346251763005141"
-    },
-    {
-      "fecha": "2026-12-15",
-      "tipo": "explica",
-      "tema": "Por qué mirar la nieve en Cota Pirineo (HyperFrames, capturas de Cerler)",
-      "formato": "reel",
-      "hora": "19:30",
-      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5724574732850150161",
-      "version": "v2: animación en código (social/animacion/reel-martes-2026-12-15), misma voz; reel-v2.mp4"
-    },
-    {
-      "fecha": "2026-12-14",
-      "tipo": "semana",
-      "formato": "reel",
-      "hora": "19:30",
-      "tema": "Nieve de la semana por zonas (Aragón/Cataluña), con voz y subtítulos, datos del 13/12",
-      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
-      "autoPublish": true,
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-3311551784518400638",
-      "version": "v3 (14/12 8:30): rehecho con la previsión del lunes (Astún 108, Candanchú 104, Formigal 91, Baqueira 37, Espot 25, Boí 21; nieva desde el jueves), voz nueva; reel-v3.mp4"
-    },
-    {
-      "fecha": "2026-12-14",
-      "tipo": "aviso-parte",
-      "formato": "historia",
-      "estacion": "baqueira",
-      "nota": "Anuncio: Baqueira abre el sábado 19 (Diego lo vio en Instagram). El día 19 sí toca la historia de apertura de temporada.",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-2864040961728429659"
-    },
-    {
-      "fecha": "2026-12-15",
-      "tipo": "paqueton",
-      "formato": "reel",
-      "estacion": "candanchu",
-      "hora": "09:00",
-      "autoPublish": true,
-      "nivel": "vista",
-      "ventana": "2026-12-20/2026-12-21",
-      "ranking": "Candanchú 85, Astún 82, Formigal 63, Panticosa 45, Baqueira 44, Espot 16",
-      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=3104208748601953667"
-    },
-    {
-      "fecha": "2026-12-15",
-      "tipo": "paqueton",
-      "formato": "historia",
-      "estacion": "candanchu",
-      "hora": "09:30",
-      "autoPublish": true,
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=2790730195609209423"
-    },
-    {
-      "fecha": "2026-12-15",
-      "tipo": "novedad-andorra",
-      "formato": "historia",
-      "hora": "13:20",
-      "autoPublish": true,
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8375136309802976249"
-    },
-    {
-      "fecha": "2026-12-16",
-      "tipo": "seguimiento-paqueton",
-      "formato": "historia",
-      "hora": "09:30",
-      "autoPublish": true,
-      "dia": "2026-12-20",
-      "cota": "alta",
-      "cifras": {
-        "astun": 72,
-        "candanchu": 69,
-        "formigal": 65,
-        "panticosa": 56,
-        "baqueira": 60,
-        "cerler": 33,
-        "grandvalira": 35,
-        "ordinoarcalis": 45
-      },
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=127882678075673175"
-    },
-    {
-      "fecha": "2026-12-17",
-      "tipo": "paqueton",
-      "formato": "reel",
-      "estacion": "ordinoarcalis",
-      "hora": "09:00",
-      "autoPublish": true,
-      "nivel": "alerta",
-      "ventana": "2026-12-20/2026-12-22",
-      "ranking": "Ordino Arcalís 109, Astún 171, Formigal 170, Candanchú 157, Panticosa 134, Baqueira 116",
-      "cota": "entre 700 y 1.800 m",
-      "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
-      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/reel.mp4",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=1369124695597596738"
-    },
-    {
-      "fecha": "2026-12-17",
-      "tipo": "paqueton",
-      "formato": "historia",
-      "estacion": "ordinoarcalis",
-      "hora": "09:30",
-      "manual": true,
-      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/historia.png"
-    },
-    {
-      "fecha": "2026-12-17",
-      "tipo": "abiertas",
-      "formato": "carrusel",
-      "hora": "19:30",
-      "autoPublish": true,
-      "estacion": "grandvalira,baqueira,palarinsal,cerler,boitaull,portaine,masella,lamolina",
-      "cifras": {
-        "grandvalira": 51,
-        "baqueira": 51,
-        "palarinsal": 47,
-        "cerler": 41,
-        "boitaull": 41,
-        "portaine": 22,
-        "masella": 15,
-        "lamolina": 8
-      },
-      "nota": "10 abiertas el fin de semana (9 hoy + Baqueira el sábado); fuera por límite de 8: Ordino Arcalís y Espot. Pal Arinsal con ≈km.",
-      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-8896942721776464861"
-    },
-    {
-      "fecha": "2026-12-17",
-      "tipo": "aviso-parte",
-      "formato": "historia",
-      "estacion": "palarinsal",
-      "manual": true,
-      "noticia": "Carretera de Arinsal cerrada; estación abierta, acceso por Pal",
-      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-aviso-palarinsal/historia.png"
-    }
-  ],
-  "aperturasTemporada": [
-    "cerler",
-    "masella",
-    "boitaull",
-    "candanchu",
-    "astun",
-    "lamolina",
-    "portaine",
-    "espot",
-    "grandvalira",
-    "palarinsal",
-    "ordinoarcalis"
-  ],
-  "avisosVistos": {
-    "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
-    "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación. La nieve acumulada estas semanas ha perdido calidad y espesor de forma importante en buena parte del dominio esquiable.",
-    "formigal": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
-    "panticosa": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
-    "portdelcomte": "No obrirem pel pont de la Puríssima. Iniciarem temporada tan aviat com les condicions de neu ho permetin.",
-    "vallter": "",
-    "espot": "",
-    "portaine": "",
-    "boitaull": "TS Roies cerrará a las 15:00h",
-    "grandvalira": "abierta · 26/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
-    "palarinsal": "abierta · 8/47 pistas · Carretera Pal: abierta · Carretera Arinsal: cerrada",
-    "ordinoarcalis": "abierta · 5/27 pistas · Carretera Arcalís: abierta"
+ "publicaciones": [
+  {
+   "fecha": "2026-12-11",
+   "tipo": "presentacion",
+   "formato": "carrusel",
+   "url": "https://www.instagram.com/p/DgzVSOuJYNz/"
   },
-  "aperturasAnunciadas": {
-    "baqueira": "2026-12-19"
+  {
+   "fecha": "2026-12-11",
+   "tipo": "presentacion",
+   "formato": "reel",
+   "url": "https://www.instagram.com/reel/DgzeXEriEg8/"
+  },
+  {
+   "fecha": "2026-12-11",
+   "tipo": "aviso-parte",
+   "formato": "historia",
+   "estacion": "astun,candanchu",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8463569825468075857"
+  },
+  {
+   "fecha": "2026-12-12",
+   "tipo": "apertura",
+   "formato": "historia",
+   "estacion": "portaine,espot",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5123063002102282265"
+  },
+  {
+   "fecha": "2026-12-12",
+   "tipo": "explica",
+   "tema": "cota de nieve",
+   "formato": "reel",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-535649211595731927",
+   "url": "https://www.instagram.com/reel/Dg2mr-OBx8Z/"
+  },
+  {
+   "fecha": "2026-12-13",
+   "tipo": "noticia",
+   "formato": "historia",
+   "tema": "Pirineu365 amplía al 24/12 la promoción de forfaits de temporada",
+   "fuente": "https://www.lugaresdenieve.com/?q=es/noticia/pirineu365-amplia-descuentos-forfaits-temporada-navidad-2026",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=7764664149619197252"
+  },
+  {
+   "fecha": "2026-12-13",
+   "tipo": "vs",
+   "tema": "Formigal vs Baqueira",
+   "formato": "reel",
+   "estacion": "formigal,baqueira",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5881346251763005141"
+  },
+  {
+   "fecha": "2026-12-15",
+   "tipo": "explica",
+   "tema": "Por qué mirar la nieve en Cota Pirineo (HyperFrames, capturas de Cerler)",
+   "formato": "reel",
+   "hora": "19:30",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-5724574732850150161",
+   "version": "v2: animación en código (social/animacion/reel-martes-2026-12-15), misma voz; reel-v2.mp4"
+  },
+  {
+   "fecha": "2026-12-14",
+   "tipo": "semana",
+   "formato": "reel",
+   "hora": "19:30",
+   "tema": "Nieve de la semana por zonas (Aragón/Cataluña), con voz y subtítulos, datos del 13/12",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "autoPublish": true,
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-3311551784518400638",
+   "version": "v3 (14/12 8:30): rehecho con la previsión del lunes (Astún 108, Candanchú 104, Formigal 91, Baqueira 37, Espot 25, Boí 21; nieva desde el jueves), voz nueva; reel-v3.mp4"
+  },
+  {
+   "fecha": "2026-12-14",
+   "tipo": "aviso-parte",
+   "formato": "historia",
+   "estacion": "baqueira",
+   "nota": "Anuncio: Baqueira abre el sábado 19 (Diego lo vio en Instagram). El día 19 sí toca la historia de apertura de temporada.",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-2864040961728429659"
+  },
+  {
+   "fecha": "2026-12-15",
+   "tipo": "paqueton",
+   "formato": "reel",
+   "estacion": "candanchu",
+   "hora": "09:00",
+   "autoPublish": true,
+   "nivel": "vista",
+   "ventana": "2026-12-20/2026-12-21",
+   "ranking": "Candanchú 85, Astún 82, Formigal 63, Panticosa 45, Baqueira 44, Espot 16",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=3104208748601953667"
+  },
+  {
+   "fecha": "2026-12-15",
+   "tipo": "paqueton",
+   "formato": "historia",
+   "estacion": "candanchu",
+   "hora": "09:30",
+   "autoPublish": true,
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=2790730195609209423"
+  },
+  {
+   "fecha": "2026-12-15",
+   "tipo": "novedad-andorra",
+   "formato": "historia",
+   "hora": "13:20",
+   "autoPublish": true,
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=8375136309802976249"
+  },
+  {
+   "fecha": "2026-12-16",
+   "tipo": "seguimiento-paqueton",
+   "formato": "historia",
+   "hora": "09:30",
+   "autoPublish": true,
+   "dia": "2026-12-20",
+   "cota": "alta",
+   "cifras": {
+    "astun": 72,
+    "candanchu": 69,
+    "formigal": 65,
+    "panticosa": 56,
+    "baqueira": 60,
+    "cerler": 33,
+    "grandvalira": 35,
+    "ordinoarcalis": 45
+   },
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=127882678075673175"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "paqueton",
+   "formato": "reel",
+   "estacion": "ordinoarcalis",
+   "hora": "09:00",
+   "autoPublish": true,
+   "nivel": "alerta",
+   "ventana": "2026-12-20/2026-12-22",
+   "ranking": "Ordino Arcalís 109, Astún 171, Formigal 170, Candanchú 157, Panticosa 134, Baqueira 116",
+   "cota": "entre 700 y 1.800 m",
+   "voz": "ElevenLabs · Gabriel Blanco (RwzBDEn5f6FIgpAjH9YN) · eleven_v4",
+   "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/reel.mp4",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=1369124695597596738"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "paqueton",
+   "formato": "historia",
+   "estacion": "ordinoarcalis",
+   "hora": "09:30",
+   "manual": true,
+   "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-paqueton-ordinoarcalis/historia.png"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "abiertas",
+   "formato": "carrusel",
+   "hora": "19:30",
+   "autoPublish": true,
+   "estacion": "grandvalira,baqueira,palarinsal,cerler,boitaull,portaine,masella,lamolina",
+   "cifras": {
+    "grandvalira": 51,
+    "baqueira": 51,
+    "palarinsal": 47,
+    "cerler": 41,
+    "boitaull": 41,
+    "portaine": 22,
+    "masella": 15,
+    "lamolina": 8
+   },
+   "nota": "10 abiertas el fin de semana (9 hoy + Baqueira el sábado); fuera por límite de 8: Ordino Arcalís y Espot. Pal Arinsal con ≈km.",
+   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-8896942721776464861"
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "aviso-parte",
+   "formato": "historia",
+   "estacion": "palarinsal",
+   "manual": true,
+   "noticia": "Carretera de Arinsal cerrada; estación abierta, acceso por Pal",
+   "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-17-aviso-palarinsal/historia.png"
   }
+ ],
+ "aperturasTemporada": [
+  "cerler",
+  "masella",
+  "boitaull",
+  "candanchu",
+  "astun",
+  "lamolina",
+  "portaine",
+  "espot",
+  "grandvalira",
+  "palarinsal",
+  "ordinoarcalis"
+ ],
+ "avisosVistos": {
+  "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
+  "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación. La nieve acumulada estas semanas ha perdido calidad y espesor de forma importante en buena parte del dominio esquiable.",
+  "formigal": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
+  "panticosa": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
+  "portdelcomte": "No obrirem pel pont de la Puríssima. Iniciarem temporada tan aviat com les condicions de neu ho permetin.",
+  "vallter": "",
+  "espot": "",
+  "portaine": "",
+  "boitaull": "TS Roies cerrará a las 15:00h",
+  "grandvalira": "abierta · 26/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
+  "palarinsal": "abierta · 8/47 pistas · Carretera Pal: abierta · Carretera Arinsal: cerrada",
+  "ordinoarcalis": "abierta · 5/27 pistas · Carretera Arcalís: abierta"
+ },
+ "aperturasAnunciadas": {
+  "baqueira": "2026-12-19"
+ }
 }
