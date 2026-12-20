@@ -200,6 +200,15 @@
    },
    "nota": "Hoy se esperan hasta 91 cm más en Candanchú",
    "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-20-seguimiento-paqueton/historia.png"
+  },
+  {
+   "fecha": "2026-12-20",
+   "tipo": "aviso-parte",
+   "formato": "historia",
+   "estacion": "portdelcomte",
+   "manual": true,
+   "noticia": "Apertura de temporada (abrió el 19/12): 6,5 km, 6 pistas",
+   "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-20-aviso-portdelcomte/historia.png"
   }
  ],
  "aperturasTemporada": [
@@ -216,18 +225,18 @@
   "ordinoarcalis"
  ],
  "avisosVistos": {
-  "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías.",
+  "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías. EL DIA 21 SE PUBLICARA LA FECHA DE APERTURA DE LA ESTACION",
   "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación. La nieve acumulada estas semanas ha perdido calidad y espesor de forma importante en buena parte del dominio esquiable.",
   "formigal": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
   "panticosa": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
-  "portdelcomte": "No obrirem pel pont de la Puríssima. Iniciarem temporada tan aviat com les condicions de neu ho permetin.",
+  "portdelcomte": "Ens ha costat però...dia 19 obrim!! (abierta · 6 pistas · 6,5 km, parte del 18/12)",
   "vallter": "",
   "espot": "",
   "portaine": "",
-  "boitaull": "TS Roies cerrará a las 15:00h",
-  "grandvalira": "abierta · 26/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
-  "palarinsal": "abierta · 8/47 pistas · Carretera Pal: abierta · Carretera Arinsal: cerrada",
-  "ordinoarcalis": "abierta · 5/27 pistas · Carretera Arcalís: abierta"
+  "boitaull": "Previsión de viento fuerte.",
+  "grandvalira": "abierta · 31/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
+  "palarinsal": "abierta · 8/47 pistas · Carretera Pal: abierta · Carretera Arinsal: abierta",
+  "ordinoarcalis": "abierta · 8/27 pistas · Carretera Arcalís: abierta"
  },
  "aperturasAnunciadas": {
   "baqueira": "2026-12-19"
