@@ -77,7 +77,7 @@
     <div class="a c" id="ag" style="top:620px;font-family:R;font-weight:800;font-size:190px;color:var(--hot)">Agárrate</div>
     <div class="a c" id="sk" style="top:230px"><div class="kick">Esta semana</div><div class="R" style="font-size:100px;margin-top:14px">Así llega la nieve</div></div>
     <div class="strip" id="strip">${G.semana.map((c, i) => `<div class="col ${i === topD ? 'top' : ''}" id="col${i}"><span class="cm">${c < 1 ? '–' : esc(c) + '<small>cm</small>'}</span><div class="b ${c < 1 ? 'cero' : ''}" style="height:${Math.max(3, 80 * c / mxS)}%"></div><span class="dn">${esc(G.dn[i])}</span></div>`).join('')}</div>
-    <p class="a nota" id="sn">Máximo de las 14 estaciones cada día, cm de nieve nueva en cota alta</p>
+    <p class="a nota" id="sn">Máximo de las 17 estaciones cada día, cm de nieve nueva en cota alta</p>
     ${zona(G.aragon, 'A', 'Aragón', 'Más de un metro arriba')}
     ${zona(G.cataluna, 'C', 'Cataluña', 'Llega menos, pero llega')}
     <p class="a nota" id="zn">${esc(G.nota)}</p>

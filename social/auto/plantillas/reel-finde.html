@@ -80,7 +80,7 @@
        <div class="R pop" style="--s:2.9s;font-size:${G.veredicto.length > 20 ? 100 : 120}px;margin-top:22px;line-height:1.02">${esc(G.veredicto)}</div></div>
        <div class="dd">${G.dias.map(tarjeta).join('')}</div>
        <div class="c" style="top:1290px"><div class="R pop" style="--s:4.8s;font-size:58px;color:var(--snowL)">${esc(G.sub)}</div></div>
-       <p class="nota" style="top:1385px">Máximo de las 14 estaciones, cota alta</p></div>`,
+       <p class="nota" style="top:1385px">Máximo de las 17 estaciones, cota alta</p></div>`,
     `<div class="show" style="--s:7.2s;--d:4.8s;position:absolute;inset:0">
        <div class="c" style="top:190px"><div class="R pop" style="--s:7.2s;font-size:${G.titulo_est.length > 22 ? 92 : 104}px">${esc(G.titulo_est)}</div><div class="R pop" style="--s:7.5s;font-size:46px;color:var(--snowL);margin-top:16px">${esc(G.sub_est)}</div></div>
        <div class="est" style="top:${y0}px"><div class="eh"><span></span>${G.dias.map(d => `<b>${esc(d.dn.slice(0, 3))}</b>`).join('')}</div>${E.map((f, i) => `<div class="ef pop ${f.estado === 'abierta' ? 'ab' : ''}" style="--s:${7.8 + i * .3}s"><span class="n">${esc(f.n)}<small class="${f.estado === 'abierta' ? 'ok' : ''}">${f.estado === 'abierta' ? 'Abierta' + (f.esp && f.esp !== '–' ? ' · ' + esc(f.esp) : '') : f.estado === 'cerrada' ? 'Cerrada' : esc(f.zona)}</small></span>${f.dias.map(celda).join('')}</div>`).join('')}</div>

@@ -30,7 +30,7 @@ def rango(n): return [(HOY + dt.timedelta(days=i)).isoformat() for i in range(n)
 def nota(dias):
     lejos = any((f(d) - HOY).days >= 7 for d in dias)
     return 'Previsión de cotapirineo.com, cm en cota alta' + (' · a más de 7 días es solo una tendencia' if lejos else '')
-CIERRE = {'titulo': 'Toda la previsión, estación a estación', 'texto': 'Nieve, tiempo, partes y carreteras de las 14 estaciones, a 15 días: mañana, tarde y noche.', 'boton': 'Enlace en el perfil', 'icono': 'logo'}
+CIERRE = {'titulo': 'Toda la previsión, estación a estación', 'texto': 'Nieve, tiempo, partes y carreteras de las 17 estaciones, a 15 días: mañana, tarde y noche.', 'boton': 'Enlace en el perfil', 'icono': 'logo'}
 CIERRE_PAQ = {'titulo': '¿Viene un paquetón? Te avisamos', 'texto': 'Activa la campana de tu estación en la web y te llega un aviso al móvil cuando se espere una gran nevada.', 'boton': 'Enlace en el perfil', 'icono': 'campana'}
 
 def icono(cielo):
@@ -121,15 +121,15 @@ if tipo in ('finde', 'nieve', 'caida'):
                 # «Dónde esquiar» solo si la estación con más nieve no está cerrada (p. ej. cerrada a la espera de nevadas)
                 top_e = next((e for e in EST if CORTO.get(e['n'], e['n']) == top['n']), None)
                 titulo = 'Dónde nevará este fin de semana' if top_e and estado(top_e) == 'cerrada' else 'Dónde esquiar este fin de semana'
-                G['portada'] = {'kicker': 'Este fin de semana en el Pirineo', 'titulo': titulo, 'sub': f'La nieve prevista para el {txt_dias} en las 14 estaciones.',
+                G['portada'] = {'kicker': 'Este fin de semana en el Pirineo', 'titulo': titulo, 'sub': f'La nieve prevista para el {txt_dias} en las 17 estaciones.',
                                 'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} entre sábado y domingo"}}
             else:
                 tardes = [icono(((next((y for y in e['dias'] if y['d'] == d), {}).get('tiempo') or {}).get('cielo') or [None, None])[1]) for e in EST for d in dias]
                 sol = sum(1 for x in tardes if x in ('sol', 'solnube')) >= len(tardes) * 0.6
                 G['portada'] = {'kicker': 'Este fin de semana en el Pirineo', 'titulo': 'Fin de semana de sol en la nieve' if sol else 'Así viene el fin de semana',
-                                'sub': f'Sin nevadas a la vista para el {txt_dias}. El tiempo en las 14 estaciones.'}
+                                'sub': f'Sin nevadas a la vista para el {txt_dias}. El tiempo en las 17 estaciones.'}
         else:
-            G['portada'] = {'kicker': 'Próximos 3 días', 'titulo': 'Nieve a la vista', 'sub': 'Lo que se espera en las 14 estaciones del Pirineo.',
+            G['portada'] = {'kicker': 'Próximos 3 días', 'titulo': 'Nieve a la vista', 'sub': 'Lo que se espera en las 17 estaciones del Pirineo.',
                             'dato': {'valor': str(top['cm']), 'unidad': 'cm', 'texto': f"en {top['n']} en tres días"}} if top else None
         if hay:
             G['ranking'] = {'kicker': 'Nieve nueva prevista', 'titulo': 'Dónde caerá más', 'sub': ('Sábado y domingo' if tipo == 'finde' else 'Próximos 3 días') + ', cota alta.', 'filas': rk}
