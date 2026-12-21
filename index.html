@@ -140,7 +140,7 @@ svg { display: block; }
 .pick-in { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-md); max-width: var(--container); }
 .zsel { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--color-ice); flex: none; }
 .zsel button { appearance: none; border: 0; background: none; color: var(--color-navy-2); min-height: 34px; padding: 0 var(--space-sm); border-radius: 999px; font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
-.zsel button:hover { background: var(--color-surface); }
+.zsel button:not([aria-pressed="true"]):hover { background: var(--color-surface); }
 .zsel button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
 .zsel button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (max-width: 52rem) { .zsel { margin-left: auto; } .bar .wrap { column-gap: var(--space-xs); } }
@@ -1745,6 +1745,10 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
   const nav = $('nav');
   const corta = () => nav.classList.toggle('corta', nav.scrollWidth > nav.clientWidth + 2);
   if ('ResizeObserver' in window) new ResizeObserver(corta).observe(nav);
+  nav.addEventListener('wheel', e => {
+    if (nav.scrollWidth <= nav.clientWidth + 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); nav.scrollLeft += e.deltaY;
+  }, {passive: false});
   new MutationObserver(corta).observe(nav, {childList: true}); corta();
   /* altura real de la cabecera, para que lo fijo quede justo debajo */
   const bar = document.querySelector('.bar');
@@ -1812,7 +1816,8 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
 .bar { position: sticky; top: 0; z-index: 30; background: var(--glass-l); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom: 1px solid rgb(12 33 64 / 0.08); box-shadow: inset 0 -1px 0 var(--glass-l-edge); }
 .bar .stations a[aria-current="page"], .bar .stations a:hover { background: rgb(108 160 214 / 0.18); }
 .zsel { background: rgb(108 160 214 / 0.14); box-shadow: inset 0 0 0 1px rgb(12 33 64 / 0.06); }
-.zsel button:hover { background: rgb(255 255 255 / 0.7); }
+.zsel button:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / 0.7); }
+.zsel button[aria-pressed="true"]:hover { background: var(--color-navy); color: #fff; }
 /* fila de estaciones: botón «Todas» y difuminado del borde para que se vea que hay más */
 .navrow { display: flex; align-items: center; gap: var(--space-2xs); margin-left: auto; min-width: 0; }
 .navrow .stations { margin-left: 0; }
@@ -1820,7 +1825,14 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
 .bar .navrow .stations { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
 .bar .navrow .stations.corta { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 .bar .navrow .stations.corta a:last-child { margin-right: var(--space-lg); }
-@media (min-width: 52.01rem) and (max-width: 75rem) { .bar .wrap { gap: var(--space-md); } .bar .navrow .stations a { padding: 0 9px; } }
+/* escritorio: dos filas. Arriba logo y zona; debajo, todas las estaciones de la zona a lo ancho, con la lupa al final */
+@media (min-width: 52.01rem) {
+  .bar .wrap { flex-wrap: wrap; row-gap: 0; }
+  .bar .zsel { margin-left: auto; }
+  .navrow { flex-basis: 100%; margin-left: 0; padding-bottom: var(--space-xs); border-top: 1px solid rgb(12 33 64 / 0.06); padding-top: var(--space-xs); }
+  .navrow .stations { flex: 1; min-width: 0; }
+  .bar .navrow .stations a { padding: 0 12px; }
+}
 .allst { appearance: none; flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgb(12 33 64 / 0.12); border-radius: 999px; background: rgb(255 255 255 / 0.6); color: var(--color-navy); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
 .allst:hover { background: #fff; }
 .allst svg { width: 18px; height: 18px; }
