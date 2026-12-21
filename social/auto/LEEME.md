@@ -99,3 +99,11 @@ Lo hace su propia tarea («Cota Pirineo: reel del lunes con voz», lunes 16:37; 
 
 ## Identidad visual (21/12/2026)
 Logo nuevo del manual de identidad (archivos en `marca/`): isotipo de arista azul marino #0C2140 (blanca sobre fondo oscuro) y triángulo azul hielo #6CA0D6, con COTA en negrita encima de PIRINEO, en mayúsculas. Ya está en todas las plantillas de `plantillas/`, en los finales de `animacion/reel-paqueton` y `animacion/reel-semana-2026-12-21`, en og.jpg y en la web. Las plantillas nuevas usan el mismo isotipo: nada del triángulo antiguo.
+
+## Publicar en Instagram sin Metricool (desde el 21/12/2026)
+Publicador propio: `functions/api/publicar/[[ruta]].js` (API oficial de Meta, token del usuario del sistema con permiso de publicar) + cola en el KV `cota-publicar` + Worker `cota-reloj` que cada minuto llama a `/api/publicar/tic` y publica lo que toca. Clave del puente: variable `IG_PUBLICAR_CLAVE` (vive en Cloudflare y en las tareas, nunca en el repositorio).
+1. Imágenes en JPEG (Meta no acepta PNG): `python3 -I social/auto/publicar.py jpg CARPETA` convierte los PNG de la carpeta.
+2. Commit y push: los archivos tienen que estar servidos por la web (`/social/...`).
+3. Programar: `IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py TIPO ARCHIVOS… --texto-archivo texto.txt [--portada-ms N] --a-las "AAAA-MM-DD HH:MM" --ref TIPO-AAAA-MM-DD` (hora de Madrid; TIPO: imagen, carrusel, reel, historia; las historias no llevan texto). Sin `--a-las` publica en el momento. La `--ref` impide meter dos veces la misma pieza.
+4. Comprobar: `… publicar.py cola` (estado: pendiente, procesando, publicado, error) y `… publicar.py cancelar ID`.
+Las historias ya NO se suben a mano: se programan igual que el resto.
