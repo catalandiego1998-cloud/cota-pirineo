@@ -272,9 +272,11 @@ function sceneNext(ctx, t) {
 }
 // ---------- 7 · cierre ----------
 function logo(ctx, t, cx, cy, s) {
-  const k1 = sp(t - T.end - .55), k2 = sp(t - T.end - .75);
-  if (k1 > 0) { ctx.fillStyle = C.on; ctx.beginPath(); const y = cy + (1 - k1) * 260; ctx.moveTo(cx - 131 * s, y + 52 * s); ctx.lineTo(cx + 131 * s, y + 52 * s); ctx.lineTo(cx + 73 * s, y - 52 * s); ctx.lineTo(cx - 73 * s, y - 52 * s); ctx.closePath(); ctx.fill(); }
-  if (k2 > 0) { ctx.fillStyle = C.ice3; ctx.beginPath(); const y = cy - (1 - k2) * 300; ctx.moveTo(cx, y - 178 * s); ctx.lineTo(cx + 64 * s, y - 66 * s); ctx.lineTo(cx - 64 * s, y - 66 * s); ctx.closePath(); ctx.fill(); }
+  // isotipo nuevo (manual de identidad, 21/12/2026): arista blanca y triángulo azul hielo
+  const k1 = sp(t - T.end - .55), k2 = sp(t - T.end - .75), z = 1.45 * s, ox = cx - 122 * z, oy = cy - 51 * z;
+  const draw = (pts, dy) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, ox + x * z, oy + y * z + dy)); ctx.closePath(); ctx.fill(); };
+  if (k2 > 0) { ctx.fillStyle = '#6CA0D6'; draw([[244, 96], [181, 36], [54, 96]], (1 - k2) * 260); }
+  if (k1 > 0) { ctx.fillStyle = '#FFFFFF'; draw([[156, 39], [118, 0], [65, 52], [0, 102], [123, 39], [134, 49]], -(1 - k1) * 300); }
 }
 function sceneEnd(ctx, t) {
   const k = eo(pr(T.end, T.end + .7, t)); if (k <= 0) return;
@@ -287,7 +289,7 @@ function sceneEnd(ctx, t) {
   flakes(ctx, t, .8);
   logo(ctx, t, 540, 560 + top, 1.1);
   popText(ctx, t, [['Mira tu estación, día a día', C.on2]], { x: 540, y: 780 + top, size: 50, weight: 600, font: FB, t0: T.end + .3, stagger: .012 });
-  popText(ctx, t, [['Cota Pirineo', C.on]], { x: 540, y: 920 + top, size: 124, t0: T.end + .8, stagger: .03 });
+  popText(ctx, t, [['COTA PIRINEO', C.on]], { x: 540, y: 920 + top, size: 92, t0: T.end + .8, stagger: .03 });
   const ku = sp(t - T.end - 1.4);
   if (ku > 0) { ctx.save(); ctx.translate(540, 1070 + top); ctx.scale(Math.min(ku, 1.1), Math.min(ku, 1.1)); pill(ctx, 0, 0, 'cotapirineo.com', { bg: C.sun, fg: C.navy, size: 50, font: FD, weight: 800, pad: 90 }); ctx.restore(); }
   ctx.restore();

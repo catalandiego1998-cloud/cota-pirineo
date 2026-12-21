@@ -86,8 +86,8 @@
        <div class="est" style="top:${y0}px"><div class="eh"><span></span>${G.dias.map(d => `<b>${esc(d.dn.slice(0, 3))}</b>`).join('')}</div>${E.map((f, i) => `<div class="ef pop ${f.estado === 'abierta' ? 'ab' : ''}" style="--s:${7.8 + i * .3}s"><span class="n">${esc(f.n)}<small class="${f.estado === 'abierta' ? 'ok' : ''}">${f.estado === 'abierta' ? 'Abierta' + (f.esp && f.esp !== '–' ? ' · ' + esc(f.esp) : '') : f.estado === 'cerrada' ? 'Cerrada' : esc(f.zona)}</small></span>${f.dias.map(celda).join('')}</div>`).join('')}</div>
        <p class="nota" style="top:${y0 + 56 + E.length * 124 + 14}px">${esc(G.nota)}</p></div>`,
     `<div class="show" style="--s:12s;--d:3.61s;position:absolute;inset:0"><div class="c" style="top:330px">
-       <svg class="pop" style="--s:12s;width:200px;height:200px;display:block;margin:0 auto" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>
-       <div class="R pop" style="--s:12.3s;font-size:150px;margin-top:40px">Cota Pirineo</div>
+       <svg class="pop" style="--s:12s;width:200px;height:200px;display:block;margin:0 auto" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F2F6FA"/><g transform="translate(6, 21) scale(0.213)"><polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#0C2140"/><polygon points="244,96 181,36 54,96" fill="#6CA0D6"/></g></svg>
+       <div class="R pop" style="--s:12.3s;font-size:130px;margin-top:40px;letter-spacing:.04em">COTA PIRINEO</div>
        <div class="R pop" style="--s:12.6s;font-size:62px;margin-top:34px;line-height:1.08">La previsión de nieve<br>del Pirineo español</div>
        <div class="R pop" style="--s:13.2s;display:inline-block;margin-top:50px;background:var(--hot);color:var(--navy);font-size:70px;padding:28px 50px;border-radius:70px">Enlace en el perfil</div></div></div>`];
   document.getElementById('esc').innerHTML = scenes.join('');

@@ -68,8 +68,8 @@ h2{font-size:84px}
 {
   const G = window.GUION;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const LOGO_D = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef5fb"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#0f2342"/></svg>';
-  const LOGO_L = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f2342"/><path d="M32 14 L42 31 L22 31Z" fill="#8fc0ff"/><path d="M20 34 L44 34 L52 49 L12 49Z" fill="#eef5fb"/></svg>';
+  const LOGO_D = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F2F6FA"/><g transform="translate(6, 21) scale(0.213)"><polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#0C2140"/><polygon points="244,96 181,36 54,96" fill="#6CA0D6"/></g></svg>';
+  const LOGO_L = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0C2140"/><g transform="translate(6, 21) scale(0.213)"><polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#FFFFFF"/><polygon points="244,96 181,36 54,96" fill="#6CA0D6"/></g></svg>';
   const MT = '<svg class="mt" viewBox="0 0 1080 520" preserveAspectRatio="xMidYMax slice"><path d="M0 520 L0 330 L170 250 L300 300 L560 70 L700 190 L790 150 L1080 330 L1080 520Z" fill="#eef5fb"/><path d="M560 70 L700 190 L790 150 L1080 330 L1080 520 L640 520 L620 270Z" fill="#c9dcef"/><path d="M0 520 L0 420 L160 370 L300 410 L470 340 L640 410 L820 360 L1080 440 L1080 520Z" fill="#8fb4d8"/></svg>';
   const IC = {
     sol: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffcf3f"/><g stroke="#ffcf3f" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>',
@@ -80,7 +80,7 @@ h2{font-size:84px}
   const celda = v => typeof v === 'object' && v ? `<td class="${esc(v.cls || '')}">${IC[v.icon] || ''}${esc(v.txt)}</td>` : typeof v === 'string' ? `<td class="${v === '–' ? 'cero' : ''}">${esc(v)}</td>` : `<td class="${v < 1 ? 'cero' : v >= 15 ? 'big' : ''}">${v < 1 ? '–' : esc(v)}</td>`;
   const slides = [];
   const total = () => slides.length;
-  const foot = (i, dark) => `<div class="foot" ${dark ? 'style="color:#eef5fb"' : ''}><div class="brand">${dark ? LOGO_D : LOGO_L}Cota Pirineo</div><div class="pg">${i}/__T__</div></div>`;
+  const foot = (i, dark) => `<div class="foot" ${dark ? 'style="color:#eef5fb"' : ''}><div class="brand">${dark ? LOGO_D : LOGO_L}COTA PIRINEO</div><div class="pg">${i}/__T__</div></div>`;
   const P = G.portada;
   if (P) slides.push(d => `<section class="s dark">${MT}<div class="pad">${P.kicker ? `<div class="kick">${esc(P.kicker)}</div>` : ''}<h1 class="R">${esc(P.titulo)}</h1>${P.sub ? `<p class="lead">${esc(P.sub)}</p>` : ''}${P.dato ? `<div class="hero"><span class="v">${esc(P.dato.valor)}</span><span class="u">${esc(P.dato.unidad || 'cm')}</span><span class="t">${esc(P.dato.texto)}</span></div>` : ''}</div>${d}</section>`);
   const K = G.ranking;
