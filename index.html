@@ -1762,7 +1762,10 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
   function mini(){
     if (!box || $('view-st').hidden) { fm.classList.remove('on'); return; }
     const hb = bar.getBoundingClientRect().bottom, sh = $('cotaSel').getBoundingClientRect(), r = box.getBoundingClientRect();
-    const on = sh.bottom < hb && r.bottom > hb + 160;
+    const enTabla = sh.bottom < hb && r.bottom > hb + 160;
+    /* mientras se lee la tabla: la barra de abajo se esconde y la píldora de cota solo aparece al subir */
+    document.body.classList.toggle('en-tabla', enTabla);
+    const on = enTabla && !document.body.classList.contains('abajo');
     if (on && !fm.classList.contains('on')) copiaCota();
     fm.classList.toggle('on', on); fm.inert = !on;
   }
@@ -1863,6 +1866,7 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
   .dock a:active, .dock button:active { background: rgb(108 160 214 / 0.2); }
   .dock button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
   body.abajo .dock { padding: 4px; }
+  body.en-tabla .dock { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); }
   body.abajo .dock a, body.abajo .dock button { min-height: 40px; }
   body.abajo .dock span { display: none; }
   body.con-dock { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
