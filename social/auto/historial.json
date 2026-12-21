@@ -264,6 +264,15 @@
       "nota": "Gran nevada lunes y martes; mañana abre todo Aragón; tregua mié-sáb con sol el jueves; tendencia de nevada gorda para fin de año",
       "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-21-semana-v2/reel2.mp4",
       "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=1571870001012688773"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "aviso-parte",
+      "formato": "historia",
+      "estacion": "astun,candanchu,formigal,panticosa,cerler",
+      "noticia": "Partes oficiales prevén apertura el martes 22/12: Formigal-Panticosa 102 km, Astún+Candanchú 41 km, Cerler 25 km",
+      "autoPublish": true,
+      "url": "https://www.instagram.com/stories/cotapirineo/4057166796376906280"
     }
   ],
   "aperturasTemporada": [
@@ -280,18 +289,19 @@
     "ordinoarcalis"
   ],
   "avisosVistos": {
-    "astun": "Debido a las condiciones adversas la estación de Astún permanecerá cerrada en espera de las próximas nevadas que nos permitan reabrir con garantías. EL DIA 21 SE PUBLICARA LA FECHA DE APERTURA DE LA ESTACION",
-    "candanchu": "Las lluvias registradas durante la última noche han afectado gravemente al manto nivoso de la estación. La nieve acumulada estas semanas ha perdido calidad y espesor de forma importante en buena parte del dominio esquiable.",
-    "formigal": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
-    "panticosa": "Comunicado oficial: https://www.aramon.com/blog/formigal-pospone-apertura/ (Formigal pospone su apertura, 3/12/2026)",
-    "portdelcomte": "Ens ha costat però...dia 19 obrim!! (abierta · 6 pistas · 6,5 km, parte del 18/12)",
+    "astun": "Estación abierta, previsión de apertura 22/12 · 20 km · 25 pistas",
+    "candanchu": "Estación abierta, previsión de apertura 22/12 · 21 km · 27 pistas",
+    "formigal": "Previsión de apertura 22/12 · 102 km · 95 pistas (Formigal-Panticosa)",
+    "panticosa": "Previsión de apertura 22/12 · 102 km · 95 pistas (Formigal-Panticosa)",
+    "portdelcomte": "abierta · 5 pistas · 5,9 km (21/12)",
     "vallter": "",
     "espot": "",
-    "portaine": "",
+    "portaine": "Zona alta cerrada por fuerte viento (21/12)",
     "boitaull": "Previsión de viento fuerte.",
-    "grandvalira": "abierta · 44/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
+    "grandvalira": "abierta · 49/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
     "palarinsal": "abierta · 18/47 pistas · Carretera Pal: abierta · Carretera Arinsal: abierta",
-    "ordinoarcalis": "abierta · 13/27 pistas · Carretera Arcalís: abierta"
+    "ordinoarcalis": "abierta · 15/27 pistas · Carretera Arcalís: abierta",
+    "cerler": "Previsión de apertura 22/12 · 25 km · 18 pistas"
   },
   "aperturasAnunciadas": {
     "baqueira": "2026-12-19"
