@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-20T17:40:00+01:00",
- "estadoFecha": "20 de diciembre",
+ "actualizado": "2026-12-21T07:45:00+01:00",
+ "estadoFecha": "21 de diciembre",
  "estado": {
   "astun": false,
   "candanchu": false,
@@ -25,8 +25,8 @@
  "aludes": {
   "nivel": 4,
   "nombre": "Fuerte",
-  "emitido": "el 19 de diciembre a las 17:00, válido para el 20 de diciembre",
-  "resumen": "Muchos aludes naturales de placa por nieve reciente y venteada, en todas las orientaciones y sobre todo por encima de 2000-2300 m. El lunes, peligro en aumento.",
+  "emitido": "el 20 de diciembre a las 17:00, válido para el 21 de diciembre",
+  "resumen": "Placas de viento y nieve reciente en todas las orientaciones, muy fáciles de desencadenar y de tamaño grande por encima de 2300 m. Peligro en aumento el martes 22.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "20 de diciembre de 2026",
@@ -469,10 +469,11 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
+  "https://ipcamlive.com/player/snapshot.php?alias=6787abea8545e": "2026-12-21T07:40:00+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-20",
+  "fecha": "2026-12-21",
   "estaciones": {
    "nuria": {
     "abierta": false,
@@ -484,7 +485,7 @@
     "remontesTot": 1,
     "espMin": null,
     "espMax": null,
-    "emitido": "20/12 a las 08:30"
+    "emitido": "21/12 a las 08:24"
    },
    "lamolina": {
     "abierta": true,
@@ -496,7 +497,7 @@
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "20/12 a las 08:00"
+    "emitido": "21/12 a las 08:00"
    },
    "vallter": {
     "abierta": false,
@@ -508,19 +509,19 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "20/12 a las 08:16"
+    "emitido": "21/12 a las 08:16"
    },
    "portaine": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 10,
-    "pistas": 8,
+    "km": 12,
+    "pistas": 9,
     "pistasTot": 25,
     "remontes": 6,
     "remontesTot": 7,
     "espMin": 10,
     "espMax": 20,
-    "emitido": "20/12 a las 08:35"
+    "emitido": "21/12 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
@@ -530,46 +531,59 @@
     "pistasTot": 43,
     "remontes": 7,
     "remontesTot": 10,
-    "espMin": 25,
-    "espMax": 35,
-    "emitido": "20/12 a las 08:00"
+    "espMin": 30,
+    "espMax": 40,
+    "emitido": "21/12 a las 08:00"
    },
    "espot": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 2,
-    "pistas": 2,
+    "km": 7,
+    "pistas": 5,
     "pistasTot": 22,
     "remontes": 3,
     "remontesTot": 5,
     "espMin": 10,
     "espMax": 20,
-    "emitido": "20/12 a las 08:35"
+    "emitido": "21/12 a las 08:35"
    },
    "baqueira": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 54,
-    "pistas": 31,
+    "km": 59,
+    "pistas": 36,
     "pistasTot": 122,
-    "remontes": 17,
+    "remontes": 0,
     "remontesTot": 36,
-    "espMin": 7,
-    "espMax": 40,
+    "espMin": null,
+    "espMax": null,
     "emitido": "hoy a las 07:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 12,
-    "pistas": 8,
+    "km": 1,
+    "pistas": 1,
     "pistasTot": 65,
-    "remontes": 3,
+    "remontes": 2,
     "remontesTot": 17,
     "espMin": 20,
-    "espMax": 35,
+    "espMax": 40,
     "emitido": "hoy a las 07:30 (ATUDEM)",
+    "aviso": null
+   },
+   "palarinsal": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 20,
+    "pistas": 15,
+    "pistasTot": 47,
+    "remontes": 10,
+    "remontesTot": 25,
+    "espMin": 20,
+    "espMax": 40,
+    "emitido": "21/12/2026 a las 07:18",
     "aviso": null
    }
   }
