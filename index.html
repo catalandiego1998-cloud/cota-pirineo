@@ -1186,7 +1186,8 @@ const avisoCorto = t => {
 const fdia = f => { const d = pd(String(f).slice(0, 10)); return `${d.getDate()} ${MON[d.getMonth()]}`; };
 /* parte viejo y una noticia más nueva que anuncia la apertura (100K no actualizó el parte del 17/12 aunque la prensa anunció la reapertura el 18/12): manda la noticia */
 const anuncio = id => { const x = PARTE[id]; if (!x || x.prevision) return null; const e = x.emitido ? isoDe(x.emitido) : null;
-  return (NOTICIAS[id] || []).filter(([f, t]) => (!e || String(f).slice(0, 10) > e) && /reabr|abrir[áa]n? (sus )?pistas|abre (sus|la) |apertura (el|para|prevista)|estrena/i.test(t) && !/aplaz|retras|suspend|cancel/i.test(t)).sort((p, q) => p[0] < q[0] ? 1 : -1)[0] || null; };
+  const nom = new RegExp([st(id).n.split(' ')[0], ...(['formigal', 'panticosa', 'cerler'].includes(id) ? ['Aram[oó]n'] : [])].join('|'), 'i');
+  return (NOTICIAS[id] || []).filter(([f, t]) => (!e || String(f).slice(0, 10) > e) && nom.test(t) && /reabr|abrir[áa]n? (sus )?pistas|abre (sus|la) |apertura (el|para|prevista)|fecha de apertura|estrena (la )?temporada/i.test(t) && !/aplaz|retras|suspend|cancel/i.test(t)).sort((p, q) => p[0] !== q[0] ? (p[0] < q[0] ? 1 : -1) : (/\d/.test(q[1]) - /\d/.test(p[1])))[0] || null; };
 const primeras = (t, n = 2) => (String(t).match(/[^.]+\.?/g) || []).slice(0, n).join('').trim();
 function renderParte(s){
   const x = PARTE[s.id];
