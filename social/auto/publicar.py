@@ -9,6 +9,11 @@ Pasos de una publicación:
      Espera a que la web sirva los archivos, prepara el contenedor en Meta, espera a que lo procese y publica.
      Escribe una línea JSON con {ok, publicacion, enlace} o {ok: false, error}. Sale con código 0 solo si se ha publicado.
      --ensayo: lo hace todo menos el último paso (deja el contenedor preparado, sin publicar).
+     --a-las "AAAA-MM-DD HH:MM" (hora de Madrid) --ref NOMBRE: no publica ahora, la deja en la cola y el reloj
+       de la web la publica a esa hora (con margen de 1-2 minutos). La ref evita meter dos veces la misma pieza.
+
+  IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py cola          -> piezas en la cola y su estado
+  IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py cancelar ID   -> cancela una pieza que aún no ha salido
 
   IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py estado     -> cuenta, cupo y si el token puede publicar
   IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py ultimas    -> últimas publicaciones
@@ -70,16 +75,21 @@ def main():
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit(2)
     if a[0] == 'jpg': jpg(a[1])
-    if a[0] in ('estado', 'ultimas'):
+    if a[0] in ('estado', 'ultimas', 'cola'):
         s, d = api(a[0]); salir(d, 0 if s == 200 else 1)
+    if a[0] == 'cancelar':
+        s, d = api('cancelar', {'id': a[1]}); salir(d, 0 if s == 200 else 1)
     tipo, resto = a[0], a[1:]
-    texto, portada, ensayo, archivos = '', None, False, []
+    texto, portada, ensayo, archivos, a_las, ref = '', None, False, [], None, ''
+
     i = 0
     while i < len(resto):
         x = resto[i]
         if x == '--texto-archivo': texto = open(resto[i + 1], encoding='utf-8').read().strip(); i += 2
         elif x == '--portada-ms': portada = int(resto[i + 1]); i += 2
         elif x == '--ensayo': ensayo = True; i += 1
+        elif x == '--a-las': a_las = resto[i + 1]; i += 2
+        elif x == '--ref': ref = resto[i + 1]; i += 2
         else: archivos.append(x); i += 1
     if tipo not in ('imagen', 'carrusel', 'reel', 'historia') or not archivos: print(__doc__); sys.exit(2)
     for f in archivos:
@@ -88,6 +98,13 @@ def main():
     urls = [url_de(f) for f in archivos]
     for f, u in zip(archivos, urls):
         if not esperar_web(u, os.path.getsize(f)): salir({'ok': False, 'error': f'La web no sirve todavía {u} (¿hiciste push?)'}, 1)
+    if a_las:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        try: cuando = datetime.strptime(a_las, '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
+        except ValueError: salir({'ok': False, 'error': 'Formato de --a-las: "AAAA-MM-DD HH:MM"'}, 2)
+        s, d = api('programar', {'tipo': tipo, 'medios': urls, 'texto': texto, 'portada_ms': portada, 'cuando': cuando.isoformat(), 'ref': ref})
+        salir({'ok': s == 200, 'programado': True, **d}, 0 if s == 200 else 1)
     s, d = api('preparar', {'tipo': tipo, 'medios': urls, 'texto': texto, 'portada_ms': portada})
     if s != 200: salir({'ok': False, 'paso': 'preparar', **d}, 1)
     c = d['contenedor']
