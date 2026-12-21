@@ -208,7 +208,7 @@ function sceneOpen(ctx, t) {
 function sceneResto(ctx, t) {
   if (t < CUTS[2] || t > CUTS[3] + .6) return;
   const dy = slide(t, CUTS[2], CUTS[3]), a = alpha(t, CUTS[2], CUTS[3]); ctx.save(); ctx.globalAlpha = a; ctx.translate(0, dy);
-  const x = 60, cw = 960, y = 400, ch = 720, kc = eo(pr(CUTS[2], CUTS[2] + .5, t));
+  const x = 60, cw = 960, y = 380, ch = 840, kc = eo(pr(CUTS[2], CUTS[2] + .5, t));
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = C.white; rr(ctx, x, y, cw, ch, 36); ctx.fill(); ctx.restore();
   popText(ctx, t, [['Nieve nueva arriba', C.navy]], { x: 540, y: y + 100, size: 64, t0: CUTS[2] + .15 });
   popText(ctx, t, [['hoy y mañana', C.muted]], { x: 540, y: y + 152, size: 30, weight: 600, font: FB, t0: CUTS[2] + .35, stagger: .01 });
