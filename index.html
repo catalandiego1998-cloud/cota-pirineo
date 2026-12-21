@@ -519,11 +519,6 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 .camwin .x:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .camwin .x svg { width: 22px; height: 22px; }
 </style>
-    <section class="sec" aria-labelledby="camH">
-      <div class="sec-h"><h2 id="camH">Webcams en directo</h2><p id="camWhen"></p></div>
-      <div class="cams" id="cams"></div>
-      <p class="cam-note" id="camNote"></p>
-    </section>
     <dialog class="bellwin" id="bellWin" aria-labelledby="bellWinH">
       <h3 id="bellWinH">Avisos de paquetón en iPhone</h3>
       <p>En iPhone, los avisos solo funcionan si Cota Pirineo está en tu pantalla de inicio, como una app:</p>
@@ -640,6 +635,11 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
         <div class="legend"><span><i class="sw"><svg aria-hidden="true"><use href="#w-sun"/></svg></i>Mañana y tarde, de 7 a 19 h</span><span><i class="sw nt"><svg aria-hidden="true"><use href="#w-moon"/></svg></i>Noche, de 19 a 7 h</span></div>
       </div>
       <div class="daytxt" id="daytxt" aria-live="polite"></div>
+    </section>
+    <section class="sec" aria-labelledby="camH">
+      <div class="sec-h"><h2 id="camH">Webcams en directo</h2><p id="camWhen"></p></div>
+      <div class="cams" id="cams"></div>
+      <p class="cam-note" id="camNote"></p>
     </section>
     <section class="sec" aria-labelledby="parteH">
       <div class="sec-h"><h2 id="parteH">Parte de la estación</h2><p id="parteWhen"></p></div>
