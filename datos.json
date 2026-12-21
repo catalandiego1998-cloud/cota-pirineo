@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-21T07:45:00+01:00",
+ "actualizado": "2026-12-21T17:40:00+01:00",
  "estadoFecha": "21 de diciembre",
  "estado": {
   "astun": false,
@@ -25,8 +25,8 @@
  "aludes": {
   "nivel": 4,
   "nombre": "Fuerte",
-  "emitido": "el 20 de diciembre a las 17:00, válido para el 21 de diciembre",
-  "resumen": "Placas de viento y nieve reciente en todas las orientaciones, muy fáciles de desencadenar y de tamaño grande por encima de 2300 m. Peligro en aumento el martes 22.",
+  "emitido": "el 21 de diciembre a las 17:00, válido para el 22 de diciembre",
+  "resumen": "Placas de viento y nieve reciente muy fáciles de desencadenar en todas las orientaciones por encima de unos 2200 m, con aludes a veces grandes. El peligro baja el miércoles 23.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "20 de diciembre de 2026",
@@ -468,10 +468,7 @@
    ]
   ]
  },
- "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-10T08:39:05+01:00",
-  "https://ipcamlive.com/player/snapshot.php?alias=6787abea8545e": "2026-12-21T07:40:00+01:00"
- },
+ "_webcamsFallando": {},
  "parteHoy": {
   "fecha": "2026-12-21",
   "estaciones": {
