@@ -1,0 +1,4 @@
+# Reel de la semana 21/12 (hecho en el chat con Opus)
+
+Mismo motor que `../reel-semana-2026-12-14` (lienzo continuo, muelles, viento suave, barridos y subtítulos palabra a palabra), con escenas nuevas atadas al guion: «Hoy y mañana, la gran nevada» → columnas de Aragón que pasan la línea de «1 metro» → «¡Justo a tiempo!», las etiquetas pasan de «Cerrada» a «Reabre mañana» / «Estrena temporada» y entra Cerler → tarjeta blanca de Andorra y Cataluña → el cielo se hace de día y sale el sol del jueves («Tregua») → domingo flojo y «Fin de año: otra nevada gorda» (tendencia) → cierre con cotapirineo.com.
+Voz: Gabriel Blanco, eleven_v4, una toma, acelerada ×1,1 con atempo (palabras.js ya está escalado). Datos: previsión de la web del 21/12 a las 8:28, nieve en cota alta de hoy + mañana. Render: igual que el del 14/12 (puerto 8771).

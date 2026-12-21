@@ -242,7 +242,27 @@
         "baqueira": 31
       },
       "nota": "Gran nevada el martes 22; después sol y fin de semana suave",
-      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-21-semana/reel.mp4"
+      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-21-semana/reel.mp4",
+      "descartado": "Diego no lo aprobó (guion de Sonnet); pasado a borrador en Metricool, no se publica"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "semana",
+      "formato": "reel",
+      "voz": true,
+      "hora": "19:30",
+      "version": "v2 (Opus, en el chat con Diego)",
+      "cifras": {
+        "astun": 106,
+        "candanchu": 102,
+        "formigal": 71,
+        "cerler": 28,
+        "arcalis": 62,
+        "grandvalira": 33,
+        "baqueira": 47
+      },
+      "nota": "Gran nevada lunes y martes; mañana abre todo Aragón; tregua mié-sáb con sol el jueves; tendencia de nevada gorda para fin de año",
+      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-21-semana-v2/reel.mp4"
     }
   ],
   "aperturasTemporada": [
