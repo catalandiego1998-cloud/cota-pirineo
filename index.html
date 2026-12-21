@@ -594,6 +594,23 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 /* la tabla de 15 días del móvil mantiene 12 px: sus columnas de 60 px están medidas para ese tamaño */
 @media (max-width: 40rem) { .fc-box { --text-xs: 0.75rem; } }
 @media (max-width: 40rem) { .fc-box { --lab: 5.75rem; --col: 60px; } .fc .lab { padding: 0 var(--space-xs); font-size: var(--text-xs); } .sky span { font-size: 10px; } .daytxt { padding: var(--space-md); } }
+
+.leyico { display: none; }
+@media (max-width: 40rem) {
+  .leyico { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0 var(--space-md) var(--space-md); font-size: 0.75rem; color: var(--color-muted); }
+  .leyico span { display: inline-flex; align-items: center; gap: 5px; }
+  .leyico svg { width: 15px; height: 15px; fill: none; stroke: var(--color-navy-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+}
+/* columna de etiquetas con iconos en el móvil: deja más sitio a los datos */
+.fc .lab .li, .fc .lab .lc { display: none; }
+@media (max-width: 40rem) {
+  .fc-box { --lab: 3rem; }
+  .fc .lab { padding: 0 4px; text-align: center; }
+  .fc .lab .lt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fc .lab .li { display: block; width: 20px; height: 20px; margin: 0 auto 2px; fill: none; stroke: var(--color-navy-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fc .lab .lc { display: block; font-size: 10px; font-weight: 600; color: var(--color-navy-2); line-height: 1.1; }
+  .fc .lab small { font-size: 10px; line-height: 1.1; }
+}
 </style>
 <style>
 section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
@@ -634,7 +651,7 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
       <p class="fc-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><span class="l"><b>A partir del día 8, la previsión es solo orientativa:</b> sirve para ver tendencias, no cifras exactas. Los primeros días son los más fiables.</span><span class="s"><b>Desde el día 8, previsión solo orientativa.</b></span></span></p>
       <div class="fc-box">
         <div class="fc-scroll" id="fcScroll" tabindex="0" aria-label="Tabla de previsión, desplázala para ver más días"><table class="fc" id="fc"></table></div>
-        <div class="legend"><span><i class="sw"><svg aria-hidden="true"><use href="#w-sun"/></svg></i>Mañana y tarde, de 7 a 19 h</span><span><i class="sw nt"><svg aria-hidden="true"><use href="#w-moon"/></svg></i>Noche, de 19 a 7 h</span></div>
+        <div class="legend"><span><i class="sw"><svg aria-hidden="true"><use href="#w-sun"/></svg></i>Mañana y tarde, de 7 a 19 h</span><span><i class="sw nt"><svg aria-hidden="true"><use href="#w-moon"/></svg></i>Noche, de 19 a 7 h</span></div><p class="leyico" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>Nieve</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>Lluvia</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>Temperatura y sensación</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>Rachas de viento</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>Cota de nieve</span></p>
       </div>
       <div class="daytxt" id="daytxt" aria-live="polite"></div>
     </section>
@@ -1469,21 +1486,28 @@ function renderStation(){
   const cols = days.flatMap(d => FR.map(([k,l], j) => ({d, k, l, j, f: d.F[k]})));
   const smax = Math.max(10, ...cols.map(c => c.f?.sn ?? 0));
   const cl = c => [c.j === 0 ? 'd0' : '', c.k === 'n' ? 'nt' : '', c.d.i >= 7 ? 'far' : ''].join(' ');
-  const row = (label, unit, cell) => `<tr><th scope="row" class="lab">${label}${unit ? `<small>${unit}</small>` : ''}</th>${cols.map(c => cell(c)).join('')}</tr>`;
-  const head1 = `<tr><th class="lab" scope="col">Día</th>${days.map(d => {
+  /* en el móvil la columna de la izquierda usa iconos de línea (Lucide, licencia ISC) en vez del nombre; el nombre sigue para lectores de pantalla y como pista al tocar */
+  const LI = {cielo:'<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+    nieve:'<path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>',
+    lluvia:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    temp:'<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+    viento:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+    cota:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/>'};
+  const row = (label, unit, cell, ic, corto) => `<tr><th scope="row" class="lab${ic ? ' conic' : ''}" title="${label}${unit ? ` (${unit})` : ''}"><span class="lt">${label}</span>${ic ? `<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[ic]}</svg>` : ''}${corto ? `<span class="lc" aria-hidden="true">${corto}</span>` : ''}${unit ? `<small>${unit}</small>` : ''}</th>${cols.map(c => cell(c)).join('')}</tr>`;
+  const head1 = `<tr><th class="lab conic" scope="col"><span class="lt">Día</span></th>${days.map(d => {
     const dn = dayName(d.D, d.i), tot = FR.reduce((a,[k]) => a + (d.F[k]?.sn ?? 0), 0);
     return `<th colspan="3" class="dh d0 ${d.i >= 7 ? 'far' : ''}" scope="colgroup"><button type="button" data-d="${d.D}" aria-pressed="${d.D === selDay}"><span class="dn">${dn.rel}</span><span class="dd">${dn.date}</span>${tot >= 1 ? `<span class="tot">${fmt(tot)} cm</span>` : (d.i >= 7 ? '<span class="tag">Orientativa</span>' : '')}</button></th>`;
   }).join('')}</tr>`;
-  const head2 = row('Franja', '', c => `<th scope="col" class="frl ${cl(c)}">${c.l}</th>`);
-  const skyR = row('Cielo', '', c => { const k = sky(c.f, c.k === 'n'); return `<td class="sky ${cl(c)}">${icon(k.ic)}<span>${k.tx}</span></td>`; });
-  const snowR = row('Nieve', 'cm', c => { const v = c.f?.sn ?? 0, hpx = Math.round(v / smax * 56); return v >= 0.2 ? `<td class="snowc ${cl(c)}"><span class="v">${v < 1 ? '<1' : fmt(v)}</span><span class="b" style="height:${Math.max(3, hpx)}px"></span></td>` : `<td class="snowc zero ${cl(c)}"><span class="b"></span></td>`; });
-  const rainR = row('Lluvia', 'mm', c => { const v = c.f?.liq ?? 0; return `<td class="rainc ${cl(c)}">${v >= 0.3 ? (v < 1 ? '<1' : fmt(v)) : '<span class="dash">–</span>'}</td>`; });
-  const tmpR = row('Temperatura', '°C', c => { const t = c.f?.t; return `<td class="tmp ${cl(c)}">${t == null ? '<span class="dash">–</span>' : `<span style="background:${tbg(t)}">${fmt(t)}°</span>`}</td>`; });
-  const chR = row('Sensación', '°C', c => { const t = c.f?.ch; return `<td class="tmp feel ${cl(c)}">${t == null ? '<span class="dash">–</span>' : `<span style="background:${tbg(t)}">${fmt(t)}°</span>`}</td>`; });
-  const wndR = row('Viento', 'rachas km/h', c => { const g = c.f?.g, dir = c.f?.dir; if (g == null) return `<td class="wnd ${cl(c)}"><span class="dash">–</span></td>`;
+  const head2 = row('Franja', '', (c => `<th scope="col" class="frl ${cl(c)}">${c.l}</th>`), '', ' ');
+  const skyR = row('Cielo', '', c => { const k = sky(c.f, c.k === 'n'); return `<td class="sky ${cl(c)}">${icon(k.ic)}<span>${k.tx}</span></td>`; }, 'cielo');
+  const snowR = row('Nieve', 'cm', c => { const v = c.f?.sn ?? 0, hpx = Math.round(v / smax * 56); return v >= 0.2 ? `<td class="snowc ${cl(c)}"><span class="v">${v < 1 ? '<1' : fmt(v)}</span><span class="b" style="height:${Math.max(3, hpx)}px"></span></td>` : `<td class="snowc zero ${cl(c)}"><span class="b"></span></td>`; }, 'nieve');
+  const rainR = row('Lluvia', 'mm', c => { const v = c.f?.liq ?? 0; return `<td class="rainc ${cl(c)}">${v >= 0.3 ? (v < 1 ? '<1' : fmt(v)) : '<span class="dash">–</span>'}</td>`; }, 'lluvia');
+  const tmpR = row('Temperatura', '°C', c => { const t = c.f?.t; return `<td class="tmp ${cl(c)}">${t == null ? '<span class="dash">–</span>' : `<span style="background:${tbg(t)}">${fmt(t)}°</span>`}</td>`; }, 'temp');
+  const chR = row('Sensación', '°C', c => { const t = c.f?.ch; return `<td class="tmp feel ${cl(c)}">${t == null ? '<span class="dash">–</span>' : `<span style="background:${tbg(t)}">${fmt(t)}°</span>`}</td>`; }, 'temp', 'Sens.');
+  const wndR = row('Viento', 'km/h', c => { const g = c.f?.g, dir = c.f?.dir; if (g == null) return `<td class="wnd ${cl(c)}"><span class="dash">–</span></td>`;
     const arrow = dir == null ? '' : `<svg viewBox="0 0 20 20" role="img" aria-label="Viento del ${compass(dir)}" style="transform:rotate(${Math.round(dir + 180)}deg)"><path d="M10 2l5 9h-3.5v7h-3v-7H5z"/></svg>`;
-    return `<td class="wnd ${g >= 70 ? 'hi' : ''} ${cl(c)}">${arrow}<b>${fmt(g)}</b></td>`; });
-  const cnR = row('Cota de nieve', 'm', c => { const v = c.f?.cn; return `<td class="cnc ${cl(c)}">${v == null ? '<span class="dash">–</span>' : fmt(v)}</td>`; });
+    return `<td class="wnd ${g >= 70 ? 'hi' : ''} ${cl(c)}">${arrow}<b>${fmt(g)}</b></td>`; }, 'viento');
+  const cnR = row('Cota de nieve', 'm', c => { const v = c.f?.cn; return `<td class="cnc ${cl(c)}">${v == null ? '<span class="dash">–</span>' : fmt(v)}</td>`; }, 'cota');
   const sc = $('fcScroll'), keep = sc.scrollLeft;
   $('fc').innerHTML = `<thead>${head1}${head2}</thead><tbody>${skyR}${snowR}${rainR}${tmpR}${chR}${wndR}${cnR}</tbody>`;
   sc.scrollLeft = keep;
