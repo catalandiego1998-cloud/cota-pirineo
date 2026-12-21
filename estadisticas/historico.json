@@ -299,6 +299,67 @@
    },
    "aproximado": false,
    "nota": "primeros días: la web se publicó el 9/12 y Andorra se añadió el 15/12; seguidores de Instagram en «dias»"
+  },
+  {
+   "semana": "2026-12-14/2026-12-21",
+   "guardado": "2026-12-21",
+   "seguidores": null,
+   "campanitas": {
+    "total": 62,
+    "porEstacion": {
+     "astun": 9,
+     "candanchu": 10,
+     "formigal": 19,
+     "panticosa": 1,
+     "cerler": 8,
+     "baqueira": 15,
+     "masella": 1,
+     "lamolina": 4,
+     "boitaull": 2,
+     "portaine": 3,
+     "espot": 2,
+     "vallter": 3,
+     "portdelcomte": 1,
+     "nuria": 1,
+     "grandvalira": 6,
+     "ordinoarcalis": 1
+    }
+   },
+   "visitas": 2270,
+   "paginas": 4919,
+   "movilPct": 88,
+   "origen": {
+    "directo": 1303,
+    "instagram": 727,
+    "google": 217,
+    "facebook": 16,
+    "otras": 7
+   },
+   "paises": {
+    "ES": 2035,
+    "US": 121,
+    "AD": 36,
+    "FR": 13,
+    "CO": 7,
+    "NL": 7
+   },
+   "porZona": {
+    "Aragón": 374,
+    "Cataluña": 152,
+    "Andorra": 75
+   },
+   "porEstacion": {
+    "baqueira": 137,
+    "candanchu": 105,
+    "astun": 99,
+    "formigal": 70,
+    "grandvalira": 58,
+    "cerler": 53,
+    "panticosa": 47,
+    "ordinoarcalis": 17,
+    "lamolina": 15
+   },
+   "aproximado": false
   }
  ]
 }
