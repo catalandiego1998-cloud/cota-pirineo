@@ -32,10 +32,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · idea: "the mountain read in three altitudes: every screen is ordered by cota, as the logo cuts the peak at the snow line" · vibe: "alpine, clear, calm, precise, premium" · redesign: full
- * paper: light cool white · accent: glacier blue for snow, one warm signal for sun and strong wind · faces: Rethink Sans display, Onest body · hero: the station head with its altitude stack
+ * paper: light cool white · accent: glacier blue for snow, one warm signal for sun and strong wind · faces: Rethink Sans only (manual 21/12/2026) · hero: the station head with its altitude stack
  * nav: wordmark and the five stations · signature: the altitude stack, alta, media and base set as three levels with their snow · states: loading, error, full
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 · colour by request: navy and ice blue are the owner's brief, not a category pick */
 /* Hallmark · answered F4 · the stack is a toggle group: the pressed state marks the selected cota, there is no primary button on the page */
@@ -45,21 +45,22 @@
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.5rem; --text-4xl: 3.5rem;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.5rem; --text-4xl: 3.5rem;
   --dur-micro: 120ms; --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --container: 1120px; --gutter: 40px; --radius: 16px; --radius-s: 10px;
-  --color-bg: oklch(98.4% 0.006 235); --color-surface: oklch(100% 0 0);
-  --color-ice: oklch(95.5% 0.022 232); --color-ice-2: oklch(89% 0.045 232); --color-ice-3: oklch(80% 0.07 235);
-  --color-navy: oklch(25% 0.065 258); --color-navy-2: oklch(35% 0.075 256); --color-muted: oklch(49% 0.03 252);
+  --color-bg: #F2F6FA; --color-surface: oklch(100% 0 0);
+  --color-ice: oklch(95.5% 0.022 232); --color-ice-2: oklch(89% 0.045 232); --color-ice-3: #6CA0D6;
+  --color-navy: #0C2140; --color-navy-2: oklch(35% 0.075 256); --color-muted: oklch(49% 0.03 252);
   --color-line: oklch(91% 0.014 240); --color-on-navy: oklch(97% 0.01 235); --color-on-navy-2: oklch(82% 0.04 240);
   --color-snow: oklch(52% 0.16 250); --color-rain: oklch(53% 0.08 200); --color-sun: oklch(80% 0.14 78); --color-warn: oklch(55% 0.17 42);
   --color-focus: oklch(55% 0.17 250);
   --color-open: oklch(45% 0.12 155); --color-open-bg: oklch(94% 0.05 155); --color-night: oklch(93% 0.03 245);
   --color-shut: oklch(52% 0.19 27); --color-shut-bg: oklch(94% 0.04 27);
+  --color-off: oklch(46% 0.02 252); --color-off-bg: oklch(92% 0.008 245); --color-amber: #F5B700;
   --alud-1: oklch(80% 0.15 140); --alud-2: oklch(90% 0.16 100); --alud-3: oklch(78% 0.16 60); --alud-4: oklch(58% 0.21 28); --alud-5: oklch(30% 0.05 20);
-  --color-veil: oklch(25% 0.065 258 / 0.82); --color-veil-2: oklch(25% 0.065 258 / 0.35);
+  --color-veil: rgb(12 33 64 / 0.82); --color-veil-2: rgb(12 33 64 / 0.35);
   --color-navy-3: oklch(40% 0.08 256); --color-navy-4: oklch(44% 0.08 256); --color-on-navy-line: oklch(100% 0 0 / 0.12);
-  --font-display: "Rethink Sans", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
+  --font-display: "Rethink Sans", ui-sans-serif, sans-serif; --font-body: "Rethink Sans", ui-sans-serif, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html, body { overflow-x: clip; }
@@ -83,10 +84,11 @@ svg { display: block; }
 .bar { border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
 .bar .wrap { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
 .brand { display: flex; align-items: center; gap: var(--space-xs); text-decoration: none; flex: none; min-height: 44px; }
-.brand svg { width: 50px; height: 21px; }
+.brand { gap: 10px; }
+.brand svg { width: 76px; height: 32px; }
 /* marca nueva (manual de identidad, 21/12/2026): COTA en Bold encima de PIRINEO en Medium, centrados, en mayúsculas */
-.brand span { display: flex; flex-direction: column; align-items: center; font: 700 1.25rem/1 var(--font-display); letter-spacing: 0.04em; color: #0C2140; }
-.brand span b { font-weight: 500; font-size: 0.45rem; letter-spacing: 0.36em; padding-left: 0.36em; margin-top: 3px; }
+.brand span { display: flex; flex-direction: column; align-items: flex-start; font: 700 1.625rem/0.9 var(--font-display); letter-spacing: 0.055em; color: #0C2140; }
+.brand span b { font-weight: 500; font-size: 0.37em; letter-spacing: 0.42em; padding-left: 0.05em; margin-top: 4px; }
 .stations { display: flex; gap: var(--space-2xs); overflow-x: auto; margin-left: auto; scrollbar-width: none; }
 .stations a { flex: none; display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm); border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--color-muted); transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
 .stations a:hover { color: var(--color-navy); background: var(--color-ice); }
@@ -140,7 +142,7 @@ svg { display: block; }
 .zsel button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (max-width: 52rem) { .zsel { margin-left: auto; } .bar .wrap { column-gap: var(--space-xs); } }
 /* móviles estrechos: las tres regiones caben en la misma línea que la marca */
-@media (max-width: 24.5rem) { .zsel { padding: 2px; } .zsel button { padding: 0 8px; font-size: 0.78rem; } .brand { gap: 6px; } .brand svg { width: 42px; height: 18px; } }
+@media (max-width: 24.5rem) { .zsel { padding: 2px; } .zsel button { padding: 0 8px; font-size: 0.78rem; } .brand { gap: 6px; } .brand svg { width: 60px; height: 25px; } .brand span { font-size: 1.3rem; } }
 .seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-on-navy-line); border-radius: 999px; justify-self: start; }
 .seg button { appearance: none; border: 0; background: none; color: var(--color-on-navy); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font-weight: 500; cursor: pointer; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
 .seg button:hover { background: var(--color-on-navy-line); }
@@ -188,7 +190,8 @@ svg { display: block; }
 
 .blk { padding-block: var(--space-2xl) 0; }
 .promo { display: flex; gap: var(--space-lg); align-items: flex-start; margin-top: var(--space-xl); padding: var(--space-lg); border-radius: var(--radius); background: var(--color-navy); color: var(--color-on-navy); }
-.promo-ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--color-ice); font-size: 28px; line-height: 1; }
+.promo-ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--color-ice); color: var(--color-navy); font-size: 26px; line-height: 1; }
+.promo-ic svg { color: var(--color-navy); }
 .promo h2 { font: 700 var(--text-xl)/1.2 var(--font-display); }
 .promo p { color: var(--color-on-navy-2); margin-top: var(--space-2xs); font-size: var(--text-sm); max-width: 60ch; }
 .promo-st { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
@@ -225,7 +228,7 @@ svg { display: block; }
 }
 .state-b { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; font: 600 var(--text-xs)/1.4 var(--font-body); white-space: nowrap; vertical-align: middle; }
 .state-b.on { background: var(--color-open-bg); color: var(--color-open); }
-.state-b.off { background: var(--color-shut-bg); color: var(--color-shut); }
+.state-b.off { background: var(--color-off-bg); color: var(--color-off); }
 .rank li.closed .n, .rank li.closed .nm, .rank li.closed .sc b { color: var(--color-muted); }
 .rank li.closed .meter i { background: var(--color-ice-3); }
 .rank-sub { font-size: var(--text-sm); color: var(--color-muted); padding: var(--space-md) 0 var(--space-xs); }
@@ -300,7 +303,7 @@ svg { display: block; }
       <p class="cmp-note" id="cmpNote"></p>
     </section>
     <section class="promo" aria-labelledby="promoH">
-      <div class="promo-ic" aria-hidden="true">🔔</div>
+      <div class="promo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
       <div class="promo-tx">
         <h2 id="promoH">¿Quieres enterarte cuando venga un paquetón?</h2>
         <p>Activa la campanita de tu estación y te avisaremos al móvil cuando se acerque una gran nevada que cubra toda la estación, de la base a la cima. ¡Que no se te escape ningún paquetón! ❄️🎿</p>
@@ -368,7 +371,7 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 .state-b.big { white-space: normal; max-width: 100%; }
 .state-b.big small { font: 500 var(--text-xs)/1.3 var(--font-body); letter-spacing: 0; opacity: .85; }
 .state-b.big.on { background: var(--color-open); color: var(--color-surface); }
-.state-b.big.off { background: var(--color-shut); color: var(--color-surface); }
+.state-b.big.off { background: var(--color-off); color: var(--color-surface); }
 .st-score .big > b { font: 800 clamp(3.5rem, 12vw, 5rem)/0.9 var(--font-display); letter-spacing: -0.03em; color: var(--color-ice-2); }
 .st-score .big > span { display: grid; gap: var(--space-2xs); }
 .st-score .of { font: 700 var(--text-lg)/1 var(--font-display); color: var(--color-on-navy-2); }
@@ -521,7 +524,7 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
       <p class="cam-note" id="camNote"></p>
     </section>
     <dialog class="bellwin" id="bellWin" aria-labelledby="bellWinH">
-      <h3 id="bellWinH">🔔 Avisos de paquetón en iPhone</h3>
+      <h3 id="bellWinH">Avisos de paquetón en iPhone</h3>
       <p>En iPhone, los avisos solo funcionan si Cota Pirineo está en tu pantalla de inicio, como una app:</p>
       <ol><li>Pulsa el botón <b>Compartir</b> de Safari (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Abre Cota Pirineo desde ese icono y pulsa de nuevo la campanita.</li></ol>
       <form method="dialog"><button>Entendido</button></form>
@@ -590,6 +593,8 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 .dl div { align-items: baseline; }
 .dl dt { color: var(--color-muted); min-width: 0; } .dl dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 .dl dd.warn { color: var(--color-warn); }
+/* la tabla de 15 días del móvil mantiene 12 px: sus columnas de 60 px están medidas para ese tamaño */
+@media (max-width: 40rem) { .fc-box { --text-xs: 0.75rem; } }
 @media (max-width: 40rem) { .fc-box { --lab: 5.75rem; --col: 60px; } .fc .lab { padding: 0 var(--space-xs); font-size: var(--text-xs); } .sky span { font-size: 10px; } .daytxt { padding: var(--space-md); } }
 </style>
 <style>
@@ -613,7 +618,7 @@ section[aria-labelledby="daysH"] { scroll-margin-top: var(--space-md); }
   #daysH, #cotaSel { grid-column: 1 / -1; justify-self: start; }
   #daysCota { grid-column: 1; font-size: var(--text-xs); }
   section[aria-labelledby="daysH"] .pager { grid-column: 2; }
-  section[aria-labelledby="daysH"] .pager button { width: 38px; height: 38px; }
+  section[aria-labelledby="daysH"] .pager button { width: 44px; height: 44px; }
 }
 .cotasel { display: inline-flex; gap: 2px; padding: 3px; margin: var(--space-xs) 0 var(--space-2xs); background: var(--color-ice); border-radius: 999px; }
 .cotasel button { appearance: none; border: 0; background: none; color: var(--color-navy-2); min-height: 40px; padding: 0 var(--space-md); border-radius: 999px; font: 600 var(--text-sm)/1.1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
