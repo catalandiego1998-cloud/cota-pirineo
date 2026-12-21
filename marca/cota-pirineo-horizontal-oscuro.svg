@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120" role="img" aria-label="COTA PIRINEO">
+  <title>COTA PIRINEO - Horizontal Oscuro</title>
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;700&amp;display=swap');
+    </style>
+  </defs>
+  <g id="isotipo" transform="translate(16, 20) scale(0.78)">
+    <polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#FFFFFF"/>
+    <polygon points="244,96 181,36 54,96" fill="#6CA0D6"/>
+  </g>
+  <g id="tipografia" font-family="'Rethink Sans', system-ui, -apple-system, sans-serif" fill="#FFFFFF">
+    <text x="228" y="64" font-size="54" font-weight="700" letter-spacing="3">COTA</text>
+    <text x="230" y="96" font-size="20" font-weight="500" letter-spacing="8.5">PIRINEO</text>
+  </g>
+</svg>
