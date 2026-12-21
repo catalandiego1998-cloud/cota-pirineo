@@ -25,7 +25,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
    Para una historia (diseño de Diego del 14/12/2026), se escribe el guion a mano: `{"etiqueta", "kicker", "estacion", "titulo", "fecha", "texto", "datos": [{"valor", "unidad", "texto"}], "nota", "boton"}`.
    - `etiqueta`: `apertura` (verde), `cierre` (rojo), `temporal` (amarillo), `nieve` (azul), `aviso` o `noticia`. Da la pastilla de arriba y el color.
    - `kicker`: comarca o valle y provincia («Val d'Aran · Lleida»). `estacion`: el nombre, que sale en grande (o «Port Ainé y Espot»).
-   - `titulo`: la noticia en 2 a 4 palabras, sin repetir la estación: «Arranca la temporada», «Ya se esquía», «Cerrada hoy por viento», «Llegan 40 cm».
+   - `titulo`: la noticia en 2 a 4 palabras, sin repetir la estación: «Arranca la temporada», «Ya se esquía», «Cerrada hoy por viento», «Llegan 40 cm». Tiene que ser una frase con verbo que se entienda sola, como si se dijera en voz alta: «Abren mañana», «Reabren el martes». Nunca titulares telegráficos ni con coma colgada como «Esquí mañana, martes» (a Diego le parece que no tiene sentido, 21/12/2026). El día concreto va en `fecha`, no en el titular.
    - `fecha`: `["SÁB","19","DIC"]` solo si la noticia es para un día concreto que no es hoy.
    - `texto`: como mucho dos frases cortas (unas 20 palabras) que respondan a «¿y a mí qué?». Nunca «ha anunciado que», «según sus partes oficiales» ni la fuente: eso va en `nota`.
    - `datos`: de 0 a 3 cifras con su unidad y 2-4 palabras de texto («6 km · en Port Ainé»). Una sola cifra sale más grande.
