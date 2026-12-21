@@ -1,1 +1,4 @@
 .wrangler/
+
+# Los vídeos de Instagram van a R2 (/medios), no al repositorio (21/12/2026)
+social/publicaciones/**/*.mp4
