@@ -51,13 +51,26 @@ const esVideo = m => /\.mp4$/i.test(new URL(m).pathname);
 const limpio = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 120);
 
 // ---- cola ----
-const K_ITEM = 'pub:item:';
-async function leerCola(env) {
-  const out = []; let cursor;
-  do { const l = await env.PUBLICAR.list({ prefix: K_ITEM, cursor }); for (const k of l.keys) { const v = await env.PUBLICAR.get(k.name, 'json'); if (v) out.push(v); } cursor = l.list_complete ? null : l.cursor; } while (cursor);
+const K_ITEM = 'pub:item:', K_IND = 'pub:indice';
+// Índice con {id, estado, cuando} de cada pieza: así el reloj de cada minuto hace una sola lectura y no usa «list»
+// (el plan gratuito de KV solo da 1.000 «list» al día; lecturas, 100.000).
+const FINAL = ['publicado', 'error', 'cancelado'];
+const leerIndice = async env => (await env.PUBLICAR.get(K_IND, 'json')) || [];
+async function guardar(env, it) {
+  await env.PUBLICAR.put(K_ITEM + it.id, JSON.stringify(it), { expirationTtl: 30 * 86400 });
+  const lim = Date.now() - 30 * 86400e3;
+  const ind = (await leerIndice(env)).filter(x => x.id !== it.id && Date.parse(x.cuando) > lim);
+  ind.push({ id: it.id, estado: it.estado, cuando: it.cuando });
+  await env.PUBLICAR.put(K_IND, JSON.stringify(ind));
+}
+async function leerCola(env, soloActivas = false) {
+  const out = [];
+  for (const x of await leerIndice(env)) {
+    if (soloActivas && FINAL.includes(x.estado)) continue;
+    const v = await env.PUBLICAR.get(K_ITEM + x.id, 'json'); if (v) out.push(v);
+  }
   return out.sort((a, b) => a.cuando < b.cuando ? -1 : 1);
 }
-const guardar = (env, it) => env.PUBLICAR.put(K_ITEM + it.id, JSON.stringify(it), { expirationTtl: 30 * 86400 });
 
 function validar(b) {
   const tipo = String(b.tipo || ''), medios = Array.isArray(b.medios) ? b.medios.map(String) : [], texto = String(b.texto || '');
@@ -91,8 +104,9 @@ async function crearContenedor(env, b) {
 // avanza cada pieza un paso: pendiente → (preparar) procesando → (Meta listo) publicado
 async function tic(env) {
   const ahora = Date.now(), hechos = [];
-  for (const it of await leerCola(env)) {
-    if (['publicado', 'error', 'cancelado'].includes(it.estado)) continue;
+  const activas = (await leerIndice(env)).filter(x => !FINAL.includes(x.estado));
+  if (!activas.length) return hechos;                  // lo normal: una sola lectura y nada más
+  for (const it of await leerCola(env, true)) {
     try {
       if (it.estado === 'pendiente' && Date.parse(it.cuando) <= ahora) {
         if (ahora - Date.parse(it.cuando) > 6 * 3600e3) { it.estado = 'error'; it.error = 'Se pasó más de 6 horas de su hora sin publicarse'; await guardar(env, it); hechos.push(it.id); continue; }
