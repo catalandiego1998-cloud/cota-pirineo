@@ -122,9 +122,10 @@ svg { display: block; }
   <div class="wrap">
     <a class="brand" href="/" aria-label="Cota Pirineo, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span>COTA <b>PIRINEO</b></span></a>
     <div class="zsel" id="zsel" role="group" aria-label="Zona del Pirineo"></div>
-    <nav class="stations" id="nav" aria-label="Estaciones"></nav>
+    <div class="navrow"><nav class="stations" id="nav" aria-label="Estaciones"></nav><button type="button" class="allst" id="allSt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Todas</span></button></div>
   </div>
 </header>
+<dialog class="stpanel" id="stPanel" aria-labelledby="stPanelH"><div class="in"><header><h2 id="stPanelH">Todas las estaciones</h2><button type="button" class="x" id="stPanelX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="stPanelL"></div></div></dialog>
 
 <style>
 .pick { position: relative; background: var(--color-navy); color: var(--color-on-navy); overflow: hidden; isolation: isolate; }
@@ -688,6 +689,8 @@ footer a { color: var(--color-navy-2); }
 footer a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 40rem) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<div class="fcmini" id="fcMini" role="group" aria-label="Cota y días de la previsión" inert><button type="button" data-p="prev" aria-label="Días anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c"></div><button type="button" data-p="next" aria-label="Días siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<nav class="dock" id="dock" aria-label="Accesos rápidos" hidden><a href="#daysH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Previsión</span></a><a href="#camH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg><span>Webcams</span></a><button type="button" id="dockBell" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Avisos</span></button></nav><p class="toast" id="toast" role="status" aria-live="polite"></p>
 <footer>
   <div class="wrap">
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>COTA <b>PIRINEO</b></span></div>
@@ -1718,7 +1721,175 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
   $('upd').classList.toggle('err', bad === res.length);
   render();
 });
+
+/* ===== Fases 2 y 3: panel de estaciones, cabecera que se recoge, selector fijo, barra flotante ===== */
+(() => {
+  const $ = id => document.getElementById(id);
+  const panel = $('stPanel');
+  const abrir = () => {
+    const cur = location.pathname.replace(/^\/+|\/+$/g, '');
+    $('stPanelL').innerHTML = Object.entries(ZONAS).map(([z, nom]) => {
+      const l = ST.filter(s => s.zona === z);
+      return l.length ? `<section><h3>${nom}</h3><ul>${l.map(s => `<li><a href="/${s.id}" ${cur === s.id ? 'aria-current="page"' : ''}>${s.n}</a></li>`).join('')}</ul></section>` : '';
+    }).join('');
+    panel.showModal ? panel.showModal() : panel.setAttribute('open', '');
+  };
+  const cerrar = () => panel.close ? panel.close() : panel.removeAttribute('open');
+  $('allSt').addEventListener('click', abrir);
+  $('stPanelX').addEventListener('click', cerrar);
+  panel.addEventListener('click', e => { if (e.target === panel || e.target.closest('a')) cerrar(); });
+
+  /* altura real de la cabecera, para que lo fijo quede justo debajo */
+  const bar = document.querySelector('.bar');
+  const medir = () => document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  if ('ResizeObserver' in window) new ResizeObserver(medir).observe(bar); medir();
+
+  /* dirección del scroll: al bajar se recogen la fila de estaciones y la barra flotante */
+  let y0 = scrollY, tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, d = y - y0;
+      if (Math.abs(d) > 8) { document.body.classList.toggle('abajo', d > 0 && y > 120); y0 = y; }
+      mini();
+      tick = false;
+    });
+  }, {passive: true});
+
+  /* selector de cota y flechas de días flotando bajo la cabecera mientras se recorre la tabla de 15 días */
+  const fm = $('fcMini'), box = document.querySelector('.fc-box');
+  const copiaCota = () => { fm.querySelector('.c').innerHTML = $('cotaSel').innerHTML; };
+  function mini(){
+    if (!box || $('view-st').hidden) { fm.classList.remove('on'); return; }
+    const hb = bar.getBoundingClientRect().bottom, sh = $('cotaSel').getBoundingClientRect(), r = box.getBoundingClientRect();
+    const on = sh.bottom < hb && r.bottom > hb + 160;
+    if (on && !fm.classList.contains('on')) copiaCota();
+    fm.classList.toggle('on', on); fm.inert = !on;
+  }
+  new MutationObserver(() => { if (fm.classList.contains('on')) copiaCota(); }).observe($('cotaSel'), {subtree: true, childList: true, attributes: true});
+  fm.addEventListener('click', e => {
+    const c = e.target.closest('button[data-c]'); if (c) { $('cotaSel').querySelector(`button[data-c="${c.dataset.c}"]`)?.click(); return; }
+    const pg = e.target.closest('button[data-p]'); if (pg) $(pg.dataset.p).click();
+  });
+  const sp = () => { fm.querySelector('[data-p="prev"]').disabled = $('prev').disabled; fm.querySelector('[data-p="next"]').disabled = $('next').disabled; };
+  ['prev', 'next'].forEach(id => new MutationObserver(sp).observe($(id), {attributes: true, attributeFilter: ['disabled']})); sp();
+
+  /* barra flotante: solo en la ficha de estación */
+  const dock = $('dock'), toast = $('toast');
+  let tt;
+  const aviso = t => { if (!t) return; toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 5000); };
+  const sync = () => {
+    const enFicha = !$('view-st').hidden, b = $('stBell');
+    dock.hidden = !enFicha;
+    document.body.classList.toggle('con-dock', enFicha && matchMedia('(max-width: 40rem)').matches);
+    const db = $('dockBell');
+    db.hidden = !b || b.hidden;
+    dock.style.gridTemplateColumns = db.hidden ? 'repeat(2, minmax(0, 1fr))' : '';
+    if (b) db.setAttribute('aria-pressed', b.getAttribute('aria-pressed') || 'false');
+  };
+  new MutationObserver(sync).observe($('view-st'), {attributes: true, attributeFilter: ['hidden']});
+  if ($('stBell')) new MutationObserver(sync).observe($('stBell'), {attributes: true, attributeFilter: ['hidden', 'aria-pressed']});
+  if ($('bellNote')) new MutationObserver(() => { if (document.body.classList.contains('con-dock')) aviso($('bellNote').textContent); }).observe($('bellNote'), {childList: true, characterData: true, subtree: true});
+  $('dockBell').addEventListener('click', () => $('stBell').click());
+  dock.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault(); const t = $(a.getAttribute('href').slice(1));
+    if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+  });
+  addEventListener('resize', sync);
+  sync();
+})();
 }
 </script>
+
+<style>
+/* ===== Fases 2 y 3 del estudio de interfaz (21/12/2026): cristal solo en la navegación; datos siempre opacos ===== */
+:root { --glass-l: rgb(255 255 255 / 0.72); --glass-l-edge: rgb(255 255 255 / 0.65); --glass-d: rgb(12 33 64 / 0.62); --glass-d-edge: rgb(255 255 255 / 0.16); --glass-blur: blur(18px) saturate(1.6); --bar-h: 64px; }
+/* cabecera fija en cristal claro */
+.bar { position: sticky; top: 0; z-index: 30; background: var(--glass-l); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom: 1px solid rgb(12 33 64 / 0.08); box-shadow: inset 0 -1px 0 var(--glass-l-edge); }
+.bar .stations a[aria-current="page"], .bar .stations a:hover { background: rgb(108 160 214 / 0.18); }
+.zsel { background: rgb(108 160 214 / 0.14); box-shadow: inset 0 0 0 1px rgb(12 33 64 / 0.06); }
+.zsel button:hover { background: rgb(255 255 255 / 0.7); }
+/* fila de estaciones: botón «Todas» y difuminado del borde para que se vea que hay más */
+.navrow { display: flex; align-items: center; gap: var(--space-2xs); margin-left: auto; min-width: 0; }
+.navrow .stations { margin-left: 0; }
+.allst { appearance: none; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--space-sm); border: 1px solid rgb(12 33 64 / 0.12); border-radius: 999px; background: rgb(255 255 255 / 0.6); color: var(--color-navy); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
+.allst:hover { background: #fff; }
+.allst svg { width: 16px; height: 16px; }
+@media (max-width: 52rem) {
+  .navrow { width: 100%; flex-basis: 100%; padding-bottom: var(--space-xs); }
+  .navrow .stations { flex: 1; width: auto; padding-bottom: 0; margin-left: calc(var(--space-sm) * -1); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .navrow .stations a:last-child { margin-right: var(--space-lg); }
+  /* al bajar, la fila de estaciones se recoge; al subir, vuelve */
+  .bar .navrow { transition: max-height var(--dur-short) var(--ease-out), opacity var(--dur-short) ease, padding var(--dur-short) ease; max-height: 64px; overflow: hidden; }
+  body.abajo .bar .navrow { max-height: 0; opacity: 0; padding-bottom: 0; }
+}
+/* panel de todas las estaciones */
+.stpanel { padding: 0; border: 1px solid var(--glass-l-edge); border-radius: 20px; width: min(560px, calc(100vw - 24px)); max-height: min(80vh, 640px); background: rgb(255 255 255 / 0.82); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--color-navy); box-shadow: 0 24px 60px rgb(12 33 64 / 0.25); }
+.stpanel::backdrop { background: rgb(12 33 64 / 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.stpanel .in { padding: var(--space-lg); display: grid; gap: var(--space-md); }
+.stpanel header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.stpanel h2 { font-size: var(--text-xl); }
+.stpanel h3 { font: 600 var(--text-xs)/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: var(--space-xs); }
+.stpanel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
+.stpanel section + section { margin-top: var(--space-md); }
+.stpanel a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); border-radius: 12px; text-decoration: none; font-weight: 500; background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px rgb(12 33 64 / 0.06); }
+.stpanel a:hover { background: #fff; }
+.stpanel a[aria-current="page"] { background: var(--color-navy); color: #fff; }
+.stpanel .x, .camwin .x { appearance: none; border: 0; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; cursor: pointer; }
+.stpanel .x { background: rgb(12 33 64 / 0.06); color: var(--color-navy); }
+.stpanel .x svg { width: 20px; height: 20px; }
+/* selector de día de la portada y selectores sobre la foto, en cristal oscuro */
+.seg { background: rgb(255 255 255 / 0.1); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--glass-d-edge), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+/* portada en el móvil: la foto pasa a ser el fondo del bloque, no una franja encima */
+@media (max-width: 52rem) {
+  .pick-media { position: absolute; inset: 0; height: auto; z-index: -1; }
+  .pick-media::after { background: linear-gradient(180deg, var(--color-veil) 0%, var(--color-veil) 45%, var(--color-navy) 100%); }
+  .pick-in { padding-top: var(--space-xl); }
+}
+/* selector de cota y flechas de días: fijos sobre la tabla de 15 días, en cristal */
+.fcmini { position: fixed; z-index: 25; left: 50%; top: calc(var(--bar-h) + 8px); transform: translate(-50%, -8px); display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: var(--glass-l); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 0 0 1px var(--glass-l-edge), 0 8px 24px rgb(12 33 64 / 0.14); opacity: 0; pointer-events: none; transition: opacity var(--dur-short) ease, transform var(--dur-short) var(--ease-out), top var(--dur-short) var(--ease-out); max-width: calc(100vw - 16px); }
+.fcmini.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.fcmini .c { display: flex; gap: 2px; }
+.fcmini .c button { appearance: none; border: 0; background: none; min-height: 40px; padding: 0 12px; border-radius: 999px; color: var(--color-navy-2); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; white-space: nowrap; }
+.fcmini .c button small { display: none; }
+.fcmini .c button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
+.fcmini > button { appearance: none; border: 0; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: rgb(255 255 255 / 0.7); color: var(--color-navy); cursor: pointer; }
+.fcmini > button:disabled { opacity: 0.35; cursor: default; }
+.fcmini > button svg { width: 18px; height: 18px; }
+.sec, [id] { scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
+/* webcam ampliada en cristal oscuro */
+.camwin::backdrop { background: rgb(8 22 44 / 0.7); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.camwin figure { padding: var(--space-sm); border-radius: 20px; background: var(--glass-d); box-shadow: inset 0 0 0 1px var(--glass-d-edge), inset 0 1px 0 rgb(255 255 255 / 0.2); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.camwin .x { background: rgb(255 255 255 / 0.18); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* barra flotante del móvil en la ficha de estación */
+.dock, .toast { display: none; }
+@media (max-width: 40rem) {
+  .dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 24px; background: var(--glass-l); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 0 0 1px var(--glass-l-edge), 0 10px 30px rgb(12 33 64 / 0.18); transition: transform var(--dur-short) var(--ease-out), padding var(--dur-short) ease; }
+  .dock[hidden] { display: none; }
+  .dock a, .dock button { appearance: none; border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; border-radius: 18px; color: var(--color-navy); font: 600 0.75rem/1 var(--font-body); text-decoration: none; cursor: pointer; transition: min-height var(--dur-short) ease; }
+  .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dock a:active, .dock button:active { background: rgb(108 160 214 / 0.2); }
+  .dock button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
+  body.abajo .dock { padding: 4px; }
+  body.abajo .dock a, body.abajo .dock button { min-height: 40px; }
+  body.abajo .dock span { display: none; }
+  body.con-dock { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body.con-dock #stBell, body.con-dock #bellNote { display: none; }
+  .toast { display: block; position: fixed; z-index: 41; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); padding: var(--space-sm) var(--space-md); border-radius: 16px; background: var(--glass-d); color: #fff; font-size: var(--text-sm); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 0 0 1px var(--glass-d-edge); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity var(--dur-short) ease, transform var(--dur-short) var(--ease-out); }
+  .toast.on { opacity: 1; transform: none; }
+}
+/* sin desenfoque disponible o con «reducir transparencia»: superficies opacas */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar, .dock, .stpanel, .fcmini { background: #fff; }
+  .camwin figure, .toast { background: var(--color-navy); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar, .dock, .stpanel, .fcmini { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .camwin figure, .toast { background: var(--color-navy); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .seg { background: var(--color-navy-3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+</style>
+
 </body>
 </html>
