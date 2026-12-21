@@ -3,10 +3,12 @@
 
 Pasos de una publicación:
   1. python3 -I social/auto/publicar.py jpg CARPETA            -> convierte los PNG de la carpeta a JPEG (Meta no acepta PNG)
-  2. git add + commit + push                                   -> los archivos tienen que estar publicados en la web
-  3. IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py TIPO ARCHIVO [ARCHIVO…] --texto-archivo texto.txt [--portada-ms 2800]
+  2. IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py TIPO ARCHIVO [ARCHIVO…] --texto-archivo texto.txt [--portada-ms 2800]
        TIPO: imagen | carrusel | reel | historia
-     Espera a que la web sirva los archivos, prepara el contenedor en Meta, espera a que lo procese y publica.
+     Sube los archivos al almacenamiento R2 de la web (/medios/publicaciones/<carpeta>/<archivo>; se borran solos a los 30 días),
+     prepara el contenedor en Meta, espera a que lo procese y publica. No hace falta hacer push del archivo para publicarlo
+     (los vídeos ya NO se suben al repositorio; las imágenes sí, para el historial).
+     --desde-web: en vez de subirlos a R2, usa los que sirve la web en /social/… (hay que haber hecho push antes).
      Escribe una línea JSON con {ok, publicacion, enlace} o {ok: false, error}. Sale con código 0 solo si se ha publicado.
      --ensayo: lo hace todo menos el último paso (deja el contenedor preparado, sin publicar).
      --a-las "AAAA-MM-DD HH:MM" (hora de Madrid) --ref NOMBRE: no publica ahora, la deja en la cola y el reloj
@@ -41,6 +43,22 @@ def api(ruta, datos=None):
     except urllib.error.HTTPError as e:
         try: return e.code, json.loads(e.read())
         except Exception: return e.code, {'error': f'HTTP {e.code}'}
+
+
+def subir(archivo):
+    carpeta = os.path.basename(os.path.dirname(os.path.abspath(archivo))).lower()
+    clave = f'publicaciones/{carpeta}/{os.path.basename(archivo).lower()}'
+    with open(archivo, 'rb') as f: datos = f.read()
+    req = urllib.request.Request(BASE + '/api/medios/' + urllib.request.quote(clave), method='PUT', data=datos,
+                                 headers={'x-clave': os.environ.get('IG_PUBLICAR_CLAVE', ''), 'content-type': 'application/octet-stream', 'user-agent': 'cota-publicar'})
+    for intento in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())['url']
+        except urllib.error.HTTPError as e:
+            if e.code < 500: salir({'ok': False, 'paso': 'subir', 'archivo': archivo, 'error': e.read().decode(errors='replace')[:300]}, 1)
+        except Exception: pass
+        time.sleep(10)
+    salir({'ok': False, 'paso': 'subir', 'archivo': archivo, 'error': 'No se ha podido subir a R2'}, 1)
 
 
 def url_de(archivo):
@@ -80,7 +98,7 @@ def main():
     if a[0] == 'cancelar':
         s, d = api('cancelar', {'id': a[1]}); salir(d, 0 if s == 200 else 1)
     tipo, resto = a[0], a[1:]
-    texto, portada, ensayo, archivos, a_las, ref = '', None, False, [], None, ''
+    texto, portada, ensayo, archivos, a_las, ref, desde_web = '', None, False, [], None, '', False
 
     i = 0
     while i < len(resto):
@@ -90,14 +108,20 @@ def main():
         elif x == '--ensayo': ensayo = True; i += 1
         elif x == '--a-las': a_las = resto[i + 1]; i += 2
         elif x == '--ref': ref = resto[i + 1]; i += 2
+        elif x == '--desde-web': desde_web = True; i += 1
         else: archivos.append(x); i += 1
     if tipo not in ('imagen', 'carrusel', 'reel', 'historia') or not archivos: print(__doc__); sys.exit(2)
     for f in archivos:
         if not os.path.isfile(f): salir({'ok': False, 'error': f'No existe {f}'}, 2)
         if f.lower().endswith('.png'): salir({'ok': False, 'error': f'{f} es PNG: conviértelo con «publicar.py jpg CARPETA» y súbelo'}, 2)
-    urls = [url_de(f) for f in archivos]
-    for f, u in zip(archivos, urls):
-        if not esperar_web(u, os.path.getsize(f)): salir({'ok': False, 'error': f'La web no sirve todavía {u} (¿hiciste push?)'}, 1)
+    if desde_web:
+        urls = [url_de(f) for f in archivos]
+        for f, u in zip(archivos, urls):
+            if not esperar_web(u, os.path.getsize(f)): salir({'ok': False, 'error': f'La web no sirve todavía {u} (¿hiciste push?)'}, 1)
+    else:
+        urls = [subir(f) for f in archivos]
+        for f, u in zip(archivos, urls):
+            if not esperar_web(u, os.path.getsize(f), 2): salir({'ok': False, 'error': f'No se puede descargar {u} después de subirlo'}, 1)
     if a_las:
         from datetime import datetime
         from zoneinfo import ZoneInfo

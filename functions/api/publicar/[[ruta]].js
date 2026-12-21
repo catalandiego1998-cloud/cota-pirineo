@@ -44,7 +44,7 @@ async function ig(env, ruta, params = {}, metodo = 'GET') {
 
 // solo se publican archivos de la propia web, dentro de /social/
 function medioValido(m) {
-  try { const u = new URL(m); return u.protocol === 'https:' && HOSTS.includes(u.hostname) && u.pathname.startsWith('/social/') && /\.(jpe?g|mp4)$/i.test(u.pathname); }
+  try { const u = new URL(m); return u.protocol === 'https:' && HOSTS.includes(u.hostname) && (u.pathname.startsWith('/social/') || u.pathname.startsWith('/medios/')) && /\.(jpe?g|mp4)$/i.test(u.pathname); }
   catch { return false; }
 }
 const esVideo = m => /\.mp4$/i.test(new URL(m).pathname);
@@ -75,7 +75,7 @@ async function leerCola(env, soloActivas = false) {
 function validar(b) {
   const tipo = String(b.tipo || ''), medios = Array.isArray(b.medios) ? b.medios.map(String) : [], texto = String(b.texto || '');
   if (!['imagen', 'carrusel', 'reel', 'historia'].includes(tipo)) return 'tipo tiene que ser imagen, carrusel, reel o historia';
-  if (!medios.length || !medios.every(medioValido)) return 'Los medios tienen que ser JPEG o MP4 publicados en la web, dentro de /social/';
+  if (!medios.length || !medios.every(medioValido)) return 'Los medios tienen que ser JPEG o MP4 de la propia web (/medios/ o /social/)';
   if (tipo === 'carrusel' && (medios.length < 2 || medios.length > 10)) return 'Un carrusel lleva de 2 a 10 medios';
   if (tipo !== 'carrusel' && medios.length !== 1) return 'Este tipo lleva un solo medio';
   if (tipo === 'reel' && !esVideo(medios[0])) return 'Un reel tiene que ser un MP4';
