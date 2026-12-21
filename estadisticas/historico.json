@@ -248,6 +248,104 @@
      "hoy a las 09:01 (ATUDEM)"
     ]
    }
+  },
+  {
+   "fecha": "2026-12-21",
+   "seguidores": 1481,
+   "visitasAyer": 207,
+   "campanitas": {
+    "total": 62,
+    "porEstacion": {
+     "astun": 9,
+     "candanchu": 10,
+     "formigal": 19,
+     "panticosa": 1,
+     "cerler": 8,
+     "baqueira": 15,
+     "masella": 1,
+     "lamolina": 4,
+     "boitaull": 2,
+     "portaine": 3,
+     "espot": 2,
+     "vallter": 3,
+     "portdelcomte": 1,
+     "nuria": 1,
+     "grandvalira": 6,
+     "ordinoarcalis": 1
+    }
+   },
+   "espesor": {
+    "lamolina": [
+     20,
+     40,
+     "21/12 a las 08:00"
+    ],
+    "portaine": [
+     15,
+     27,
+     "21/12 a las 08:35"
+    ],
+    "boitaull": [
+     30,
+     50,
+     "21/12 a las 08:00"
+    ],
+    "espot": [
+     10,
+     20,
+     "21/12 a las 08:35"
+    ],
+    "astun": [
+     10,
+     10,
+     "jueves, 17 diciembre 10:30"
+    ],
+    "candanchu": [
+     0,
+     0,
+     "jueves, 17 diciembre 10:30"
+    ],
+    "formigal": [
+     0,
+     0,
+     "a las 12:54 h del 3 de diciembre de 2026"
+    ],
+    "panticosa": [
+     0,
+     0,
+     "a las 12:54 h del 3 de diciembre de 2026"
+    ],
+    "palarinsal": [
+     null,
+     40,
+     "21/12/2026 a las 08:17"
+    ],
+    "portdelcomte": [
+     5,
+     40,
+     "21/12/26 (08:09 AM)"
+    ],
+    "ordinoarcalis": [
+     15,
+     45,
+     "21/12/2026 a las 08:58"
+    ],
+    "grandvalira": [
+     10,
+     70,
+     "21/12/2026 a las 09:13"
+    ],
+    "cerler": [
+     55,
+     80,
+     "a las 8:57 h del 21 de diciembre de 2026"
+    ],
+    "masella": [
+     20,
+     40,
+     "hoy a las 09:00 (ATUDEM)"
+    ]
+   }
   }
  ],
  "semanas": [
