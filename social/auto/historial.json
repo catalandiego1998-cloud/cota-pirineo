@@ -226,6 +226,23 @@
       },
       "nota": "Hoy 38 cm más y martes 64 cm en Candanchú (cota alta)",
       "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-21-seguimiento-paqueton/historia.png"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "semana",
+      "formato": "reel",
+      "voz": true,
+      "hora": "19:30",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8765909&openWithPostUuid=-2614093712517870497",
+      "cifras": {
+        "astun": 66,
+        "candanchu": 65,
+        "arcalis": 52,
+        "formigal": 41,
+        "baqueira": 31
+      },
+      "nota": "Gran nevada el martes 22; después sol y fin de semana suave",
+      "url": "https://cotapirineo.pages.dev/social/publicaciones/2026-12-21-semana/reel.mp4"
     }
   ],
   "aperturasTemporada": [
