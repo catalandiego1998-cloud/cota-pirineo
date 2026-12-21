@@ -19,6 +19,8 @@
 //        -> {id}. No acepta dos piezas con la misma ref.
 //   GET  /api/publicar/cola?dias=3                   -> piezas de la cola (pendiente, preparando, procesando, publicado, error, cancelado)
 //   POST /api/publicar/cancelar {id}                 -> cancela una pieza que aún no se ha publicado
+//   POST /api/publicar/pausa {activa: true|false}    -> PARADA DE EMERGENCIA: con la pausa activa el reloj no publica nada
+//        (lo pendiente espera; al quitarla, sale lo que no haya pasado de 6 horas)
 //   GET  /api/publicar/tic                           -> SIN clave: lo llama cada minuto el Worker «cota-reloj». Publica lo que toca.
 //        Solo puede publicar lo que ya está en la cola (que solo se llena con la clave).
 const API = 'https://graph.facebook.com/v21.0';
@@ -104,6 +106,7 @@ async function crearContenedor(env, b) {
 // avanza cada pieza un paso: pendiente → (preparar) procesando → (Meta listo) publicado
 async function tic(env) {
   const ahora = Date.now(), hechos = [];
+  if (await env.PUBLICAR.get('pub:pausa')) return hechos;   // parada de emergencia
   const activas = (await leerIndice(env)).filter(x => !FINAL.includes(x.estado));
   if (!activas.length) return hechos;                  // lo normal: una sola lectura y nada más
   for (const it of await leerCola(env, true)) {
@@ -150,7 +153,7 @@ export async function onRequest({ request, env, params }) {
   }
   if (!igual(request.headers.get('x-clave') || '', env.IG_PUBLICAR_KEY)) return json({ error: 'Falta la clave' }, 401);
   try {
-    if (['programar', 'cola', 'cancelar'].includes(ruta) && !env.PUBLICAR) return json({ error: 'Falta el KV PUBLICAR' }, 503);
+    if (['programar', 'cola', 'cancelar', 'pausa'].includes(ruta) && !env.PUBLICAR) return json({ error: 'Falta el KV PUBLICAR' }, 503);
     if (m === 'POST' && ruta === 'programar') {
       const b = await request.json().catch(() => ({}));
       const err = validar(b); if (err) return json({ error: err }, 400);
@@ -165,9 +168,14 @@ export async function onRequest({ request, env, params }) {
       await guardar(env, it);
       return json({ ok: true, id: it.id, cuando: it.cuando });
     }
+    if (m === 'POST' && ruta === 'pausa') {
+      const b = await request.json().catch(() => ({}));
+      if (b.activa) await env.PUBLICAR.put('pub:pausa', new Date().toISOString()); else await env.PUBLICAR.delete('pub:pausa');
+      return json({ ok: true, pausa: !!b.activa });
+    }
     if (m === 'GET' && ruta === 'cola') {
       const dias = Math.min(Math.max(parseInt(u.searchParams.get('dias') || '3', 10) || 3, 1), 30), desde = Date.now() - dias * 86400e3;
-      return json({ cola: (await leerCola(env)).filter(x => Date.parse(x.cuando) >= desde || !['publicado', 'cancelado'].includes(x.estado))
+      return json({ pausa: !!(await env.PUBLICAR.get('pub:pausa')), cola: (await leerCola(env)).filter(x => Date.parse(x.cuando) >= desde || !['publicado', 'cancelado'].includes(x.estado))
         .map(x => ({ id: x.id, ref: x.ref, tipo: x.tipo, cuando: x.cuando, estado: x.estado, enlace: x.enlace || null, error: x.error || null, ultimoFallo: x.ultimoFallo || null, texto: limpio(x.texto).slice(0, 60) })) });
     }
     if (m === 'POST' && ruta === 'cancelar') {

@@ -16,6 +16,7 @@ Pasos de una publicación:
 
   IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py cola          -> piezas en la cola y su estado
   IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py cancelar ID   -> cancela una pieza que aún no ha salido
+  IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py pausa si|no   -> parada de emergencia: con «si» no sale nada hasta poner «no»
 
   IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py estado     -> cuenta, cupo y si el token puede publicar
   IG_PUBLICAR_CLAVE=… python3 -I social/auto/publicar.py ultimas    -> últimas publicaciones
@@ -95,6 +96,8 @@ def main():
     if a[0] == 'jpg': jpg(a[1])
     if a[0] in ('estado', 'ultimas', 'cola'):
         s, d = api(a[0]); salir(d, 0 if s == 200 else 1)
+    if a[0] == 'pausa':
+        s, d = api('pausa', {'activa': a[1] == 'si'}); salir(d, 0 if s == 200 else 1)
     if a[0] == 'cancelar':
         s, d = api('cancelar', {'id': a[1]}); salir(d, 0 if s == 200 else 1)
     tipo, resto = a[0], a[1:]
