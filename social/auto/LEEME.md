@@ -114,10 +114,11 @@ Las historias ya NO se suben a mano: se programan igual que el resto.
 
 ## Jueves: reel del fin de semana en lugar del carrusel (Diego, 21 y 22/12/2026)
 Desde el jueves 24/12/2026 el carrusel `abiertas` del jueves YA NO se hace: lo sustituye el reel con voz «La previsión del fin de semana en Cota Pirineo». La tarea «Instagram diario» no prepara ninguna pieza de perfil del fin de semana los jueves.
-Normas del reel:
-- Se hace el MISMO JUEVES, voz incluida, con los datos leídos ese día. Nunca con la previsión de días anteriores.
-- En pantalla, por región (Aragón, Cataluña, Andorra), salen TODAS sus estaciones, cada una con su nieve, su tiempo del sábado y del domingo y si está abierta o cerrada.
-- La voz nombra 2 o 3 estaciones de cada región, no todas ni solo una: las que más se diferencian entre sí (nieve prevista, viento, temperatura, cielo). No se generaliza para toda la región algo que solo pasa en una parte: Candanchú y Cerler pueden tener tiempos distintos. Lo común («sábado de sol») solo se dice si se cumple en todas.
-- El reel habla del TIEMPO QUE VIENE el sábado y el domingo: cielo, temperatura, viento y nieve prevista (Diego, 22/12/2026). Las diferencias entre estaciones se cuentan con esa previsión, no con lo ya caído. Si no va a nevar, se dice claro.
-- La nieve ya caída es solo contexto: una frase como mucho, siempre en pasado y con su cuándo («esta semana ya han caído…»), separada de la previsión. Nunca «suma», «se lleva» o «llega con», que suenan a nieve nueva por venir. En pantalla, lo mismo: «Ya caído» y «Fin de semana» van separados y rotulados.
-- Cierre: «¿Con quién subes este fin de semana? Pásaselo.»
+Normas del reel (Diego, 22/12/2026). Responde a UNA sola pregunta: «¿qué tiempo hará este fin de semana en mi estación?». Nada más.
+- Se hace el MISMO JUEVES, voz incluida, con los datos leídos ese día.
+- Sin nieve ya caída, ni espesores, ni kilómetros: ni en la voz ni en pantalla. La nieve solo sale si se espera para el sábado o el domingo.
+- Pantalla: una por región (Aragón, Cataluña, Andorra) con TODAS sus estaciones; cada una con el sábado y el domingo: cielo, temperatura, viento y nieve prevista. Tiene que dar tiempo a encontrar la propia. Las cerradas, marcadas como «Cerrada».
+- Voz: frases cortas, como se lo contarías a un amigo. En cada región, el sábado y el domingo, nombrando 2 o 3 estaciones donde el tiempo sea distinto. No se generaliza lo que no se cumple en todas.
+- Las cifras van en pantalla; en la voz, casi ninguna, y si hay alguna va con su unidad («rachas de 60 kilómetros por hora», nunca «rachas de casi 60»). Leer el guion en voz alta antes de darlo por bueno.
+- Unos 25 segundos. Apertura: «¿Subes este fin de semana? Busca tu estación.» Cierre: «¿Con quién subes? Pásaselo.»
+- Hora: 19:30. El 24/12/2026, a las 13:00 por Nochebuena, salvo que Diego diga otra cosa.
