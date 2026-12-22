@@ -921,6 +921,19 @@ async function turno(f){
   enCurso++;
   try { return await f(); } finally { enCurso--; const sig = cola.shift(); if (sig) sig(); }
 }
+const limite = ms => { try { return AbortSignal.timeout(ms); } catch (_) { return undefined; } };
+/* copia de reserva en nuestro servidor, para cuando Open-Meteo no contesta a esta conexión */
+const RESERVA = {};
+async function reserva(id){
+  const r = await fetch('/api/prevision?id=' + id, {signal: limite(20000)}); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const [h, m] = (await r.text()).split('\n'); RESERVA[id] = +r.headers.get('x-cuando') || Date.now();
+  return [JSON.parse(h), m ? JSON.parse(m) : null];
+}
+/* cada visita que sí recibe la previsión ayuda a mantener esa copia al día (como mucho una vez cada 2 horas por móvil y estación) */
+function calienta(id){
+  try { const k = 'cp:cal:' + id; if (Date.now() - (+localStorage.getItem(k) || 0) < 2 * 3600 * 1000) return; localStorage.setItem(k, Date.now()); } catch (_) { return; }
+  setTimeout(() => fetch('/api/prevision?calienta=1&id=' + id).catch(() => {}), 4000);
+}
 async function cached(key, u){
   try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.u === u && Date.now() - c.t < TTL_PREV) return c.j; } catch (_) {}
   /* Open-Meteo corta si se le piden muchas cosas a la vez (y ese corte llega como fallo de red):
@@ -928,7 +941,12 @@ async function cached(key, u){
   let r = null;
   for (let i = 0; i < 3; i++){
     if (i) await new Promise(ok => setTimeout(ok, 2000 * i + Math.random() * 1000));
-    try { r = await turno(() => fetch(u)); if (r.status !== 429 && r.status < 500) break; } catch (e) { r = null; }
+    try {
+      r = await turno(() => fetch(u, {signal: limite(12000)}));
+      if (r.status !== 429 && r.status < 500) break;
+      /* cupo del día o de la hora agotado en esta conexión: no sirve de nada insistir, se pasa a la copia de reserva */
+      if (r.status === 429 && /daily|hourly/i.test((await r.clone().json().catch(() => ({}))).reason || '')) break;
+    } catch (e) { r = null; }
   }
   if (!r) r = {ok: false, status: 0};
   if (!r.ok){
@@ -945,7 +963,9 @@ async function load(s){
   /* si hay una previsión guardada de menos de 6 horas, se enseña ya y se cambia por la nueva al llegar */
   try { const j0 = guardada('cp:' + s.id, url(s)); if (j0){ calcular(s, j0, guardada('cp:m:' + s.id, urlModels(s))); pintar(); } } catch (_) {}
   try {
-    const [j, jm] = await Promise.all([cached('cp:' + s.id, url(s)), cached('cp:m:' + s.id, urlModels(s)).catch(() => null)]);
+    let [j, jm] = await Promise.all([cached('cp:' + s.id, url(s)).catch(() => null), cached('cp:m:' + s.id, urlModels(s)).catch(() => null)]);
+    if (!j || !jm){ const c = await reserva(s.id).catch(e => { if (!j) throw e; }); if (c){ j = c[0]; jm = c[1]; } }
+    else calienta(s.id);
     calcular(s, j, jm);
   } catch (e) { if (DATA[s.id]) return; FAIL[s.id] = String(e.message || e); throw e; }
 }
@@ -1846,7 +1866,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWor
 const inicio = zst();
 setTimeout(pintar, ESPERA_MAX + 50);
 Promise.allSettled(inicio.map(s => { const p = PEND[s.id] || (PEND[s.id] = load(s)); p.catch(() => {}).then(pintar); return p; })).then(res => {
-  const bad = res.filter(r => r.status === 'rejected').length, now = new Date();
+  const bad = res.filter(r => r.status === 'rejected').length, now = new Date(Math.min(Date.now(), ...inicio.map(s => RESERVA[s.id] || Infinity)));
   $('upd').textContent = bad === res.length
     ? 'No se ha podido conectar con el servicio de datos. Comprueba la conexión y recarga la página.'
     : `Actualizado el ${DOWL[now.getDay()]} ${now.getDate()} a las ${p2(now.getHours())}:${p2(now.getMinutes())}.`;
