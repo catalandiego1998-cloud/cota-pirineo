@@ -328,8 +328,11 @@ svg { display: block; }
 <style>
 .st-head { position: relative; background: var(--color-navy); color: var(--color-on-navy); overflow: hidden; isolation: isolate; }
 .st-media { position: absolute; inset: 0; z-index: -1; }
-.st-media::after { background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-veil) 45%, var(--color-veil-2) 100%); }
-@media (max-width: 52rem) { .st-media::after { background: var(--color-veil); } }
+/* velo: oscuro solo donde hay texto, para que la foto se vea de verdad (Diego, 22/12/2026) */
+.st-media::after { background: linear-gradient(0deg, rgb(12 33 64 / 0.72) 0%, transparent 42%), linear-gradient(90deg, rgb(12 33 64 / 0.86) 0%, rgb(12 33 64 / 0.64) 34%, rgb(12 33 64 / 0.12) 66%, rgb(12 33 64 / 0.06) 100%); }
+.st-head .valley, .st-head h1, .st-head .stack-cap, .st-head .say-list, .st-head .back, .st-head .big, .credit { text-shadow: 0 1px 3px rgb(12 33 64 / 0.75), 0 0 14px rgb(12 33 64 / 0.55); }
+.st-head .valley, .st-head .stack-cap, .st-head .credit { color: var(--color-on-navy); }
+@media (max-width: 52rem) { .st-media::after { background: linear-gradient(180deg, rgb(12 33 64 / 0.52) 0%, rgb(12 33 64 / 0.6) 45%, rgb(12 33 64 / 0.78) 100%); } }
 .st-logo { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; margin: var(--space-xs) 0 var(--space-sm); }
 .st-logo.ancho { height: auto; width: min(300px, 80%); max-width: none; }
 .st-logo[hidden] { display: none; }
@@ -1160,7 +1163,9 @@ function reasons(r){
 }
 const joinY = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
 const f1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
-const photo = s => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.foto.replace(/ /g, '_'))}?width=1800`;
+/* la foto llega por /foto (functions/foto), que la guarda en caché; si falla, directa de Wikimedia */
+const photo = s => `/foto/${matchMedia('(max-width: 52rem)').matches ? 1280 : 1920}/${encodeURIComponent(s.foto.replace(/ /g, '_'))}`;
+const photoCommons = s => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.foto.replace(/ /g, '_'))}?width=1280`;
 const photoPage = s => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.foto.replace(/ /g, '_'))}`;
 function setPhoto(img, box, credit, s){
   if (img.dataset.st === s.id) return;
@@ -1169,7 +1174,8 @@ function setPhoto(img, box, credit, s){
   /* las cabeceras llevan siempre una foto libre de la estación, nunca una webcam (Diego, 16 y 22/12/2026) */
   credit.innerHTML = `Foto: ${s.autor ? esc(s.autor) + ', ' : ''}<a href="${photoPage(s)}" target="_blank" rel="noopener">Wikimedia Commons</a>${s.lic ? ', ' + esc(s.lic) : ''}`;
   img.style.objectPosition = s.pos || '';
-  img.onerror = () => box.classList.add('media-off'); img.src = photo(s);
+  img.onerror = () => { img.onerror = () => box.classList.add('media-off'); img.src = photoCommons(s); };
+  img.src = photo(s);
 }
 let when = new Date().getHours() < 12 ? 'hoy' : 'man';
 
