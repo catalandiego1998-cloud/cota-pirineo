@@ -273,6 +273,16 @@
       "noticia": "Partes oficiales prevén apertura el martes 22/12: Formigal-Panticosa 102 km, Astún+Candanchú 41 km, Cerler 25 km",
       "autoPublish": true,
       "url": "https://www.instagram.com/stories/cotapirineo/4057166796376906280"
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "apertura",
+      "formato": "historia",
+      "estacion": "formigal,panticosa",
+      "hora": "08:30",
+      "autoPublish": true,
+      "cola": "54ba5841",
+      "datos": "102 km, 95 pistas"
     }
   ],
   "aperturasTemporada": [
@@ -286,7 +296,11 @@
     "espot",
     "grandvalira",
     "palarinsal",
-    "ordinoarcalis"
+    "ordinoarcalis",
+    "formigal",
+    "panticosa",
+    "baqueira",
+    "portdelcomte"
   ],
   "avisosVistos": {
     "astun": "Estación abierta, previsión de apertura 22/12 · 20 km · 25 pistas",
