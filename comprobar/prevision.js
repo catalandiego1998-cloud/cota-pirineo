@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '.
   const { url, urlModels } = new Function(trozo + '; return {url, urlModels};')();
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'prev-'));
   fs.mkdirSync(tmp + '/functions/api', {recursive: true}); fs.mkdirSync(tmp + '/lib'); fs.writeFileSync(tmp + '/package.json', '{"type":"module"}');
-  for (const f of ['functions/api/prevision.js', 'lib/paqueton.js', 'lib/avisos.js', 'lib/webpush.js']) fs.copyFileSync(path.join(raiz, f), path.join(tmp, f));
+  for (const f of ['functions/api/prevision.js', 'lib/paqueton.js']) fs.copyFileSync(path.join(raiz, f), path.join(tmp, f));
   const { urls } = await import(tmp + '/functions/api/prevision.js'), { ESTACIONES } = await import(tmp + '/lib/paqueton.js');
   let mal = 0, n = 0;
   for (const m of web.matchAll(/\bid:'(\w+)',(?: zona:'\w+',)? n:(?:'[^']*'|"[^"]*")[^\n]*?lat:([\d.]+), lon:(-?[\d.]+), base:(\d+), alta:(\d+)/g)){
