@@ -122,3 +122,8 @@ Normas del reel (Diego, 22/12/2026). Responde a UNA sola pregunta: «¿qué tiem
 - Las cifras van en pantalla; en la voz, casi ninguna, y si hay alguna va con su unidad («rachas de 60 kilómetros por hora», nunca «rachas de casi 60»). Leer el guion en voz alta antes de darlo por bueno.
 - Unos 25 segundos. Apertura: «¿Subes este fin de semana? Busca tu estación.» Cierre: «¿Con quién subes? Pásaselo.»
 - Hora: 19:30. El 24/12/2026, a las 13:00 por Nochebuena, salvo que Diego diga otra cosa.
+
+## Vídeos: lo aprendido con Diego (22/12/2026)
+- El protagonista es el contenido (el diseño de la web, el tiempo), no la animación: la web se ve grande y nítida casi todo el vídeo; los rótulos, pequeños.
+- La voz va ENTERA, tal como se generó: nunca partirla para cuadrar escenas (se nota a trompicones). Es la imagen la que se ajusta a la voz.
+- Las cifras que se vean en capturas tienen que ser las reales de esa estación y ese día: nunca datos guardados de otra.
