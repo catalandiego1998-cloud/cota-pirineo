@@ -231,10 +231,17 @@ async function leerPartes(cache, key, keyR, espera){
   (await Promise.allSettled(jobs)).forEach(j => { if (j.status === 'rejected') out.errores.push(String(j.reason && j.reason.message || j.reason)); });
   /* ATUDEM para Baqueira y Masella, y de respaldo para las de FGC si su servicio falla */
   for (const [id, r] of Object.entries(atu)) if (!out.estaciones[id]) out.estaciones[id] = r;
+  /* si una estación no ha contestado esta vez, se conserva su último parte leído (como mucho 2 horas) y se reintenta antes */
+  const ahora = Date.now(); let faltaba = false;
+  for (const x of Object.values(out.estaciones)) x.leido = ahora;
+  if (out.errores.length) try {
+    const ant = await (await cache.match(keyR))?.json();
+    for (const [id, x] of Object.entries(ant?.estaciones || {})) if (!out.estaciones[id] && ahora - (x.leido || 0) < RESERVA * 1000) { out.estaciones[id] = x; faltaba = true; }
+  } catch (e) {}
   /* red de seguridad: si el aviso de la estación anuncia que está cerrada, no se da por abierta aunque el estado diga otra cosa */
   for (const r of Object.values(out.estaciones)) if (r && r.abierta === true && avisaCierre(r.aviso)) { r.abierta = false; r.cierrePorAviso = true; }
   const con = seg => new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${seg}`, 'Access-Control-Allow-Origin': '*'}});
-  const res = con(TTL);
+  const res = con(faltaba || Object.keys(out.estaciones).length < 17 ? 300 : TTL);
   if (Object.keys(out.estaciones).length) espera(Promise.all([cache.put(key, res.clone()), cache.put(keyR, con(RESERVA))]));
   return res;
 }
