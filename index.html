@@ -331,8 +331,8 @@ svg { display: block; }
 /* velo: oscuro solo donde hay texto, para que la foto se vea de verdad (Diego, 22/12/2026) */
 .st-media::after { background: linear-gradient(0deg, rgb(12 33 64 / 0.72) 0%, transparent 42%), linear-gradient(90deg, rgb(12 33 64 / 0.86) 0%, rgb(12 33 64 / 0.64) 34%, rgb(12 33 64 / 0.12) 66%, rgb(12 33 64 / 0.06) 100%); }
 .st-head .valley, .st-head h1, .st-head .stack-cap, .st-head .say-list, .st-head .back, .st-head .big, .credit { text-shadow: 0 1px 3px rgb(12 33 64 / 0.75), 0 0 14px rgb(12 33 64 / 0.55); }
-.st-head .valley, .st-head .stack-cap, .st-head .credit { color: var(--color-on-navy); }
-@media (max-width: 52rem) { .st-media::after { background: linear-gradient(180deg, rgb(12 33 64 / 0.52) 0%, rgb(12 33 64 / 0.6) 45%, rgb(12 33 64 / 0.78) 100%); } }
+.st-head p.valley, .st-head p.stack-cap, .st-head .st-media .credit, .st-head .st-score .big span { color: var(--color-on-navy); }
+@media (max-width: 52rem) { .st-media::after { background: linear-gradient(180deg, rgb(12 33 64 / 0.56) 0%, rgb(12 33 64 / 0.62) 45%, rgb(12 33 64 / 0.78) 100%); } }
 .st-logo { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; margin: var(--space-xs) 0 var(--space-sm); }
 .st-logo.ancho { height: auto; width: min(300px, 80%); max-width: none; }
 .st-logo[hidden] { display: none; }
@@ -791,7 +791,7 @@ const ST = [
     cam:'https://pirineu365.cat/espotesqui/en-directe/webcams/', foto:"Bony de les Picardes, Coma dels Estanyets i Pala d'Eixe.jpg", autor:'Contraix', lic:'CC BY-SA 4.0', logo:'https://pirineu365.cat/wp-content/uploads/2025/06/Espot-W.png', camBy:'FGC · Pirineu365',
     cams:[['Cap de la Pala 2.400 m','https://storage.roundshot.com/674f40df7b9d85.90974659/cap-del-bosc-1920x1080.jpg'],['Edifici de Serveis 2.000 m','https://storage.roundshot.com/5ee24236922316.05011060/centre-de-serveis-1920x1080.jpg'],['Cafetería cota 2.000','https://media.turismefgc.cat/espot/espot-esqui-hd.jpg']]},
   {id:'vallter', zona:'cat', n:'Vallter', v:'Ripollès', lat:42.427, lon:2.265, base:2000, alta:2535,
-    cam:'https://pirineu365.cat/vallter/en-directe/webcams/', foto:"Foto 4. Vallter (12-12-2024).JPG", autor:'Generalitat de Catalunya', lic:'uso con atribución', logo:'https://pirineu365.cat/wp-content/uploads/2025/07/logo-vallter_logotip-a-una-tinta-blanc.png', camBy:'FGC · Pirineu365',
+    cam:'https://pirineu365.cat/vallter/en-directe/webcams/', foto:"Foto 4. Vallter (12-12-2024).JPG", autor:'Generalitat de Catalunya', lic:'atribución', logo:'https://pirineu365.cat/wp-content/uploads/2025/07/logo-vallter_logotip-a-una-tinta-blanc.png', camBy:'FGC · Pirineu365',
     cams:[['Marmotes 2.535 m','https://storage.roundshot.com/674f4183370063.60691911/marmotes-1920x1080.jpg'],['Pla de Morens 2.100 m','https://storage.roundshot.com/5ee24085e2f5c2.07690483/vallter-2000-1920x1080.jpg']]},
   {id:'nuria', zona:'cat', n:'Vall de Núria', corto:'Núria', v:'Ripollès', lat:42.398, lon:2.156, base:1964, alta:2252,
     cam:'https://pirineu365.cat/ca/valldenuria/en-directe/webcams/', foto:"Vall de Núria nevada.JPG", autor:'Victor Molas', lic:'CC BY-SA 3.0', logo:'https://pirineu365.cat/wp-content/uploads/2025/06/VallDeNuria-W.png', camBy:'FGC · Pirineu365',
@@ -1172,7 +1172,7 @@ function setPhoto(img, box, credit, s){
   img.dataset.st = s.id; box.classList.remove('media-off');
   if (!s.foto){ credit.innerHTML = ''; img.removeAttribute('src'); box.classList.add('media-off'); return; }
   /* las cabeceras llevan siempre una foto libre de la estación, nunca una webcam (Diego, 16 y 22/12/2026) */
-  credit.innerHTML = `Foto: ${s.autor ? esc(s.autor) + ', ' : ''}<a href="${photoPage(s)}" target="_blank" rel="noopener">Wikimedia Commons</a>${s.lic ? ', ' + esc(s.lic) : ''}`;
+  credit.innerHTML = `Foto: ${s.autor ? esc(s.autor) + ', ' : ''}<a href="${photoPage(s)}" target="_blank" rel="noopener">Commons</a>${s.lic ? ', ' + esc(s.lic) : ''}`;
   img.style.objectPosition = s.pos || '';
   img.onerror = () => { img.onerror = () => box.classList.add('media-off'); img.src = photoCommons(s); };
   img.src = photo(s);
