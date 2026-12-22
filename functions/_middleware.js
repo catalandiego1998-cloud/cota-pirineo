@@ -46,8 +46,12 @@ async function partes(origen) {
   const k = origen + '/api/parte', r = (await caches.default.match(new Request(k))) || (await caches.default.match(new Request(k + '?reserva')));
   return r ? r.json() : null;
 }
-/* solo se dice abierta o cerrada si el parte es del día (no una previsión de apertura para otra fecha) */
+/* si el parte ya es la previsión de otra fecha (muchas estaciones publican por la tarde el de mañana), se dice de qué día es */
 function estado(x) {
+  if (x?.futuro && typeof x.futuro.abierta === 'boolean' && x.futuro.fecha) {
+    const f = x.futuro;
+    return `Previsión de la estación para el ${fechaL(f.fecha)}: ${f.abierta ? 'abierta' : 'cerrada'}${f.abierta && f.km ? `, ${nf(f.km)} km` : ''}`;
+  }
   if (!x || typeof x.abierta !== 'boolean' || x.futuro) return '';
   const d = !x.abierta ? [] : [x.km ? `${x.kmAprox ? 'unos ' : ''}${nf(x.km)} km` : '', x.pistas ? `${nf(x.pistas)}${x.pistasTot ? ` de ${nf(x.pistasTot)}` : ''} pistas` : '',
     x.espMax ? `${x.espMin === x.espMax || x.espMin == null ? nf(x.espMax) : `${nf(x.espMin)}–${nf(x.espMax)}`} cm de espesor` : ''].filter(Boolean);
@@ -55,7 +59,7 @@ function estado(x) {
 }
 function ficha(n, p, x, r) {
   const e = estado(x), out = [];
-  if (e) out.push(`<p><b>¿Está abierta ${h(n)} hoy?</b> ${h(e)}, según su parte oficial (leído el ${horaL(Date.parse(p.leido))}).</p>`);
+  if (e) out.push(`<p><b>¿Está abierta ${h(n)}?</b> ${h(e)}, según su parte oficial (leído el ${horaL(Date.parse(p.leido))}).</p>`);
   if (r) {
     const N = ['Cota alta', 'Media montaña', 'Base'];
     out.push(`<p><b>¿Cuánta nieve hay prevista en ${h(n)}?</b> En las próximas 72 horas: ${r.c.map((c, i) => `${N[i].toLowerCase()}, ${cm(c[1])}`).join('; ')}. En las últimas 48 horas han caído: ${r.c.map((c, i) => `${N[i].toLowerCase()}, ${cm(c[0])}`).join('; ')}. Es una estimación de los modelos.</p>`,
@@ -72,7 +76,7 @@ async function escrita(ctx, id, n) {
       return ficha(n, p, p?.estaciones?.[id], r);
     }
     const l = Object.entries(EST).map(([k, e]) => [k, e[0], estado(p?.estaciones?.[k])]).filter((x) => x[2]);
-    return l.length ? `<div class="srv"><p><b>Estaciones de esquí del Pirineo, hoy</b> (partes oficiales leídos el ${horaL(Date.parse(p.leido))})</p><ul>${l.map((x) => `<li><a href="/${x[0]}">${h(x[1])}</a>. ${h(x[2])}</li>`).join('')}</ul></div>` : '';
+    return l.length ? `<div class="srv"><p><b>Estado de las estaciones de esquí del Pirineo</b> (partes oficiales leídos el ${horaL(Date.parse(p.leido))})</p><ul>${l.map((x) => `<li><a href="/${x[0]}">${h(x[1])}</a>. ${h(x[2])}</li>`).join('')}</ul></div>` : '';
   } catch (err) {
     return '';
   }
