@@ -111,3 +111,11 @@ Publicador propio: `functions/api/publicar/[[ruta]].js` (API oficial de Meta) + 
 3. Comprobar: `… publicar.py cola` (pendiente, procesando, publicado, error) y `… publicar.py cancelar ID`. PARADA DE EMERGENCIA (si Diego lo pide): `… publicar.py pausa si` (no sale nada) y `… publicar.py pausa no`.
 4. Repositorio: las imágenes y el guion se siguen guardando en `social/publicaciones/…` para el historial; los VÍDEOS ya no (pesan mucho): quedan en R2 30 días. Los cambios en `social/`, `estadisticas/`, `datos.json` y `.claude/` ya no despliegan la web (ahorro de despliegues); `/datos.json` lo lee la web directamente de GitHub, así que sus cambios se ven en un minuto.
 Las historias ya NO se suben a mano: se programan igual que el resto.
+
+## Jueves: reel del fin de semana en lugar del carrusel (Diego, 21 y 22/12/2026)
+Desde el jueves 24/12/2026 el carrusel `abiertas` del jueves YA NO se hace: lo sustituye el reel con voz «La previsión del fin de semana en Cota Pirineo». La tarea «Instagram diario» no prepara ninguna pieza de perfil del fin de semana los jueves.
+Normas del reel:
+- Se hace el MISMO JUEVES, voz incluida, con los datos leídos ese día. Nunca con la previsión de días anteriores.
+- En pantalla, por región (Aragón, Cataluña, Andorra), salen TODAS sus estaciones, cada una con su nieve, su tiempo del sábado y del domingo y si está abierta o cerrada.
+- La voz nombra 2 o 3 estaciones de cada región, no todas ni solo una: las que más se diferencian entre sí (nieve, viento, temperatura, cielo). No se generaliza para toda la región algo que solo pasa en una parte: Candanchú y Cerler pueden tener tiempos distintos. Lo común («sábado de sol») solo se dice si se cumple en todas.
+- Cierre: «¿Con quién subes este fin de semana? Pásaselo.»
