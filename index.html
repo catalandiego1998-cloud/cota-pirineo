@@ -1039,7 +1039,8 @@ const caida48 = h => h ? sumSnow(h, back48(), 48) : null;
 const porCaer = h => h ? sumSnow(h, nowKey(), 72) : null;
 const cmTxt = v => v == null ? '–' : `${v < 1 ? '0' : fmt(v)} cm`;
 /* nieve de un día natural (o varios) en una cota, para mañana, pasado o los próximos días */
-const nieveDias = (h, ds) => h ? ds.reduce((a, d) => a + (sumSnow(h, addDays(dkey(new Date()), d) + "T00:00", 24) || 0), 0) : null;
+/* «3 días» son siempre las próximas 72 h, la misma cifra que «por caer» */
+const nieveDias = (h, ds) => h && ds.length > 1 ? porCaer(h) : h ? ds.reduce((a, d) => a + (sumSnow(h, addDays(dkey(new Date()), d) + "T00:00", 24) || 0), 0) : null;
 /* resumen de una frase para la cabecera de la ficha; los cm ya están en el cuadro de cotas */
 function resumen(id, D){
   const S = DATA[id]; if (!S) return '';
@@ -1429,7 +1430,7 @@ function renderHome(){
     const V = viaRes(g);
     return V ? cell('Carretera', V.t, esc(V.via), V.cls) : L.length ? cell('Carretera', L.some(prolongado) ? 'Con avisos' : 'Con obras', esc(joinY([...new Set(L.map(i => i.via))].slice(0, 3)))) : cell('Carretera', 'Sin incidencias', esc(roads.slice(0, 2).join(', ')), 'ok'); };
   const nk = nowKey();
-  $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>${when === 'hoy' ? 'Nieve caída' : 'Nieve ' + wt}</span><span>Por caer</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
+  $('cmp').innerHTML = `<div class="cmp-h" aria-hidden="true"><span>Estación</span><span>Pistas</span><span>Espesor</span><span>${when === 'hoy' || when === 'tres' ? 'Nieve caída' : 'Nieve ' + wt}</span><span>Por caer</span><span>Viento arriba</span><span>Carretera</span></div>` + order.map(s => {
     const x = PARTE[s.id], r = sc[s.id], on = !!ESTADO[s.id], S = DATA[s.id];
     /* cerrada: en el móvil no se repite «Cerrada» (ya lo dice la etiqueta); solo se ve si abre otro día o el aviso de la estación */
     const ft = futuroTxt(s.id), fut = x?.futuro && !x.deHoy ? x.futuro : null;
@@ -1441,7 +1442,7 @@ function renderHome(){
     const esp = !x || x.espMin == null ? cell('Espesor', '–', '') : cell('Espesor', x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`, 'en pistas');
     const ds = WIN.find(w => w[0] === when)[2], cargando = !S && !FAIL[s.id];
     const c48 = S ? caida48(S.alta) : null, p72 = S ? porCaer(S.alta) : null, nd = S ? nieveDias(S.alta, ds) : null;
-    const fresh = (when === 'hoy' ? cell('Caída', cmTxt(c48), '48 h, arriba') : cell('Nieve', cmTxt(nd), 'arriba')) + cell('Por caer', cmTxt(p72), '72 h, arriba');
+    const fresh = (when === 'hoy' || when === 'tres' ? cell('Caída', cmTxt(c48), '48 h, arriba') : cell('Nieve', cmTxt(nd), 'arriba')) + cell('Por caer', cmTxt(p72), '72 h, arriba');
     const wind = r && r.raw.g != null ? cell('Viento arriba', `${fmt(r.raw.g)} km/h`, 'racha máxima', r.raw.g >= 90 ? 'warn' : r.raw.g >= 60 ? 'medio' : '') : cell('Viento arriba', '–', '');
     /* tarjeta compacta del móvil: nieve en grande y el resto en dos líneas */
     const bl = [], vg = VIAS ? viaRes(incDe(s.id).filter(i => i.grave && !prolongado(i))) : null;
@@ -1450,7 +1451,7 @@ function renderHome(){
     if (!on && ft) bl.unshift(esc(ft));
     const av = [r?.raw.g != null ? `<i class="${r.raw.g >= 90 ? 'warn' : r.raw.g >= 60 ? 'medio' : ''}">Viento ${fmt(r.raw.g)} km/h</i>` : '', vg ? `<i class="${vg.cls}">${esc(vg.t)} ${esc(vg.via.split(/,| y /)[0]).replace(/-/g, '\u2011')}</i>` : ''].filter(Boolean);
     const esp0 = cargando || (!x && !LIVE_OK);
-    const mini = `<span class="mini" aria-hidden="true"><span class="ml">${esp0 ? '<i class="sk"></i><i class="sk s"></i>' : `<span>${bl.join(' · ') || 'Sin parte'}</span>${av.map(x => `<span>${x}</span>`).join('')}`}</span><span class="mr">${esp0 ? '<i class="sk g"></i>' : `<b>${cmTxt(when === 'hoy' ? p72 : nd)}</b><small>${when === 'hoy' ? 'por caer en 72 h' : wt === 'los próximos tres días' ? 'en 3 días' : wt}</small>${when === 'hoy' ? `<small>${cmTxt(c48)} caídos en 48 h</small>` : ''}`}</span></span>`;
+    const mini = `<span class="mini" aria-hidden="true"><span class="ml">${esp0 ? '<i class="sk"></i><i class="sk s"></i>' : `<span>${bl.join(' · ') || 'Sin parte'}</span>${av.map(x => `<span>${x}</span>`).join('')}`}</span><span class="mr">${esp0 ? '<i class="sk g"></i>' : `<b>${cmTxt(when === 'hoy' ? p72 : nd)}</b><small>${when === 'hoy' || when === 'tres' ? 'por caer en 72 h' : wt}</small>${when === 'hoy' || when === 'tres' ? `<small>${cmTxt(c48)} caídos en 48 h</small>` : ''}`}</span></span>`;
     return `<a href="/${s.id}" class="${on ? '' : 'off'}${esp0 ? ' carga' : ''}"><span class="nm">${s.n} ${badge(s.id)}</span>${pist}${esp}${fresh}${wind}${vias(s.id)}${mini}</a>`;
   }).join('');
   const A = aludesDe(zona);
