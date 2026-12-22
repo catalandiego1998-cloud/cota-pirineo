@@ -302,6 +302,15 @@
    "voz": true,
    "publicacion": "18125422306982669",
    "enlace": "https://www.instagram.com/reel/DhQc3HWzXeB/"
+  },
+  {
+   "fecha": "2026-12-22",
+   "tipo": "aviso-parte",
+   "formato": "historia",
+   "estacion": "astun",
+   "noticia": "Astún prevé abrir el miércoles 23/12: 20 km, 25 pistas, 3 remontes (hoy el parte estaba en espera)",
+   "autoPublish": true,
+   "url": "https://www.instagram.com/stories/cotapirineo/4057893981610531943"
   }
  ],
  "aperturasTemporada": [
@@ -322,19 +331,20 @@
   "portdelcomte"
  ],
  "avisosVistos": {
-  "astun": "En espera (parte de las 10 h pendiente por viento y nieve) · 0 km",
-  "candanchu": "Abierta · 24,5 km · 31 pistas",
-  "formigal": "Abierta · 65 km · 55 pistas (Formigal-Panticosa)",
-  "panticosa": "Abierta · 65 km · 55 pistas (Formigal-Panticosa)",
+  "astun": "Previsión para el 23/12: abierta · 20 km · 25 pistas · 3 remontes (emitido 22/12 16:12; historia ya publicada)",
+  "candanchu": "Previsión para el 23/12: abierta · 25 km · 32 pistas",
+  "formigal": "Previsión para el 23/12: abierta · 123 km · 98 pistas (Formigal-Panticosa)",
+  "panticosa": "Previsión para el 23/12: abierta · 123 km · 98 pistas (Formigal-Panticosa)",
   "portdelcomte": "abierta · 5 pistas · 5,9 km (21/12)",
   "vallter": "",
-  "espot": "Zona de Clots cerrada por riesgo de aludes; viento fuerte (22/12)",
-  "portaine": "Snowpark cerrado por mantenimiento (22/12)",
+  "espot": "Previsión de fuerte viento durante toda la jornada (22/12)",
+  "portaine": "Zona alta cerrada por fuerte viento; snowpark cerrado por mantenimiento (22/12)",
   "boitaull": "Las instalaciones abrirán progresivamente (22/12)",
-  "grandvalira": "abierta · 60/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
+  "grandvalira": "abierta · 62/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
   "palarinsal": "abierta · 22/47 pistas · Carretera Pal: equipos especiales · Carretera Arinsal: equipos especiales",
-  "ordinoarcalis": "abierta · 16/27 pistas · Carretera Arcalís: abierta",
-  "cerler": "Abierta · 25 km · 16 pistas"
+  "ordinoarcalis": "0/27 pistas · Carretera Arcalís: abierta (22/12 15:24; por la mañana 16/27; sin aviso de cierre, puede ser fin de jornada o viento)",
+  "cerler": "Previsión para el 23/12: abierta · 25 km · 19 pistas",
+  "lamolina": "5 cm de nieve nueva; Tosa para esquiadores expertos (22/12)"
  },
  "aperturasAnunciadas": {
   "baqueira": "2026-12-19"
