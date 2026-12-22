@@ -292,6 +292,15 @@
    "noticia": "Reabren Candanchú (24,5 km) y Cerler (25 km) tras la nevada",
    "autoPublish": true,
    "url": "https://www.instagram.com/stories/cotapirineo/4057651348791161933"
+  },
+  {
+   "fecha": "2026-12-22",
+   "tipo": "rediseno",
+   "formato": "reel",
+   "hora": "19:00",
+   "autoPublish": true,
+   "voz": true,
+   "cola": "d55b5d0e"
   }
  ],
  "aperturasTemporada": [
