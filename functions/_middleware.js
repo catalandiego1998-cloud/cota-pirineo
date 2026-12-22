@@ -1,7 +1,7 @@
 // Títulos, descripciones y datos estructurados propios para cada ficha de estación (/formigal, /baqueira…),
 // para que Google vea cada página como la respuesta a «nieve <estación>». Solo toca las páginas HTML de las
 // estaciones; todo lo demás (portada, /api/…, archivos) pasa tal cual. Si algo falla, se sirve la página original.
-import { leeResumen, calienta } from './api/prevision.js';
+import { leeResumen } from './api/prevision.js';
 const BASE = 'https://cotapirineo.com/';
 const EST = {
   astun: ['Astún', 'Valle del Aragón', 'Huesca', 42.809, -0.506],
@@ -35,7 +35,8 @@ function oculta(pathname) {
 /* ---- Cifras escritas en el HTML ----
    La web dibuja sus datos con JavaScript, y muchos buscadores e IA no lo ejecutan: solo verían «Cargando…». Aquí se escriben las mismas
    cifras en dos huecos que la propia web rellena al abrirse (#daytxt en las fichas y #cmp en la portada). Con JavaScript nunca se ven:
-   «.js .srv» las oculta hasta que la web pinta los suyos encima. Todo sale de copias ya guardadas: si no están o son viejas, no se escribe nada. */
+   «.js .srv» las oculta hasta que la web pinta los suyos encima. Todo sale de copias ya guardadas: si no están o son viejas, no se escribe nada.
+   Las cifras no se calculan aquí a propósito (es trabajo de /api/prevision?calienta): una visita nunca debe esperar por ellas. */
 const h = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const nf = (n) => new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(Math.round(n) || 0);
 const fechaL = (iso) => new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso + 'T12:00:00Z'));
@@ -68,7 +69,6 @@ async function escrita(ctx, id, n) {
     const origen = new URL(ctx.request.url).origin;
     const [p, r] = await Promise.all([partes(origen).catch(() => null), n ? leeResumen(ctx.env, origen, id).catch(() => null) : null]);
     if (n) {
-      if (!r || Date.now() - r.t > 2 * 3600e3) ctx.waitUntil(calienta(ctx.env, origen, id).catch(() => {}));
       return ficha(n, p, p?.estaciones?.[id], r);
     }
     const l = Object.entries(EST).map(([k, e]) => [k, e[0], estado(p?.estaciones?.[k])]).filter((x) => x[2]);
