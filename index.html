@@ -469,6 +469,7 @@ button.cam { background: none; font: inherit; font-weight: 500; font-size: var(-
 .pt div { padding: var(--space-sm) 0; border-top: 1px solid var(--color-line); }
 .pt b { display: block; font: 700 var(--text-xl)/1.15 var(--font-display); }
 .pt b small { font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-muted); }
+.pt .ancha { grid-column: 1 / -1; } .pt b.txt { font: 600 var(--text-base)/1.4 var(--font-body); }
 .pt span { font-size: var(--text-sm); color: var(--color-muted); }
 .pt-note { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-sm); max-width: 70ch; }
 .pt-note a, .vias a, .alud a { color: var(--color-navy-2); }
@@ -1267,7 +1268,7 @@ function renderParte(s){
       x.nieve24 != null ? cell(`${fmt(x.nieve24)} cm`, 'Nieve nueva en 24 h') : '',
       x.temp != null ? cell(`${fmt(x.temp)}°`, 'Temperatura en la estación') : '',
       x.calidad ? cell(esc(x.calidad.replace(/^./, c => c.toUpperCase())), 'Calidad de la nieve') : '',
-      x.accesos ? cell(esc(x.accesos), 'Accesos') : ''
+      x.accesos ? `<div class="ancha"><b class="txt">${esc(x.accesos)}</b><span>Accesos</span></div>` : ''
     ].join('');
     const pIso = x.prevision ? isoDe(x.prevision) : null;
     /* parte viejo: con la estación cerrada, algunas no publican parte nuevo en días (100K, 11/12/2026); que se vea de cuándo es */
@@ -1486,7 +1487,7 @@ function renderStation(){
     const sub = [px.pistas != null ? `${fmt(px.pistas)}${px.pistasTot ? ' de ' + fmt(px.pistasTot) : ''} pistas` : '', px.espMax ? `${px.espMin === px.espMax ? fmt(px.espMax) : fmt(px.espMin) + '–' + fmt(px.espMax)} cm de espesor` : ''].filter(Boolean).join(' · ');
     $('stScore').innerHTML = prev
       ? `<b>${fmt(px.km)}</b><span><span class="of">km previstos ${esc(REL(prev.fecha))}</span><span class="lbl">${sub}</span></span>`
-      : `<b>${px.kmAprox ? '≈' : ''}${fmt(px.km)}</b><span><span class="of">km abiertos${px.kmAprox ? ' (aprox.)' : ''}</span><span class="lbl">${sub}</span></span>`;
+      : `<b>${px.kmAprox ? '≈' : ''}${fmt(px.km)}</b><span><span class="of">km abiertos</span><span class="lbl">${sub}</span></span>`;
   }
   const nk = nowKey();
   $('stack').innerHTML = `<div class="stack-h" aria-hidden="true"><span>Nieve</span><span>Caída<small>últimas 48 h</small></span><span>Por caer<small>próximas 72 h</small></span></div>` + COTAS.map(([k,l]) => {
@@ -2003,7 +2004,7 @@ Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
   .st-head .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 44px; }
   .st-head .wrap > div { display: contents; }
   .st-logo { margin-block: 0 var(--space-2xs); align-self: flex-start; order: 1; height: 34px; } .st-head h1 { order: 1; } .st-head .valley { order: 2; margin-top: 2px; }
-  .st-score { order: 3; margin-top: var(--space-sm); flex-wrap: nowrap; justify-content: space-between; } .st-score .big > b { font-size: 2.75rem; }
+  .st-score { order: 3; margin-top: var(--space-sm); flex-wrap: nowrap; justify-content: space-between; } .st-score .big > b { font-size: 2.75rem; flex: none; }
   .state-b.big { font-size: var(--text-lg); flex: none; max-width: 48%; }
   .stack { order: 4; margin-top: var(--space-md); } .stack-cap { order: 5; } .say-list { order: 6; margin-top: var(--space-sm); } .st-tools { order: 7; margin-top: var(--space-sm); }
   .stack-h, .stack button { grid-template-columns: minmax(0, 1fr) 5.4rem 5.4rem; padding-inline: var(--space-md); }
