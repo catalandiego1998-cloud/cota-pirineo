@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},4000)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Previsión de nieve en el Pirineo a 15 días | Cota Pirineo</title>
 <meta name="description" content="Previsión de nieve a 15 días por cotas para las estaciones de esquí del Pirineo español y Andorra: Formigal, Candanchú, Astún, Panticosa, Cerler, Baqueira, La Molina, Masella, Grandvalira, Pal Arinsal, Ordino Arcalís y más, con el parte oficial, carreteras y peligro de aludes.">
@@ -135,6 +136,12 @@ svg { display: block; }
 .pick-media img, .st-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pick-media::after, .st-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-veil) 38%, var(--color-veil-2) 100%); }
 .media-off img { display: none; }
+.pick-media img, .st-media img { transition: opacity 260ms ease-out; } .pick-media img.espera, .st-media img.espera { opacity: 0; transition: none; }
+@keyframes entra { from { opacity: 0; } } .entra { animation: entra 200ms ease-out; }
+/* mientras se calcula la recomendación se guarda su hueco, para que la portada no se recoloque */
+.rec:not(:has(b)) { min-height: var(--rec-h, 10.5rem); } .rec:not(:has(b)) + .pick-go[hidden] { display: inline-flex; visibility: hidden; }
+html.pre .st-head .wrap, html.pre .pick-in { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .entra { animation: none; } .pick-media img, .st-media img { transition: none; } }
 .credit { position: absolute; right: var(--space-sm); bottom: var(--space-xs); z-index: 1; font-size: var(--text-xs); color: var(--color-on-navy-2); }
 .credit a { color: inherit; }
 .pick-in { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-md); max-width: var(--container); }
@@ -819,9 +826,13 @@ const zst = () => ST.filter(s => s.zona === zona);
 /* la previsión se pide solo para las estaciones que se ven (la zona elegida y la ficha abierta) */
 const PEND = {};
 function cargar(list){
-  list.filter(s => !PEND[s.id]).forEach(s => { PEND[s.id] = load(s); PEND[s.id].catch(() => {}).then(() => render()); });
+  list.filter(s => !PEND[s.id]).forEach(s => { PEND[s.id] = load(s); PEND[s.id].catch(() => {}).then(pintar); });
 }
-function setZona(z){ if (!ZONAS[z] || z === zona) return false; zona = z; try { localStorage.setItem('cp:zona', z); } catch (_) {} cargar(zst()); return true; }
+const ESPERA_MAX = 3000; /* lo que espera la recomendación a que lleguen todas las estaciones abiertas */
+/* varios avisos seguidos de «han llegado datos» se pintan de una vez */
+let pintando = 0, soloCabecera = false;
+function pintar(){ if (pintando) return; pintando = setTimeout(() => { pintando = 0; render(); }, 30); }
+function setZona(z){ if (!ZONAS[z] || z === zona) return false; zona = z; try { localStorage.setItem('cp:zona', z); } catch (_) {} T0 = Date.now(); setTimeout(pintar, ESPERA_MAX + 50); cargar(zst()); return true; }
 const COTAS = [['alta','Cota alta'],['media','Zona media'],['base','Base']];
 const FR = [['m','Mañana'],['t','Tarde'],['n','Noche']];
 const DOW = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -829,7 +840,7 @@ const DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábad
 const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DAYS = 15;
 const DATA = {}, FAIL = {};
-let view = 'inicio', cota = 'media', selDay = null, LIVE_OK = false;
+let view = 'inicio', cota = 'media', selDay = null, LIVE_OK = false, AUX_OK = false, T0 = Date.now();
 
 const $ = id => document.getElementById(id);
 const NF = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
@@ -929,14 +940,20 @@ async function cached(key, u){
   try { localStorage.setItem(key, JSON.stringify({t: Date.now(), u, j})); } catch (_) { try { Object.keys(localStorage).filter(k => k.startsWith('cp:')).forEach(k => localStorage.removeItem(k)); } catch (__) {} }
   return j;
 }
+const guardada = (key, u) => { try { const c = JSON.parse(localStorage.getItem(key) || 'null'); return c && c.u === u && Date.now() - c.t < 6 * 3600 * 1000 ? c.j : null; } catch (_) { return null; } };
 async function load(s){
+  /* si hay una previsión guardada de menos de 6 horas, se enseña ya y se cambia por la nueva al llegar */
+  try { const j0 = guardada('cp:' + s.id, url(s)); if (j0){ calcular(s, j0, guardada('cp:m:' + s.id, urlModels(s))); pintar(); } } catch (_) {}
   try {
     const [j, jm] = await Promise.all([cached('cp:' + s.id, url(s)), cached('cp:m:' + s.id, urlModels(s)).catch(() => null)]);
+    calcular(s, j, jm);
+  } catch (e) { if (DATA[s.id]) return; FAIL[s.id] = String(e.message || e); throw e; }
+}
+function calcular(s, j, jm){
     const a = (Array.isArray(j) ? j : [j]).map(x => ({...x, hourly: {...x.hourly}}));
     if (a.length < 3 || !a[0].hourly) throw new Error('respuesta incompleta');
     try { if (jm){ const b = Array.isArray(jm) ? jm : [jm]; if (b.length === 3) a.forEach((x, i) => blend(x.hourly, b[i].hourly)); } } catch (_) { /* sin el conjunto de modelos se usa el modelo por defecto */ }
     DATA[s.id] = derive(s, {alta: a[0].hourly, media: a[1].hourly, base: a[2].hourly});
-  } catch (e) { FAIL[s.id] = String(e.message || e); throw e; }
 }
 
 /* ---- cálculo: fase de la precipitación y cota de nieve, coherentes con la temperatura de cada cota ---- */
@@ -1164,8 +1181,9 @@ function reasons(r){
 }
 const joinY = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
 const f1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
-/* la foto llega por /foto (functions/foto), que la guarda en caché; si falla, directa de Wikimedia */
-const photo = s => `/foto/${matchMedia('(max-width: 52rem)').matches ? 1280 : 1920}/${encodeURIComponent(s.foto.replace(/ /g, '_'))}`;
+/* fotos ligeras en /fotos (id-m.webp de 1080 px para el móvil, id-d.webp de 1920 px); salen de la foto original de Wikimedia del campo «foto»:
+   al cambiar una foto hay que regenerar las dos y subir el número de versión. Si falla, se pide la original a Wikimedia */
+const photo = s => `/fotos/${s.id}-${matchMedia('(max-width: 52rem)').matches ? 'm' : 'd'}.webp?v=1`;
 const photoCommons = s => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.foto.replace(/ /g, '_'))}?width=1280`;
 const photoPage = s => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.foto.replace(/ /g, '_'))}`;
 function setPhoto(img, box, credit, s){
@@ -1175,6 +1193,8 @@ function setPhoto(img, box, credit, s){
   /* las cabeceras llevan siempre una foto libre de la estación, nunca una webcam (Diego, 16 y 22/12/2026) */
   credit.innerHTML = `Foto: ${s.autor ? esc(s.autor) + ', ' : ''}<a href="${photoPage(s)}" target="_blank" rel="noopener">Commons</a>${s.lic ? ', ' + esc(s.lic) : ''}`;
   img.style.objectPosition = s.pos || '';
+  /* la foto anterior se oculta al momento y la nueva entra con un fundido */
+  img.classList.add('espera'); img.onload = () => img.classList.remove('espera');
   img.onerror = () => { img.onerror = () => box.classList.add('media-off'); img.src = photoCommons(s); };
   img.src = photo(s);
 }
@@ -1185,8 +1205,24 @@ let PARTE = {}, EXTRA = null, VIAS = null;
 /* como mucho 15 s por fuente: si una no responde, la web sigue con las demás */
 const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
 const HOY_TXT = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'long'}).format(new Date());
+/* Lo último leído se guarda en el dispositivo: al volver, la web sale completa al instante y se actualiza en cuanto llega lo nuevo.
+   Solo vale si es de hoy y de menos de 2 horas; si una fuente falla, lo guardado se descarta pasados 30 minutos. */
+const LIVE = {}, LIVE_URL = {d: '/datos.json', p: '/api/parte', c: '/api/carreteras', al: '/api/aludes'};
 async function loadLive(){
-  const [d, p, c, al] = await Promise.allSettled([getJSON('/datos.json'), getJSON('/api/parte'), getJSON('/api/carreteras'), getJSON('/api/aludes')]);
+  let edad = Infinity;
+  try { const g = JSON.parse(localStorage.getItem('cp:live') || 'null'); if (g && g.dia === dkey(new Date()) && Date.now() - g.t < 2 * 3600 * 1000){ Object.assign(LIVE, g.v); edad = Date.now() - g.t; } } catch (_) {}
+  if (LIVE.d && LIVE.p){ aplicarLive(); LIVE_OK = true; pintar(); }
+  const pide = Object.entries(LIVE_URL).map(([k, u]) => getJSON(u).then(v => { LIVE[k] = v; return k; }, () => { if (edad > 30 * 60 * 1000) delete LIVE[k]; }));
+  /* estado y parte mandan; carreteras y aludes se añaden al llegar. Si el parte tarda más de 2,5 s, se sale con el estado de la revisión de hoy */
+  const listo = () => { aplicarLive(); LIVE_OK = true; pintar(); };
+  setTimeout(() => { if (!LIVE_OK && LIVE.d?.estado && LIVE.d.estadoFecha === HOY_TXT) listo(); }, 2500);
+  Promise.all(pide.slice(0, 2)).then(listo);
+  await Promise.all(pide);
+  AUX_OK = true; listo();
+  try { localStorage.setItem('cp:live', JSON.stringify({t: Date.now(), dia: dkey(new Date()), v: LIVE})); } catch (_) {}
+}
+function aplicarLive(){
+  const [d, p, c, al] = ['d', 'p', 'c', 'al'].map(k => ({status: LIVE[k] ? 'fulfilled' : 'rejected', value: LIVE[k]}));
   if (al.status === 'fulfilled' && al.value && al.value.zonas) ICGC = al.value;
   if (al.status === 'fulfilled' && al.value && al.value.andorra) ALUD_AD = al.value.andorra;
   if (d.status === 'fulfilled' && d.value){
@@ -1197,7 +1233,7 @@ async function loadLive(){
     if (EXTRA.noticias) NOTICIAS = EXTRA.noticias;
   }
   if (p.status === 'fulfilled' && p.value && p.value.estaciones){
-    PARTE = p.value.estaciones;
+    PARTE = {...p.value.estaciones};
     /* Hasta las 18:30 manda el parte de HOY. Si la estación ya ha publicado la previsión de otro día (fin de semana,
        mañana), se usa la copia del parte de hoy que guarda la tarea diaria en datos.json (parteHoy). Desde las 18:30
        se deja ver la previsión del día siguiente. */
@@ -1208,7 +1244,7 @@ async function loadLive(){
       if (x?.futuro && c && typeof c.abierta === 'boolean') PARTE[id] = {...x, ...c, prevision: null, deHoy: true};
     });
     Object.entries(PARTE).forEach(([id, x]) => { if (x && typeof x.abierta === 'boolean') ESTADO[id] = x.abierta; });
-  }
+  } else PARTE = {};
   /* corrección a mano cuando el parte conjunto no distingue (p. ej. Panticosa dentro de Formigal-Panticosa) */
   /* las correcciones a mano también caducan: solo valen el mismo día en que la tarea revisó el estado */
   if (EXTRA && EXTRA.forzar && EXTRA.estadoFecha === HOY_TXT) Object.entries(EXTRA.forzar).forEach(([id, v]) => { if (typeof v === 'boolean') ESTADO[id] = v; });
@@ -1256,7 +1292,7 @@ function renderParte(s){
     $('parteWhen').textContent = '';
     $('parte').innerHTML = '';
     $('parteAviso').hidden = true;
-    $('parteNote').innerHTML = `No se ha podido leer el parte ahora mismo. Puedes consultarlo en el ${src}.`;
+    $('parteNote').innerHTML = AUX_OK ? `No se ha podido leer el parte ahora mismo. Puedes consultarlo en el ${src}.` : 'Consultando el parte de la estación…';
   } else {
     const of = (a, t) => a == null ? '–' : t ? `${fmt(a)} <small>de ${fmt(t)}</small>` : fmt(a);
     const esp = x.espMin == null ? '–' : x.espMin === x.espMax ? `${fmt(x.espMin)} cm` : `${fmt(x.espMin)}–${fmt(x.espMax)} cm`;
@@ -1285,7 +1321,7 @@ function renderParte(s){
   const roads = (VIAS?.accesos?.[s.id]) || ACCESOS[s.id] || [];
   const cat = s.zona !== 'ara', and = s.zona === 'and';
   const mapa = and ? '<a href="https://www.mobilitat.ad/" target="_blank" rel="noopener">estado de las carreteras de Andorra (Mobilitat)</a>' : cat ? '<a href="https://transit.gencat.cat/" target="_blank" rel="noopener">mapa de tráfico de Cataluña</a>' : '<a href="https://etraffic.dgt.es/etrafficWEB/" target="_blank" rel="noopener">mapa de la DGT</a>';
-  if (!VIAS && !LIVE_OK){
+  if (!VIAS && !AUX_OK){
     $('vias').innerHTML = '';
     $('viasNote').textContent = 'Consultando el estado de las carreteras…';
   } else if (!VIAS || (cat && VIAS.errorCat) || (!cat && VIAS.error)){
@@ -1395,7 +1431,8 @@ function renderHome(){
   const Z = zst();
   $('promoSt').innerHTML = Z.map(s => `<a href="/${s.id}?campana">${esc(s.n)}</a>`).join('');
   const sc = Object.fromEntries(Z.map(s => [s.id, score(s.id, when)]));
-  const open = !LIVE_OK ? [] : Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
+  const pend = LIVE_OK && Date.now() - T0 < ESPERA_MAX && Z.some(s => ESTADO[s.id] && !DATA[s.id] && !FAIL[s.id]);
+  const open = !LIVE_OK || pend ? [] : Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
   const loaded = Z.some(s => DATA[s.id]);
   /* recomendación en una frase, con datos concretos en vez de una nota */
   const abiertas = !LIVE_OK ? [] : Z.filter(s => ESTADO[s.id]);
@@ -1514,6 +1551,8 @@ function renderStation(){
     [cnT == null ? 'Sin precipitación' : `${fmt(cnT)} m`, 'Cota de nieve hoy', cnT == null]
   ].map(([v,l,soft]) => `<div><b class="${soft ? 'soft' : ''}">${v}</b><span>${l}</span></div>`).join('') + factAlud(s);
 
+  /* al abrir una ficha sale primero la cabecera; la tabla, que queda debajo de la pantalla, se dibuja justo después */
+  if (soloCabecera){ $('fc').innerHTML = '<tbody><tr><td class="fc-state">Cargando la previsión…</td></tr></tbody>'; $('daytxt').hidden = true; return; }
   const days = [];
   for (let i = 0; i < DAYS; i++){ const D = addDays(today, i), F = franjas(h, D); if (F.m || F.t) days.push({D, i, F}); }
   if (!days.some(d => d.D === selDay)) selDay = days[0]?.D;
@@ -1530,7 +1569,7 @@ function renderStation(){
   const row = (label, unit, cell, ic, corto) => `<tr><th scope="row" class="lab${ic ? ' conic' : ''}" title="${label}${unit ? ` (${unit})` : ''}"><span class="lt">${label}</span>${ic ? `<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[ic]}</svg>` : ''}${corto ? `<span class="lc" aria-hidden="true">${corto}</span>` : ''}${unit ? `<small>${unit}</small>` : ''}</th>${cols.map(c => cell(c)).join('')}</tr>`;
   const head1 = `<tr><th class="lab conic" scope="col"><span class="lt">Día</span></th>${days.map(d => {
     const dn = dayName(d.D, d.i), tot = FR.reduce((a,[k]) => a + (d.F[k]?.sn ?? 0), 0);
-    return `<th colspan="3" class="dh d0 ${d.i >= 7 ? 'far' : ''}" scope="colgroup"><button type="button" data-d="${d.D}" aria-pressed="${d.D === selDay}"><span class="dn">${dn.rel}</span><span class="dd">${dn.date}</span>${tot >= 1 ? `<span class="tot">${fmt(tot)} cm</span>` : (d.i >= 7 ? '<span class="tag">Orientativa</span>' : '')}</button></th>`;
+    return `<th colspan="3" class="dh d0 ${d.i >= 7 ? 'far' : ''}" scope="colgroup"><button type="button" data-d="${d.D}" aria-pressed="false"><span class="dn">${dn.rel}</span><span class="dd">${dn.date}</span>${tot >= 1 ? `<span class="tot">${fmt(tot)} cm</span>` : (d.i >= 7 ? '<span class="tag">Orientativa</span>' : '')}</button></th>`;
   }).join('')}</tr>`;
   const head2 = row('Franja', '', (c => `<th scope="col" class="frl ${cl(c)}">${c.l}</th>`), '', ' ');
   const skyR = row('Cielo', '', c => { const k = sky(c.f, c.k === 'n'); return `<td class="sky ${cl(c)}">${icon(k.ic)}<span>${k.tx}</span></td>`; }, 'cielo');
@@ -1544,12 +1583,14 @@ function renderStation(){
   const cnR = row('Cota de nieve', 'm', c => { const v = c.f?.cn; return `<td class="cnc ${cl(c)}">${v == null ? '<span class="dash">–</span>' : fmt(v)}</td>`; }, 'cota');
   const sc = $('fcScroll'), keep = sc.scrollLeft;
   $('fc').innerHTML = `<thead>${head1}${head2}</thead><tbody>${skyR}${snowR}${rainR}${tmpR}${chR}${wndR}${cnR}</tbody>`;
-  sc.scrollLeft = keep;
+  if (sc.scrollLeft !== keep) sc.scrollLeft = keep;
+  marcaDia();
   const sd = days.find(d => d.D === selDay);
   $('daytxt').hidden = !sd;
   if (sd){ const dn = dayName(sd.D, sd.i); $('daytxt').innerHTML = `<h3>${dn.rel === 'Hoy' || dn.rel === 'Mañana' ? `${dn.rel}, ${DOWL[pd(sd.D).getDay()]} ${dn.date}` : `${dn.rel} ${dn.date}`}</h3>${detail(sd.D, sd.F)}`; }
   pagerState();
 }
+const marcaDia = () => $('fc').querySelectorAll('button[data-d]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.d === selDay)));
 let camStamp = Date.now(), camSt = null, camCur = null;
 const CAM_EVERY = 5 * 60 * 1000;
 const camBust = u => u + (u.includes('?') ? '&' : '?') + '_=' + camStamp;
@@ -1669,6 +1710,7 @@ function render(){
   document.title = home ? 'Previsión de nieve en el Pirineo a 15 días | Cota Pirineo' : `${st(view).n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
   $('canon').href = 'https://cotapirineo.com/' + (home ? '' : view);
   if (home) renderHome(); else renderStation();
+  document.documentElement.classList.remove('pre');
   if (!home && new URLSearchParams(location.search).has('campana')){
     history.replaceState(null, '', location.pathname);
     const b = $('stBell'); if (b && !b.hidden){ b.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); b.classList.remove('foco'); void b.offsetWidth; b.classList.add('foco'); }
@@ -1677,44 +1719,66 @@ function render(){
 /* cada estación tiene su propia dirección (/astun, /cerler…), así las estadísticas distinguen qué se consulta;
    los enlaces antiguos con # (#astun) se convierten a la dirección nueva */
 const esEstacion = id => ST.some(s => s.id === id);
-function route(){
+const SCR = {}; let arrancada = false;
+function route(atras){
+  const antes = view;
   const h = location.hash.slice(1);
   if (h && (esEstacion(h) || h === 'inicio')) history.replaceState(null, '', h === 'inicio' ? '/' : '/' + h);
   const pth = location.pathname.replace(/^\/+|\/+$/g, '');
   const nv = esEstacion(pth) ? pth : 'inicio';
   if (nv !== 'inicio') setZona(st(nv).zona);
-  if (nv !== view){ selDay = null; view = nv; window.scrollTo(0, 0); const sc = $('fcScroll'); if (sc) sc.scrollLeft = 0; }
+  if (nv !== view){ SCR[view] = window.scrollY; selDay = null; view = nv; window.scrollTo(0, 0); const sc = $('fcScroll'); if (sc) sc.scrollLeft = 0; }
+  soloCabecera = arrancada && nv !== antes && nv !== 'inicio' && !(atras === true && SCR[nv]);
   render();
+  if (soloCabecera){ soloCabecera = false; despues(render); }
+  if (arrancada && nv !== antes){
+    const v = $(nv === 'inicio' ? 'view-home' : 'view-st'); v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra');
+    if (atras === true && SCR[nv]) window.scrollTo(0, SCR[nv]);   /* al volver atrás se recupera el sitio donde estaba */
+  }
+  arrancada = true;
 }
 $('zsel').addEventListener('click', e => {
   const b = e.target.closest('button[data-z]'); if (!b || !setZona(b.dataset.z)) return;
   /* desde la ficha de una estación, cambiar de zona lleva a la portada de esa zona */
   if (view !== 'inicio'){ history.pushState(null, '', '/'); route(); } else render();
 });
-$('seg').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b){ when = b.dataset.w; render(); } });
+$('seg').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b){ when = b.dataset.w; $('seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); despues(render); } });
+/* el botón se marca al momento y la previsión se redibuja justo después, para que el toque se note sin espera */
+const despues = f => requestAnimationFrame(() => setTimeout(f, 0));
+function elegirCota(k){
+  cota = k;
+  document.querySelectorAll('#stack button[data-c], #cotaSel button[data-c], #fcMini button[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === k)));
+  despues(render);
+}
+/* estos bloques solo se reescriben si su contenido cambia: menos trabajo y no se pierde el foco ni lo desplegado */
+{ const D = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+  for (const id of ['stack', 'cotaSel', 'fc', 'daytxt', 'facts', 'say', 'stScore', 'stState', 'news', 'parte', 'vias', 'alud', 'rec', 'cmp', 'promoSt']){
+    const el = $(id); let ult = null; if (!el) continue;
+    Object.defineProperty(el, 'innerHTML', {configurable: true, get: () => D.get.call(el), set: v => { v = String(v); if (v !== ult){ ult = v; D.set.call(el, v); } }});
+  } }
 $('cotaSel').addEventListener('click', e => {
   const b = e.target.closest('button[data-c]'); if (!b || b.dataset.c === cota) return;
-  cota = b.dataset.c; render();
+  elegirCota(b.dataset.c);
   /* aquí ya se está viendo la previsión: solo se resalta, sin mover la página */
   const sec = $('daysH').closest('section');
   sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
 });
 $('stack').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  cota = b.dataset.c; render();
+  elegirCota(b.dataset.c);
   /* al elegir cota se baja a la previsión y se resalta, para que se vea qué ha cambiado */
   const sec = $('daysH').closest('section'), quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
   sec.scrollIntoView({behavior: quiet ? 'auto' : 'smooth', block: 'start'});
   sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
 });
-$('fc').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b){ selDay = b.dataset.d; render(); } });
+$('fc').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b){ selDay = b.dataset.d; marcaDia(); despues(render); } });
 const page = dir => { const sc = $('fcScroll'), col = sc.querySelector('td.sky')?.offsetWidth || 72; sc.scrollBy({left: dir * col * 9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
 $('prev').addEventListener('click', () => page(-1));
 $('next').addEventListener('click', () => page(1));
 $('fcScroll').addEventListener('scroll', pagerState, {passive: true});
 window.addEventListener('resize', pagerState);
-window.addEventListener('hashchange', route);
-window.addEventListener('popstate', route);
+window.addEventListener('hashchange', () => route());
+window.addEventListener('popstate', () => route(true));
 /* ---- avisos de paquetón: la campanita de cada estación ---- */
 const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1767,20 +1831,23 @@ document.addEventListener('click', e => {
   const href = a.getAttribute('href'), path = href.split('?')[0];
   if (path !== '/' && !esEstacion(path.slice(1))) return;
   e.preventDefault();
-  if (location.pathname + location.search !== href) history.pushState(null, '', href);
+  if (location.pathname + location.search !== href){ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; history.pushState(null, '', href); }
   route();
 });
+/* al apoyar el dedo en una estación se va pidiendo su foto */
+document.addEventListener('pointerdown', e => { const a = e.target.closest?.('a[href^="/"]'), s = a && st(a.getAttribute('href').slice(1).split('?')[0]); if (s) new Image().src = photo(s); }, {passive: true});
 route();
-loadLive().catch(() => {}).then(() => { LIVE_OK = true; render(); });
+loadLive().catch(() => {}).then(() => { LIVE_OK = AUX_OK = true; pintar(); });
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});
 const inicio = zst();
-Promise.allSettled(inicio.map(s => (PEND[s.id] = load(s)))).then(res => {
+setTimeout(pintar, ESPERA_MAX + 50);
+Promise.allSettled(inicio.map(s => { const p = PEND[s.id] || (PEND[s.id] = load(s)); p.catch(() => {}).then(pintar); return p; })).then(res => {
   const bad = res.filter(r => r.status === 'rejected').length, now = new Date();
   $('upd').textContent = bad === res.length
     ? 'No se ha podido conectar con el servicio de datos. Comprueba la conexión y recarga la página.'
     : `Actualizado el ${DOWL[now.getDay()]} ${now.getDate()} a las ${p2(now.getHours())}:${p2(now.getMinutes())}.`;
   $('upd').classList.toggle('err', bad === res.length);
-  render();
+  pintar();
 });
 
 /* ===== Fases 2 y 3: panel de estaciones, cabecera que se recoge, selector fijo, barra flotante ===== */
