@@ -117,5 +117,7 @@ Desde el jueves 24/12/2026 el carrusel `abiertas` del jueves YA NO se hace: lo s
 Normas del reel:
 - Se hace el MISMO JUEVES, voz incluida, con los datos leídos ese día. Nunca con la previsión de días anteriores.
 - En pantalla, por región (Aragón, Cataluña, Andorra), salen TODAS sus estaciones, cada una con su nieve, su tiempo del sábado y del domingo y si está abierta o cerrada.
-- La voz nombra 2 o 3 estaciones de cada región, no todas ni solo una: las que más se diferencian entre sí (nieve, viento, temperatura, cielo). No se generaliza para toda la región algo que solo pasa en una parte: Candanchú y Cerler pueden tener tiempos distintos. Lo común («sábado de sol») solo se dice si se cumple en todas.
+- La voz nombra 2 o 3 estaciones de cada región, no todas ni solo una: las que más se diferencian entre sí (nieve prevista, viento, temperatura, cielo). No se generaliza para toda la región algo que solo pasa en una parte: Candanchú y Cerler pueden tener tiempos distintos. Lo común («sábado de sol») solo se dice si se cumple en todas.
+- El reel habla del TIEMPO QUE VIENE el sábado y el domingo: cielo, temperatura, viento y nieve prevista (Diego, 22/12/2026). Las diferencias entre estaciones se cuentan con esa previsión, no con lo ya caído. Si no va a nevar, se dice claro.
+- La nieve ya caída es solo contexto: una frase como mucho, siempre en pasado y con su cuándo («esta semana ya han caído…»), separada de la previsión. Nunca «suma», «se lleva» o «llega con», que suenan a nieve nueva por venir. En pantalla, lo mismo: «Ya caído» y «Fin de semana» van separados y rotulados.
 - Cierre: «¿Con quién subes este fin de semana? Pásaselo.»
