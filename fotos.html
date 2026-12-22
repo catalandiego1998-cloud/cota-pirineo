@@ -1,16 +1,18 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>fotos</title>
-<style>body{margin:6px;font:11px/1.2 sans-serif;background:#222;color:#fff}#g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}figure{margin:0}img{width:100%;height:150px;object-fit:cover;display:block}</style>
-<div id="g"></div><p id="s">cargando</p>
+<style>body{margin:6px;font:11px/1.2 sans-serif;background:#222;color:#fff}#g{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}figure{margin:0}img{width:100%;height:128px;object-fit:cover;display:block}</style>
+<div id="g" aria-hidden="true"></div><p id="s">cargando</p>
 <script>
-const P=new URLSearchParams(location.search),out=[],seen=new Set(),min=+(P.get('min')||1400),api='https://commons.wikimedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&prop=imageinfo&iiprop=size|url|mime|extmetadata&iiextmetadatafilter=LicenseShortName|DateTimeOriginal&iiurlwidth=500&';
+const P=new URLSearchParams(location.search),out=[],err=[],seen=new Set(),min=+(P.get('min')||1400),api='https://commons.wikimedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&prop=imageinfo&iiprop=size|url|mime|extmetadata&iiextmetadatafilter=LicenseShortName|DateTimeOriginal&iiurlwidth=500&';
 const add=(t,w,h,u,l,d)=>{if(seen.has(t)||w<min||w/h<1.15||w/h>4)return;seen.add(t);out.push({t,w,h,u,l,d})};
 (async()=>{
  const com=async q=>{try{const j=await(await fetch(api+q)).json();(j.query?.pages||[]).forEach(p=>{const i=p.imageinfo?.[0];if(!i||!/jpe?g/.test(i.mime))return;add('C:'+p.title.slice(5),i.width,i.height,i.thumburl,i.extmetadata?.LicenseShortName?.value,(i.extmetadata?.DateTimeOriginal?.value||'').replace(/<[^>]+>/g,'').slice(0,10))})}catch(e){document.title='err '+e}};
  for(const q of (P.get('q')||'').split('|').filter(Boolean))await com('generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(q));
  for(const q of (P.get('cat')||'').split('|').filter(Boolean))await com('generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle='+encodeURIComponent('Category:'+q));
  if(P.get('geo'))await com('generator=geosearch&ggsnamespace=6&ggslimit=50&ggsradius='+(P.get('r')||4000)+'&ggscoord='+P.get('geo'));
- for(const q of (P.get('ov')||'').split('|').filter(Boolean))try{const j=await(await fetch('https://api.openverse.org/v1/images/?page_size=20&license_type=commercial,modification&q='+encodeURIComponent(q))).json();(j.results||[]).forEach(r=>{if(r.source==='wikimedia')return;add('O:'+r.id.slice(0,8)+' '+(r.title||'').slice(0,40),r.width||0,r.height||1,r.thumbnail,r.license+' '+r.license_version+' '+r.source,'')})}catch(e){}
- const a=+(P.get('a')||0),L=out.slice(a,a+36);
- g.innerHTML=L.map((o,i)=>`<figure><img src="${o.u}"><div>${a+i} · ${o.w}×${o.h} · ${o.l||''} · ${o.d}<br>${o.t.slice(0,90).replace(/</g,'')}</div></figure>`).join('');s.textContent='total '+out.length;
+ for(const q of (P.get('ov')||'').split('|').filter(Boolean))try{const j=await(await fetch('https://api.openverse.org/v1/images/?page_size=20&license_type=commercial,modification&q='+encodeURIComponent(q))).json();(j.results||[]).forEach(r=>{if(r.source==='wikimedia')return;add('O:'+r.id.slice(0,8)+' '+(r.title||'').slice(0,40),r.width||0,r.height||1,r.thumbnail,r.license+' '+r.license_version+' '+r.source,'')})}catch(e){err.push('ov '+e)}
+ await Promise.all(out.map(o=>new Promise(r=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>{try{const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(m,0,0,48,32);const d=x.getImageData(0,0,48,32).data;let n=0,gr=0,t=0;for(let y=12;y<32;y++)for(let i=0;i<48;i++){const k=(y*48+i)*4,R=d[k],G=d[k+1],B=d[k+2],M=Math.max(R,G,B),mi=Math.min(R,G,B);t++;if(M>140&&(M-mi)/M<.3&&B>=R-8)n++;if(G>R+6&&G>B+6)gr++}o.sn=n/t-gr/t}catch(e){o.sn=.5}r()};m.onerror=()=>{o.sn=-1;r()};m.src=o.u;setTimeout(r,15000)})));
+ if(!P.get('all')){const k=out.filter(o=>(o.sn??0)>.3).sort((a,b)=>b.w-a.w);out.length=0;out.push(...k)}
+ const a=+(P.get('a')||0),L=out.slice(a,a+48);
+ g.innerHTML=L.map((o,i)=>`<figure><img src="${o.u}"><div>${a+i} · ${o.w}×${o.h} · ${o.l||''} · ${o.d}<br>${o.t.slice(0,46).replace(/</g,'')}</div></figure>`).join('');s.textContent='total '+out.length+' '+err.join(';')+(P.get('n')?' '+P.get('n').split(',').map(i=>i+'='+out[i]?.t+'|'+out[i]?.w+'x'+out[i]?.h+'|'+out[i]?.l).join(' ## '):'');
 })();
 </script>
