@@ -2,86 +2,59 @@
 <html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="base.css">
 <style>
-/* Historia 1080x1920 (imagen fija), versión 2 (14/12/2026).
-   window.GUION = {
-     etiqueta: 'apertura'|'cierre'|'nieve'|'temporal'|'noticia'|'aviso'   (pastilla de arriba y color de acento)
-     kicker:   zona, p. ej. "Val d'Aran · Lleida"
-     estacion: nombre de la estación (o "Port Ainé y Espot"); si falta, se usa titulo en grande
-     titulo:   la noticia en pocas palabras ("Abre la temporada")
-     fecha:    ["SÁB","19","DIC"] (opcional, sale como hoja de calendario)
-     texto:    una o dos frases cortas
-     datos:    [{valor, unidad, texto}] hasta 3 cifras (o el antiguo `dato` suelto)
-     boton, nota (fuente), color ('hot' = antiguo, equivale a temporal)
-   } */
-#v{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0b1b36;color:var(--ice)}
-.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 85% 8%,var(--acc-glow),transparent 70%),linear-gradient(#0b1b36 0%,#132b52 55%,#1b3a66 100%)}
-.grano{position:absolute;inset:0;opacity:.5}
-.mt{position:absolute;left:0;bottom:0;width:1080px;height:430px}
-.top{position:absolute;left:80px;right:80px;top:200px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:38px}
-.tag{font-family:R;font-weight:800;font-size:34px;letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;border-radius:40px;background:var(--acc);color:var(--acc-on)}
-.box{position:absolute;left:80px;right:80px;top:380px}
-.kick{font-family:R;font-weight:700;font-size:40px;color:var(--snowL);display:flex;align-items:center;gap:14px}
-.kick:before{content:'';width:44px;height:6px;border-radius:3px;background:var(--acc)}
-.est{margin-top:22px;font-size:150px;color:#fff}
-.tit{margin-top:18px;font-family:R;font-weight:800;font-size:84px;letter-spacing:-.02em;line-height:1.02;color:var(--acc-txt)}
-.fila{display:flex;gap:40px;align-items:flex-start;margin-top:52px}
-.cal{flex:none;width:230px;border-radius:30px;overflow:hidden;background:var(--ice);color:var(--navy);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.cal .d{background:var(--acc);color:var(--acc-on);font-family:R;font-weight:800;font-size:38px;letter-spacing:.1em;padding:14px 0}
-.cal .n{font-family:R;font-weight:800;font-size:132px;letter-spacing:-.04em;line-height:1;padding:18px 0 4px}
-.cal .m{font-family:R;font-weight:800;font-size:38px;letter-spacing:.12em;padding-bottom:22px;color:var(--navy3)}
-.txt{font-size:46px;line-height:1.32;color:var(--ice);flex:1}
-.datos{display:flex;gap:24px;margin-top:56px}
-.c{flex:1;background:rgba(238,245,251,.08);border:2px solid rgba(238,245,251,.16);border-radius:30px;padding:30px 30px 28px}
-.c .v{font-family:R;font-weight:800;font-size:104px;letter-spacing:-.04em;line-height:.95;color:#fff}
-.c .u{font-family:R;font-weight:800;font-size:52px;color:var(--acc-txt);margin-left:8px}
-.c .t{margin-top:12px;font-size:32px;line-height:1.25;color:var(--on2)}
-.solo .c .v{font-size:150px}
-.pie{margin-top:70px}
-.btn{display:inline-flex;align-items:center;gap:18px;background:var(--hot);color:var(--navy);font-family:R;font-weight:800;font-size:54px;padding:24px 46px;border-radius:60px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
-.btn svg{width:46px;height:46px}
-.web{margin-top:26px;font-family:R;font-weight:700;font-size:36px;color:var(--ice)}
-.nota{margin-top:12px;font-size:28px;color:var(--on2)}
-</style></head><body>
-<div id="v"></div>
+/* Historia 1080x1920, versión 3 (22/12/2026): foto real de la estación y panel de cristal, como el rediseño de la web.
+   Mismo guion que historia.html, más:
+     foto:  id de la estación cuya foto se usa (render.js añade el crédito solo, desde index.html)
+     lista: [{nombre, zona, valor, unidad, antes}] hasta 4 filas (clasificaciones y seguimiento del paquetón); si va, no se usan «datos»
+   Zona segura de Instagram: nada importante por encima de 240 px ni por debajo de 1620 px. */
+:root{--n:12 33 64}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;background:rgb(var(--n));color:#fff}
+.f{position:absolute;left:0;top:0;width:1080px;height:1330px;object-fit:cover;-webkit-mask-image:linear-gradient(#000 62%,transparent)}
+.con-lista .f{height:960px}.con-lista .kick{color:#fff}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgb(var(--n)/.78) 0,rgb(var(--n)/.5) 300px,rgb(var(--n)/.04) 520px,rgb(var(--n)/.5) 730px,rgb(var(--n)/.82) 1000px,rgb(var(--n)) 1310px)}
+.top{position:absolute;left:72px;right:72px;top:236px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:20px;filter:drop-shadow(0 2px 14px rgb(var(--n)/.6))}
+.logo svg{width:112px;height:46px}.logo b{display:block;font:800 40px/1 R;letter-spacing:.02em}.logo i{display:block;margin-top:7px;font:700 20px/1 R;letter-spacing:.3em}
+.tag{font:800 32px/1 R;padding:18px 30px;border-radius:99px;background:var(--acc);color:var(--on);box-shadow:0 10px 30px rgb(var(--n)/.35)}
+.box{position:absolute;left:72px;right:72px;bottom:360px}
+.kick{font:700 36px/1.2 R;color:#dbe9f6;text-shadow:0 2px 16px rgb(var(--n)/.8)}
+.est{margin-top:14px;font:800 150px/.94 R;letter-spacing:-.04em;text-shadow:0 4px 34px rgb(var(--n)/.55);text-wrap:balance}
+.tit{margin-top:20px;font:800 72px/1.04 R;letter-spacing:-.025em;color:var(--t);text-wrap:balance}
+.fila{display:flex;gap:36px;align-items:center;margin-top:30px}
+.cal{flex:none;width:176px;border-radius:30px;overflow:hidden;background:#fff;color:rgb(var(--n));text-align:center}
+.cal .d{background:var(--acc);color:var(--on);font:800 30px/1 R;letter-spacing:.08em;padding:13px 0}.cal .n{font:800 96px/1 R;letter-spacing:-.04em;padding-top:10px}.cal .m{font:800 28px/1 R;letter-spacing:.1em;padding:2px 0 16px}
+.txt{font:500 42px/1.34 O;color:#e6eff8;flex:1;text-wrap:pretty}
+.panel{margin-top:40px;border-radius:40px;background:linear-gradient(180deg,rgb(255 255 255/.16),rgb(255 255 255/.09));box-shadow:inset 0 0 0 2px rgb(255 255 255/.18),inset 0 2px 0 rgb(255 255 255/.22),0 30px 70px rgb(4 14 30/.35)}
+.datos{display:flex}.c{flex:1;padding:36px 40px 34px}.c+.c{box-shadow:-2px 0 0 rgb(255 255 255/.14)}
+.v{font:800 104px/.9 R;letter-spacing:-.045em}.u{font:800 44px/1 R;color:var(--t);margin-left:10px}.c .x{margin-top:14px;font:500 32px/1.25 O;color:#c9d9ea}
+.solo .v{font-size:140px}.tres .c{padding-inline:28px}.tres .v{font-size:80px}.tres .u{font-size:34px}.tres .x{font-size:27px}
+.l{display:flex;align-items:center;justify-content:space-between;padding:21px 40px}.l+.l{border-top:2px solid rgb(255 255 255/.12)}
+.l b{font:800 50px/1.05 R;letter-spacing:-.02em}.l small{display:block;margin-top:6px;font:500 27px/1 O;color:#c9d9ea}.l .v{font-size:76px}.l .u{font-size:36px}
+.l:first-child .v{color:var(--t)}
+.l>span{display:flex;align-items:baseline;white-space:nowrap}.antes{font:600 36px/1 O;color:#b4c8dc;margin-right:26px}.dif{font:800 30px/1 R;padding:10px 16px;border-radius:99px;margin-left:22px;align-self:center;background:#1f9d63;color:#fff}.dif.m{background:#d9483d}
+.pie{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.btn{font:800 38px/1 R;background:#fff;color:rgb(var(--n));padding:26px 38px;border-radius:99px;white-space:nowrap}
+.web{font:700 34px/1.2 R;color:#dbe9f6;text-align:right}
+.nota{position:absolute;left:72px;right:72px;bottom:262px;font:400 23px/1.3 O;color:#9fb6cf}
+</style></head><body><div id="v"></div>
 <script>
 {
-  const G = window.GUION;
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const TIPOS = {
-    apertura: {txt:'Apertura', acc:'#2e9e6b', on:'#fff', t:'#7fe0b1', glow:'rgba(46,158,107,.38)'},
-    nieve:    {txt:'Nieve',    acc:'#8fc0ff', on:'#0f2342', t:'#8fc0ff', glow:'rgba(47,111,208,.45)'},
-    cierre:   {txt:'Cierre',   acc:'#d9544a', on:'#fff', t:'#ff9b8f', glow:'rgba(217,84,74,.35)'},
-    temporal: {txt:'Temporal', acc:'#ffcf3f', on:'#0f2342', t:'#ffcf3f', glow:'rgba(255,207,63,.28)'},
-    aviso:    {txt:'Aviso',    acc:'#ffcf3f', on:'#0f2342', t:'#ffcf3f', glow:'rgba(255,207,63,.28)'},
-    noticia:  {txt:'Noticia',  acc:'#eef5fb', on:'#0f2342', t:'#8fc0ff', glow:'rgba(143,192,255,.30)'},
-  };
-  const tipo = TIPOS[G.etiqueta] || (G.color === 'hot' ? TIPOS.temporal : TIPOS.nieve);
-  const v = document.getElementById('v');
-  v.style.setProperty('--acc', tipo.acc); v.style.setProperty('--acc-on', tipo.on);
-  v.style.setProperty('--acc-txt', tipo.t); v.style.setProperty('--acc-glow', tipo.glow);
-  const grande = G.estacion || G.titulo;
-  const sub = G.estacion ? G.titulo : '';
-  const tam = grande.length > 22 ? 104 : grande.length > 14 ? 126 : 150;
-  const datos = (G.datos || (G.dato ? [G.dato] : [])).slice(0, 3);
-  // copos fijos (pseudoaleatorios, siempre iguales)
-  let s = 7, copos = '';
-  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < 70; i++) copos += `<circle cx="${(r()*1080).toFixed(0)}" cy="${(r()*1500).toFixed(0)}" r="${(1.5 + r()*3.5).toFixed(1)}" fill="#fff" opacity="${(.08 + r()*.25).toFixed(2)}"/>`;
-  const logo = `<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F2F6FA"/><g transform="translate(6, 21) scale(0.213)"><polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#0C2140"/><polygon points="244,96 181,36 54,96" fill="#6CA0D6"/></g></svg>`;
-  const flecha = `<svg viewBox="0 0 24 24" fill="none" stroke="#0f2342" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
-  v.innerHTML =
-    `<div class="glow"></div><svg class="grano" viewBox="0 0 1080 1920">${copos}</svg>`
-    + `<svg class="mt" viewBox="0 0 1080 430" preserveAspectRatio="none"><path d="M0 430 L0 250 L190 160 L330 215 L590 20 L740 150 L840 105 L1080 260 L1080 430Z" fill="#eef5fb" opacity=".92"/><path d="M590 20 L650 72 L620 70 L590 98 L560 66 L532 72Z" fill="#fff"/><path d="M0 430 L0 345 L170 300 L320 340 L500 270 L680 340 L860 290 L1080 360 L1080 430Z" fill="#8fb4d8"/></svg>`
-    + `<div class="top"><div class="brand">${logo}COTA PIRINEO</div><div class="tag">${esc((G.pill||tipo.txt))}</div></div>`
-    + `<div class="box">`
-    +   (G.kicker ? `<div class="kick">${esc(G.kicker)}</div>` : '')
-    +   `<h1 class="R est" style="font-size:${tam}px">${esc(grande)}</h1>`
-    +   (sub ? `<div class="tit">${esc(sub)}</div>` : '')
-    +   ((G.fecha || G.texto) ? `<div class="fila">${G.fecha ? `<div class="cal"><div class="d">${esc(G.fecha[0])}</div><div class="n">${esc(G.fecha[1])}</div><div class="m">${esc(G.fecha[2])}</div></div>` : ''}${G.texto ? `<p class="txt">${esc(G.texto)}</p>` : ''}</div>` : '')
-    +   (datos.length ? `<div class="datos${datos.length === 1 ? ' solo' : ''}">${datos.map(d => `<div class="c"><div><span class="v">${esc(d.valor)}</span><span class="u">${esc(d.unidad || '')}</span></div>${d.texto ? `<div class="t">${esc(d.texto)}</div>` : ''}</div>`).join('')}</div>` : '')
-    + `<div class="pie"><div class="btn">${esc(G.boton || 'Enlace en el perfil')}${flecha}</div><div class="web">Previsión de nieve gratis · cotapirineo.com</div>${G.nota ? `<p class="nota">${esc(G.nota)}</p>` : ''}</div></div>`;
-  window.LISTO = 1;
+  const G = window.GUION, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const T = {apertura:['Apertura','#1f9d63','#fff','#8ff0c0'], nieve:['Nieve','#6CA0D6','#0c2140','#a9d2ff'], cierre:['Cierre','#d9483d','#fff','#ffb3a8'],
+    temporal:['Temporal','#F5B700','#0c2140','#ffd75e'], aviso:['Aviso','#F5B700','#0c2140','#ffd75e'], noticia:['Noticia','#F2F6FA','#0c2140','#a9d2ff']}[G.etiqueta] || ['Nieve','#6CA0D6','#0c2140','#a9d2ff'];
+  const v = document.getElementById('v'), grande = G.estacion || G.titulo, sub = G.estacion ? G.titulo : '';
+  v.style.setProperty('--acc', T[1]); v.style.setProperty('--on', T[2]); v.style.setProperty('--t', T[3]);
+  const tam = grande.length > 30 ? 84 : grande.length > 20 ? 104 : grande.length > 13 ? 124 : 156, d = (G.datos || []).slice(0, 3), L = (G.lista || []).slice(0, 4);
+  if (L.length) v.classList.add('con-lista');
+  const logo = `<svg viewBox="0 0 244 102"><polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#fff"/><polygon points="244,96 181,36 54,96" fill="#8dbcec"/></svg>`;
+  v.innerHTML = `<img class="f" src="../../../fotos/${esc(G.foto)}-d.webp" style="object-position:${esc(G.pos || '50% 40%')}"><div class="velo"></div>
+  <div class="top"><div class="logo">${logo}<div><b>COTA</b><i>PIRINEO</i></div></div><div class="tag">${esc(G.pill || T[0])}</div></div>
+  <div class="box">${G.kicker ? `<div class="kick">${esc(G.kicker)}</div>` : ''}<h1 class="est" style="font-size:${tam}px">${esc(grande)}</h1>${sub ? `<div class="tit">${esc(sub)}</div>` : ''}
+  ${G.fecha || G.texto ? `<div class="fila">${G.fecha ? `<div class="cal"><div class="d">${esc(G.fecha[0])}</div><div class="n">${esc(G.fecha[1])}</div><div class="m">${esc(G.fecha[2])}</div></div>` : ''}${G.texto ? `<p class="txt">${esc(G.texto).replace(/(\d) (cm|km|horas|h)\b/g, '$1\u00a0$2')}</p>` : ''}</div>` : ''}
+  ${L.length ? `<div class="panel">${L.map(x => `<div class="l"><b>${esc(x.nombre)}${x.zona ? `<small>${esc(x.zona)}</small>` : ''}</b><span>${x.antes != null ? `<span class="antes">${esc(x.antes)} →</span>` : ''}<span class="v">${esc(x.valor)}</span><span class="u">${esc(x.unidad || 'cm')}</span>${x.antes != null && +x.valor !== +x.antes ? `<span class="dif${+x.valor < +x.antes ? ' m' : ''}">${+x.valor > +x.antes ? '+' : '−'}${Math.abs(x.valor - x.antes)}</span>` : ''}</span></div>`).join('')}</div>`
+    : d.length ? `<div class="panel datos ${d.length === 1 ? 'solo' : d.length === 3 ? 'tres' : ''}">${d.map(x => `<div class="c"><span class="v">${esc(x.valor)}</span><span class="u">${esc(x.unidad || '')}</span><div class="x">${esc(x.texto || '')}</div></div>`).join('')}</div>` : ''}
+  <div class="pie"><span class="btn">${esc(G.boton || 'Enlace en el perfil')}</span><span class="web">cotapirineo.com</span></div></div>
+  <p class="nota">${[G.nota, G.credito].filter(Boolean).map(esc).join(' · ')}</p>`;
+  document.querySelector('.f').decode().then(() => { window.LISTO = 1; });
 }
-</script>
-</body></html>
+</script></body></html>

@@ -22,7 +22,11 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
    - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h). No es semanal: sale solo después de CADA nevada, sea mucha o poca (≥5 cm arriba), el día que para de nevar, uno por nevada y con `autoPublish: true` (Diego, 16/12/2026).
    - `paqueton ID`: reel de paquetón de la estación ID (astun, formigal…).
    El guion es un JSON con textos y cifras. Los textos se pueden retocar a mano; las cifras no se tocan.
-   Para una historia (diseño de Diego del 14/12/2026), se escribe el guion a mano: `{"etiqueta", "kicker", "estacion", "titulo", "fecha", "texto", "datos": [{"valor", "unidad", "texto"}], "nota", "boton"}`.
+   Para una historia (diseño con foto, aprobado por Diego el 22/12/2026), se escribe el guion a mano: `{"foto", "etiqueta", "pill", "kicker", "estacion", "titulo", "fecha", "texto", "datos": [{"valor", "unidad", "texto"}], "lista": [{"nombre", "zona", "valor", "unidad", "antes"}], "nota", "boton"}`.
+   - `foto`: id de la estación cuya foto sale de fondo (astun, formigal…). Si no se pone, la busca sola por el nombre; en una noticia general hay que ponerla. Usa la de la estación de la que habla la historia, nunca la de otra. El crédito de la foto se añade solo: no lo escribas.
+   - `pill` (opcional): texto de la pastilla si no vale el de la etiqueta («Paquetón», «Reapertura»); como mucho 14 letras.
+   - `lista` (opcional, en lugar de `datos`): de 2 a 4 estaciones con su cifra, de más a menos; `antes` solo si se compara con la cifra anterior.
+   - ANTES DEL PARTE DEL DÍA (Diego, 22/12/2026): si el parte de hoy aún no ha salido, los km y las pistas son una previsión de la estación: escribe «previstos»/«previstas» («95 pistas previstas»), nunca «abiertas hoy». Solo se dice «abiertos» con el parte de hoy publicado.
    - `etiqueta`: `apertura` (verde), `cierre` (rojo), `temporal` (amarillo), `nieve` (azul), `aviso` o `noticia`. Da la pastilla de arriba y el color.
    - `kicker`: comarca o valle y provincia («Val d'Aran · Lleida»). `estacion`: el nombre, que sale en grande (o «Port Ainé y Espot»).
    - `titulo`: la noticia en 2 a 4 palabras, sin repetir la estación: «Arranca la temporada», «Ya se esquía», «Cerrada hoy por viento», «Llegan 40 cm». Tiene que ser una frase con verbo que se entienda sola, como si se dijera en voz alta: «Abren mañana», «Reabren el martes». Nunca titulares telegráficos ni con coma colgada como «Esquí mañana, martes» (a Diego le parece que no tiene sentido, 21/12/2026). El día concreto va en `fecha`, no en el titular.
@@ -48,7 +52,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 - Solo cifras de la web. A partir del día 8 la previsión es una tendencia, y así se dice.
 - Hablar de nieve y en positivo; no abrir con lluvia ni mal tiempo. Si no va a nevar, decirlo con honestidad («finde tranquilo, la nieve que hay se mantiene»).
 - Datos de ejemplo, solo con la palabra «Ejemplo» visible.
-- No usar imágenes de webcams ni fotos de prensa. Fotos solo de Diego o con permiso.
+- No usar imágenes de webcams ni fotos de prensa. Fotos solo las de la web (`/fotos`, de licencia libre y siempre con su crédito), de Diego o con permiso.
 - Textos de 3 a 6 líneas, de 3 a 5 hashtags, y una llamada a la acción (guardar, compartir con quien sube contigo, activar la campana).
 
 ## Reels explicativos con voz en off (desde el 12/12/2026)
@@ -76,7 +80,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 
 ## Historia de seguimiento del paquetón (diseño del 16/12/2026)
-Para las historias de «actualización del paquetón» se usa `plantillas/seguimiento.html` (no `historia.html`): `node render.js plantillas/seguimiento.html guion.json salida/`.
+Para las historias de «actualización del paquetón» se sigue pidiendo `plantillas/seguimiento.html` (desde el 22/12/2026 `render.js` la dibuja con el diseño con foto de `historia.html`; la foto es la de la estación con más cm): `node render.js plantillas/seguimiento.html guion.json salida/`.
 Guion: `{"pill": "Actualización del paquetón", "titulo": "La previsión", "palabra": "sube" | "baja" | "se mantiene", "flecha": "sube" | "baja" | "", "sub": "Domingo 20 · cota alta · <b>ayer → hoy</b>", "filas": [["Formigal", "Aragón", 34, 65], …] (hasta 4; ayer puede ser null), "nota": "una frase con <b>cifras</b>"}`.
 Cuando ya ha nevado: `palabra` «ha caído», `flecha` "", `sub` «Nieve caída en 48 h · cota alta» y `filas` con ayer null.
 Diego quiere que llame la atención: titular enorme y cifras grandes, en positivo. El 16/12 se publicó el primero (Formigal 34→65, Baqueira 22→60, Astún 49→72, Candanchú 56→69, domingo 20, cota alta).
