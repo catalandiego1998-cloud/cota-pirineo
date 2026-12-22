@@ -210,12 +210,18 @@ export async function onRequestGet(ctx){
   const hit = await cache.match(key); if (hit) return hit;
   const vieja = await cache.match(keyR);
   if (vieja){
-    ctx.waitUntil(leerPartes(cache, key, keyR, f => ctx.waitUntil(f)).catch(() => {}));
+    ctx.waitUntil(leerPartes(cache, key, keyR, f => ctx.waitUntil(f), ctx.env.AVISOS).catch(() => {}));
     return new Response(vieja.body, {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*'}});
   }
-  return leerPartes(cache, key, keyR, f => ctx.waitUntil(f));
+  return leerPartes(cache, key, keyR, f => ctx.waitUntil(f), ctx.env.AVISOS);
 }
-async function leerPartes(cache, key, keyR, espera){
+/* la caché es de cada centro de datos; esta copia común la usan las fichas para escribir el estado en el HTML (functions/_middleware.js).
+   Como mucho una escritura cada 30 minutos (48 al día) */
+async function copiaComun(K, txt){
+  const g = await K.getWithMetadata('parte', 'stream'); g.value?.cancel();
+  if (!(Date.now() - g.metadata?.t < 30 * 60e3)) await K.put('parte', txt, {metadata: {t: Date.now()}, expirationTtl: 6 * 3600});
+}
+async function leerPartes(cache, key, keyR, espera, K){
   const out = {leido: new Date().toISOString(), estaciones: {}, errores: []};
   let atu = {};
   const FP = 'https://www.aramon.com/formigal-panticosa/partes/parteNieve', CE = 'https://www.aramon.com/cerler/partes/parteNieve';
@@ -243,5 +249,6 @@ async function leerPartes(cache, key, keyR, espera){
   const con = seg => new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${seg}`, 'Access-Control-Allow-Origin': '*'}});
   const res = con(faltaba || Object.keys(out.estaciones).length < 17 ? 300 : TTL);
   if (Object.keys(out.estaciones).length) espera(Promise.all([cache.put(key, res.clone()), cache.put(keyR, con(RESERVA))]));
+  if (K && Object.keys(out.estaciones).length >= 15) espera(copiaComun(K, JSON.stringify(out)).catch(() => {}));
   return res;
 }
