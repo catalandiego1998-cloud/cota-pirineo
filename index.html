@@ -1213,12 +1213,16 @@ async function loadLive(){
   try { const g = JSON.parse(localStorage.getItem('cp:live') || 'null'); if (g && g.dia === dkey(new Date()) && Date.now() - g.t < 2 * 3600 * 1000){ Object.assign(LIVE, g.v); edad = Date.now() - g.t; } } catch (_) {}
   if (LIVE.d && LIVE.p){ aplicarLive(); LIVE_OK = true; pintar(); }
   const pide = Object.entries(LIVE_URL).map(([k, u]) => getJSON(u).then(v => { LIVE[k] = v; return k; }, () => { if (edad > 30 * 60 * 1000) delete LIVE[k]; }));
-  /* estado y parte mandan; carreteras y aludes se añaden al llegar. Si el parte tarda más de 2,5 s, se sale con el estado de la revisión de hoy */
+  /* estado y parte mandan; carreteras y aludes se añaden al llegar */
   const listo = () => { aplicarLive(); LIVE_OK = true; pintar(); };
-  setTimeout(() => { if (!LIVE_OK && LIVE.d?.estado && LIVE.d.estadoFecha === HOY_TXT) listo(); }, 2500);
   Promise.all(pide.slice(0, 2)).then(listo);
   await Promise.all(pide);
   AUX_OK = true; listo();
+  /* si el servidor ha dado la copia de reserva del parte, se pide otra vez cuando ya la habrá renovado */
+  if (LIVE.p && Date.now() - Date.parse(LIVE.p.leido) > 16 * 60 * 1000) setTimeout(() => getJSON('/api/parte').then(v => { LIVE.p = v; listo(); guarda(); }).catch(() => {}), 10000);
+  guarda();
+}
+function guarda(){
   try { localStorage.setItem('cp:live', JSON.stringify({t: Date.now(), dia: dkey(new Date()), v: LIVE})); } catch (_) {}
 }
 function aplicarLive(){

@@ -201,9 +201,21 @@ export function avisaCierre(t){
   return false;
 }
 
+/* Leer todos los partes tarda unos 7 s. Para que nadie espere, además de la copia de 15 minutos se guarda otra de reserva
+   (2 horas): si la primera ha caducado, se entrega la reserva al momento y se vuelve a leer por detrás.
+   La web mira «leido» y, si la copia es vieja, pide el parte otra vez a los pocos segundos. */
+const RESERVA = 2 * 3600;
 export async function onRequestGet(ctx){
-  const cache = caches.default, key = new Request(new URL('/api/parte', ctx.request.url).toString());
+  const cache = caches.default, key = new Request(new URL('/api/parte', ctx.request.url).toString()), keyR = new Request(key.url + '?reserva');
   const hit = await cache.match(key); if (hit) return hit;
+  const vieja = await cache.match(keyR);
+  if (vieja){
+    ctx.waitUntil(leerPartes(cache, key, keyR, f => ctx.waitUntil(f)).catch(() => {}));
+    return new Response(vieja.body, {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*'}});
+  }
+  return leerPartes(cache, key, keyR, f => ctx.waitUntil(f));
+}
+async function leerPartes(cache, key, keyR, espera){
   const out = {leido: new Date().toISOString(), estaciones: {}, errores: []};
   let atu = {};
   const FP = 'https://www.aramon.com/formigal-panticosa/partes/parteNieve', CE = 'https://www.aramon.com/cerler/partes/parteNieve';
@@ -221,7 +233,8 @@ export async function onRequestGet(ctx){
   for (const [id, r] of Object.entries(atu)) if (!out.estaciones[id]) out.estaciones[id] = r;
   /* red de seguridad: si el aviso de la estación anuncia que está cerrada, no se da por abierta aunque el estado diga otra cosa */
   for (const r of Object.values(out.estaciones)) if (r && r.abierta === true && avisaCierre(r.aviso)) { r.abierta = false; r.cierrePorAviso = true; }
-  const res = new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${TTL}`, 'Access-Control-Allow-Origin': '*'}});
-  if (Object.keys(out.estaciones).length) ctx.waitUntil(cache.put(key, res.clone()));
+  const con = seg => new Response(JSON.stringify(out), {headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${seg}`, 'Access-Control-Allow-Origin': '*'}});
+  const res = con(TTL);
+  if (Object.keys(out.estaciones).length) espera(Promise.all([cache.put(key, res.clone()), cache.put(keyR, con(RESERVA))]));
   return res;
 }
