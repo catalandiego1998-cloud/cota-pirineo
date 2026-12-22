@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-22T07:45:00+01:00",
+ "actualizado": "2026-12-22T17:45:00+01:00",
  "estadoFecha": "22 de diciembre",
  "estado": {
   "astun": true,
@@ -19,14 +19,14 @@
   "portdelcomte": true,
   "grandvalira": true,
   "palarinsal": true,
-  "ordinoarcalis": true
+  "ordinoarcalis": false
  },
  "forzar": {},
  "aludes": {
-  "nivel": 4,
-  "nombre": "Fuerte",
-  "emitido": "el 21 de diciembre a las 17:00, válido para el 22 de diciembre",
-  "resumen": "Placas de viento y nieve reciente muy fáciles de desencadenar en todas las orientaciones por encima de unos 2200 m, con aludes a veces grandes. El peligro baja el miércoles 23.",
+  "nivel": 3,
+  "nombre": "Notable",
+  "emitido": "el 22 de diciembre a las 17:00, válido para el 23 de diciembre",
+  "resumen": "Placas de viento y nieve reciente fáciles de desencadenar en todas las orientaciones por encima de unos 1800 m, con aludes a veces grandes; viento muy fuerte de madrugada. El peligro baja ligeramente el jueves 24.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "20 de diciembre de 2026",
