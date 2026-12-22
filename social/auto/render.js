@@ -8,6 +8,12 @@ const [,, plantilla, guionF, out, modo, momentos] = process.argv;   // --fotos 1
 (async () => {
   fs.mkdirSync(out, {recursive: true});
   const guion = JSON.parse(fs.readFileSync(guionF, 'utf8'));
+  /* historias con foto: el crédito y el encuadre salen de la ficha de la estación en index.html, para que nunca falten */
+  if (guion.foto) {
+    const m = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8').match(new RegExp(`\\{id:'${guion.foto}'[\\s\\S]*?foto:(?:"[^"]*"|'[^']*'), autor:'([^']*)', lic:'([^']*)'`));
+    if (!m) throw new Error('No hay foto con crédito para «' + guion.foto + '»');
+    guion.credito = `Foto: ${m[1]}, Wikimedia Commons, ${m[2]}`;
+  }
   const b = await chromium.launch();
   const p = await b.newPage({viewport: {width: 1080, height: 1920}});
   await p.addInitScript(g => { window.GUION = g; }, guion);
