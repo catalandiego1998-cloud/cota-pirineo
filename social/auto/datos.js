@@ -14,17 +14,20 @@ async function leer(ctx, [id, n, zona]) {
   for (let intento = 0; intento < 2; intento++) {
     try {
       await p.goto(`${WEB}/${id}`, {waitUntil: 'domcontentloaded', timeout: 60000});
-      await p.waitForFunction(() => document.querySelectorAll('#fc th.dh .tot, #fc th.dh').length > 3, null, {timeout: 60000});
+      await p.waitForFunction(() => document.querySelectorAll('#fc th.dh .tot, #fc th.dh').length > 3 && /cm/.test(document.querySelector('#stack .cm.ya')?.textContent || ''), null, {timeout: 60000});
       const out = {id, n, zona, cotas: {}, dias: {}};
       for (const c of ['alta', 'media', 'base']) {
         await p.click(`#cotaSel button[data-c="${c}"]`);
         await p.waitForTimeout(700);
-        const r = await p.evaluate(() => ({
+        const r = await p.evaluate(c => ({
           m: (document.querySelector(`#cotaSel button[aria-pressed="true"] small`) || {}).textContent || '',
-          p48: (document.querySelector('#facts b') || {}).textContent || '',
+          p48: (document.querySelector(`#stack button[data-c="${c}"] .cm.ya`) || {}).textContent || '',   /* «Caída, últimas 48 h» de esa cota */
           d: [...document.querySelectorAll('#fc th.dh button')].map(b => ({d: b.dataset.d, dn: b.querySelector('.dn')?.textContent, cm: b.querySelector('.tot')?.textContent || ''}))
-        }));
-        out.cotas[c] = {m: +r.m.replace(/\D/g, ''), nieve48: parseFloat(r.p48.replace(',', '.')) || 0};
+        }), c);
+        /* si la web cambia de sitio este dato, que falle en vez de dar una cifra absurda */
+        const n48 = /<|menos/.test(r.p48) ? 0.5 : parseFloat(r.p48.replace(',', '.'));
+        if (!/cm/.test(r.p48) || !(n48 >= 0 && n48 < 350)) throw new Error('nieve 48 h ilegible: «' + r.p48 + '»');
+        out.cotas[c] = {m: +r.m.replace(/\D/g, ''), nieve48: n48};
         if (c === 'media') {   // tiempo de cada día en zona media: cielo, temperatura y rachas de mañana, tarde y noche
           const t = await p.evaluate(() => { const fila = sel => [...document.querySelectorAll(`#fc tr td.${sel}`)].map(x => x.textContent.trim().replace(/\s+/g, ' '));
             return {cielo: fila('sky'), temp: [...document.querySelectorAll('#fc tr td.tmp:not(.feel)')].map(x => parseFloat(x.textContent.replace('−', '-'))), racha: fila('wnd').map(x => parseFloat(x))}; });
