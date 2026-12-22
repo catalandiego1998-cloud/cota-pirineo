@@ -1,6 +1,7 @@
 // Títulos, descripciones y datos estructurados propios para cada ficha de estación (/formigal, /baqueira…),
 // para que Google vea cada página como la respuesta a «nieve <estación>». Solo toca las páginas HTML de las
 // estaciones; todo lo demás (portada, /api/…, archivos) pasa tal cual. Si algo falla, se sirve la página original.
+import { leeResumen, calienta } from './api/prevision.js';
 const BASE = 'https://cotapirineo.com/';
 const EST = {
   astun: ['Astún', 'Valle del Aragón', 'Huesca', 42.809, -0.506],
@@ -31,13 +32,61 @@ function oculta(pathname) {
   return p.split('/').some((s) => s.startsWith('.') && s !== '.well-known');
 }
 
+/* ---- Cifras escritas en el HTML ----
+   La web dibuja sus datos con JavaScript, y muchos buscadores e IA no lo ejecutan: solo verían «Cargando…». Aquí se escriben las mismas
+   cifras en dos huecos que la propia web rellena al abrirse (#daytxt en las fichas y #cmp en la portada). Con JavaScript nunca se ven:
+   «.js .srv» las oculta hasta que la web pinta los suyos encima. Todo sale de copias ya guardadas: si no están o son viejas, no se escribe nada. */
+const h = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const nf = (n) => new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(Math.round(n) || 0);
+const fechaL = (iso) => new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso + 'T12:00:00Z'));
+const horaL = (ms) => new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(ms));
+const cm = (v) => (v == null ? 'sin datos' : v < 0.2 ? '0 cm' : v < 1 ? 'menos de 1 cm' : `${nf(v)} cm`);
+async function partes(origen) {
+  const k = origen + '/api/parte', r = (await caches.default.match(new Request(k))) || (await caches.default.match(new Request(k + '?reserva')));
+  return r ? r.json() : null;
+}
+/* solo se dice abierta o cerrada si el parte es del día (no una previsión de apertura para otra fecha) */
+function estado(x) {
+  if (!x || typeof x.abierta !== 'boolean' || x.futuro) return '';
+  const d = !x.abierta ? [] : [x.km ? `${x.kmAprox ? 'unos ' : ''}${nf(x.km)} km` : '', x.pistas ? `${nf(x.pistas)}${x.pistasTot ? ` de ${nf(x.pistasTot)}` : ''} pistas` : '',
+    x.espMax ? `${x.espMin === x.espMax || x.espMin == null ? nf(x.espMax) : `${nf(x.espMin)}–${nf(x.espMax)}`} cm de espesor` : ''].filter(Boolean);
+  return (x.abierta ? 'Abierta' : 'Cerrada') + (d.length ? `: ${d.join(', ')}` : '');
+}
+function ficha(n, p, x, r) {
+  const e = estado(x), out = [];
+  if (e) out.push(`<p><b>¿Está abierta ${h(n)} hoy?</b> ${h(e)}, según su parte oficial (leído el ${horaL(Date.parse(p.leido))}).</p>`);
+  if (r) {
+    const N = ['Cota alta', 'Media montaña', 'Base'];
+    out.push(`<p><b>¿Cuánta nieve hay prevista en ${h(n)}?</b> En las próximas 72 horas: ${r.c.map((c, i) => `${N[i].toLowerCase()}, ${cm(c[1])}`).join('; ')}. En las últimas 48 horas han caído: ${r.c.map((c, i) => `${N[i].toLowerCase()}, ${cm(c[0])}`).join('; ')}. Es una estimación de los modelos.</p>`,
+      `<table><caption>Previsión de nieve en ${h(n)}, día a día</caption><thead><tr><th>Día</th><th>Nieve en cota alta</th><th>Nieve en la base</th><th>Mínima y máxima a media montaña</th><th>Racha máxima arriba</th></tr></thead><tbody>${r.d.map((d) => `<tr><th>${fechaL(d.f)}</th><td>${cm(d.a)}</td><td>${cm(d.b)}</td><td>${d.min == null ? '–' : `${nf(d.min)} y ${nf(d.max)} °C`}</td><td>${d.g == null ? '–' : `${nf(d.g)} km/h`}</td></tr>`).join('')}</tbody></table>`,
+      `<p>Previsión calculada el ${horaL(r.t)}.</p>`);
+  }
+  return out.length ? `<div class="srv">${out.join('')}</div>` : '';
+}
+async function escrita(ctx, id, n) {
+  try {
+    const origen = new URL(ctx.request.url).origin;
+    const [p, r] = await Promise.all([partes(origen).catch(() => null), n ? leeResumen(ctx.env, origen, id).catch(() => null) : null]);
+    if (n) {
+      if (!r || Date.now() - r.t > 2 * 3600e3) ctx.waitUntil(calienta(ctx.env, origen, id).catch(() => {}));
+      return ficha(n, p, p?.estaciones?.[id], r);
+    }
+    const l = Object.entries(EST).map(([k, e]) => [k, e[0], estado(p?.estaciones?.[k])]).filter((x) => x[2]);
+    return l.length ? `<div class="srv"><p><b>Estaciones de esquí del Pirineo, hoy</b> (partes oficiales leídos el ${horaL(Date.parse(p.leido))})</p><ul>${l.map((x) => `<li><a href="/${x[0]}">${h(x[1])}</a>. ${h(x[2])}</li>`).join('')}</ul></div>` : '';
+  } catch (err) {
+    return '';
+  }
+}
+
 export async function onRequest(ctx) {
   if (oculta(new URL(ctx.request.url).pathname)) return new Response('No encontrado', { status: 404 });
   const res = await ctx.next();
   try {
     const id = new URL(ctx.request.url).pathname.replace(/^\/+|\/+$/g, '');
     const e = EST[id];
-    if (!e || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+    if ((!e && id !== '') || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+    const txt = ctx.request.method === 'GET' ? await escrita(ctx, id, e && e[0]) : '';
+    if (!e) return txt ? new HTMLRewriter().on('div#cmp', { element(el) { el.setInnerContent(txt, { html: true }); } }).transform(res) : res;
     const [n, v, prov, lat, lon, pais = 'ES'] = e, url = BASE + id;
     const title = `${n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
     const desc = `Previsión de nieve en ${n} (${v}, ${prov}) a 15 días en cota alta, media y base, con el parte oficial de hoy, carreteras, peligro de aludes y webcams en directo. Gratis y sin anuncios.`;
@@ -48,6 +97,7 @@ export async function onRequest(ctx) {
         address: { '@type': 'PostalAddress', addressRegion: prov, addressCountry: pais } },
     }).replace(/</g, '\\u003c');
     return new HTMLRewriter()
+      .on('div#daytxt', { element(el) { if (txt) el.setInnerContent(txt, { html: true }); } })
       .on('title', { element(el) { el.setInnerContent(title); } })
       .on('h1#stName', { element(el) { el.setInnerContent(n); } })
       .on('meta[name="description"]', { element(el) { el.setAttribute('content', desc); } })
