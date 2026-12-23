@@ -138,3 +138,6 @@ Normas del reel (Diego, 22/12/2026). Responde a UNA sola pregunta: «¿qué tiem
 Diego prefiere el arranque del 14/12 («¿Viene nieve esta semana? Agárrate.») al del 21/12 («Hoy y mañana, la gran nevada»). Desde el 28/12: abre SIEMPRE con la pregunta «¿Viene nieve esta semana?», en voz y en pantalla, y justo detrás una respuesta corta y con gracia que cambia cada semana según la previsión (honesta: si no viene nieve, se dice).
 La pregunta tiene que estar ya escrita en el PRIMER fotograma: los dos reeles anteriores empezaban con casi un segundo de pantalla vacía.
 Datos al 23/12: el del 14 llegó a 15.652 personas (53,7 % lo pasó en los 3 primeros segundos); el del 21, a 6.425 en dos días (48,4 %). Comparar en adelante el alcance a los 7 días y ese porcentaje.
+
+## Jueves: plantilla nueva (23/12/2026)
+La plantilla es `social/animacion/reel-finde-v2` (sustituye a `reel-finde`). El 24/12 se actualizan los datos y el guion, se graba la voz y se le enseña a Diego antes de programar.
