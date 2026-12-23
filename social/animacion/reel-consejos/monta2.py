@@ -5,5 +5,5 @@ A="¿Qué 31.12 31.2|nivel 31.36 31.52|de 31.56 31.6|aludes 31.68 32.0|engaña 3
 f=lambda s,d:[[w,round(float(a)+d,2),round(float(b)+d,2)] for w,a,b in (q.rsplit(' ',2) for q in s.split('|'))]
 H='¿Con .114 .16|qué .24 .32|nivel .4 .64|de .72 .76|aludes .8 1.2|muere 1.28 1.52|más 1.6 1.76|gente? 1.8 2.22|¿Con 2.6 2.64|el 2.72 2.76|cinco? 2.8 3.18|No. 3.62 3.94|Con 4.32 4.4|el 4.48 4.56|tres. 4.64 5.05'
 P=f(H,.1)+f(B,.1);t=lambda w,n=0:[q[1] for q in P if q[0]==w][n]
-I=dict(a=P[0][1],b=t('¿Con',1),c=t('No.'),d=t('Cerca')-.05,e=t('El',1)-.05,f=t('El',2)-.05,g=t('Y')-.05,h=t('Si')-.05,i=t('Lo')-.05,j=t('Pásaselo')-.05)
+I=dict(a=P[0][1],b=t('¿Con',1),c=t('No.'),d=t('Cerca')-.05,e=t('El',0)-.05,f=t('El',1)-.05,g=t('Y')-.05,h=t('Si')-.05,i=t('Lo')-.05,j=t('Pásaselo')-.05)
 json.dump(dict(k='aludes',pal=P,i=I,fin=32.2,t1=['¿Con qué nivel','muere más gente?'],s1=118,t2='Con el 3.',r0=t('basta')-.1,eq=[t('boletín.'),t('ARVA,'),t('pala',1),t('sonda.')]),open('aludes-voz2.json','w'),ensure_ascii=False);print(I,t('basta'))
