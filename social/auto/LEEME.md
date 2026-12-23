@@ -133,3 +133,8 @@ Normas del reel (Diego, 22/12/2026). Responde a UNA sola pregunta: «¿qué tiem
 - El protagonista es el contenido (el diseño de la web, el tiempo), no la animación: la web se ve grande y nítida casi todo el vídeo; los rótulos, pequeños.
 - La voz va ENTERA, tal como se generó: nunca partirla para cuadrar escenas (se nota a trompicones). Es la imagen la que se ajusta a la voz.
 - Las cifras que se vean en capturas tienen que ser las reales de esa estación y ese día: nunca datos guardados de otra.
+
+## Arranque del reel de los lunes (Diego, 23/12/2026)
+Diego prefiere el arranque del 14/12 («¿Viene nieve esta semana? Agárrate.») al del 21/12 («Hoy y mañana, la gran nevada»). Desde el 28/12: abre SIEMPRE con la pregunta «¿Viene nieve esta semana?», en voz y en pantalla, y justo detrás una respuesta corta y con gracia que cambia cada semana según la previsión (honesta: si no viene nieve, se dice).
+La pregunta tiene que estar ya escrita en el PRIMER fotograma: los dos reeles anteriores empezaban con casi un segundo de pantalla vacía.
+Datos al 23/12: el del 14 llegó a 15.652 personas (53,7 % lo pasó en los 3 primeros segundos); el del 21, a 6.425 en dos días (48,4 %). Comparar en adelante el alcance a los 7 días y ese porcentaje.
