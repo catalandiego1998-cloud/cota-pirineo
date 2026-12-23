@@ -25,6 +25,9 @@
 //        (lo pendiente espera; al quitarla, sale lo que no haya pasado de 6 horas)
 //   GET  /api/publicar/tic                           -> SIN clave: lo llama cada minuto el Worker «cota-reloj». Publica lo que toca.
 //        Solo puede publicar lo que ya está en la cola (que solo se llena con la clave).
+import { calienta } from '../prevision.js';
+import { onRequestGet as revisarAvisos } from '../avisos/revisar.js';
+import { ESTACIONES } from '../../../lib/paqueton.js';
 const API = 'https://graph.facebook.com/v21.0';
 const IG_ID = '17841413600287462';            // @cotapirineo (identificador público, no es secreto)
 const HOSTS = ['cotapirineo.com', 'www.cotapirineo.com', 'cotapirineo.pages.dev'];
@@ -149,12 +152,21 @@ async function tic(env) {
   return hechos;
 }
 
-export async function onRequest({ request, env, params }) {
+/* El reloj hace también el mantenimiento que antes hacía cada visita (23/12/2026), para que un pico de gente no agote el cupo de Cloudflare:
+   cada minuto mira una estación y renueva su previsión guardada si tiene más de 2 horas; una vez a la hora, de 7 a 23, busca paquetones.
+   Va aparte y después de publicar: si falla, la publicación no se entera. */
+async function mantenimiento(env, origen, waitUntil) {
+  const ahora = new Date(), hora = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(ahora);
+  if (ahora.getUTCMinutes() === 4 && hora >= 7 && hora < 23) return revisarAvisos({ request: new Request(origen + '/api/avisos/revisar'), env, waitUntil });
+  await calienta(env, origen, ESTACIONES[Math.floor(ahora / 60000) % ESTACIONES.length].id);
+}
+
+export async function onRequest({ request, env, params, waitUntil }) {
   if (!env.IG_TOKEN_PUBLICAR || !env.IG_PUBLICAR_KEY) return json({ error: 'El publicador no está configurado (faltan IG_TOKEN_PUBLICAR o IG_PUBLICAR_KEY en Cloudflare).' }, 503);
   const ruta = (params.ruta || []).join('/'), u = new URL(request.url), m = request.method;
   if (ruta === 'tic') {
     if (!env.PUBLICAR) return json({ error: 'Falta el KV PUBLICAR' }, 503);
-    try { return json({ ok: true, movidas: await tic(env) }); } catch (e) { return json({ error: String(e.message || e) }, 502); }
+    try { const movidas = await tic(env); if (!movidas.length) waitUntil(mantenimiento(env, u.origin, waitUntil).catch(() => {})); return json({ ok: true, movidas }); } catch (e) { return json({ error: String(e.message || e) }, 502); }
   }
   if (!igual(request.headers.get('x-clave') || '', env.IG_PUBLICAR_KEY)) return json({ error: 'Falta la clave' }, 401);
   try {

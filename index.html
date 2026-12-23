@@ -1009,7 +1009,7 @@ async function load(s){
   try {
     let [j, jm] = await Promise.all([cached('cp:' + s.id, url(s)).catch(() => null), cached('cp:m:' + s.id, urlModels(s)).catch(() => null)]);
     if (!j || !jm){ const c = await reserva(s.id).catch(e => { if (!j) throw e; }); if (c){ j = c[0]; jm = c[1]; } }
-    else calienta(s.id);
+    else if (Math.random() < .03) calienta(s.id); /* lo normal es que lo haga el reloj del servidor; esto es solo por si se para */
     calcular(s, j, jm);
   } catch (e) { if (DATA[s.id]) return; FAIL[s.id] = String(e.message || e); throw e; }
 }
@@ -1978,8 +1978,8 @@ $('stBell').addEventListener('click', async () => {
     } catch (e) { if (e.name !== 'AbortError') $('compMsg').textContent = 'No se ha podido abrir el menú de compartir. Guarda la imagen y envíala tú.'; }
   });
 })();
-/* cada visita da un toque al detector de paquetones; el servidor solo revisa de verdad una vez por hora */
-if (!/^(localhost$|127\.|\[)/.test(location.hostname)) setTimeout(() => fetch('/api/avisos/revisar', {keepalive: true}).catch(() => {}), 4000);
+/* el reloj del servidor revisa los paquetones cada hora; una de cada diez visitas también lo pide, por si se para; el servidor solo revisa de verdad una vez por hora */
+if (Math.random() < .1 && !/^(localhost$|127\.|\[)/.test(location.hostname)) setTimeout(() => fetch('/api/avisos/revisar', {keepalive: true}).catch(() => {}), 4000);
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
