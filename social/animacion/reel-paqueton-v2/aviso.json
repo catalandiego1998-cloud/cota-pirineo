@@ -1,0 +1,178 @@
+{
+ "nivel": "aviso",
+ "t": [
+  0,
+  2.5,
+  6,
+  10.5,
+  14.5,
+  19
+ ],
+ "fin": 22.5,
+ "faltan": 5,
+ "titulo": [
+  {
+   "t": "Paquetón",
+   "c": "#8dc3f7",
+   "y": 570
+  },
+  {
+   "t": "a la vista",
+   "c": "#d3e6fa",
+   "y": 790
+  }
+ ],
+ "sub0": [
+  "En cinco días"
+ ],
+ "titDias": [
+  "Domingo 20",
+  "y lunes 21"
+ ],
+ "dias": [
+  [
+   "DOM",
+   "20"
+  ],
+  [
+   "LUN",
+   "21"
+  ]
+ ],
+ "tira": [
+  [
+   "MAR",
+   "15"
+  ],
+  [
+   "MIÉ",
+   "16"
+  ],
+  [
+   "JUE",
+   "17"
+  ],
+  [
+   "VIE",
+   "18"
+  ],
+  [
+   "SÁB",
+   "19"
+  ],
+  [
+   "DOM",
+   "20"
+  ],
+  [
+   "LUN",
+   "21"
+  ],
+  [
+   "MAR",
+   "22"
+  ]
+ ],
+ "hero": {
+  "n": "Candanchú",
+  "cm": 85,
+  "min": 60,
+  "max": 110,
+  "sub": "de nieve nueva arriba, si se cumple"
+ },
+ "titLista": [
+  "Y también"
+ ],
+ "lista": [
+  {
+   "n": "Astún",
+   "z": "Aragón",
+   "cm": 82
+  },
+  {
+   "n": "Formigal",
+   "z": "Aragón",
+   "cm": 63
+  },
+  {
+   "n": "Panticosa",
+   "z": "Aragón",
+   "cm": 45
+  },
+  {
+   "n": "Baqueira Beret",
+   "z": "Cataluña",
+   "cm": 44
+  }
+ ],
+ "cota": "entre 1.000 y 1.250 m",
+ "nota": "Aún puede cambiar. Te lo confirmamos en cuanto sea casi seguro.",
+ "notif": "Paquetón a la vista en Candanchú: domingo y lunes",
+ "fotos": [
+  {
+   "id": "candanchu",
+   "x": 560,
+   "autor": "José Ibáñez, CC BY 3.0"
+  },
+  {
+   "id": "baqueira",
+   "x": 800,
+   "autor": "Cantabrucu, CC0"
+  },
+  {
+   "id": "astun",
+   "x": 640,
+   "autor": "Zaloa Etxaniz, CC BY-SA 2.0"
+  }
+ ],
+ "fn": [
+  1,
+  1,
+  0,
+  2,
+  2,
+  1
+ ],
+ "cap": [
+  [
+   "Paquetón a la vista en el Pirineo.",
+   0.15,
+   2.2
+  ],
+  [
+   "Podría caer el domingo y el lunes.",
+   2.8,
+   5.7
+  ],
+  [
+   "En Candanchú, unos 85 centímetros.",
+   6.3,
+   10.1
+  ],
+  [
+   "Astún 82, Formigal 63…",
+   10.8,
+   12.5
+  ],
+  [
+   "Panticosa 45 y Baqueira 44.",
+   12.5,
+   14.2
+  ],
+  [
+   "Faltan cinco días y puede cambiar.",
+   14.8,
+   16.8
+  ],
+  [
+   "Te lo confirmamos aquí.",
+   16.9,
+   18.7
+  ],
+  [
+   "¿Con quién subes? Pásaselo.",
+   19.3,
+   22.2
+  ]
+ ]
+}

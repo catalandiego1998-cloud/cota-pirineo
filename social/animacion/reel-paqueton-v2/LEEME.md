@@ -1,0 +1,6 @@
+# Reel de paquetón, diseño nuevo (23/12/2026) — PENDIENTE del visto bueno de Diego
+Una sola página (`page.html`) con dos tonos según `nivel`: `aviso` (unos 5 días antes, azul, con la duda explicada y el rango mínimo-máximo) y `alerta` (2-3 días antes, ámbar, ventisca). Unos 22 s. Escenas: título con nieve posándose en las letras → días → estación con más nieve, con una persona de 1,75 m a escala → resto de estaciones y cota → cuánto falta y campana → «¿Con quién subes? Pásaselo.»
+- Datos: copiar `alerta.json` o `aviso.json` y cambiarlo todo con la previsión del día. `t` = inicio de cada escena y `fin`: se ajustan a la voz real, nunca al revés. `cap` = subtítulos [texto, inicio, fin]. `hero` es la estación con MÁS cm. `min`/`max`: el modelo que menos y el que más da (`rangoAlta` de datos.js).
+- `ej.py` generó los dos ejemplos (y las fotos con su crédito). Los cm son los publicados el 17/12 y el 15/12; el rango 60-110 del aviso es INVENTADO para la muestra.
+- Filmar: `DATOS=alerta.json python3 render.py fotos r.jpg 0,2,4,8,13,17,21 7` y `python3 render.py v a.mp4 0 330 CORTES` (dos mitades a la vez, unir con concat). Música: `audio.py` (`epica` para la alerta, CC0; `house` para el aviso).
+- Proceso con Diego: guion → voz → vídeo → visto bueno → programar.

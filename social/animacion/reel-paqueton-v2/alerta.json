@@ -1,0 +1,153 @@
+{
+ "nivel": "alerta",
+ "t": [
+  0,
+  2.5,
+  5.5,
+  9.5,
+  14.5,
+  18.5
+ ],
+ "fin": 22,
+ "faltan": 3,
+ "titulo": [
+  {
+   "t": "Viene un",
+   "c": "#b9d8f6",
+   "y": 560,
+   "max": 190
+  },
+  {
+   "t": "paquetón",
+   "c": "#f5b700",
+   "y": 800
+  }
+ ],
+ "sub0": [
+  "Del domingo",
+  "al martes"
+ ],
+ "titDias": [
+  "Tres días",
+  "nevando fuerte"
+ ],
+ "dias": [
+  [
+   "DOM",
+   "20"
+  ],
+  [
+   "LUN",
+   "21"
+  ],
+  [
+   "MAR",
+   "22"
+  ]
+ ],
+ "hero": {
+  "n": "Astún",
+  "cm": 171,
+  "sub": "de nieve nueva arriba, en tres días"
+ },
+ "titLista": [
+  "Y en el resto"
+ ],
+ "lista": [
+  {
+   "n": "Formigal",
+   "z": "Aragón",
+   "cm": 170
+  },
+  {
+   "n": "Candanchú",
+   "z": "Aragón",
+   "cm": 157
+  },
+  {
+   "n": "Panticosa",
+   "z": "Aragón",
+   "cm": 134
+  },
+  {
+   "n": "Baqueira Beret",
+   "z": "Cataluña",
+   "cm": 116
+  },
+  {
+   "n": "Ordino Arcalís",
+   "z": "Andorra",
+   "cm": 109
+  }
+ ],
+ "cota": "entre 700 y 1.800 m",
+ "nota": "Es casi seguro: todos los modelos coinciden.",
+ "notif": "Astún: 171 cm arriba, del domingo al martes",
+ "fotos": [
+  {
+   "id": "astun",
+   "x": 640,
+   "autor": "Zaloa Etxaniz, CC BY-SA 2.0"
+  },
+  {
+   "id": "formigal",
+   "x": 250,
+   "autor": "Willtron, CC BY-SA 3.0"
+  },
+  {
+   "id": "candanchu",
+   "x": 560,
+   "autor": "José Ibáñez, CC BY 3.0"
+  }
+ ],
+ "fn": [
+  1,
+  1,
+  0,
+  2,
+  2,
+  1
+ ],
+ "cap": [
+  [
+   "¡Alerta! Viene un paquetón.",
+   0.15,
+   2.2
+  ],
+  [
+   "Del domingo al martes nieva fuerte.",
+   2.8,
+   5.2
+  ],
+  [
+   "En Astún, 171 centímetros.",
+   5.8,
+   9.1
+  ],
+  [
+   "Formigal 170, Candanchú 157…",
+   9.8,
+   12
+  ],
+  [
+   "Baqueira 116 y Arcalís 109.",
+   12,
+   14.1
+  ],
+  [
+   "Faltan tres días.",
+   14.8,
+   16.3
+  ],
+  [
+   "Activa la campana y te avisamos.",
+   16.4,
+   18.1
+  ],
+  [
+   "¿Con quién subes? Pásaselo.",
+   18.8,
+   21.7
+  ]
+ ]
+}
