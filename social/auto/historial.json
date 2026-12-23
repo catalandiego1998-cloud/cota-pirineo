@@ -361,23 +361,35 @@
   "nuria"
  ],
  "avisosVistos": {
-  "astun": "Abierta · 20 km · 25 pistas · 4 remontes (23/12 09:09; apertura ya contada en la historia del 22/12)",
-  "candanchu": "Abierta · 23,5 km · 31 pistas; atención: alto riesgo de avalanchas fuera de pistas (23/12)",
-  "formigal": "Abierta · 117 km · 80 pistas, Formigal-Panticosa (23/12 9:17)",
-  "panticosa": "Abierta · 117 km · 80 pistas, Formigal-Panticosa (23/12 9:17)",
-  "portdelcomte": "abierta · 5 pistas · 5,9 km (21/12)",
+  "astun": "Abierta · 20 km · 25 pistas · 6 remontes previstos para el 24/12; riesgo de aludes 4 según su parte (23/12 16:36)",
+  "candanchu": "Abierta · 36,5 km · 42 pistas previstas para el 24/12; atención: alto riesgo de avalanchas fuera de pistas (23/12 16:36)",
+  "formigal": "Abierta · 120 km · 91 pistas previstas para el 24/12, Formigal-Panticosa (23/12 15:40)",
+  "panticosa": "Abierta · 120 km · 91 pistas previstas para el 24/12, Formigal-Panticosa (23/12 15:40)",
+  "portdelcomte": "abierta · 10 pistas · 13,1 km (23/12)",
   "vallter": "Abierta · 3/14 pistas; previsión de viento (23/12; apertura ya contada en historia)",
-  "espot": "Abierta · 3/22 pistas; Bruseres, Solana y acceso a cota 2000 en previsión de apertura por valoración del riesgo de aludes (23/12)",
-  "portaine": "Abierta · 9/25 pistas; snowpark cerrado por trabajos de construcción (23/12)",
+  "espot": "Abierta · 6/22 pistas; pista de Tubby en previsión de apertura (23/12)",
+  "portaine": "Abierta · 11/25 pistas; snowpark cerrado por trabajos de construcción (23/12)",
   "boitaull": "Abierta · 13/43 pistas; TS Exprés y TS Roies abrirán más tarde (23/12)",
-  "grandvalira": "abierta · 68/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
-  "palarinsal": "abierta · 30/47 pistas · Carretera Pal: abierta · Carretera Arinsal: abierta",
-  "ordinoarcalis": "abierta · 17/27 pistas · Carretera Arcalís: abierta",
-  "cerler": "Abierta · 29 km · 19 pistas; funcionamiento de remontes condicionado a la intensidad del viento (23/12 9:36)",
+  "grandvalira": "abierta · 77/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
+  "palarinsal": "abierta · 31/48 pistas · Carretera Pal: abierta · Carretera Arinsal: abierta",
+  "ordinoarcalis": "abierta · 18/27 pistas · Carretera Arcalís: abierta",
+  "cerler": "Abierta · 29 km · 22 pistas previstas para el 24/12; visita de Papá Noel (23/12 17:08)",
   "lamolina": "Abierta · 10/67 pistas; sin observaciones (23/12)",
-  "nuria": "Abierta · 6/11 pistas; Les Creus hasta el albergue, Mulleres parte inferior (23/12)"
+  "nuria": "Abierta · 6/11 pistas; Les Creus hasta el albergue, Mulleres parte inferior (23/12)",
+  "baqueira": "Abierta · 66/122 pistas · 86 km (ATUDEM, 23/12)",
+  "masella": "Abierta · 12/65 pistas · 17 km (ATUDEM, 23/12)"
  },
  "aperturasAnunciadas": {
   "baqueira": "2026-12-19"
+ },
+ "alertasVistas": {
+  "C-28 Port de la Bonaigua": {
+   "estado": "cortada por nieve, km 37,1 a 49,4 (ya en marcha al crear la lista; sin historia)",
+   "desde": "2026-12-19"
+  },
+  "GI-400 Toses": {
+   "estado": "cortada por nieve, km 3 a 4 (carretera secundaria, ya en marcha al crear la lista; sin historia)",
+   "desde": "2026-12-22"
+  }
  }
 }
