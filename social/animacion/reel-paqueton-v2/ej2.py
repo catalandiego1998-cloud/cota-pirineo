@@ -1,0 +1,12 @@
+import json,re
+exec(open('ej.py').read().split('al=dict(')[0])
+OFF=.12
+def pal(d):
+    t=open(f'{R}/social/animacion/reel-paqueton-2026-12-{d}/palabras.js').read();return [[a,round(b+OFF,3),round(c+OFF,3)] for a,b,c in json.loads(re.search(r'=\s*(\[.*\]);',t,re.S)[1])]
+def ini(P,w,n=0):return [p for p in P if p[0].strip('.,;:¡!')==w][n][1]
+def arma(o,P,filas):
+    a=ini(P,'Del') if o['nivel']=='alerta' else ini(P,'El');c=ini(P,'Con');f=ini(P,'Faltan');k=ini(P,'activa');e=ini(P,'Enlace')
+    o.update(pal=P,off=OFF,t=[0,a-.15,ini(P,'En')-.2,ini(P,'Y')-.15,c-.15,f-.15,k-.2,e-.1],fin=round(e+3.3,2),filas=[ini(P,x)-.05 for x in filas]);o['t']=[round(x,2) for x in o['t']];return o
+al=arma(dict(nivel='alerta',faltan=3,banda='ALERTA DE PAQUETÓN',titulo=[dict(t='¡ALERTA!',c='#ffc81e',y=1095,w=960,nv=34),dict(t='de paquetón',c='#ffffff',y=1265,w=700,nv=14)],titDias=['Tres días','nevando fuerte'],dias=[['DOM','20'],['LUN','21'],['MAR','22']],hero=dict(n='Ordino Arcalís',cm=109,sub='de nieve nueva arriba, en tres días'),titLista=['Y también'],lista=[dict(n=a,z=z,cm=c) for a,z,c in (('Astún','Aragón',171),('Formigal','Aragón',170),('Candanchú','Aragón',157),('Panticosa','Aragón',134),('Baqueira Beret','Cataluña',116))],cota='entre 700 y 1.800 m',nota='Es casi seguro: todos<br>los modelos coinciden.',notif='Ordino Arcalís: 109 cm arriba, del domingo al martes',fotos=[foto('formigal')],fn=[0]*8),pal(17),['Astún','Formigal','Candanchú','Panticosa','Baqueira'])
+av=arma(dict(nivel='aviso',faltan=5,banda='PAQUETÓN A LA VISTA',titulo=[dict(t='¡PAQUETÓN!',c='#ffc81e',y=1085,w=980,nv=30),dict(t='a la vista',c='#ffffff',y=1255,w=560,nv=14)],titDias=['Domingo 20','y lunes 21'],dias=[['DOM','20'],['LUN','21']],tira=[['MAR','15'],['MIÉ','16'],['JUE','17'],['VIE','18'],['SÁB','19'],['DOM','20'],['LUN','21'],['MAR','22']],hero=dict(n='Candanchú',cm=85,min=60,max=110,sub='de nieve nueva arriba, si se cumple'),titLista=['Y también'],lista=[dict(n=a,z=z,cm=c) for a,z,c in (('Astún','Aragón',82),('Formigal','Aragón',63),('Panticosa','Aragón',45),('Baqueira Beret','Cataluña',44),('Espot','Cataluña',16))],cota='entre 1.000 y 1.250 m',nota='Aún puede cambiar:<br>te lo confirmaremos.',notif='Paquetón a la vista en Candanchú: domingo y lunes',fotos=[foto('baqueira')],fn=[0]*8),pal(15),['Astún','Formigal','Panticosa','Baqueira','Espot'])
+for n,o in(('alerta',al),('aviso',av)):json.dump(o,open(n+'.json','w'),ensure_ascii=False,indent=1);print(n,o['t'],o['fin'],o['filas'])
