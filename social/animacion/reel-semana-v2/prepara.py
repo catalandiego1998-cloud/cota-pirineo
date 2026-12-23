@@ -29,3 +29,16 @@ for z,F in ((2,['Sol, 9°','Sol, 8°','Sol, 8°']),(3,['Sol, 6°','Claros, 7°',
     for f,x in zip(E['esc'][z]['filas'],F):f.update(tx=x,s='')
 E['esc'][4].update(tx=['¿Y la nieve?','Sin fecha aún'])
 json.dump(E,open('seco.json','w'),ensure_ascii=False,indent=1)
+
+def variante(nm,cielo,ft,resp,ics,txs,f1,f2,hero,cab,fil,web):
+    V=copy.deepcopy(E);V.update(cielo=cielo,respuesta=resp,foto=foto(ft));V['semana']['est']='Ejemplo. '+cab
+    V['semana']['fases'][0]['tx']=f1;V['semana']['fases'][1]['tx']=f2;V['hero']=hero
+    for d,i_,x in zip(V['semana']['dias'],ics,txs):d.update(ic=i_,tx=x)
+    if hero['n']=='Sábado':V['semana']['dias'][5]['f']=99;V['semana']['dias'][6]['f']=0
+    for z,F in zip((2,3),fil):
+        V['esc'][z]['sub']='Así estará el '+hero['n'].lower()
+        for f,x in zip(V['esc'][z]['filas'],F):f['tx']=x
+    V['esc'][4]['tx']=web;json.dump(V,open(nm+'.json','w'),ensure_ascii=False,indent=1)
+variante('gris','gris','candanchu','Ni nieve ni sol.',['nube','nube','claros','nube','nube','claros','nube'],['1°','2°','4°','2°','1°','3°','2°'],['Nubes, nubes','y más nubes'],['El sábado','se abre un poco'],dict(zona='Si subes,',n='Sábado',sub='Claros por la mañana y 3° arriba',t=0),'Máxima arriba',(['Claros, 3°','Claros, 2°','Nubes, 2°'],['Nubes, 1°','Claros, 3°','Nubes, 2°']),['¿Y la nieve?','Sin fecha aún'])
+variante('lluvia','lluvia','baqueira','Paraguas.',['nube','lluvia','lluvia','lluvia','nube','claros','claros'],['0','6','14','9','0','0','0'],['Hasta el jueves,','agua'],['El domingo,','tregua'],dict(zona='Espera al',n='Domingo',fs=250,sub='Sin lluvia, con claros y 4° arriba',t=0),'Lluvia arriba por día, en mm',(['Claros, 4°','Claros, 3°','Nubes, 3°'],['Claros, 2°','Claros, 4°','Claros, 3°']),['¿Y la nieve?','Sin fecha aún'])
+variante('viento','viento','formigal','Agarra el gorro.',['claros','viento','viento','viento','viento','sol','claros'],['2°','0°','-1°','-2°','0°','2°','3°'],['De martes a','viernes, viento'],['El sábado','se calma'],dict(zona='Tu día',n='Sábado',sub='Sol y viento flojo',t=0),'Máxima arriba',(['Sol, 2°','Sol, 1°','Sol, 1°'],['Sol, 0°','Claros, 2°','Sol, 1°']),['¿Y la nieve?','Sin fecha aún'])

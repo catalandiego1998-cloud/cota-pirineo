@@ -5,3 +5,5 @@
 - `modo`: `nieve` o `seco` (sin nieve: sol, temperaturas y mejor día). `seco.json` lleva datos inventados, solo de ejemplo.
 - `prepara.py` monta la prueba con voz y datos del 14/12; `fotos` revisa fotogramas; ver `render.py` para el vídeo y `audio_voz.py` para el audio.
 - No sustituir la tarea del lunes por esta plantilla hasta que Diego la apruebe.
+- Semanas sin nieve (`modo:'seco'`): `cielo` = `sol` · `gris` · `lluvia` · `viento`; se elige el que mande la semana (días mezclados: el dominante, con cada día y su icono). Respuestas de ejemplo: «Toca sol.», «Ni nieve ni sol.», «Paraguas.», «Agarra el gorro.»; variarlas. Con viento, sin km/h: al esquiador le importa qué tiempo hace, no la racha.
+- El día destacado de las columnas debe ser el mismo que dice el título (`f:99` en ese día).
