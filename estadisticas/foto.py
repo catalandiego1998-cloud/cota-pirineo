@@ -88,6 +88,11 @@ def main():
             fila['espesor'] = {k: [v.get('espMin'), v.get('espMax'), v.get('emitido')] for k, v in pe.items() if v.get('espMax') is not None}
         except Exception as ex:
             print('Aviso: no he podido leer el espesor de los partes:', ex)
+        # Veces que se compartió ayer la previsión desde la web (23/12/2026).
+        try:
+            fila['compartidosAyer'] = next(({k: v for k, v in d.items() if k != 'fecha'} for d in leer('/api/compartido?dias=2').get('porDia') or [] if d.get('fecha') == ayer), None)
+        except Exception as ex:
+            print('Aviso: no he podido leer los compartidos:', ex)
         h['dias'] = [d for d in h['dias'] if d['fecha'] != fila['fecha']] + [fila]
     elif modo == 'semanal':
         e = leer('/api/estadisticas?dias=7')
