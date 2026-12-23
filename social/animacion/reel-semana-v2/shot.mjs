@@ -1,4 +1,4 @@
-import { chromium } from '/home/claude/.npm-global/lib/node_modules/playwright/index.mjs';
+import { createRequire } from 'module';import { execSync } from 'child_process';const { chromium } = createRequire(execSync('npm root -g').toString().trim()+'/')('playwright');
 const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});
 const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
 await p.goto('https://cotapirineo.pages.dev/#'+(process.argv[2]||'candanchu')+'',{waitUntil:'load',timeout:60000});await p.waitForTimeout(5000);

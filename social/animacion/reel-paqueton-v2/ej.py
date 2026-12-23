@@ -1,5 +1,5 @@
 import json,subprocess,sys
-R='/home/claude/cota-pirineo'
+import pathlib;R=str(pathlib.Path(globals().get('AQUI') or __file__).resolve().parents[3])
 src=open(R+'/social/animacion/reel-nevada/prepara.py').read()
 import re
 s=open(R+'/index.html',encoding='utf-8').read()

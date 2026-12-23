@@ -1,6 +1,6 @@
 """Prueba con la voz y los datos del 14/12."""
 import json,re,subprocess
-R='/home/claude/cota-pirineo'
+import pathlib;AQUI=str(pathlib.Path(__file__).resolve());R=str(pathlib.Path(AQUI).parents[3])
 exec(open(R+'/social/animacion/reel-paqueton-v2/ej.py').read().split('al=dict(')[0])
 OFF=.12
 P=[[a,round(b+OFF,3),round(c+OFF,3)] for a,b,c in json.loads(re.search(r'=\s*(\[.*\]);',open(R+'/social/animacion/reel-semana-2026-12-14-v3/palabras.js').read(),re.S)[1])]
@@ -42,3 +42,7 @@ def variante(nm,cielo,ft,resp,ics,txs,f1,f2,hero,cab,fil,web):
 variante('gris','gris','candanchu','Ni nieve ni sol.',['nube','nube','claros','nube','nube','claros','nube'],['1°','2°','4°','2°','1°','3°','2°'],['Nubes, nubes','y más nubes'],['El sábado','se abre un poco'],dict(zona='Si subes,',n='Sábado',sub='Claros por la mañana y 3° arriba',t=0),'Máxima arriba',(['Claros, 3°','Claros, 2°','Nubes, 2°'],['Nubes, 1°','Claros, 3°','Nubes, 2°']),['¿Y la nieve?','Sin fecha aún'])
 variante('lluvia','lluvia','baqueira','Paraguas.',['nube','lluvia','lluvia','lluvia','nube','claros','claros'],['0','6','14','9','0','0','0'],['Hasta el jueves,','agua'],['El domingo,','tregua'],dict(zona='Espera al',n='Domingo',fs=250,sub='Sin lluvia, con claros y 4° arriba',t=0),'Lluvia arriba por día, en mm',(['Claros, 4°','Claros, 3°','Nubes, 3°'],['Claros, 2°','Claros, 4°','Claros, 3°']),['¿Y la nieve?','Sin fecha aún'])
 variante('viento','viento','formigal','Agarra el gorro.',['claros','viento','viento','viento','viento','sol','claros'],['2°','0°','-1°','-2°','0°','2°','3°'],['De martes a','viernes, viento'],['El sábado','se calma'],dict(zona='Tu día',n='Sábado',sub='Sol y viento flojo',t=0),'Máxima arriba',(['Sol, 2°','Sol, 1°','Sol, 1°'],['Sol, 0°','Claros, 2°','Sol, 1°']),['¿Y la nieve?','Sin fecha aún'])
+
+# semana que cambia: empieza con sol y acaba nevando (mismos datos del 14/12)
+for c0 in ('sol','lluvia'):
+    V=copy.deepcopy(D);V.update(cielo0=c0,cambio=D['semana']['fases'][1]['t']+.2);json.dump(V,open('cambia-'+c0+'.json','w'),ensure_ascii=False,indent=1)

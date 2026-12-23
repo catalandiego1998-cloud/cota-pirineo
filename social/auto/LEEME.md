@@ -102,8 +102,8 @@ La foto diaria de estadísticas (`estadisticas/foto.py diario`, la lanza cada ma
 ## Historias a mano (16/12/2026, hasta nuevo aviso)
 Queda poco cupo en Metricool: NINGUNA historia se programa en Metricool. Las tareas la preparan, la suben como `historia.png` a su carpeta de `social/publicaciones/` y mandan a Diego una notificación con el enlace y la hora; él la sube a mano. Carruseles y reels siguen yendo por Metricool.
 
-## Reel del lunes con voz (20/12/2026)
-Lo hace su propia tarea («Cota Pirineo: reel del lunes con voz», lunes 16:37; la tarea diaria ya no lo hace): renderiza `reel-semana.html` y le añade voz y subtítulos con `voz_reel.py` (uso dentro del archivo). Semana sin nieve: la voz habla del tiempo (sol, temperaturas, viento, estado de la nieve).
+## Reel del lunes (Diego, 23/12/2026; sustituye a lo anterior)
+Plantilla `social/animacion/reel-semana-v2` (ver su LEEME). NADA AUTOMÁTICO: la tarea de los lunes (9:23) mira cómo viene la semana, escribe el guion y espera; la voz se graba cuando Diego aprueba el guion y se programa a las 19:30 cuando aprueba el vídeo. Cada semana se decide: fijo solo el arranque, el estilo y el cierre. Ya no se usan `reel-semana.html` ni `voz_reel.py`.
 
 ## Identidad visual (21/12/2026)
 Logo nuevo del manual de identidad (archivos en `marca/`): isotipo de arista azul marino #0C2140 (blanca sobre fondo oscuro) y triángulo azul hielo #6CA0D6, con COTA en negrita encima de PIRINEO, en mayúsculas. Ya está en todas las plantillas de `plantillas/`, en los finales de `animacion/reel-paqueton` y `animacion/reel-semana-2026-12-21`, en og.jpg y en la web. Las plantillas nuevas usan el mismo isotipo: nada del triángulo antiguo.
