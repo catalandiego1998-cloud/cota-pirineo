@@ -1,0 +1,22 @@
+{
+ "foto": "vallter",
+ "etiqueta": "apertura",
+ "kicker": "Ripollès · Girona",
+ "estacion": "Vallter y Vall de Núria",
+ "titulo": "Abren sus pistas",
+ "texto": "Vallter abre hoy sus primeras pistas y Vall de Núria, abierta desde ayer, ya tiene más.",
+ "datos": [
+  {
+   "valor": "3",
+   "unidad": "pistas",
+   "texto": "en Vallter"
+  },
+  {
+   "valor": "6",
+   "unidad": "pistas",
+   "texto": "en Vall de Núria"
+  }
+ ],
+ "nota": "Fuente: partes oficiales",
+ "boton": "Enlace en el perfil"
+}

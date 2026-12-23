@@ -311,6 +311,33 @@
    "noticia": "Astún prevé abrir el miércoles 23/12: 20 km, 25 pistas, 3 remontes (hoy el parte estaba en espera)",
    "autoPublish": true,
    "url": "https://www.instagram.com/stories/cotapirineo/4057893981610531943"
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "apertura",
+   "formato": "historia",
+   "estacion": "vallter,nuria",
+   "hora": "08:30",
+   "autoPublish": true,
+   "cola": "6ab89c92",
+   "datos": "Vallter 3 pistas (abre hoy); Vall de Núria 6 pistas (abierta desde el 22/12)"
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "caida",
+   "formato": "carrusel",
+   "hora": "19:30",
+   "autoPublish": true,
+   "cola": "6a3d2b1b",
+   "cota": "alta",
+   "cifras": {
+    "candanchu": 101,
+    "astun": 91,
+    "formigal": 58,
+    "ordinoarcalis": 43,
+    "baqueira": 41
+   },
+   "nota": "Nevada del 20 al 22-23/12, nieve48. Espesor: Candanchú 0→140, Astún 10→100, Formigal 130 (su parte anterior era del 3/12), Arcalís 30→45, Baqueira 40→60"
   }
  ],
  "aperturasTemporada": [
@@ -328,7 +355,9 @@
   "formigal",
   "panticosa",
   "baqueira",
-  "portdelcomte"
+  "portdelcomte",
+  "vallter",
+  "nuria"
  ],
  "avisosVistos": {
   "astun": "Previsión para el 23/12: abierta · 20 km · 25 pistas · 3 remontes (emitido 22/12 16:12; historia ya publicada)",

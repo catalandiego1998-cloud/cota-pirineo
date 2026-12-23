@@ -1,0 +1,108 @@
+{
+ "tipo": "caida",
+ "hoy": "2026-12-23",
+ "medidos": {
+  "Candanchú": {
+   "antes": 0,
+   "ahora": 140
+  },
+  "Astún": {
+   "antes": 10,
+   "ahora": 100
+  },
+  "Formigal": {
+   "antes": 0,
+   "ahora": 130
+  },
+  "Arcalís": {
+   "antes": 30,
+   "ahora": 45
+  },
+  "Baqueira": {
+   "antes": 40,
+   "ahora": 60
+  },
+  "Grandvalira": {
+   "antes": 50,
+   "ahora": 70
+  },
+  "Panticosa": {
+   "antes": 0,
+   "ahora": 130
+  },
+  "Cerler": {
+   "antes": 45,
+   "ahora": 90
+  }
+ },
+ "portada": {
+  "kicker": "Tras la gran nevada",
+  "titulo": "Así ha quedado el Pirineo",
+  "sub": "La nieve de las últimas 48 horas, estación a estación.",
+  "dato": {
+   "valor": "101",
+   "unidad": "cm",
+   "texto": "en Candanchú, arriba"
+  }
+ },
+ "ranking": {
+  "kicker": "Lo que ha caído",
+  "titulo": "Dónde ha nevado más",
+  "sub": "Nieve estimada en 48 horas, cota alta.",
+  "filas": [
+   {
+    "n": "Candanchú",
+    "cm": 101,
+    "nota": "Espesor 0 → 140 cm",
+    "medido": {
+     "antes": 0,
+     "ahora": 140
+    }
+   },
+   {
+    "n": "Astún",
+    "cm": 91,
+    "nota": "Espesor 10 → 100 cm",
+    "medido": {
+     "antes": 10,
+     "ahora": 100
+    }
+   },
+   {
+    "n": "Formigal",
+    "cm": 58,
+    "nota": "Espesor 130 cm",
+    "medido": {
+     "antes": 0,
+     "ahora": 130
+    }
+   },
+   {
+    "n": "Arcalís",
+    "cm": 43,
+    "nota": "Espesor 30 → 45 cm",
+    "medido": {
+     "antes": 30,
+     "ahora": 45
+    }
+   },
+   {
+    "n": "Baqueira",
+    "cm": 41,
+    "nota": "Espesor 40 → 60 cm",
+    "medido": {
+     "antes": 40,
+     "ahora": 60
+    }
+   }
+  ]
+ },
+ "zonas": [],
+ "nota": "Barras: estimación de los modelos. Espesor máximo: parte oficial de cada estación.",
+ "cierre": {
+  "titulo": "Toda la previsión, estación a estación",
+  "texto": "Nieve, tiempo, partes y carreteras de las 17 estaciones, a 15 días: mañana, tarde y noche.",
+  "boton": "Enlace en el perfil",
+  "icono": "logo"
+ }
+}
