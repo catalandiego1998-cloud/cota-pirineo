@@ -1855,6 +1855,9 @@ const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform ==
 const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const bellGet = () => { try { return JSON.parse(localStorage.getItem('cp:avisos') || '[]'); } catch (_) { return []; } };
 const bellSet = a => { try { localStorage.setItem('cp:avisos', JSON.stringify(a)); } catch (_) {} };
+const igMuestra = () => { let ya = false; try { ya = !!localStorage.getItem('cp:ig'); } catch (_) {} $('igSig').hidden = ya; };
+/* en iPhone la campana explica antes cómo poner la web en la pantalla de inicio; al cerrar esa explicación también se ofrece Instagram */
+$('bellWin').addEventListener('close', igMuestra);
 $('igSig').addEventListener('click', () => { try { localStorage.setItem('cp:ig', '1'); } catch (_) {} });
 function bellRender(note){
   const b = $('stBell'); if (!b || view === 'inicio') return;
@@ -1870,6 +1873,7 @@ async function bellSend(sub, estaciones, prueba){
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
+if (location.hostname.startsWith('compartir.')) $('stBell').addEventListener('click', igMuestra); /* PRUEBA-IG: quitar al publicar */
 $('stBell').addEventListener('click', async () => {
   const b = $('stBell'), id = view;
   if (!PUSH_OK || (IOS && !STANDALONE)){ if (IOS) { const w = $('bellWin'); w.showModal ? w.showModal() : w.setAttribute('open', ''); } else bellRender('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari.'); return; }
@@ -1889,7 +1893,7 @@ $('stBell').addEventListener('click', async () => {
       if (!sub){ const {publicKey} = await (await fetch('/api/avisos/clave')).json(); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToU8(publicKey)}); }
       const lista = [...new Set([...cur.filter(x => x !== id), id])];
       await bellSend(sub.toJSON(), lista, id);
-      bellSet(lista); let yaIg = false; try { yaIg = !!localStorage.getItem('cp:ig'); } catch (_) {} $('igSig').hidden = yaIg; bellRender(`¡Hecho! Te avisaremos cuando venga un paquetón a ${st(id).n}. Te acabamos de mandar una notificación para que veas cómo llega.`);
+      bellSet(lista); igMuestra(); bellRender(`¡Hecho! Te avisaremos cuando venga un paquetón a ${st(id).n}. Te acabamos de mandar una notificación para que veas cómo llega.`);
     }
   } catch (e) { bellRender('No se ha podido activar ahora mismo. Inténtalo de nuevo en un rato.'); }
   finally { b.disabled = false; }
