@@ -13,6 +13,8 @@
 //   GET  /api/publicar/contenedor?id=…              -> {estado: IN_PROGRESS | FINISHED | ERROR | EXPIRED | PUBLISHED, detalle}
 //   POST /api/publicar/publicar {contenedor, forzar} -> {publicacion, enlace}. No publica dos veces el mismo contenedor
 //        ni un texto igual a una de las 10 últimas publicaciones (salvo forzar: true).
+//   GET  /api/publicar/musica?q=…                  -> canciones de la biblioteca de Instagram (sin q, las que son tendencia); su id va en «audio» al programar o preparar un reel
+//        audio: {id, volumen (0-100), volumen_video (0-100)}
 //   GET  /api/publicar/ultimas?n=5                  -> últimas publicaciones (id, tipo, fecha, enlace, principio del texto)
 // Cola (publicar a una hora; necesita el KV «PUBLICAR» enlazado):
 //   POST /api/publicar/programar {tipo, medios[], texto, portada_ms, cuando, ref}  cuando: ISO con zona («2026-12-22T19:30:00+01:00»)
@@ -82,11 +84,13 @@ function validar(b) {
   if (tipo !== 'carrusel' && medios.length !== 1) return 'Este tipo lleva un solo medio';
   if (tipo === 'reel' && !esVideo(medios[0])) return 'Un reel tiene que ser un MP4';
   if (tipo === 'imagen' && esVideo(medios[0])) return 'Para un vídeo, usa reel';
+  if (b.audio && (tipo !== 'reel' || !/^\d{5,30}$/.test(String(b.audio.id || '')))) return 'audio solo vale en reels y necesita un id de canción';
   if (texto.length > 2200) return 'El texto pasa de 2.200 caracteres';
   if ((texto.match(/#/g) || []).length > 30) return 'Más de 30 etiquetas';
   return null;
 }
 
+const volumen = (v, d) => v == null || !Number.isFinite(+v) ? d : Math.min(100, Math.max(0, Math.round(+v)));
 async function crearContenedor(env, b) {
   const tipo = String(b.tipo), medios = b.medios.map(String), texto = String(b.texto || '');
   let p;
@@ -96,7 +100,8 @@ async function crearContenedor(env, b) {
     p = { media_type: 'CAROUSEL', children: hijos.join(','), caption: texto };
   } else {
     const x = medios[0], v = esVideo(x);
-    if (tipo === 'reel') { p = { media_type: 'REELS', video_url: x, caption: texto, share_to_feed: 'true' }; if (b.portada_ms != null && Number.isFinite(+b.portada_ms) && +b.portada_ms >= 0) p.thumb_offset = String(Math.round(+b.portada_ms)); }
+    if (tipo === 'reel') { p = { media_type: 'REELS', video_url: x, caption: texto, share_to_feed: 'true' }; if (b.portada_ms != null && Number.isFinite(+b.portada_ms) && +b.portada_ms >= 0) p.thumb_offset = String(Math.round(+b.portada_ms));
+      if (b.audio && b.audio.id) p.audio_configuration = JSON.stringify({ audio_id: String(b.audio.id), audio_volume: volumen(b.audio.volumen, 100), video_volume: volumen(b.audio.volumen_video, 0) }); }
     else if (tipo === 'historia') p = v ? { media_type: 'STORIES', video_url: x } : { media_type: 'STORIES', image_url: x };
     else p = { image_url: x, caption: texto };
   }
@@ -163,7 +168,7 @@ export async function onRequest({ request, env, params }) {
       const ref = String(b.ref || '').slice(0, 80);
       const cola = await leerCola(env);
       if (ref && cola.some(x => x.ref === ref && x.estado !== 'cancelado' && x.estado !== 'error')) return json({ error: 'Ya hay una pieza con esa ref en la cola', ref }, 409);
-      const it = { id: crypto.randomUUID().slice(0, 8), ref, tipo: b.tipo, medios: b.medios.map(String), texto: String(b.texto || ''), portada_ms: b.portada_ms ?? null,
+      const it = { id: crypto.randomUUID().slice(0, 8), ref, tipo: b.tipo, medios: b.medios.map(String), texto: String(b.texto || ''), portada_ms: b.portada_ms ?? null, audio: b.audio || null,
         cuando: new Date(cuando).toISOString(), estado: 'pendiente', creado: new Date().toISOString(), forzar: !!b.forzar };
       await guardar(env, it);
       return json({ ok: true, id: it.id, cuando: it.cuando });
@@ -191,6 +196,12 @@ export async function onRequest({ request, env, params }) {
       try { const l = await ig(env, '/me/content_publishing_limit', { fields: 'quota_usage,config' }); cupo = { usadas: l.data?.[0]?.quota_usage ?? null, maximo: l.data?.[0]?.config?.quota_total ?? null }; puede = true; }
       catch (e) { motivo = String(e.message || e); }
       return json({ cuenta: me.username, seguidores: me.followers_count, publicaciones: me.media_count, puede_publicar: puede, cupo_24h: cupo, motivo });
+    }
+
+    if (m === 'GET' && ruta === 'musica') {
+      const q = String(u.searchParams.get('q') || '').slice(0, 80);
+      const d = await ig(env, '/ig_audio', { audio_type: 'music', user_id: IG_ID, ...(q ? { search_query: q } : {}) });
+      return json({ canciones: (d.data || d.audio || []).map(x => ({ id: x.audio_id || x.id, titulo: x.title, artista: x.display_artist, dura: Math.round((x.duration_in_ms || 0) / 1000), muestra: x.download_url || x.on_platform_audio_preview_link || null })), vacio: !(d.data || d.audio) ? Object.keys(d) : undefined });
     }
 
     if (m === 'GET' && ruta === 'ultimas') {
