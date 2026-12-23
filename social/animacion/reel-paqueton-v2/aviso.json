@@ -4,11 +4,12 @@
   0,
   2.5,
   6,
-  10.5,
-  14.5,
-  19
+  10,
+  13.5,
+  16.5,
+  20.5
  ],
- "fin": 22.5,
+ "fin": 23.5,
  "faltan": 5,
  "titulo": [
   {
@@ -106,32 +107,14 @@
   }
  ],
  "cota": "entre 1.000 y 1.250 m",
- "nota": "Aún puede cambiar. Te lo confirmamos en cuanto sea casi seguro.",
+ "nota": "Aún puede cambiar:<br>te lo confirmaremos.",
  "notif": "Paquetón a la vista en Candanchú: domingo y lunes",
  "fotos": [
-  {
-   "id": "candanchu",
-   "x": 560,
-   "autor": "José Ibáñez, CC BY 3.0"
-  },
   {
    "id": "baqueira",
    "x": 800,
    "autor": "Cantabrucu, CC0"
-  },
-  {
-   "id": "astun",
-   "x": 640,
-   "autor": "Zaloa Etxaniz, CC BY-SA 2.0"
   }
- ],
- "fn": [
-  1,
-  1,
-  0,
-  2,
-  2,
-  1
  ],
  "cap": [
   [
@@ -147,32 +130,32 @@
   [
    "En Candanchú, unos 85 centímetros.",
    6.3,
-   10.1
+   9.7
   ],
   [
    "Astún 82, Formigal 63…",
-   10.8,
-   12.5
+   10.3,
+   11.8
   ],
   [
    "Panticosa 45 y Baqueira 44.",
-   12.5,
-   14.2
+   11.8,
+   13.2
   ],
   [
    "Faltan cinco días y puede cambiar.",
-   14.8,
-   16.8
+   13.8,
+   16.2
   ],
   [
-   "Te lo confirmamos aquí.",
-   16.9,
-   18.7
+   "Activa tu alerta y te lo confirmamos.",
+   16.8,
+   20.2
   ],
   [
    "¿Con quién subes? Pásaselo.",
-   19.3,
-   22.2
+   20.8,
+   23.2
   ]
  ]
 }
