@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-22T17:45:00+01:00",
- "estadoFecha": "22 de diciembre",
+ "actualizado": "2026-12-23T07:55:00+01:00",
+ "estadoFecha": "23 de diciembre",
  "estado": {
   "astun": true,
   "candanchu": true,
@@ -14,7 +14,7 @@
   "boitaull": true,
   "portaine": true,
   "espot": true,
-  "vallter": false,
+  "vallter": true,
   "nuria": true,
   "portdelcomte": true,
   "grandvalira": true,
@@ -26,7 +26,7 @@
   "nivel": 3,
   "nombre": "Notable",
   "emitido": "el 22 de diciembre a las 17:00, válido para el 23 de diciembre",
-  "resumen": "Placas de viento y nieve reciente fáciles de desencadenar en todas las orientaciones por encima de unos 1800 m, con aludes a veces grandes; viento muy fuerte de madrugada. El peligro baja ligeramente el jueves 24.",
+  "resumen": "Placas de viento y nieve reciente fáciles de desencadenar en todas las orientaciones por encima de unos 1800 m, con aludes a veces grandes; viento muy fuerte de madrugada. El peligro baja el jueves 24.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "20 de diciembre de 2026",
@@ -469,46 +469,47 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-22T07:35:00+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-22T07:35:00+01:00",
+  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2026-12-23T07:45:00+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "estaciones": {
    "nuria": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 1,
-    "pistas": 3,
+    "km": 4,
+    "pistas": 6,
     "pistasTot": 11,
-    "remontes": 3,
+    "remontes": 5,
     "remontesTot": 5,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "22/12 a las 08:30"
+    "emitido": "23/12 a las 08:30"
    },
    "lamolina": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 13,
-    "pistas": 7,
+    "km": 14,
+    "pistas": 8,
     "pistasTot": 67,
     "remontes": 4,
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "22/12 a las 08:00"
+    "emitido": "23/12 a las 08:00"
    },
    "vallter": {
-    "abierta": false,
-    "estado": "Cerrada",
-    "km": 0,
-    "pistas": 0,
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 1,
+    "pistas": 3,
     "pistasTot": 14,
     "remontes": 0,
     "remontesTot": 0,
-    "espMin": null,
-    "espMax": null,
-    "emitido": "22/12 a las 08:16"
+    "espMin": 10,
+    "espMax": 20,
+    "emitido": "23/12 a las 08:16"
    },
    "espot": {
     "abierta": true,
@@ -518,9 +519,9 @@
     "pistasTot": 22,
     "remontes": 3,
     "remontesTot": 5,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "22/12 a las 08:35"
+    "espMin": 15,
+    "espMax": 25,
+    "emitido": "23/12 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
@@ -532,7 +533,7 @@
     "remontesTot": 10,
     "espMin": 30,
     "espMax": 50,
-    "emitido": "22/12 a las 08:00"
+    "emitido": "23/12 a las 08:00"
    },
    "portaine": {
     "abierta": true,
@@ -542,34 +543,47 @@
     "pistasTot": 25,
     "remontes": 6,
     "remontesTot": 7,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "22/12 a las 08:35"
+    "espMin": 20,
+    "espMax": 37,
+    "emitido": "23/12 a las 08:35"
+   },
+   "palarinsal": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 40,
+    "pistas": 30,
+    "pistasTot": 47,
+    "remontes": 20,
+    "remontesTot": 25,
+    "espMin": 50,
+    "espMax": 80,
+    "emitido": "Mié, 23/12/2026 a las 06:23",
+    "aviso": null
    },
    "baqueira": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 78,
-    "pistas": 54,
+    "km": 65,
+    "pistas": 50,
     "pistasTot": 122,
     "remontes": 0,
     "remontesTot": 36,
     "espMin": 30,
     "espMax": 60,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 06:30 (ATUDEM)",
     "aviso": null
    },
    "masella": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 12,
-    "pistas": 8,
+    "km": 1,
+    "pistas": 1,
     "pistasTot": 65,
-    "remontes": 3,
+    "remontes": 2,
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "hoy a las 07:30 (ATUDEM)",
+    "emitido": "hoy a las 06:30 (ATUDEM)",
     "aviso": null
    }
   }
