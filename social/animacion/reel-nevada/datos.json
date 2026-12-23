@@ -1,0 +1,171 @@
+{
+ "fecha": "23 de diciembre",
+ "inicio": {
+  "foto": "cerler",
+  "x": 560,
+  "autor": "total 13, CC BY 2.0"
+ },
+ "fin": {
+  "foto": "cerler",
+  "x": 560,
+  "autor": "total 13, CC BY 2.0"
+ },
+ "top": [
+  {
+   "foto": "candanchu",
+   "x": 560,
+   "autor": "José Ibáñez, CC BY 3.0",
+   "n": "Candanchú",
+   "antes": 0,
+   "hoy": 140,
+   "cuando": "17 dic"
+  },
+  {
+   "foto": "formigal",
+   "x": 250,
+   "autor": "Willtron, CC BY-SA 3.0",
+   "n": "Formigal",
+   "antes": 75,
+   "hoy": 130,
+   "cuando": "Ayer por la mañana"
+  },
+  {
+   "foto": "ordinoarcalis",
+   "x": 820,
+   "autor": "Terence wiki, CC BY-SA 3.0",
+   "n": "Ordino Arcalís",
+   "antes": 45,
+   "hoy": 120,
+   "cuando": "Ayer por la mañana"
+  },
+  {
+   "foto": "astun",
+   "x": 640,
+   "autor": "Zaloa Etxaniz, CC BY-SA 2.0",
+   "n": "Astún",
+   "antes": 10,
+   "hoy": 110,
+   "cuando": "17 dic"
+  },
+  {
+   "foto": "grandvalira",
+   "x": 1050,
+   "autor": "Alberto-g-rovi, CC BY 3.0",
+   "n": "Grandvalira",
+   "antes": 70,
+   "hoy": 100,
+   "cuando": "Ayer por la mañana"
+  },
+  {
+   "foto": "baqueira",
+   "x": 800,
+   "autor": "Cantabrucu, CC0",
+   "n": "Baqueira Beret",
+   "antes": 60,
+   "hoy": 90,
+   "cuando": "Ayer por la mañana"
+  }
+ ],
+ "lista": [
+  {
+   "z": "Aragón",
+   "e": [
+    {
+     "n": "Candanchú",
+     "min": 50,
+     "max": 140
+    },
+    {
+     "n": "Formigal",
+     "min": 30,
+     "max": 130
+    },
+    {
+     "n": "Panticosa",
+     "min": 30,
+     "max": 130
+    },
+    {
+     "n": "Astún",
+     "min": 60,
+     "max": 110
+    },
+    {
+     "n": "Cerler",
+     "min": 60,
+     "max": 90
+    }
+   ]
+  },
+  {
+   "z": "Cataluña",
+   "e": [
+    {
+     "n": "Baqueira Beret",
+     "min": 55,
+     "max": 90
+    },
+    {
+     "n": "Boí Taüll",
+     "min": 40,
+     "max": 60
+    },
+    {
+     "n": "La Molina",
+     "min": 20,
+     "max": 40
+    },
+    {
+     "n": "Masella",
+     "min": 20,
+     "max": 40
+    },
+    {
+     "n": "Port del Comte",
+     "min": 5,
+     "max": 40
+    },
+    {
+     "n": "Port Ainé",
+     "min": 20,
+     "max": 37
+    },
+    {
+     "n": "Vall de Núria",
+     "min": 20,
+     "max": 30
+    },
+    {
+     "n": "Espot",
+     "min": 15,
+     "max": 25
+    },
+    {
+     "n": "Vallter",
+     "min": 10,
+     "max": 20
+    }
+   ]
+  },
+  {
+   "z": "Andorra",
+   "e": [
+    {
+     "n": "Ordino Arcalís",
+     "min": 70,
+     "max": 120
+    },
+    {
+     "n": "Grandvalira",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "n": "Pal Arinsal",
+     "min": 50,
+     "max": 80
+    }
+   ]
+  }
+ ]
+}

@@ -325,10 +325,10 @@
   {
    "fecha": "2026-12-23",
    "tipo": "caida",
-   "formato": "carrusel",
+   "formato": "reel",
    "hora": "19:30",
    "autoPublish": true,
-   "cola": "6a3d2b1b",
+   "cola": "a85df9d8",
    "cota": "alta",
    "cifras": {
     "candanchu": 101,
@@ -337,7 +337,8 @@
     "ordinoarcalis": 43,
     "baqueira": 41
    },
-   "nota": "Nevada del 20 al 22-23/12, nieve48. Espesor: Candanchú 0→140, Astún 10→100, Formigal 130 (su parte anterior era del 3/12), Arcalís 30→45, Baqueira 40→60"
+   "nota": "Diego cambió el carrusel por un reel sin voz, con los partes de las 9:10",
+   "voz": false
   }
  ],
  "aperturasTemporada": [
