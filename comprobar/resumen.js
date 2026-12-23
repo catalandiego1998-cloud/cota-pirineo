@@ -15,6 +15,9 @@ const fs = require('fs'), path = require('path'), http = require('http'), { chro
     const r0 = R.c.map(x => x.map(v => v < 1 ? 0 : Math.round(v))), dias = {};
     for (const [k, q] of [['a', 'alta'], ['m', 'media'], ['b', 'base']]){ await p.click(`#cotaSel button[data-c=${q}]`); await p.waitForTimeout(250); dias[k] = await p.evaluate(() => [...document.querySelectorAll('#fc .dh')].slice(0, 7).map(x => parseInt((x.querySelector('.tot')?.textContent || '0').replace('.', '')))); }
     const rd = Object.fromEntries(['a', 'm', 'b'].map(k => [k, R.d.map(d => d[k] >= 1 ? Math.round(d[k]) : 0)]));
+    await p.click('#cotaSel button[data-c=media]'); await p.waitForTimeout(250);
+    const c0 = await p.evaluate(() => { const v = [...document.querySelectorAll('#fc .cnc')].slice(0, 21).map(x => /\d/.test(x.textContent) ? +x.textContent.replace(/\D/g, '') : null); return [0, 1, 2, 3, 4, 5, 6].map(d => { const q = v.slice(d * 3, d * 3 + 3).filter(y => y != null); return q.length ? [Math.min(...q), Math.max(...q)] : null; }); }), c1 = R.d.map(d => d.cn);
+    if (JSON.stringify(c0) !== JSON.stringify(c1)){ mal++; console.log('COTA DISTINTA', id, JSON.stringify(c0), JSON.stringify(c1)); }
     n++; if (JSON.stringify(t0) !== JSON.stringify(r0) || JSON.stringify(dias) !== JSON.stringify(rd)){ mal++; console.log('DISTINTO', id, JSON.stringify(t0), JSON.stringify(r0), JSON.stringify(dias), JSON.stringify(rd)); }
     await c.close();
   }

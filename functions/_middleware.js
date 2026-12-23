@@ -58,13 +58,15 @@ function estado(x) {
     x.espMax ? `${x.espMin === x.espMax || x.espMin == null ? nf(x.espMax) : `${nf(x.espMin)}–${nf(x.espMax)}`} cm de espesor` : ''].filter(Boolean);
   return (x.abierta ? 'Abierta' : 'Cerrada') + (d.length ? `: ${d.join(', ')}` : '');
 }
+const cotaTx = (c) => (c[0] === c[1] ? `${nf(c[0])} m` : `de ${nf(c[0])} a ${nf(c[1])} m`);
 function ficha(n, p, x, r) {
   const e = estado(x), out = [];
   if (e) out.push(`<p><b>¿Está abierta ${h(n)}?</b> ${h(e)}, según su parte oficial (leído el ${horaL(Date.parse(p.leido))}).</p>`);
   if (r) {
     const N = ['Cota alta', 'Media montaña', 'Base'];
     out.push(`<p><b>¿Cuánta nieve hay prevista en ${h(n)}?</b> En las próximas 72 horas: ${r.c.map((c, i) => `${N[i].toLowerCase()}, ${cm(c[1])}`).join('; ')}. En las últimas 48 horas han caído: ${r.c.map((c, i) => `${N[i].toLowerCase()}, ${cm(c[0])}`).join('; ')}. Es una estimación de los modelos.</p>`,
-      `<table><caption>Previsión de nieve en ${h(n)}, día a día</caption><thead><tr><th>Día</th><th>Nieve en cota alta</th><th>Nieve en la base</th><th>Mínima y máxima a media montaña</th><th>Racha máxima arriba</th></tr></thead><tbody>${r.d.map((d) => `<tr><th>${fechaL(d.f)}</th><td>${cm(d.a)}</td><td>${cm(d.b)}</td><td>${d.min == null ? '–' : `${nf(d.min)} y ${nf(d.max)} °C`}</td><td>${d.g == null ? '–' : `${nf(d.g)} km/h`}</td></tr>`).join('')}</tbody></table>`,
+      r.d[0] && 'cn' in r.d[0] ? `<p><b>¿Cuál es la cota de nieve en ${h(n)} hoy?</b> ${r.d[0].cn ? cotaTx(r.d[0].cn).replace(/^d/, 'D') : 'Hoy no se espera precipitación'}.${(() => { const q = r.d.slice(1).find((d) => d.cn); return q ? ` La próxima precipitación prevista es el ${fechaL(q.f)}, con la cota ${q.cn[0] === q.cn[1] ? `en ${cotaTx(q.cn)}` : cotaTx(q.cn)}.` : ''; })()}</p>` : '',
+      `<table><caption>Previsión de nieve en ${h(n)}, día a día</caption><thead><tr><th>Día</th><th>Nieve en cota alta</th><th>Nieve en la base</th><th>Mínima y máxima a media montaña</th><th>Racha máxima arriba</th>${'cn' in (r.d[0] || {}) ? '<th>Cota de nieve</th>' : ''}</tr></thead><tbody>${r.d.map((d) => `<tr><th>${fechaL(d.f)}</th><td>${cm(d.a)}</td><td>${cm(d.b)}</td><td>${d.min == null ? '–' : `${nf(d.min)} y ${nf(d.max)} °C`}</td><td>${d.g == null ? '–' : `${nf(d.g)} km/h`}</td>${'cn' in d ? `<td>${d.cn ? cotaTx(d.cn) : 'sin precipitación'}</td>` : ''}</tr>`).join('')}</tbody></table>`,
       `<p>Previsión calculada el ${horaL(r.t)}.</p>`);
   }
   return out.length ? `<div class="srv">${out.join('')}</div>` : '';
