@@ -19,7 +19,7 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
    - `finde`: el antiguo carrusel del jueves (ya no se usa).
    - `semana`: reel del lunes (los próximos 7 días).
    - `nieve`: carrusel «Nieve a la vista» (próximos 3 días). Diego lo quitó de la tarea diaria el 13/12/2026.
-   - `caida`: carrusel «Así ha quedado el Pirineo» (nieve de las últimas 48 h). No es semanal: sale solo después de CADA nevada, sea mucha o poca (≥5 cm arriba), el día que para de nevar, uno por nevada y con `autoPublish: true` (Diego, 16/12/2026).
+   - `caida`: YA NO se usa el carrusel. Tras cada nevada sale el reel de `social/animacion/reel-nevada` (ver su LEEME), sin voz y con música de estudio; uno por nevada, el día que para de nevar (Diego, 23/12/2026).
    - `paqueton ID`: reel de paquetón de la estación ID (astun, formigal…).
    El guion es un JSON con textos y cifras. Los textos se pueden retocar a mano; las cifras no se tocan.
    Para una historia (diseño con foto, aprobado por Diego el 22/12/2026), se escribe el guion a mano: `{"foto", "etiqueta", "pill", "kicker", "estacion", "titulo", "fecha", "texto", "datos": [{"valor", "unidad", "texto"}], "lista": [{"nombre", "zona", "valor", "unidad", "antes"}], "nota", "boton"}`.
@@ -47,7 +47,11 @@ Playwright y Chromium ya vienen en el entorno. Hace falta `ffmpeg` y `python3` c
 
 ## Normas de contenido
 
-- Paquetón de estaciones abiertas y cerradas (Diego, 14/12/2026). Lo hace la tarea «Cota Pirineo: reel de paquetón» (6:41) con la plantilla `social/animacion/reel-paqueton`, con voz, y SE PUBLICA SOLO (reel 9:00 e historia 9:30, siempre después del reel y anunciándolo). Si la estación está cerrada, la pieza habla de la nevada que le llega y nunca invita a ir a esquiar allí. La tarea diaria de las 7:35 ya no hace piezas de paquetón. Criterio del reel (Diego, 15/12/2026): solo cuando el paquetón es casi seguro y está a 2-3 días (todos los modelos globales de acuerdo y el más pesimista también llega al umbral); siempre nivel «alerta». El reel «a la vista» de Candanchú del 15/12 fue el último con el criterio antiguo. Un solo reel de alerta por episodio de nevada (Diego, 15/12/2026): si la nueva ventana se solapa con la de un reel de alerta anterior o empieza menos de 2 días después de que terminara, es la misma racha y no se repite; ese reel cuenta la racha entera. Si quedan menos de 800 créditos de ElevenLabs, el reel sale sin voz, solo con subtítulos.
+- PAQUETÓN (Diego, 23/12/2026; anula todo lo anterior sobre reels de paquetón automáticos): NINGÚN reel ni historia de paquetón sale solo. Hay dos formatos: **aviso** (unos 5 días antes, «paquetón a la vista») y **alerta** (2-3 días antes, casi seguro). La tarea «Cota Pirineo: reel de paquetón» solo vigila y le avisa cuando se acerca una nevada que puede encajar; Diego decide en el chat, caso por caso, si se hace uno, dos o ninguno, y el formato (también el del copo). Valen estaciones abiertas y cerradas. Al hacer uno: plantilla `social/animacion/reel-paqueton`, enseñarle el guion antes de gastar créditos de voz y el vídeo antes de programarlo. Lo de la campanita de la web no cambia.
+- HISTORIAS DE CARRETERAS Y ALUDES (Diego, 23/12/2026): solo avisos MUY relevantes; las prepara la tarea «avisos de las estaciones».
+  - Carretera: cierre NUEVO, por nieve o aludes, de un acceso principal a una estación o de un puerto que la gente usa para llegar (también frontera), o cadenas obligatorias a la vez en los accesos de 4 estaciones o más en víspera, fin de semana o festivo. No cuentan obras, cortes de temporada, retenciones ni «nevando».
+  - Aludes: el boletín oficial (AEMET, ICGC o Servei Meteorològic Nacional d'Andorra) sube a nivel 4 o 5 en la zona de una estación. Decir siempre la zona, el nivel con su nombre, hasta cuándo vale y que es para la montaña fuera de pistas. Nunca dar a entender que un sitio es seguro ni aconsejar rutas; remitir al boletín.
+  - Una sola historia por episodio (se repite solo si sube de 4 a 5 o si se reabre una carretera importante) y como mucho una al día de cada tipo.
 
 - Solo cifras de la web. A partir del día 8 la previsión es una tendencia, y así se dice.
 - Hablar de nieve y en positivo; no abrir con lluvia ni mal tiempo. Si no va a nevar, decirlo con honestidad («finde tranquilo, la nieve que hay se mantiene»).

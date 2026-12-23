@@ -15,31 +15,31 @@ canvas{left:0;top:0}
 #ant{left:0;width:790px;height:0}#ant i{position:absolute;left:80px;right:0;top:-2px;border-top:4px dashed #2f5f97}#ant b{position:absolute;left:80px;top:18px;font:800 40px/1 R;letter-spacing:-.02em;color:#0c2140;white-space:nowrap}
 #ls{inset:0;color:#0c2140}.lh{position:absolute;left:80px;font:700 27px/1 R;color:#3f73ad}
 .row{position:absolute;left:80px;width:866px;height:62px}.row b{position:absolute;left:0;top:11px;font:800 38px/1 R;letter-spacing:-.025em;white-space:nowrap}
-.row u{position:absolute;left:350px;top:19px;width:300px;height:22px;border-radius:11px;background:#dce9f6;overflow:hidden}.row u i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:linear-gradient(90deg,#8dbcec,#2f6cb0)}
+.row b small{font:700 24px/1 R;letter-spacing:0;color:#b0483c}.row u{position:absolute;left:350px;top:19px;width:300px;height:22px;border-radius:11px;background:#dce9f6;overflow:hidden}.row u i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:linear-gradient(90deg,#8dbcec,#2f6cb0)}
 .row em{position:absolute;right:0;top:11px;font:800 38px/1 R;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
 #cr{left:80px;top:1846px;font:600 20px/1 R}
 </style><div id="v"></div><script>
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,seg=(t,a,b)=>clamp((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-clamp(x),4),ei=x=>Math.pow(clamp(x),3),eio=x=>(x=clamp(x),x<.5?8*x**4:1-8*(1-x)**4),es=x=>(x=clamp(x),x*x*(3-2*x));
 function spring(t,w=11,z=.86){if(t<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))}
-const H0=2.5,LI=15.5,FI=21.5,FIN=25.2,Y0=1570,K=5.3;window.VIDEO={duration:FIN};let $={},Z,T;
+const H0=2.5;let LI=15.5,FI=21.5,FIN=25.2;const Y0=1570,K=5.3;let $={},Z,T;
 const yc=c=>Y0-c*K;
-async function monta(){Z=await(await fetch('datos.json')).json();let a=H0;T=Z.top.map((e,i)=>{const d=i?2:3,o={...e,a,b:a+d};a+=d;return o});
+async function monta(){Z=await(await fetch('datos.json')).json();let a=H0;T=Z.top.map((e,i)=>{const d=i?2:3,o={...e,a,b:a+d};a+=d;return o});LI=a;FI=LI+6;FIN=FI+3.7;
  const bgs=[Z.inicio,...T,Z.fin];const v=document.getElementById('v');
- let y=404,filas='';for(const g of Z.lista){filas+=`<div class="lh" data-y="${y}" style="top:${y}px">${g.z}</div>`;y+=40;for(const e of g.e){filas+=`<div class="row" data-y="${y}" data-m="${e.max}" style="top:${y}px"><b>${e.n}</b><u><i></i></u><em></em></div>`;y+=62}y+=22}
+ let y=404,filas='';for(const g of Z.lista){filas+=`<div class="lh" data-y="${y}" style="top:${y}px">${g.z}</div>`;y+=40;for(const e of g.e){filas+=`<div class="row" data-y="${y}" data-m="${e.max}" style="top:${y}px"><b>${e.n}${e.ab?"":"<small> · cerrada</small>"}</b><u><i></i></u><em></em></div>`;y+=62}y+=22}
  v.innerHTML=bgs.map((f,i)=>`<div class="bg" id="b${i}"><img src="${f.foto}.jpg" style="left:${-f.x}px"><i></i></div>`).join('')+`<canvas id="c" width="1080" height="1920"></canvas>
  <div id="logo"><svg viewBox="0 0 244 102"><polygon id="p1" points="156,39 118,0 65,52 0,102 123,39 134,49"/><polygon points="244,96 181,36 54,96" fill="#8dbcec"/></svg><div><b>COTA</b><s>PIRINEO</s></div></div>
  <div id="h" style="left:80px;top:270px;font-size:164px" class="big">${['Así ha','quedado','el Pirineo'].map(x=>`<div class="line"><span>${x}</span></div>`).join('')}</div>
  ${T.map((e,i)=>`<div class="est line" id="e${i}"><span class="n">${e.n}</span></div>`).join('')}
  <div id="num"></div><div id="sub">de espesor máximo, hoy</div><div id="ant"><i></i><b></b></div>
- <div id="ls"><div id="lt" class="abs big" style="left:80px;top:232px;font-size:112px"><div class="line"><span>Las 17, abiertas</span></div></div>${filas}<div class="abs" id="lp" style="left:80px;top:${y+4}px;font:600 26px/1.3 R;color:#4a6585">Espesor mínimo y máximo, según el último parte<br>oficial de cada estación</div></div>
+ <div id="ls"><div id="lt" class="abs big" style="left:80px;top:232px;font-size:112px"><div class="line"><span>${Z.titulo}</span></div></div>${filas}<div class="abs" id="lp" style="left:80px;top:${y+4}px;font:600 26px/1.3 R;color:#4a6585">Espesor mínimo y máximo, según el último parte<br>oficial de cada estación</div></div>
  <div id="f" style="left:80px;top:300px;font-size:178px" class="big">${['¿A cuál','subes?'].map(x=>`<div class="line"><span>${x}</span></div>`).join('')}</div>
  <div id="p" style="left:80px;top:775px;font-size:80px;color:#cfe4fa" class="big"><div class="line"><span>Pásaselo a tu gente.</span></div></div>
  <div id="w" style="left:80px;top:1630px;font:800 58px/1 R;letter-spacing:-.02em;color:#0c2140">cotapirineo.com</div><div id="cr"></div>`;
  v.querySelectorAll('[id]').forEach(e=>$[e.id]=e);$.bgs=bgs;$.fil=[...document.querySelectorAll('.lh,.row')];
  await Promise.all([...document.images].map(i=>i.decode()));await Promise.all(['600','700','800'].map(p=>document.fonts.load(p+' 40px R')));
  $.x=$.c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;$.fl=[...Array(170)].map(()=>({x:r(),y:r(),z:.35+r()*.9,f:r()*6.3}));$.gr=[...Array(900)].map(()=>[r()*1080,r(),r()]);
- window.LISTO={dur:FIN}}
+ window.LISTO={dur:FIN,cortes:[...T.map(e=>e.a),LI,FI]}}
 /* altura de la nieve en px según el momento */
 function nivel(t){let y=yc(4);
  for(const e of T){if(t<e.a-.28)break;const y1=yc(e.antes),k=es(seg(t,e.a-.28,e.a+.12));y=lerp(y,y1,k);const q=spring(t-e.a-.16,6.2,.9);y=lerp(y,yc(e.hoy),q)}
