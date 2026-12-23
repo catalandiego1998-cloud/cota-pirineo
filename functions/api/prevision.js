@@ -48,7 +48,8 @@ export async function calienta(env, origen, id){
   let r = null;
   if (K){
     const g = await K.getWithMetadata('prev:' + id), viejo = !(Date.now() - g.metadata?.t < FRESCA);
-    if (!viejo && await K.get('res:' + id)) return;
+    /* el resumen también se rehace si la previsión se renovó por otra vía después de calcularlo, o si es de antes de llevar la cota de nieve */
+    if (!viejo){ const v = await K.get('res:' + id, 'json'); if (v && v.t >= g.metadata.t && 'cn' in (v.d?.[0] || {})) return; }
     if (!viejo) r = {t: g.value, cuando: g.metadata.t};
   }
   r ??= await renueva(K, s);
