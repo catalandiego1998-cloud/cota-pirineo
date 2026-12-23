@@ -85,6 +85,9 @@ async function escrita(ctx, id, n) {
 
 export async function onRequest(ctx) {
   if (oculta(new URL(ctx.request.url).pathname)) return new Response('No encontrado', { status: 404 });
+  /* una sola dirección para Google: www lleva a la buena */
+  const dir = new URL(ctx.request.url);
+  if (dir.hostname === 'www.cotapirineo.com') return Response.redirect(BASE.slice(0, -1) + dir.pathname + dir.search, 301);
   const res = await ctx.next();
   try {
     const id = new URL(ctx.request.url).pathname.replace(/^\/+|\/+$/g, '');
@@ -93,8 +96,8 @@ export async function onRequest(ctx) {
     const txt = ctx.request.method === 'GET' ? await escrita(ctx, id, e && e[0]) : '';
     if (!e) return txt ? new HTMLRewriter().on('div#cmp', { element(el) { el.setInnerContent(txt, { html: true }); } }).transform(res) : res;
     const [n, v, prov, lat, lon, pais = 'ES'] = e, url = BASE + id;
-    const title = `${n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
-    const desc = `Previsión de nieve en ${n} (${v}, ${prov}) a 15 días en cota alta, media y base, con el parte oficial de hoy, carreteras, peligro de aludes y webcams en directo. Gratis y sin anuncios.`;
+    const title = `Nieve en ${n}: previsión a 15 días y parte de hoy | Cota Pirineo`;
+    const desc = `Cuánto va a nevar en ${n} (${v}, ${prov}): previsión a 15 días en cota alta, media y base, cota de nieve, parte de nieve de hoy, carreteras, aludes y webcams en directo.`;
     const ld = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'es',
       isPartOf: { '@type': 'WebSite', name: 'Cota Pirineo', url: BASE },

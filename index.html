@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("pre","js");setTimeout(function(){document.documentElement.classList.remove("pre")},4000)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Previsión de nieve en el Pirineo a 15 días | Cota Pirineo</title>
-<meta name="description" content="Previsión de nieve a 15 días por cotas para las estaciones de esquí del Pirineo español y Andorra: Formigal, Candanchú, Astún, Panticosa, Cerler, Baqueira, La Molina, Masella, Grandvalira, Pal Arinsal, Ordino Arcalís y más, con el parte oficial, carreteras y peligro de aludes.">
+<title>Cota de nieve y previsión en el Pirineo a 15 días | Cota Pirineo</title>
+<meta name="description" content="Cota de nieve, próximas nevadas y previsión a 15 días en las estaciones de esquí del Pirineo español y Andorra: Formigal, Candanchú, Astún, Panticosa, Cerler, Baqueira, La Molina, Masella, Grandvalira, Pal Arinsal, Ordino Arcalís y más, con el parte oficial, carreteras y peligro de aludes.">
 <meta name="theme-color" content="#0c2140">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
@@ -1497,7 +1497,7 @@ function renderHome(){
   $('pickTitle').textContent = `¿Dónde esquiar ${wt}?`;
   $('cmpWhen').textContent = `Parte de hoy y previsión para ${wt}`;
   const Z = zst();
-  $('promoSt').innerHTML = Z.map(s => `<a href="/${s.id}?campana">${esc(s.n)}</a>`).join('');
+  $('promoSt').innerHTML = Z.map(s => `<a href="/${s.id}" data-campana>${esc(s.n)}</a>`).join('');
   const sc = Object.fromEntries(Z.map(s => [s.id, score(s.id, when)]));
   const pend = LIVE_OK && Date.now() - T0 < ESPERA_MAX && Z.some(s => ESTADO[s.id] && !DATA[s.id] && !FAIL[s.id]);
   const open = !LIVE_OK || pend ? [] : Z.filter(s => ESTADO[s.id] && sc[s.id] && sc[s.id].total != null).sort((a, b) => sc[b.id].total - sc[a.id].total);
@@ -1778,7 +1778,7 @@ function render(){
   renderNav();
   const home = view === 'inicio';
   $('view-home').hidden = !home; $('view-st').hidden = home;
-  document.title = home ? 'Previsión de nieve en el Pirineo a 15 días | Cota Pirineo' : `${st(view).n}: previsión de nieve a 15 días por cotas | Cota Pirineo`;
+  document.title = home ? 'Cota de nieve y previsión en el Pirineo a 15 días | Cota Pirineo' : `Nieve en ${st(view).n}: previsión a 15 días y parte de hoy | Cota Pirineo`;
   $('canon').href = 'https://cotapirineo.com/' + (home ? '' : view);
   if (home) renderHome(); else renderStation();
   document.documentElement.classList.remove('pre');
@@ -1983,7 +1983,7 @@ if (!/^(localhost$|127\.|\[)/.test(location.hostname)) setTimeout(() => fetch('/
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const href = a.getAttribute('href'), path = href.split('?')[0];
+  const href = a.getAttribute('href') + ('campana' in a.dataset ? '?campana' : ''), path = href.split('?')[0];
   if (path !== '/' && !esEstacion(path.slice(1))) return;
   e.preventDefault();
   if (location.pathname + location.search !== href){ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; history.pushState(null, '', href); }
