@@ -1,4 +1,4 @@
-# Reel de paquetón, diseño nuevo (v3, 23/12/2026) — PENDIENTE del visto bueno de Diego
+# Reel de paquetón, diseño nuevo — APROBADO por Diego como plantilla (23/12/2026)
 `page.html` con dos tonos según `nivel`: `aviso` (unos 5 días antes, fondo azul claro, rango mínimo-máximo) y `alerta` (2-3 días antes, noche y ventisca).
 Escenas: portada → días → estación con más nieve, con una persona de 1,75 m a escala → resto de estaciones → cota de nieve → cuánto falta → «Activa tu alerta» (botón real de la web y notificación) → «¿Con quién subes? Pásaselo.»
 
