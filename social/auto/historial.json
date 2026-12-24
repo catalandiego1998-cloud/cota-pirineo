@@ -339,6 +339,38 @@
    },
    "nota": "Diego cambió el carrusel por un reel sin voz, con los partes de las 9:10",
    "voz": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "tipo": "finde",
+   "formato": "reel",
+   "hora": "13:00",
+   "autoPublish": true,
+   "cola": "c9ca29e1",
+   "voz": true,
+   "cifras": {
+    "domingo": {
+     "ordinoarcalis": 6,
+     "baqueira": 6,
+     "grandvalira": 4,
+     "palarinsal": 3,
+     "candanchu": 3,
+     "astun": 2,
+     "formigal": 2,
+     "panticosa": 2
+    }
+   },
+   "nota": "Primer reel del jueves con voz (plantilla reel-finde-v2). Aprobado por Diego el 24/12 a las 8:35"
+  },
+  {
+   "fecha": "2026-12-25",
+   "tipo": "aludes",
+   "formato": "reel",
+   "hora": "19:30",
+   "autoPublish": true,
+   "cola": "f6da36dd",
+   "voz": true,
+   "nota": "Reel que no caduca (reel-consejos). Aprobado por Diego el 24/12 a las 8:11. No sacarlo sin hablarlo si se confirma una muerte por el alud de Astún del 23/12"
   }
  ],
  "aperturasTemporada": [
