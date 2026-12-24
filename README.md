@@ -6,7 +6,7 @@ Web: https://cotapirineo.com (también https://cotapirineo.pages.dev, que usan l
 
 ## Cómo está hecha
 
-- `index.html`: toda la web en un solo archivo. La previsión se pide en directo a Open-Meteo (mediana de cinco modelos para la precipitación).
+- `index.html`: toda la web en un solo archivo. La previsión se pide en directo a Open-Meteo (cinco modelos y AROME para la precipitación).
 - `functions/api/parte.js`: función de Cloudflare que lee los partes oficiales de 100K (Astún y Candanchú) y Aramón (Formigal-Panticosa y Cerler). Caché de 15 minutos.
 - `functions/api/carreteras.js`: función de Cloudflare que lee las incidencias de la DGT (DATEX II, datos abiertos) en los accesos. Caché de 10 minutos.
 - `functions/api/estadisticas.js`: estadísticas de visitas (Cloudflare Web Analytics). Consulta: https://cotapirineo.pages.dev/api/estadisticas?dias=7 (de 1 a 31 días). Usa las variables `CF_API_TOKEN` (secreta, solo «Account Analytics: Read») y `CF_ACCOUNT_ID` del proyecto de Pages. Caché de 10 minutos.

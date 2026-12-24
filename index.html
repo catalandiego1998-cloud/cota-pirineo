@@ -808,7 +808,7 @@ footer a:hover { text-decoration-thickness: 2px; }
     <div class="brand" aria-hidden="true"><svg><use href="#mark"/></svg><span>COTA <b>PIRINEO</b></span></div>
     <div>
       <p>Previsión elaborada a partir de datos de <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
-      <details class="pie-det"><summary>Cómo se calcula la previsión</summary><p>Los datos se adaptan por cotas y franjas horarias. La precipitación es la mediana, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico), para que un modelo que se pase o se quede corto no decida la previsión. En las primeras 48 horas manda el modelo AROME de Météo-France, de 1,5 km de resolución, que ve mejor el relieve del Pirineo: pesa un 70 % y la mediana de los cinco modelos el 30 % restante. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p></details>
+      <details class="pie-det"><summary>Cómo se calcula la previsión</summary><p>Los datos se adaptan por cotas y franjas horarias. La precipitación sale, hora a hora, de cinco modelos meteorológicos (europeo, alemán, estadounidense, francés y británico): se usa el punto medio entre su mediana y su media, para que un modelo que se pase o se quede corto no decida la previsión. En las primeras 48 horas manda el modelo AROME de Météo-France, de 1,5 km de resolución, que ve mejor el relieve del Pirineo: pesa un 70 % y la mediana de los cinco modelos el 30 % restante. Nieve y lluvia se separan con la temperatura y la humedad de cada cota, y la cota de nieve se calcula con las tres cotas de la estación. No se tienen en cuenta viento, fusión ni compactación. La nieve caída es una estimación del modelo, no una medición en pista. A partir del día 8 la previsión es orientativa.</p></details>
       <nav class="pie-est" aria-label="Previsión de nieve por estación"><p><b>Previsión de nieve por estación.</b> Aragón: <a href="/astun">Astún</a>, <a href="/candanchu">Candanchú</a>, <a href="/formigal">Formigal</a>, <a href="/panticosa">Panticosa</a>, <a href="/cerler">Cerler</a>. Cataluña: <a href="/baqueira">Baqueira Beret</a>, <a href="/masella">Masella</a>, <a href="/lamolina">La Molina</a>, <a href="/boitaull">Boí Taüll</a>, <a href="/portaine">Port Ainé</a>, <a href="/espot">Espot</a>, <a href="/vallter">Vallter</a>, <a href="/nuria">Vall de Núria</a>, <a href="/portdelcomte">Port del Comte</a>. Andorra: <a href="/grandvalira">Grandvalira</a>, <a href="/palarinsal">Pal Arinsal</a>, <a href="/ordinoarcalis">Ordino Arcalís</a>.</p></nav>
       <p>Proyecto independiente de las estaciones.</p>
       <p><a class="ig-pie" href="https://www.instagram.com/cotapirineo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><path d="M17.4 6.6h.01"/></svg><span>Síguenos en Instagram: @cotapirineo</span></a></p>
@@ -969,7 +969,7 @@ function url(s){
   });
   return 'https://api.open-meteo.com/v1/forecast?' + p;
 }
-/* la precipitación se toma de cinco modelos y se usa la mediana hora a hora: un solo modelo puede pasarse o quedarse corto */
+/* la precipitación se toma de cinco modelos, hora a hora (ver median y centro): un solo modelo puede pasarse o quedarse corto */
 const MODELOS = ['ecmwf_ifs025','icon_seamless','gfs_seamless','meteofrance_seamless','ukmo_seamless'];
 /* AROME HD de Météo-France (1,5 km) ve mejor el relieve, pero solo llega a unas 48 h: en ese plazo es el que más pesa */
 const AROME = 'meteofrance_arome_france_hd', PESO_AROME = 0.7;
@@ -983,6 +983,8 @@ function urlModels(s){
   return 'https://api.open-meteo.com/v1/forecast?' + p;
 }
 const median = a => { a = a.filter(v => v != null).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m-1] + a[m]) / 2; };
+/* sin AROME: a mitad de camino entre la mediana y la media. La mediana sola se quedaba un 30 % corta a 2-3 días vista; la media sola anunciaba demasiadas nevadas de más (comprobado el 24/12/2026 con dos inviernos y medio de mediciones) */
+const centro = a => { a = a.filter(v => v != null); return a.length ? (median(a) + a.reduce((s, v) => s + v, 0) / a.length) / 2 : null; };
 function blend(h, m){
   if (!m || !m.time) return;
   const at = new Map(m.time.map((t, i) => [t, i]));
@@ -993,7 +995,7 @@ function blend(h, m){
     MODELOS.forEach((k, x) => h.pm[k].push(v[x])); h.pm[AROME].push(a);
     const md = median(v);
     if (a != null) return md == null ? a : PESO_AROME * a + (1 - PESO_AROME) * md;
-    return median(v) ?? h.precipitation[i];
+    return centro(v) ?? h.precipitation[i];
   });
   if (h.pm[MODELOS[0]].length !== h.time.length) delete h.pm;
 }
