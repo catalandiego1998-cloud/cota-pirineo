@@ -4,7 +4,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 import socket
 def pagina(p,port):
-    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.goto(f'http://127.0.0.1:{port}/page.html?d='+__import__('os').environ.get('DATOS','datos.json'));g.wait_for_function('window.LISTO',timeout=30000);return b,g
+    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.goto(f'http://127.0.0.1:{port}/'+__import__('os').environ.get('PAGINA','page.html')+'?d='+__import__('os').environ.get('DATOS','datos.json'));g.wait_for_function('window.LISTO',timeout=30000);return b,g
 def foto(g,t):
     g.evaluate('t=>seek(t)',t);return cv2.imdecode(np.frombuffer(g.screenshot(type='jpeg',quality=94),np.uint8),1)
 def main():
