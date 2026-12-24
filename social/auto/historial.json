@@ -391,5 +391,18 @@
    "estado": "cortada por nieve, km 3 a 4 (carretera secundaria, ya en marcha al crear la lista; sin historia)",
    "desde": "2026-12-22"
   }
- }
+ },
+ "paquetonesAvisados": [
+  {
+   "fecha": "2026-12-24",
+   "momento": "aviso",
+   "ventana": "2026-12-30/2027-01-01",
+   "cifras": {
+    "astun": 68,
+    "candanchu": 66,
+    "formigal": 64,
+    "panticosa": 42
+   }
+  }
+ ]
 }
