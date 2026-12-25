@@ -371,6 +371,15 @@
    "cola": "f6da36dd",
    "voz": true,
    "nota": "Reel que no caduca (reel-consejos). Aprobado por Diego el 24/12 a las 8:11. No sacarlo sin hablarlo si se confirma una muerte por el alud de Astún del 23/12"
+  },
+  {
+   "fecha": "2026-12-25",
+   "tipo": "aviso-parte",
+   "formato": "historia",
+   "estacion": "astun,candanchu",
+   "noticia": "Reabren el sábado 26/12 tras cerrar el día de Navidad: 84 km, 97 pistas y 34 remontes previstos entre las dos",
+   "autoPublish": true,
+   "url": "https://www.instagram.com/stories/cotapirineo/4060065624475174864"
   }
  ],
  "aperturasTemporada": [
@@ -393,23 +402,23 @@
   "nuria"
  ],
  "avisosVistos": {
-  "astun": "Parte del 24/12 16:40: el 25/12 la estación permanecerá CERRADA (día de Navidad); hoy abierta. Avisado a Diego, sin historia. Riesgo de aludes 4 según su parte",
-  "candanchu": "Parte del 24/12 16:40: sale «Cerrada» para el 25/12, pero su aviso solo felicita la Navidad (no explica el cierre). Avisado a Diego, sin historia",
-  "formigal": "Abierta · 120 km · 104 pistas, Formigal-Panticosa (25/12 7:57)",
-  "panticosa": "Abierta · 120 km · 104 pistas, Formigal-Panticosa (25/12 7:57)",
+  "astun": "Reabre el 26/12: 40,5 km · 46 pistas previstos (parte del 25/12 12:20). Reapertura contada en historia. Piden no esquiar fuera de pista; riesgo de aludes 4 según su parte",
+  "candanchu": "Reabre el 26/12: 43,5 km · 51 pistas previstos (parte del 25/12 12:20). Reapertura contada en historia; riesgo de aludes 3 según su parte",
+  "formigal": "Abierta · 133 km · 107 pistas previstos para el 26/12, Formigal-Panticosa (25/12 12:38)",
+  "panticosa": "Abierta · 133 km · 107 pistas previstos para el 26/12, Formigal-Panticosa (25/12 12:38)",
   "portdelcomte": "abierta · 9 pistas · 11,4 km (25/12)",
   "vallter": "Cerrada el 25/12: 0/14 pistas, sin motivo ni observaciones en su parte (25/12 8:00); accesos abiertos. Avisado a Diego, sin historia",
   "espot": "Abierta · 7/22 pistas; horario especial de Navidad de 9 a 13 h (25/12)",
-  "portaine": "Abierta · 12/25 pistas; horario especial de Navidad de 9 a 13 h (25/12)",
+  "portaine": "Abierta · 11/25 pistas; horario especial de Navidad de 9 a 13 h (25/12)",
   "boitaull": "Abierta · 12/43 pistas; horario de 9 a 13 h (25/12)",
-  "grandvalira": "abierta · 90/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
+  "grandvalira": "abierta · 91/140 pistas · Frontera con España: abierta · Frontera con Francia: abierta",
   "palarinsal": "abierta · 35/48 pistas · Carretera Pal: abierta · Carretera Arinsal: abierta",
   "ordinoarcalis": "abierta · 24/27 pistas · Carretera Arcalís: abierta",
-  "cerler": "Abierta · 29 km · 22 pistas; horario especial de Navidad de 9 a 14 h, remontes según el viento (25/12 8:11)",
+  "cerler": "Abierta · 39 km · 30 pistas previstos para el 26/12 (25/12 14:17)",
   "lamolina": "Abierta · 15/67 pistas; sin observaciones (25/12)",
   "nuria": "Abierta · 3/11 pistas; «Estación cerrada a las 13.00h. Zona del bosque cerrada por fuerte viento» (25/12 8:30; horario del día de Navidad, sin historia)",
-  "baqueira": "Abierta · 88/122 pistas · 118 km (ATUDEM, 25/12 9:00)",
-  "masella": "Abierta · 20/65 pistas · 29 km (ATUDEM, 25/12 9:00)"
+  "baqueira": "Abierta · 95/122 pistas · 128 km (ATUDEM, 25/12 17:30)",
+  "masella": "Abierta · 25/65 pistas · 36 km (ATUDEM, 25/12 17:30)"
  },
  "aperturasAnunciadas": {
   "baqueira": "2026-12-19"
