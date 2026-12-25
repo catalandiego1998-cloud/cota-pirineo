@@ -689,6 +689,119 @@
     "instala": 0,
     "bienv": 0
    }
+  },
+  {
+   "fecha": "2026-12-25",
+   "seguidores": 1568,
+   "visitasAyer": 80,
+   "campanitas": {
+    "total": 68,
+    "porEstacion": {
+     "astun": 11,
+     "candanchu": 12,
+     "formigal": 23,
+     "panticosa": 2,
+     "cerler": 8,
+     "baqueira": 15,
+     "masella": 1,
+     "lamolina": 4,
+     "boitaull": 2,
+     "portaine": 3,
+     "espot": 2,
+     "vallter": 3,
+     "portdelcomte": 1,
+     "nuria": 1,
+     "grandvalira": 6,
+     "palarinsal": 1,
+     "ordinoarcalis": 2
+    }
+   },
+   "espesor": {
+    "nuria": [
+     20,
+     30,
+     "25/12 a las 08:30"
+    ],
+    "lamolina": [
+     20,
+     40,
+     "25/12 a las 08:00"
+    ],
+    "portaine": [
+     20,
+     40,
+     "25/12 a las 08:35"
+    ],
+    "espot": [
+     15,
+     25,
+     "25/12 a las 08:35"
+    ],
+    "ordinoarcalis": [
+     70,
+     120,
+     "24/12/2026 a las 14:29"
+    ],
+    "portdelcomte": [
+     5,
+     40,
+     "23/12/26 (14:55 PM)"
+    ],
+    "palarinsal": [
+     50,
+     80,
+     "24/12/2026 a las 12:36"
+    ],
+    "cerler": [
+     60,
+     90,
+     "a las 16:47 h del 24 de diciembre de 2026"
+    ],
+    "grandvalira": [
+     40,
+     100,
+     "24/12/2026 a las 16:36"
+    ],
+    "formigal": [
+     30,
+     130,
+     "a las 15:51 h del 24 de diciembre de 2026"
+    ],
+    "panticosa": [
+     30,
+     130,
+     "a las 15:51 h del 24 de diciembre de 2026"
+    ],
+    "astun": [
+     60,
+     110,
+     "jueves, 24 diciembre 16:40"
+    ],
+    "candanchu": [
+     0,
+     0,
+     "jueves, 24 diciembre 16:40"
+    ],
+    "baqueira": [
+     60,
+     100,
+     "hoy a las 07:30 (ATUDEM)"
+    ],
+    "masella": [
+     20,
+     50,
+     "hoy a las 07:30 (ATUDEM)"
+    ]
+   },
+   "compartidosAyer": {
+    "envia": 0,
+    "guarda": 0,
+    "llega": 0,
+    "guia": 1,
+    "icono": 17,
+    "instala": 0,
+    "bienv": 3
+   }
   }
  ],
  "semanas": [
