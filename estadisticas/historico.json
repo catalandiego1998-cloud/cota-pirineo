@@ -802,6 +802,129 @@
     "instala": 0,
     "bienv": 3
    }
+  },
+  {
+   "fecha": "2026-12-26",
+   "seguidores": 1579,
+   "visitasAyer": 126,
+   "campanitas": {
+    "total": 71,
+    "porEstacion": {
+     "astun": 12,
+     "candanchu": 13,
+     "formigal": 23,
+     "panticosa": 2,
+     "cerler": 8,
+     "baqueira": 16,
+     "masella": 1,
+     "lamolina": 4,
+     "boitaull": 2,
+     "portaine": 3,
+     "espot": 2,
+     "vallter": 3,
+     "portdelcomte": 1,
+     "nuria": 1,
+     "grandvalira": 6,
+     "palarinsal": 1,
+     "ordinoarcalis": 2
+    }
+   },
+   "espesor": {
+    "nuria": [
+     20,
+     30,
+     "26/12 a las 08:30"
+    ],
+    "lamolina": [
+     20,
+     40,
+     "26/12 a las 08:00"
+    ],
+    "espot": [
+     15,
+     25,
+     "26/12 a las 08:35"
+    ],
+    "boitaull": [
+     40,
+     60,
+     "26/12 a las 08:00"
+    ],
+    "vallter": [
+     10,
+     20,
+     "26/12 a las 08:00"
+    ],
+    "portaine": [
+     20,
+     40,
+     "26/12 a las 08:35"
+    ],
+    "palarinsal": [
+     40,
+     80,
+     "25/12/2026 a las 13:29"
+    ],
+    "ordinoarcalis": [
+     70,
+     120,
+     "25/12/2026 a las 12:05"
+    ],
+    "grandvalira": [
+     40,
+     100,
+     "25/12/2026 a las 16:23"
+    ],
+    "cerler": [
+     60,
+     90,
+     "a las 14:17 h del 25 de diciembre de 2026"
+    ],
+    "formigal": [
+     30,
+     130,
+     "a las 12:38 h del 25 de diciembre de 2026"
+    ],
+    "panticosa": [
+     30,
+     130,
+     "a las 12:38 h del 25 de diciembre de 2026"
+    ],
+    "portdelcomte": [
+     5,
+     30,
+     "25/12/26 (19:49 PM)"
+    ],
+    "astun": [
+     60,
+     110,
+     "viernes, 25 diciembre 12:20"
+    ],
+    "candanchu": [
+     50,
+     160,
+     "viernes, 25 diciembre 12:20"
+    ],
+    "baqueira": [
+     60,
+     100,
+     "hoy a las 07:30 (ATUDEM)"
+    ],
+    "masella": [
+     20,
+     50,
+     "hoy a las 07:30 (ATUDEM)"
+    ]
+   },
+   "compartidosAyer": {
+    "envia": 0,
+    "guarda": 0,
+    "llega": 0,
+    "guia": 0,
+    "icono": 21,
+    "instala": 2,
+    "bienv": 1
+   }
   }
  ],
  "semanas": [
