@@ -453,6 +453,17 @@
     "formigal": 64,
     "panticosa": 42
    }
+  },
+  {
+   "fecha": "2026-12-27",
+   "momento": "alerta",
+   "ventana": "2026-12-30/2027-01-03",
+   "cifras": {
+    "astun": 133,
+    "candanchu": 115,
+    "formigal": 108,
+    "panticosa": 78
+   }
   }
  ]
 }
