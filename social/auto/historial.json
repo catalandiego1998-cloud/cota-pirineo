@@ -396,19 +396,19 @@
    "formato": "reel",
    "hora": "13:00",
    "autoPublish": true,
-   "cola": "3ec5b63f",
+   "cola": "6aed895b",
    "voz": true,
    "respuesta": "Sí, y va de menos a más.",
    "cifras": {
     "astun": 94,
-    "formigal": 93,
-    "candanchu": 91,
+    "formigal": 90,
+    "candanchu": 90,
     "panticosa": 71,
-    "baqueira": 50,
-    "ordinoarcalis": 32,
+    "baqueira": 46,
+    "ordinoarcalis": 30,
     "grandvalira": 29,
-    "palarinsal": 26,
-    "cerler": 18
+    "palarinsal": 25,
+    "cerler": 12
    },
    "nota": "Aprobado por Diego en el chat el 28/12 a las 9:44, a las 13:00 en vez de 19:30. Lo más fuerte, el sábado 2"
   }
