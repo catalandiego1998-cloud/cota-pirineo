@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-28T07:45:00+01:00",
+ "actualizado": "2026-12-28T17:45:00+01:00",
  "estadoFecha": "28 de diciembre",
  "estado": {
   "astun": true,
@@ -23,13 +23,13 @@
  },
  "forzar": {},
  "aludes": {
-  "nivel": 3,
-  "nombre": "Notable",
-  "emitido": "el 27 de diciembre a las 17:00, válido para el 28 de diciembre",
-  "resumen": "Placas de viento por encima de unos 2000 m, en todas las orientaciones, por el viento fuerte del norte; manto aún inestable en umbrías. Peligro sin cambios previsto para el martes 29.",
+  "nivel": 2,
+  "nombre": "Limitado",
+  "emitido": "el 28 de diciembre a las 17:00, válido para el 29 de diciembre",
+  "resumen": "Placas de viento por encima de unos 2000 m en todas las orientaciones, sobre todo en umbrías, y purgas de nieve húmeda en cotas bajas. Peligro sin cambios previsto para el miércoles 30.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
- "noticiasFecha": "20 de diciembre de 2026",
+ "noticiasFecha": "28 de diciembre de 2026",
  "noticias": {
   "astun": [
    [
@@ -85,6 +85,12 @@
   ],
   "formigal": [
    [
+    "2026-12-21",
+    "Apertura en las estaciones de Aramón: Formigal-Panticosa abre el 22 de diciembre y Valdelinares y Javalambre llegan con nieve",
+    "Qué!",
+    "https://www.que.es/2026/12/21/apertura-estaciones-aramon/"
+   ],
+   [
     "2026-12-19",
     "Aramón abre sus estaciones de esquí a partir del 22 de diciembre",
     "Nevasport",
@@ -101,16 +107,16 @@
     "Astún y Candanchú reabren mientras Cerler sigue ampliando oferta esquiable",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71870/astun-y-candanchu-reabren-mientras-cerler-sigue-ampliando-oferta-esquiable/"
-   ],
-   [
-    "2026-12-17",
-    "Marchica pone fecha a sus cuatro grandes festivales de música en la nieve",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es/noticia/medusa-andres-campo-marchica-formigal-festivales-2027"
    ]
   ],
   "panticosa": [
    [
+    "2026-12-21",
+    "Apertura en las estaciones de Aramón: Formigal-Panticosa abre el 22 de diciembre y Valdelinares y Javalambre llegan con nieve",
+    "Qué!",
+    "https://www.que.es/2026/12/21/apertura-estaciones-aramon/"
+   ],
+   [
     "2026-12-19",
     "Aramón abre sus estaciones de esquí a partir del 22 de diciembre",
     "Nevasport",
@@ -127,15 +133,15 @@
     "Astún y Candanchú reabren mientras Cerler sigue ampliando oferta esquiable",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71870/astun-y-candanchu-reabren-mientras-cerler-sigue-ampliando-oferta-esquiable/"
-   ],
-   [
-    "2026-12-16",
-    "El Balneario de Panticosa estrena Bus de la Nieve y refuerza el après-ski",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/71854/el-balneario-de-panticosa-refuerza-el-apres-ski-tras-esquiar-en-panticosa/"
    ]
   ],
   "cerler": [
+   [
+    "2026-12-21",
+    "Apertura en las estaciones de Aramón: Formigal-Panticosa abre el 22 de diciembre y Valdelinares y Javalambre llegan con nieve",
+    "Qué!",
+    "https://www.que.es/2026/12/21/apertura-estaciones-aramon/"
+   ],
    [
     "2026-12-19",
     "Aramón gestionará el telecabina de Benasque a Cerler, que sigue sin fecha de apertura",
@@ -153,12 +159,6 @@
     "Astún y Candanchú reabren mientras Cerler sigue ampliando oferta esquiable",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71870/astun-y-candanchu-reabren-mientras-cerler-sigue-ampliando-oferta-esquiable/"
-   ],
-   [
-    "2026-12-18",
-    "Dónde esquiar este fin de semana con nuevas aperturas y más nieve en el Pirineo",
-    "Lugares de Nieve",
-    "https://www.lugaresdenieve.com/?q=es/noticia/apertura-estaciones-nieve-esqui-peninsula-2026"
    ]
   ],
   "baqueira": [
@@ -403,16 +403,16 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/las-estaciones-de-andorra-se-preparan-para-una-navidad-con-m-s-nieve-y-actividades-para"
    ],
    [
+    "2026-12-17",
+    "Las estaciones de Andorra encaran la Navidad con previsión de nevadas y una agenda repleta de planes",
+    "Merca2",
+    "https://www.merca2.es/2026/12/17/las-estaciones-de-andorra-encaran-la-navidad-con-prevision-de-nevadas-y-una-agenda-repleta-de-planes-2581398/"
+   ],
+   [
     "2026-12-15",
     "Así será el nuevo parking soterrado El Tarter con 110 viviendas de lujo",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71852/el-tarter-enterrara-su-gran-parking-y-levantara-110-viviendas-de-lujo/"
-   ],
-   [
-    "2026-12-15",
-    "Grandvalira inicia la venta del Forfait Plus+ con un 15% desde el segundo día",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/71846/grandvalira-resorts-activa-la-venta-del-forfait-plus-la-opcion-mas-flexible-para-disfrutar-del-esqui-en-las-estaciones-de-andorra/"
    ]
   ],
   "palarinsal": [
@@ -429,16 +429,16 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/las-estaciones-de-andorra-se-preparan-para-una-navidad-con-m-s-nieve-y-actividades-para"
    ],
    [
+    "2026-12-17",
+    "Las estaciones de Andorra encaran la Navidad con previsión de nevadas y una agenda repleta de planes",
+    "Merca2",
+    "https://www.merca2.es/2026/12/17/las-estaciones-de-andorra-encaran-la-navidad-con-prevision-de-nevadas-y-una-agenda-repleta-de-planes-2581398/"
+   ],
+   [
     "2026-12-15",
     "Grandvalira inicia la venta del Forfait Plus+ con un 15% desde el segundo día",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71846/grandvalira-resorts-activa-la-venta-del-forfait-plus-la-opcion-mas-flexible-para-disfrutar-del-esqui-en-las-estaciones-de-andorra/"
-   ],
-   [
-    "2026-12-13",
-    "La falta de nieve frena las reservas para esquiar en Andorra esta Navidad",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/71833/la-falta-de-nieve-frena-las-reservas-para-esquiar-en-andorra-esta-navidad/"
    ]
   ],
   "ordinoarcalis": [
@@ -455,16 +455,16 @@
     "https://www.lugaresdenieve.com/?q=es/noticia/las-estaciones-de-andorra-se-preparan-para-una-navidad-con-m-s-nieve-y-actividades-para"
    ],
    [
+    "2026-12-17",
+    "Las estaciones de Andorra encaran la Navidad con previsión de nevadas y una agenda repleta de planes",
+    "Merca2",
+    "https://www.merca2.es/2026/12/17/las-estaciones-de-andorra-encaran-la-navidad-con-prevision-de-nevadas-y-una-agenda-repleta-de-planes-2581398/"
+   ],
+   [
     "2026-12-15",
     "Grandvalira inicia la venta del Forfait Plus+ con un 15% desde el segundo día",
     "Nevasport",
     "https://www.nevasport.com/noticias/art/71846/grandvalira-resorts-activa-la-venta-del-forfait-plus-la-opcion-mas-flexible-para-disfrutar-del-esqui-en-las-estaciones-de-andorra/"
-   ],
-   [
-    "2026-12-13",
-    "La falta de nieve frena las reservas para esquiar en Andorra esta Navidad",
-    "Nevasport",
-    "https://www.nevasport.com/noticias/art/71833/la-falta-de-nieve-frena-las-reservas-para-esquiar-en-andorra-esta-navidad/"
    ]
   ]
  },
