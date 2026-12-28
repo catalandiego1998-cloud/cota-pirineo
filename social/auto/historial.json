@@ -389,6 +389,28 @@
    "noticia": "Reabre tras cerrar el día de Navidad: 3 pistas verdes, 1 km, 10-20 cm de espesor",
    "autoPublish": true,
    "url": "https://www.instagram.com/stories/cotapirineo/4060548799009834865"
+  },
+  {
+   "fecha": "2026-12-28",
+   "tipo": "semana",
+   "formato": "reel",
+   "hora": "13:00",
+   "autoPublish": true,
+   "cola": "3ec5b63f",
+   "voz": true,
+   "respuesta": "Sí, y va de menos a más.",
+   "cifras": {
+    "astun": 94,
+    "formigal": 93,
+    "candanchu": 91,
+    "panticosa": 71,
+    "baqueira": 50,
+    "ordinoarcalis": 32,
+    "grandvalira": 29,
+    "palarinsal": 26,
+    "cerler": 18
+   },
+   "nota": "Aprobado por Diego en el chat el 28/12 a las 9:44, a las 13:00 en vez de 19:30. Lo más fuerte, el sábado 2"
   }
  ],
  "aperturasTemporada": [
