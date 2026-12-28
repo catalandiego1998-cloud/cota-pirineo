@@ -464,6 +464,17 @@
     "formigal": 108,
     "panticosa": 78
    }
+  },
+  {
+   "fecha": "2026-12-28",
+   "momento": "cambio",
+   "ventana": "2026-12-30/2027-01-03",
+   "cifras": {
+    "astun": 102,
+    "candanchu": 97,
+    "formigal": 99,
+    "panticosa": 73
+   }
   }
  ]
 }
