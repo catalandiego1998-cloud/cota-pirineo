@@ -4,11 +4,11 @@
 //   /api/avisos/revisar?ver=1     -> solo muestra la última revisión
 //   /api/avisos/revisar?simular=1 -> calcula ahora sin enviar nada (para comprobar las reglas)
 import { ESTACIONES, REGLAS, detectarTodas } from '../../../lib/paqueton.js';
-import { kv, enviar, suscripciones, json } from '../../../lib/avisos.js';
+import { kv, encolar, suscripciones, json } from '../../../lib/avisos.js';
 const CADA = 60 * 60 * 1000;
 
 async function revisar(env){
-  const K = kv(env), res = [], enviados = [];
+  const K = kv(env), res = [], enviados = [], cola = [], marcas = [];
   const det = await detectarTodas();
   let subs = null;
   for (let i = 0; i < ESTACIONES.length; i++){
@@ -21,14 +21,13 @@ async function revisar(env){
     if (r.nivel === 'vista' && await K.get(`${base}:alerta`)) continue;
     subs ??= await suscripciones(env);
     const dest = subs.filter(x => x.estaciones?.includes(s.id));
-    let ok = 0, cad = 0, err = 0;
-    for (const x of dest){
-      const e = await enviar(env, x.sub, r.texto);
-      if (e === 'ok') ok++; else if (e === 'caducada'){ cad++; await K.delete(x.key); } else err++;
-    }
-    await K.put(`${base}:${r.nivel}`, JSON.stringify({en: new Date().toISOString(), alta: r.alta, base: r.base, enviados: ok}), {expirationTtl: 10 * 86400});
-    enviados.push({id: s.id, nivel: r.nivel, fecha: r.fecha, destinatarios: dest.length, ok, caducadas: cad, errores: err});
+    enviados.push({id: s.id, nivel: r.nivel, fecha: r.fecha, destinatarios: dest.length});
+    if (dest.length) cola.push({id: s.id, nivel: r.nivel, fecha: r.fecha, texto: r.texto, faltan: dest.map(x => x.key)});
+    marcas.push([`${base}:${r.nivel}`, JSON.stringify({en: new Date().toISOString(), alta: r.alta, base: r.base, destinatarios: dest.length})]);
   }
+  /* primero a la cola y después la marca de «ya avisado»: si algo falla, se repite en la siguiente revisión en vez de perderse */
+  if (cola.length) await encolar(env, cola);
+  for (const [k, v] of marcas) await K.put(k, v, {expirationTtl: 10 * 86400});
   const out = {cuando: new Date().toISOString(), reglas: REGLAS, estaciones: res, enviados};
   await K.put('revision', JSON.stringify(out));
   return out;
@@ -57,6 +56,7 @@ export async function onRequestGet({ request, env, waitUntil }){
     if (!u.searchParams.has('ver')) return json({revisando: toca});
     const subs = await suscripciones(env);
     const porEstacion = Object.fromEntries(ESTACIONES.map(s => [s.id, subs.filter(x => x.estaciones?.includes(s.id)).length]));
-    return json({revisando: toca, ultima: ult, apuntados: {total: subs.length, porEstacion}});
+    const envios = ((await K.get('cola', 'json')) || []).map(({faltan, texto, ...x}) => ({...x, faltan: faltan.length}));
+    return json({revisando: toca, ultima: ult, envios, apuntados: {total: subs.length, porEstacion}});
   } catch (e) { return json({error: String(e.message || e)}, 503); }
 }

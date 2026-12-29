@@ -28,6 +28,7 @@
 import { calienta } from '../prevision.js';
 import { onRequestGet as revisarAvisos } from '../avisos/revisar.js';
 import { ESTACIONES } from '../../../lib/paqueton.js';
+import { enviarCola } from '../../../lib/avisos.js';
 const API = 'https://graph.facebook.com/v21.0';
 const IG_ID = '17841413600287462';            // @cotapirineo (identificador público, no es secreto)
 const HOSTS = ['cotapirineo.com', 'www.cotapirineo.com', 'cotapirineo.pages.dev'];
@@ -158,6 +159,8 @@ async function tic(env) {
 async function mantenimiento(env, origen, waitUntil) {
   const ahora = new Date(), hora = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(ahora);
   if (ahora.getUTCMinutes() === 4 && hora >= 7 && hora < 23) return revisarAvisos({ request: new Request(origen + '/api/avisos/revisar'), env, waitUntil });
+  /* cada dos minutos, para que KV ya devuelva la cola al día y no se repitan envíos */
+  if (ahora.getUTCMinutes() % 2 === 0 && await enviarCola(env)) return;
   await calienta(env, origen, ESTACIONES[Math.floor(ahora / 60000) % ESTACIONES.length].id);
 }
 
