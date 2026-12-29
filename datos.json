@@ -1,6 +1,6 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-29T07:50:00+01:00",
+ "actualizado": "2026-12-29T17:45:00+01:00",
  "estadoFecha": "29 de diciembre",
  "estado": {
   "astun": true,
@@ -11,7 +11,7 @@
   "baqueira": true,
   "masella": true,
   "lamolina": true,
-  "boitaull": false,
+  "boitaull": true,
   "portaine": true,
   "espot": true,
   "vallter": true,
@@ -25,8 +25,8 @@
  "aludes": {
   "nivel": 2,
   "nombre": "Limitado",
-  "emitido": "el 28 de diciembre a las 17:00, válido para el 29 de diciembre",
-  "resumen": "Placas de viento por encima de unos 2000 m en todas las orientaciones, sobre todo en umbrías, y purgas de nieve húmeda en cotas bajas. Peligro sin cambios previsto para el miércoles 30.",
+  "emitido": "el 29 de diciembre a las 17:00, válido para el 30 de diciembre",
+  "resumen": "Placas de viento antiguas sobre capas débiles en umbrías por encima de unos 2400 m, de tamaño grande y poco frecuentes. Peligro en aumento para el jueves 31 en la frontera con Francia.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "28 de diciembre de 2026",
