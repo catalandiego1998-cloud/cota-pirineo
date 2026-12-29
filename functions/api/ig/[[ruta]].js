@@ -62,7 +62,12 @@ export async function onRequest({ request, env, params }) {
       if (ruta === 'rehacer') {
         const prev = K && JSON.parse(await K.get(marca) || 'null');
         if (!prev?.respuesta) return json({ error: 'Ese comentario no tiene una respuesta del puente que se pueda cambiar' }, 404);
-        await ig(env, `/${prev.respuesta}`, {}, 'DELETE');
+        /* si Diego ya la ha borrado a mano en Instagram, Meta contesta con el error 100: se sigue solo si de verdad ya no está */
+        try { await ig(env, `/${prev.respuesta}`, {}, 'DELETE'); }
+        catch (e) {
+          const r = e.codigo === 100 ? await ig(env, `/${b.comentario}/replies`, { fields: 'id', limit: '50' }) : null;
+          if (!r || (r.data || []).some(x => x.id === prev.respuesta)) throw e;
+        }
         await K.delete(marca);
       } else if (K && await K.get(marca)) return json({ error: 'Ese comentario ya tiene respuesta del puente' }, 409);
       const d = await ig(env, `/${b.comentario}/replies`, { message: texto }, 'POST');
