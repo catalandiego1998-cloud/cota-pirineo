@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2026-12-29T17:45:00+01:00",
- "estadoFecha": "29 de diciembre",
+ "actualizado": "2026-12-30T07:45:00+01:00",
+ "estadoFecha": "30 de diciembre",
  "estado": {
   "astun": true,
   "candanchu": true,
@@ -11,7 +11,7 @@
   "baqueira": true,
   "masella": true,
   "lamolina": true,
-  "boitaull": true,
+  "boitaull": false,
   "portaine": true,
   "espot": true,
   "vallter": true,
@@ -472,7 +472,7 @@
   "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-22T07:35:00+01:00"
  },
  "parteHoy": {
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "estaciones": {
    "nuria": {
     "abierta": true,
@@ -484,7 +484,7 @@
     "remontesTot": 5,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "29/12 a las 08:30"
+    "emitido": "30/12 a las 08:30"
    },
    "lamolina": {
     "abierta": true,
@@ -496,7 +496,7 @@
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "29/12 a las 08:00"
+    "emitido": "30/12 a las 08:00"
    },
    "boitaull": {
     "abierta": false,
@@ -508,31 +508,7 @@
     "remontesTot": 0,
     "espMin": null,
     "espMax": null,
-    "emitido": "29/12 a las 06:40"
-   },
-   "vallter": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 1,
-    "pistas": 3,
-    "pistasTot": 14,
-    "remontes": 5,
-    "remontesTot": 9,
-    "espMin": 10,
-    "espMax": 20,
-    "emitido": "29/12 a las 08:00"
-   },
-   "espot": {
-    "abierta": true,
-    "estado": "Abierta",
-    "km": 13,
-    "pistas": 9,
-    "pistasTot": 22,
-    "remontes": 5,
-    "remontesTot": 5,
-    "espMin": 15,
-    "espMax": 25,
-    "emitido": "29/12 a las 08:35"
+    "emitido": "30/12 a las 06:40"
    },
    "portaine": {
     "abierta": true,
@@ -544,13 +520,37 @@
     "remontesTot": 7,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "29/12 a las 08:35"
+    "emitido": "30/12 a las 08:35"
+   },
+   "espot": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 15,
+    "pistas": 11,
+    "pistasTot": 22,
+    "remontes": 5,
+    "remontesTot": 5,
+    "espMin": 15,
+    "espMax": 25,
+    "emitido": "30/12 a las 08:35"
+   },
+   "vallter": {
+    "abierta": true,
+    "estado": "Abierta",
+    "km": 1,
+    "pistas": 3,
+    "pistasTot": 14,
+    "remontes": 5,
+    "remontesTot": 9,
+    "espMin": 10,
+    "espMax": 20,
+    "emitido": "30/12 a las 08:00"
    },
    "baqueira": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 132,
-    "pistas": 97,
+    "km": 116,
+    "pistas": 88,
     "pistasTot": 122,
     "remontes": 0,
     "remontesTot": 36,
