@@ -1294,6 +1294,124 @@
     "instala": 8,
     "bienv": 6
    }
+  },
+  {
+   "fecha": "2026-12-30",
+   "seguidores": 2241,
+   "visitasAyer": 406,
+   "campanitas": {
+    "total": 88,
+    "porEstacion": {
+     "astun": 16,
+     "candanchu": 17,
+     "formigal": 29,
+     "panticosa": 4,
+     "cerler": 10,
+     "baqueira": 22,
+     "masella": 4,
+     "lamolina": 6,
+     "boitaull": 3,
+     "portaine": 5,
+     "espot": 3,
+     "vallter": 4,
+     "portdelcomte": 3,
+     "nuria": 2,
+     "grandvalira": 11,
+     "palarinsal": 5,
+     "ordinoarcalis": 7
+    }
+   },
+   "espesor": {
+    "nuria": [
+     20,
+     30,
+     "30/12 a las 08:30"
+    ],
+    "lamolina": [
+     20,
+     40,
+     "30/12 a las 08:00"
+    ],
+    "cerler": [
+     50,
+     80,
+     "a las 17:21 h del 29 de diciembre de 2026"
+    ],
+    "formigal": [
+     20,
+     125,
+     "a las 7:42 h del 30 de diciembre de 2026"
+    ],
+    "panticosa": [
+     20,
+     125,
+     "a las 7:42 h del 30 de diciembre de 2026"
+    ],
+    "espot": [
+     15,
+     25,
+     "30/12 a las 08:35"
+    ],
+    "vallter": [
+     10,
+     20,
+     "30/12 a las 08:00"
+    ],
+    "portaine": [
+     20,
+     40,
+     "30/12 a las 08:35"
+    ],
+    "ordinoarcalis": [
+     70,
+     120,
+     "29/12/2026 a las 09:17"
+    ],
+    "palarinsal": [
+     25,
+     50,
+     "29/12/2026 a las 14:27"
+    ],
+    "grandvalira": [
+     20,
+     100,
+     "Mié, 30/12/2026 a las 07:47"
+    ],
+    "portdelcomte": [
+     5,
+     30,
+     "28/12/26 (09:12 AM)"
+    ],
+    "astun": [
+     50,
+     100,
+     "martes, 29 diciembre 16:38"
+    ],
+    "candanchu": [
+     40,
+     130,
+     "martes, 29 diciembre 16:38"
+    ],
+    "baqueira": [
+     60,
+     100,
+     "hoy a las 07:30 (ATUDEM)"
+    ],
+    "masella": [
+     20,
+     40,
+     "hoy a las 07:30 (ATUDEM)"
+    ]
+   },
+   "compartidosAyer": {
+    "envia": 0,
+    "guarda": 0,
+    "llega": 0,
+    "guia": 51,
+    "icono": 37,
+    "instala": 3,
+    "bienv": 7
+   }
   }
  ],
  "semanas": [
