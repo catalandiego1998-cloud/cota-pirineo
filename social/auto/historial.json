@@ -420,6 +420,21 @@
    "publicacion": "17874684198659285",
    "enlace": "https://www.instagram.com/reel/DhgNkFOC418/",
    "nota": "Broma del 28 de diciembre (4 m de nieve). No es una prevision real: no usar sus cifras."
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "finde",
+   "formato": "reel",
+   "tema": "nevada del puente (no es paqueton: lluvia en la base)",
+   "carpeta": "social/publicaciones/2026-12-30-puente",
+   "voz": true,
+   "cola": "0a521bd0",
+   "cifras": {
+    "formigal": 137,
+    "astun": 114,
+    "candanchu": 104,
+    "panticosa": 98
+   }
   }
  ],
  "aperturasTemporada": [

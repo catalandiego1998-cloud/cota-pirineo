@@ -1,0 +1,3 @@
+import fs from 'fs';const N=await import('/tmp/cm/r2.js'),P=await import('/tmp/cm/p2.js');const o={};
+for(const s of P.ESTACIONES){const [a,m]=(await(await fetch('https://cotapirineo.pages.dev/api/prevision?id='+s.id)).text()).split('\n').map(t=>JSON.parse(t));const d=N.resumen(a,m).d.filter(x=>x.f>='2026-12-31'&&x.f<='2027-01-03');o[s.id]={n:s.n,a:d.reduce((q,x)=>q+Math.round(x.a),0),b:d.reduce((q,x)=>q+Math.round(x.b),0),dias:d.map(x=>[x.f.slice(8),Math.round(x.a),Math.round(x.b)])}}
+fs.writeFileSync('cifras.json',JSON.stringify(o));for(const k in o)console.log(k,o[k].a,o[k].b,JSON.stringify(o[k].dias))
