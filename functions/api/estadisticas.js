@@ -31,6 +31,15 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (env.STATS_KEY && url.searchParams.get('clave') !== env.STATS_KEY) return json({ error: 'Falta la clave' }, 401);
   if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID) return json({ error: 'Faltan las variables CF_API_TOKEN o CF_ACCOUNT_ID en el proyecto de Pages' }, 500);
 
+  /* ?kv=1: operaciones del almacén (KV) por hora, para vigilar el tope gratuito de 1.000 escrituras al día, que se pone a cero a las 00:00 UTC */
+  if (url.searchParams.has('kv')) try {
+    const r = await fetch(GQL, { method: 'POST', headers: { 'authorization': `Bearer ${env.CF_API_TOKEN}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ query: `query ($acc: String!, $d: Time!) { viewer { accounts(filter: { accountTag: $acc }) { kvOperationsAdaptiveGroups(limit: 2000, filter: { datetime_geq: $d }, orderBy: [datetimeHour_ASC]) { sum { requests } dimensions { datetimeHour actionType namespaceId } } } } }`,
+        variables: { acc: env.CF_ACCOUNT_ID, d: new Date(Date.now() - 3 * 86400000).toISOString() } }) }), b = await r.json();
+    if (!r.ok || b.errors?.length) throw new Error(JSON.stringify(b.errors || r.status));
+    return json({ horasUTC: (b.data?.viewer?.accounts?.[0]?.kvOperationsAdaptiveGroups || []).map(x => ({ hora: x.dimensions.datetimeHour, tipo: x.dimensions.actionType, almacen: String(x.dimensions.namespaceId).slice(-4), n: x.sum.requests })) });
+  } catch (e) { return json({ error: 'No se ha podido consultar Cloudflare', detalle: String(e.message || e) }, 502); }
+
   const dias = Math.min(31, Math.max(1, parseInt(url.searchParams.get('dias') || '7', 10) || 7));
   const cacheKey = new Request(`https://${HOST}/api/estadisticas?dias=${dias}`);
   const cache = caches.default;
