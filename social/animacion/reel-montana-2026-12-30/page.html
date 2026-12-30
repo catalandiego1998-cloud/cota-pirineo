@@ -93,7 +93,7 @@ async function monta(){D=await(await fetch(new URLSearchParams(location.search).
  <div class="a" id="pers" style="left:640px;top:${Y0-955}px;width:380px;height:960px;z-index:45">${PERS}</div>
  <div id="logo"><svg viewBox="0 0 244 102"><polygon points="156,39 118,0 65,52 0,102 123,39 134,49" fill="#fff"/><polygon points="244,96 181,36 54,96" fill="#8dbcec"/></svg><div><b>COTA</b><s>PIRINEO</s></div></div><div id="cap"></div><div id="cr"></div>`;
  v.querySelectorAll('[id]').forEach(e=>$[e.id]=e);$.dia=[...v.querySelectorAll('.dia')];$.es=[...v.querySelectorAll('.es')];$.oo=[...v.querySelectorAll('.oo')];
- for(const[e,y]of[[$.ra,346],[$.rb,472]])e.style.cssText=`position:absolute;left:28px;width:640px;top:${y*696/390}px;height:${66*696/390}px;border:9px solid ${AM};border-radius:26px;box-shadow:0 0 0 6px rgb(255 200 30/.25)`;
+ for(const[e,y]of[[$.ra,375],[$.rb,508]])e.style.cssText=`position:absolute;left:28px;width:640px;top:${y*696/390}px;height:${66*696/390}px;border:9px solid ${AM};border-radius:26px;box-shadow:0 0 0 6px rgb(255 200 30/.25)`;
  await Promise.all([...document.images].map(i=>i.decode()));await Promise.all(['600','700','800'].map(q=>document.fonts.load(q+' 40px R')));fx=$.f.getContext('2d');cx=$.c.getContext('2d');sierra();montana();let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;FL=[...Array(300)].map(()=>({x:r(),y:r(),z:.3+r()*r()*1.5,f:r()*6.3}));window.LISTO={dur:D.fin}}
 function lin(el,t,a,b,st=.06){el.style.display=t>=a-.05&&t<b+.02?'':'none';[...el.querySelectorAll('.ln>span')].forEach((s,i)=>{const q=spring(t-a-i*st,11,.88),o=ei(seg(t,b-.2,b));s.style.transform=`translateY(${(1-q)*118-o*122}%)`})}
 const sh=(e,o)=>{e.style.display=o?'':'none'};

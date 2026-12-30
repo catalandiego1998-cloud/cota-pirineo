@@ -428,12 +428,12 @@
    "tema": "nevada del puente (no es paqueton: lluvia en la base)",
    "carpeta": "social/publicaciones/2026-12-30-puente",
    "voz": true,
-   "cola": "c9e06d52",
+   "cola": "22ab4de5",
    "cifras": {
-    "formigal": 137,
-    "astun": 114,
-    "candanchu": 104,
-    "panticosa": 98
+    "astun": 97,
+    "candanchu": 92,
+    "formigal": 91,
+    "panticosa": 63
    }
   }
  ],
