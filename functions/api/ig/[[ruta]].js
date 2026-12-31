@@ -5,6 +5,7 @@
 //   GET  /api/ig/estado                    -> cuenta, seguidores y días del token (nunca el token)
 //   GET  /api/ig/comentarios?n=10          -> comentarios de las n últimas publicaciones, marcando los que no tienen respuesta de la cuenta
 //   POST /api/ig/responder {comentario, texto}  -> responde a un comentario (una sola vez por comentario)
+//                                             con {comentario, a, texto}: contesta dentro de la conversación al mensaje `a` (el id de `pendiente`)
 //   POST /api/ig/ocultar   {comentario}         -> oculta un comentario
 //   POST /api/ig/rehacer   {comentario, texto}  -> borra la respuesta que dio el puente a ese comentario y responde de nuevo
 // Todas piden la cabecera  x-clave: <IG_PUENTE_KEY>.
@@ -45,8 +46,11 @@ export async function onRequest({ request, env, params }) {
         if (!p.comments_count) { out.push({ ...p, comentarios: [] }); continue; }
         const c = await ig(env, `/${p.id}/comments`, { fields: 'id,text,username,timestamp,hidden,replies{id,text,username,timestamp}', limit: '50' });
         const lista = (c.data || []).filter(x => x.username !== me.username).map(x => {
-          const resp = (x.replies?.data || []);
-          return { id: x.id, usuario: x.username, texto: x.text, cuando: x.timestamp, oculto: !!x.hidden, respondido: resp.some(r => r.username === me.username), respuestas: resp.map(r => ({ usuario: r.username, texto: r.text })) };
+          const resp = (x.replies?.data || []).sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
+          /* conversación: si el último mensaje es de otra persona y llegó después de una respuesta nuestra, está pendiente */
+          const ult = resp[resp.length - 1], nuestras = resp.filter(r => r.username === me.username).length;
+          const pendiente = nuestras && ult.username !== me.username ? { id: ult.id, usuario: ult.username, texto: ult.text, cuando: ult.timestamp, nuestras } : null;
+          return { id: x.id, usuario: x.username, texto: x.text, cuando: x.timestamp, oculto: !!x.hidden, respondido: nuestras > 0, pendiente, respuestas: resp.map(r => ({ usuario: r.username, texto: r.text })) };
         });
         out.push({ ...p, caption: (p.caption || '').slice(0, 300), comentarios: lista });
       }
@@ -58,7 +62,9 @@ export async function onRequest({ request, env, params }) {
       if (ruta === 'ocultar') { await ig(env, `/${b.comentario}`, { hide: 'true' }, 'POST'); return json({ ok: true, ocultado: b.comentario }); }
       const texto = String(b.texto || '').trim();
       if (!texto || texto.length > 600) return json({ error: 'El texto tiene que tener entre 1 y 600 caracteres' }, 400);
-      const K = env.AVISOS, marca = `ig:resp:${b.comentario}`;
+      const a = b.a == null ? null : String(b.a);
+      if (a && !/^\d{5,30}$/.test(a)) return json({ error: 'El id del mensaje de la conversación no es válido' }, 400);
+      const K = env.AVISOS, marca = `ig:resp:${a || b.comentario}`;
       if (ruta === 'rehacer') {
         const prev = K && JSON.parse(await K.get(marca) || 'null');
         if (!prev?.respuesta) return json({ error: 'Ese comentario no tiene una respuesta del puente que se pueda cambiar' }, 404);
@@ -70,6 +76,13 @@ export async function onRequest({ request, env, params }) {
         }
         await K.delete(marca);
       } else if (K && await K.get(marca)) return json({ error: 'Ese comentario ya tiene respuesta del puente' }, 409);
+      if (a && ruta === 'responder') {
+        /* el mensaje tiene que ser de esa conversación, de otra persona, y no haber contestado ya la cuenta (Diego responde a veces a mano) */
+        const me = await ig(env, '/me', { fields: 'username' }), h = (await ig(env, `/${b.comentario}/replies`, { fields: 'id,username,timestamp', limit: '50' })).data || [];
+        const x = h.find(q => q.id === a);
+        if (!x || x.username === me.username) return json({ error: 'Ese mensaje no está en la conversación' }, 404);
+        if (h.some(q => q.username === me.username && Date.parse(q.timestamp) > Date.parse(x.timestamp))) return json({ error: 'La cuenta ya ha contestado después de ese mensaje' }, 409);
+      }
       const d = await ig(env, `/${b.comentario}/replies`, { message: texto }, 'POST');
       if (K) await K.put(marca, JSON.stringify({ en: new Date().toISOString(), respuesta: d.id }), { expirationTtl: 180 * 86400 });
       return json({ ok: true, respuesta: d.id });
