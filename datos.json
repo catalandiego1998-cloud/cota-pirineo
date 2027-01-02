@@ -1,7 +1,7 @@
 {
  "_info": "Archivo actualizado automáticamente por la tarea diaria de Cota Pirineo. El estado en directo sale del parte oficial (/api/parte); este archivo es el respaldo y guarda aludes y noticias.",
- "actualizado": "2027-01-01T07:45:00+01:00",
- "estadoFecha": "1 de enero",
+ "actualizado": "2027-01-02T07:36:27+01:00",
+ "estadoFecha": "2 de enero",
  "estado": {
   "astun": true,
   "candanchu": true,
@@ -23,10 +23,10 @@
  },
  "forzar": {},
  "aludes": {
-  "nivel": 2,
-  "nombre": "Limitado",
-  "emitido": "el 31 de diciembre a las 17:00, válido para el 1 de enero",
-  "resumen": "Nieve reciente y viento fuerte: probables placas de viento pequeñas y medianas desde unos 1800 m; capas débiles en umbrías sobre 2300 m. Tendencia al alza el sábado 2 de enero.",
+  "nivel": 3,
+  "nombre": "Notable",
+  "emitido": "el 1 de enero a las 17:00, válido para el 2 de enero",
+  "resumen": "Nevadas importantes y viento fuerte: placas de viento por encima de 1800 m y capas débiles en umbrías sobre 2300 m; peligro en aumento el domingo 3 de enero.",
   "url": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_PirineoAragones.pdf"
  },
  "noticiasFecha": "28 de diciembre de 2026",
@@ -469,10 +469,12 @@
   ]
  },
  "_webcamsFallando": {
-  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-22T07:35:00+01:00"
+  "https://candanchu.com/api/webcam-foto?id=cima-tortiellas": "2026-12-22T07:35:00+01:00",
+  "https://candanchu.com/api/webcam-foto?id=zapatilla": "2027-01-02T07:36:27+01:00",
+  "https://ipcamlive.com/player/snapshot.php?alias=67a0c2da05960": "2027-01-02T07:36:27+01:00"
  },
  "parteHoy": {
-  "fecha": "2027-01-01",
+  "fecha": "2027-01-02",
   "estaciones": {
    "nuria": {
     "abierta": true,
@@ -484,19 +486,19 @@
     "remontesTot": 5,
     "espMin": 20,
     "espMax": 30,
-    "emitido": "1/1 a las 08:30"
+    "emitido": "2/1 a las 08:30"
    },
    "lamolina": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 20,
-    "pistas": 19,
+    "km": 22,
+    "pistas": 21,
     "pistasTot": 67,
     "remontes": 8,
     "remontesTot": 16,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "1/1 a las 08:00"
+    "emitido": "2/1 a las 08:00"
    },
    "vallter": {
     "abierta": true,
@@ -508,7 +510,7 @@
     "remontesTot": 9,
     "espMin": 10,
     "espMax": 20,
-    "emitido": "1/1 a las 08:00"
+    "emitido": "2/1 a las 08:00"
    },
    "espot": {
     "abierta": true,
@@ -520,7 +522,7 @@
     "remontesTot": 5,
     "espMin": 15,
     "espMax": 25,
-    "emitido": "1/1 a las 08:35"
+    "emitido": "2/1 a las 08:35"
    },
    "portaine": {
     "abierta": true,
@@ -532,7 +534,7 @@
     "remontesTot": 7,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "1/1 a las 08:35"
+    "emitido": "2/1 a las 08:35"
    },
    "boitaull": {
     "abierta": true,
@@ -544,31 +546,31 @@
     "remontesTot": 10,
     "espMin": 40,
     "espMax": 60,
-    "emitido": "1/1 a las 08:18"
+    "emitido": "2/1 a las 08:18"
    },
    "baqueira": {
     "abierta": true,
     "estado": "Abierta",
     "km": 129,
-    "pistas": 99,
+    "pistas": 97,
     "pistasTot": 122,
-    "remontes": 30,
+    "remontes": 0,
     "remontesTot": 36,
     "espMin": 55,
     "espMax": 100,
-    "emitido": "hoy a las 06:30 (ATUDEM)"
+    "emitido": "hoy a las 06:31 (ATUDEM)"
    },
    "masella": {
     "abierta": true,
     "estado": "Abierta",
-    "km": 32,
-    "pistas": 27,
+    "km": 33,
+    "pistas": 29,
     "pistasTot": 65,
-    "remontes": 10,
+    "remontes": 8,
     "remontesTot": 17,
     "espMin": 20,
     "espMax": 40,
-    "emitido": "hoy a las 06:30 (ATUDEM)"
+    "emitido": "hoy a las 06:31 (ATUDEM)"
    }
   }
  }
