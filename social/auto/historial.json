@@ -455,6 +455,21 @@
      "Météo-France": 62
     }
    }
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "paqueton",
+   "formato": "reel",
+   "tema": "alerta de paquetón en Baqueira y Ordino, y por qué en La Molina y Masella no (Atlántico frente a levante)",
+   "carpeta": "social/publicaciones/2027-01-02-alerta",
+   "voz": true,
+   "cola": "f9a9c38f",
+   "cifras": {
+    "baqueira": 45,
+    "ordinoarcalis": 63,
+    "lamolina": 4,
+    "masella": 4
+   }
   }
  ],
  "aperturasTemporada": [
