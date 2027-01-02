@@ -1658,6 +1658,129 @@
     "instala": 3,
     "bienv": 4
    }
+  },
+  {
+   "fecha": "2027-01-02",
+   "seguidores": 2368,
+   "visitasAyer": 318,
+   "campanitas": {
+    "total": 108,
+    "porEstacion": {
+     "astun": 21,
+     "candanchu": 22,
+     "formigal": 37,
+     "panticosa": 5,
+     "cerler": 12,
+     "baqueira": 27,
+     "masella": 7,
+     "lamolina": 10,
+     "boitaull": 9,
+     "portaine": 6,
+     "espot": 3,
+     "vallter": 4,
+     "portdelcomte": 4,
+     "nuria": 2,
+     "grandvalira": 14,
+     "palarinsal": 7,
+     "ordinoarcalis": 10
+    }
+   },
+   "espesor": {
+    "cerler": [
+     50,
+     80,
+     "a las 16:52 h del 1 de enero de 2027"
+    ],
+    "formigal": [
+     25,
+     130,
+     "a las 16:08 h del 1 de enero de 2027"
+    ],
+    "panticosa": [
+     25,
+     130,
+     "a las 16:08 h del 1 de enero de 2027"
+    ],
+    "nuria": [
+     20,
+     30,
+     "2/1 a las 08:30"
+    ],
+    "portdelcomte": [
+     5,
+     30,
+     "01/01/27 (13:33 PM)"
+    ],
+    "grandvalira": [
+     20,
+     100,
+     "01/01/2027 a las 14:51"
+    ],
+    "palarinsal": [
+     15,
+     50,
+     "01/01/2027 a las 12:31"
+    ],
+    "vallter": [
+     10,
+     20,
+     "2/1 a las 08:00"
+    ],
+    "lamolina": [
+     20,
+     40,
+     "2/1 a las 08:00"
+    ],
+    "ordinoarcalis": [
+     55,
+     105,
+     "01/01/2027 a las 13:50"
+    ],
+    "espot": [
+     15,
+     25,
+     "2/1 a las 08:35"
+    ],
+    "portaine": [
+     20,
+     40,
+     "2/1 a las 08:35"
+    ],
+    "boitaull": [
+     40,
+     60,
+     "2/1 a las 08:18"
+    ],
+    "astun": [
+     50,
+     100,
+     "viernes, 1 enero 16:36"
+    ],
+    "candanchu": [
+     40,
+     130,
+     "viernes, 1 enero 16:36"
+    ],
+    "baqueira": [
+     55,
+     100,
+     "hoy a las 07:00 (ATUDEM)"
+    ],
+    "masella": [
+     20,
+     40,
+     "hoy a las 07:00 (ATUDEM)"
+    ]
+   },
+   "compartidosAyer": {
+    "envia": 0,
+    "guarda": 0,
+    "llega": 0,
+    "guia": 3,
+    "icono": 39,
+    "instala": 0,
+    "bienv": 1
+   }
   }
  ],
  "semanas": [
