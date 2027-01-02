@@ -435,6 +435,26 @@
     "formigal": 91,
     "panticosa": 63
    }
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "actualidad",
+   "formato": "reel",
+   "tema": "los modelos no se ponen de acuerdo en Astún: 10 o 60 cm (seguimiento el 3/1 con el dato real)",
+   "carpeta": "social/publicaciones/2027-01-02-modelos",
+   "voz": true,
+   "cola": "13ba3f51",
+   "cifras": {
+    "astun": 51,
+    "astun_base": 39,
+    "modelos": {
+     "ICON": 12,
+     "ECMWF": 21,
+     "UKMO": 21,
+     "GFS": 49,
+     "Météo-France": 62
+    }
+   }
   }
  ],
  "aperturasTemporada": [
