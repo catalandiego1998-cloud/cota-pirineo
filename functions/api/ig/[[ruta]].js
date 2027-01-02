@@ -4,6 +4,7 @@
 // e IG_PUENTE_KEY (clave de este puente). Opcional: IG_USER_ID (por defecto, el de @cotapirineo).
 //   GET  /api/ig/estado                    -> cuenta, seguidores y días del token (nunca el token)
 //   GET  /api/ig/comentarios?n=10          -> comentarios de las n últimas publicaciones, marcando los que no tienen respuesta de la cuenta
+//   GET  /api/ig/cuenta?u=usuario&n=30    -> datos públicos de otra cuenta profesional (seguidores y sus últimas publicaciones), para comparar qué funciona
 //   POST /api/ig/responder {comentario, texto}  -> responde a un comentario (una sola vez por comentario)
 //                                             con {comentario, a, texto}: contesta dentro de la conversación al mensaje `a` (el id de `pendiente`)
 //   POST /api/ig/ocultar   {comentario}         -> oculta un comentario
@@ -36,6 +37,13 @@ export async function onRequest({ request, env, params }) {
     if (m === 'GET' && ruta === 'estado') {
       const me = await ig(env, '/me', { fields: 'id,username,followers_count,media_count' });
       return json({ cuenta: me.username, seguidores: me.followers_count, publicaciones: me.media_count });
+    }
+    if (m === 'GET' && ruta === 'cuenta') {
+      const usr = (u.searchParams.get('u') || '').replace(/^@/, '').toLowerCase(), n = Math.min(Math.max(parseInt(u.searchParams.get('n') || '30', 10) || 30, 1), 50);
+      if (!/^[a-z0-9._]{1,30}$/.test(usr)) return json({ error: 'Usuario no válido' }, 400);
+      const d = await ig(env, '/me', { fields: `business_discovery.username(${usr}){username,name,followers_count,media_count,media.limit(${n}){caption,media_type,media_product_type,like_count,comments_count,view_count,timestamp,permalink}}` });
+      const b = d.business_discovery || {};
+      return json({ cuenta: b.username, nombre: b.name, seguidores: b.followers_count, publicaciones: b.media_count, ultimas: (b.media?.data || []).map(x => ({ tipo: x.media_product_type || x.media_type, cuando: x.timestamp, visualizaciones: x.view_count ?? null, megusta: x.like_count ?? null, comentarios: x.comments_count ?? null, enlace: x.permalink, texto: (x.caption || '').slice(0, 400) })) });
     }
     if (m === 'GET' && ruta === 'comentarios') {
       const n = Math.min(Math.max(parseInt(u.searchParams.get('n') || '10', 10) || 10, 1), 25);
